@@ -92,8 +92,10 @@ INSERT INTO admin (name, username, email, password) VALUES
 
 
 INSERT INTO report (reporter_id, event_id, message, status) VALUES 
-(3, 1, 'Excessive noise during event', 'Pending'),
-(1, NULL, 'I think i already deserve to be a verified host, i have host an event with +1000 people', 'Resolved'); -- asking to be verified host
+(3, 1, 'Excessive noise during event', 'Pending');
+
+INSERT INTO report (reporter_id, event_id, admin_id, message, status) VALUES 
+(1, NULL, 1, 'I think i already deserve to be a verified host, i have host an event with +1000 people', 'Resolved'); -- asking to be verified host
 
 
 INSERT INTO poll (event_id, question) VALUES 
