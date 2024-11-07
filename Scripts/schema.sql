@@ -47,9 +47,9 @@ CREATE TABLE event (
 );
 
 CREATE TABLE attendee (
+    id SERIAL PRIMARY KEY,
     attendee_id INT NOT NULL REFERENCES users(id) ON UPDATE CASCADE,
-    event_id INT NOT NULL REFERENCES event(id) ON UPDATE CASCADE ON DELETE CASCADE,
-    PRIMARY KEY (attendee_id, event_id)
+    event_id INT NOT NULL REFERENCES event(id) ON UPDATE CASCADE ON DELETE CASCADE
 );
 
 CREATE TABLE tag (
@@ -78,15 +78,15 @@ CREATE TABLE reply (
 );
 
 CREATE TABLE vote (
+    id SERIAL PRIMARY KEY,
     comment_id INT NOT NULL REFERENCES comment(id) ON UPDATE CASCADE,
-    voter_id INT NOT NULL REFERENCES users(id) ON UPDATE CASCADE,
-    PRIMARY KEY (comment_id, voter_id)
+    voter_id INT NOT NULL REFERENCES users(id) ON UPDATE CASCADE
 );
 
 CREATE TABLE invite (
     id SERIAL PRIMARY KEY,
-    inviter_id INT NOT NULL REFERENCES users(id) ON UPDATE CASCADE,
-    invited_id INT NOT NULL REFERENCES users(id) ON UPDATE CASCADE,
+    inviter_id INT REFERENCES users(id) ON UPDATE CASCADE,
+    invited_id INT NOT NULL REFERENCES users(id) ON UPDATE CASCADE ON DELETE CASCADE,
     event_id INT NOT NULL REFERENCES event(id) ON UPDATE CASCADE ON DELETE CASCADE,
     status TEXT NOT NULL  DEFAULT 'Pending' CHECK (status IN ('Pending', 'Accepted', 'Declined')),
     CHECK (inviter_id != invited_id),
@@ -98,13 +98,13 @@ CREATE TABLE notification (
     content TEXT NOT NULL, 
     date_time TIMESTAMP NOT NULL DEFAULT NOW(),
     invite_id INT REFERENCES invite(id),
-    receiver_id INT NOT NULL REFERENCES users(id) ON UPDATE CASCADE
+    receiver_id INT REFERENCES users(id) ON UPDATE CASCADE ON DELETE CASCADE
 );
 
 CREATE TABLE ticket (
     id SERIAL PRIMARY KEY,
     buyer_id INT NOT NULL REFERENCES users(id) ON UPDATE CASCADE,
-    event_id INT NOT NULL REFERENCES event(id) ON UPDATE CASCADE ON DELETE SET NULL,
+    event_id INT NOT NULL REFERENCES event(id) ON UPDATE CASCADE ON DELETE CASCADE,
     purchase_date TIMESTAMP NOT NULL DEFAULT NOW(),
     price NUMERIC CHECK (price > 0),
     status TEXT NOT NULL DEFAULT 'Active' CHECK (status IN ('Active', 'Inactive', 'Refunded'))
@@ -142,17 +142,17 @@ CREATE TABLE option (
 );
 
 CREATE TABLE answer (
+    id SERIAL PRIMARY KEY,
     pollee_id INT NOT NULL REFERENCES users(id) ON UPDATE CASCADE ON DELETE CASCADE,
-    option_id INT NOT NULL REFERENCES option(id) ON UPDATE CASCADE ON DELETE CASCADE,
-    PRIMARY KEY (pollee_id, option_id)
+    option_id INT NOT NULL REFERENCES option(id) ON UPDATE CASCADE ON DELETE CASCADE
 );
 
 CREATE TABLE image (
     id SERIAL PRIMARY KEY,
     url TEXT NOT NULL,
     event_id INT REFERENCES event(id) ON UPDATE CASCADE ON DELETE CASCADE,
-    user_id INT REFERENCES users(id) ON UPDATE CASCADE,
-    comment_id INT REFERENCES comment(id) ON UPDATE CASCADE,
+    user_id INT REFERENCES users(id) ON UPDATE CASCADE ON DELETE CASCADE,
+    comment_id INT REFERENCES comment(id) ON UPDATE CASCADE ON DELETE CASCADE,
     CHECK (
         (event_id IS NOT NULL)::int +
         (user_id IS NOT NULL)::int +
