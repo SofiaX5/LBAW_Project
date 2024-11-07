@@ -79,7 +79,7 @@ CREATE TABLE reply (
 
 CREATE TABLE vote (
     id SERIAL PRIMARY KEY,
-    comment_id INT NOT NULL REFERENCES comment(id) ON UPDATE CASCADE,
+    comment_id INT NOT NULL REFERENCES comment(id) ON UPDATE CASCADE ON DELETE CASCADE,
     voter_id INT NOT NULL REFERENCES users(id) ON UPDATE CASCADE
 );
 
@@ -172,14 +172,41 @@ CREATE INDEX idx_event_attendee ON attendee USING hash (event_id);
 
 -----------------------FTS INDEXES------------------------
 
-ALTER TABLE event ADD COLUMN tsv tsvector;
+-- Add column to event to store the computed ts_vectors.
+ALTER TABLE event
+ADD COLUMN tsvectors TSVECTOR;
 
-UPDATE event SET tsv = 
-    setweight(to_tsvector('english', coalesce(name, '')), 'A') ||
-    setweight(to_tsvector('english', coalesce(description, '')), 'B') ||
-    setweight(to_tsvector('english', coalesce(location, '')), 'C');
+-- Function to automatically update ts_vectors for full-text search.
+CREATE FUNCTION event_search_update() RETURNS TRIGGER AS $$
+BEGIN
+ IF TG_OP = 'INSERT' THEN
+        NEW.tsvectors = (
+         setweight(to_tsvector('simple', NEW.name), 'A') ||
+         setweight(to_tsvector('simple', NEW.description), 'B') ||
+         setweight(to_tsvector('simple', NEW.location), 'C')
+        );
+ END IF;
+ IF TG_OP = 'UPDATE' THEN
+         IF (NEW.name <> OLD.name OR NEW.description <> OLD.description OR NEW.location <> OLD.location) THEN
+           NEW.tsvectors = (
+             setweight(to_tsvector('simple', NEW.name), 'A') ||
+             setweight(to_tsvector('simple', NEW.description), 'B') ||
+             setweight(to_tsvector('simple', NEW.location), 'C')
+           );
+         END IF;
+ END IF;
+ RETURN NEW;
+END $$
+LANGUAGE plpgsql;
 
-CREATE INDEX idx_event_tsv ON event USING GIN(tsv);
+-- Create a trigger before insert or update on the 'event' table.
+CREATE TRIGGER event_search_update
+ BEFORE INSERT OR UPDATE ON event
+ FOR EACH ROW
+ EXECUTE PROCEDURE event_search_update();
+
+-- Create a GIN index to support full-text search.
+CREATE INDEX event_search_idx ON event USING GIN (tsvectors);
 
 ------------------------TRIGGERS------------------------
 
@@ -205,7 +232,7 @@ $BODY$
 DECLARE
     pid INT;
 BEGIN
-    SELECT poll_id INTO pid FROM option WHERE poll_id = (SELECT poll_id FROM option WHERE id = NEW.option_id) GROUP BY poll_id;
+    SELECT poll_id INTO pid FROM option WHERE id = NEW.option_id;
     IF EXISTS (SELECT * FROM answer WHERE pollee_id = NEW.pollee_id AND option_id IN (SELECT id FROM option WHERE poll_id = pid)) THEN
         UPDATE answer SET option_id = NEW.option_id WHERE pollee_id = NEW.pollee_id AND option_id IN (SELECT id FROM option WHERE poll_id = pid);
         RETURN NULL; -- Prevents insert
@@ -261,7 +288,24 @@ CREATE TRIGGER joining_host
     FOR EACH ROW
     EXECUTE PROCEDURE check_if_host();
 
-CREATE TRIGGER event_tsv_update
-    BEFORE INSERT OR UPDATE ON event
+CREATE FUNCTION check_active_tickets() RETURNS TRIGGER AS
+$BODY$
+DECLARE
+    c INT;
+    cap INT;
+BEGIN
+    SELECT count(*) INTO c FROM ticket WHERE event_id = NEW.event_id AND status = 'Active';
+    SELECT capacity INTO cap FROM event WHERE id = NEW.event_id;
+    IF cap IS NOT NULL AND c = cap AND NEW.status = 'Active' THEN
+	RAISE EXCEPTION 'This event is at capacity. No more tickets can be bought';
+    END IF;
+    RETURN NEW;
+END
+$BODY$
+LANGUAGE plpgsql;
+
+CREATE TRIGGER new_ticket
+    BEFORE INSERT OR UPDATE ON ticket
     FOR EACH ROW
-    EXECUTE FUNCTION tsvector_update_trigger(tsv, 'pg_catalog.english', 'name', 'description', 'location');
+    EXECUTE PROCEDURE check_active_tickets();
+
