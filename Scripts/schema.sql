@@ -160,6 +160,27 @@ CREATE TABLE image (
     )
 );
 
+-------------------PERFORMANCE INDEXES--------------------
+
+CREATE INDEX idx_event_date ON event USING btree (date_time); CLUSTER event USING date_date;
+
+CREATE INDEX idx_comment_event ON comment USING btree (event_id); CLUSTER comment USING event_id;
+
+CREATE INDEX idx_receiver_notification ON notification USING hash (receiver_id);
+
+CREATE INDEX idx_event_attendee ON attendee USING hash (event_id);
+
+-----------------------FTS INDEXES------------------------
+
+ALTER TABLE event ADD COLUMN tsv tsvector;
+
+UPDATE event SET tsv = 
+    setweight(to_tsvector('english', coalesce(name, '')), 'A') ||
+    setweight(to_tsvector('english', coalesce(description, '')), 'B') ||
+    setweight(to_tsvector('english', coalesce(location, '')), 'C');
+
+CREATE INDEX idx_event_tsv ON event USING GIN(tsv);
+
 ------------------------TRIGGERS------------------------
 
 CREATE FUNCTION comment_vote() RETURNS TRIGGER AS
@@ -240,3 +261,7 @@ CREATE TRIGGER joining_host
     FOR EACH ROW
     EXECUTE PROCEDURE check_if_host();
 
+CREATE TRIGGER event_tsv_update
+    BEFORE INSERT OR UPDATE ON event
+    FOR EACH ROW
+    EXECUTE FUNCTION tsvector_update_trigger(tsv, 'pg_catalog.english', 'name', 'description', 'location');
