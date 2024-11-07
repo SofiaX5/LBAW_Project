@@ -72,7 +72,7 @@ CREATE TABLE comment (
 );
 
 CREATE TABLE reply (
-    comment_id INT NOT NULL REFERENCES comment(id) ON UPDATE CASCADE,
+    comment_id INT NOT NULL REFERENCES comment(id) ON UPDATE CASCADE ON DELETE CASCADE,
     reply_id INT REFERENCES comment(id),
     PRIMARY KEY (reply_id, comment_id)
 );
@@ -88,7 +88,9 @@ CREATE TABLE invite (
     inviter_id INT NOT NULL REFERENCES users(id) ON UPDATE CASCADE,
     invited_id INT NOT NULL REFERENCES users(id) ON UPDATE CASCADE,
     event_id INT NOT NULL REFERENCES event(id) ON UPDATE CASCADE ON DELETE CASCADE,
-    status TEXT NOT NULL  DEFAULT 'Pending' CHECK (status IN ('Pending', 'Accepted', 'Declined'))
+    status TEXT NOT NULL  DEFAULT 'Pending' CHECK (status IN ('Pending', 'Accepted', 'Declined')),
+    CHECK (inviter_id != invited_id),
+    UNIQUE (inviter_id, invited_id, event_id)
 );
 
 CREATE TABLE notification (
@@ -102,7 +104,7 @@ CREATE TABLE notification (
 CREATE TABLE ticket (
     id SERIAL PRIMARY KEY,
     buyer_id INT NOT NULL REFERENCES users(id) ON UPDATE CASCADE,
-    event_id INT NOT NULL REFERENCES event(id) ON UPDATE CASCADE ON DELETE CASCADE,
+    event_id INT NOT NULL REFERENCES event(id) ON UPDATE CASCADE ON DELETE SET NULL,
     purchase_date TIMESTAMP NOT NULL DEFAULT NOW(),
     price NUMERIC CHECK (price > 0),
     status TEXT NOT NULL DEFAULT 'Active' CHECK (status IN ('Active', 'Inactive', 'Refunded'))
@@ -136,12 +138,12 @@ CREATE TABLE poll (
 CREATE TABLE option (
     id SERIAL PRIMARY KEY,
     name TEXT NOT NULL,
-    poll_id INT NOT NULL REFERENCES poll(id) ON UPDATE CASCADE
+    poll_id INT NOT NULL REFERENCES poll(id) ON UPDATE CASCADE ON DELETE CASCADE
 );
 
 CREATE TABLE answer (
-    pollee_id INT NOT NULL REFERENCES users(id) ON UPDATE CASCADE,
-    option_id INT NOT NULL REFERENCES option(id) ON UPDATE CASCADE,
+    pollee_id INT NOT NULL REFERENCES users(id) ON UPDATE CASCADE ON DELETE CASCADE,
+    option_id INT NOT NULL REFERENCES option(id) ON UPDATE CASCADE ON DELETE CASCADE,
     PRIMARY KEY (pollee_id, option_id)
 );
 
@@ -163,23 +165,24 @@ CREATE TABLE image (
 CREATE FUNCTION comment_vote() RETURNS TRIGGER AS
 $BODY$
 BEGIN
-	IF EXISTS (SELECT * FROM vote WHERE NEW.comment_id = comment_id AND NEW.voter_id = voter_id)
-	THEN RAISE EXCEPTION 'A user can only vote on a single comment once.';
-	END IF;
-	RETURN NEW;
+    IF EXISTS (SELECT * FROM vote WHERE NEW.comment_id = comment_id AND NEW.voter_id = voter_id) THEN
+        RAISE EXCEPTION 'A user can only vote on a single comment once.';
+    END IF;
+    RETURN NEW;
 END
 $BODY$
 LANGUAGE plpgsql;
 
 CREATE TRIGGER single_vote
-	BEFORE INSERT ON vote
-	FOR EACH ROW
-	EXECUTE PROCEDURE comment_vote();
+    BEFORE INSERT ON vote
+    FOR EACH ROW
+    EXECUTE PROCEDURE comment_vote();
+
 
 CREATE FUNCTION change_option() RETURNS TRIGGER AS
 $BODY$
 DECLARE
-pid INT;
+    pid INT;
 BEGIN
     SELECT poll_id INTO pid FROM option WHERE poll_id = (SELECT poll_id FROM option WHERE id = NEW.option_id) GROUP BY poll_id;
     IF EXISTS (SELECT * FROM answer WHERE pollee_id = NEW.pollee_id AND option_id IN (SELECT id FROM option WHERE poll_id = pid)) THEN
@@ -191,16 +194,49 @@ END
 $BODY$
 LANGUAGE plpgsql;
 
-
 CREATE TRIGGER option_change
-BEFORE INSERT ON answer
-FOR EACH ROW
-EXECUTE PROCEDURE change_option();
+    BEFORE INSERT ON answer
+    FOR EACH ROW
+    EXECUTE PROCEDURE change_option();
 
 
+CREATE FUNCTION check_capacity() RETURNS TRIGGER AS
+$BODY$
+DECLARE
+    c INT;
+    cap INT;
+BEGIN
+    SELECT count(*) INTO c FROM attendee WHERE event_id = NEW.event_id;
+    SELECT capacity INTO cap FROM event WHERE id = NEW.event_id;
+    IF cap IS NOT NULL THEN
+        IF c = cap THEN
+            RAISE EXCEPTION 'This event is at capacity. No more attendees allowed';
+    	END IF;
+    END IF;
+    RETURN NEW;
+END
+$BODY$
+LANGUAGE plpgsql;
+
+CREATE TRIGGER add_attendee
+    BEFORE INSERT ON attendee
+    FOR EACH ROW
+    EXECUTE PROCEDURE check_capacity();
 
 
+CREATE FUNCTION check_if_host() RETURNS TRIGGER AS
+$BODY$
+BEGIN
+    IF NEW.attendee_id = (SELECT host_id FROM event WHERE id = NEW.event_id) THEN
+	RAISE EXCEPTION 'A host cannot join their own event';
+    END IF;
+    RETURN NEW;
+END
+$BODY$
+LANGUAGE plpgsql;
 
-
-
+CREATE TRIGGER joining_host
+    BEFORE INSERT ON attendee
+    FOR EACH ROW
+    EXECUTE PROCEDURE check_if_host();
 
