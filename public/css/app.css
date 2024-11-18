@@ -66,7 +66,8 @@ main > header a#button-profile {
 /* Content */
 #content {
   padding: 1em;                              
-  margin: 1em;        
+  margin: 1em;
+  margin-bottom: 3em;      
 }
 
 
@@ -142,6 +143,21 @@ main > header a#button-profile {
   margin-left: 2rem;
 }
 
+@media (max-width: 770px) {
+  #profile-container {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  #profile #profile-buttons{
+    margin-left: 0rem;
+    display: flex;
+    gap: 30px;
+  }
+  #profile #profile-buttons > *{
+    margin-left: 0rem;
+  }
+}
 
 /*
 width: 150px;
