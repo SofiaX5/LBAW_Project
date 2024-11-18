@@ -32,3 +32,8 @@ class Card extends Model
         return $this->hasMany(Item::class);
     }
 }
+
+
+
+
+
