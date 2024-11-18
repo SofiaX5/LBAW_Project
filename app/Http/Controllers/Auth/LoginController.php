@@ -31,18 +31,18 @@ class LoginController extends Controller
     public function authenticate(Request $request): RedirectResponse
     {
         $credentials = $request->validate([
-            'email' => ['required', 'email'],
+            'email' => 'required_without:username|email',
+            'username' => 'required_without:email|string',
             'password' => ['required'],
         ]);
  
         if (Auth::attempt($credentials, $request->filled('remember'))) {
             $request->session()->regenerate();
- 
-            return redirect()->intended('/cards');
+            return redirect()->intended('/home');
         }
  
         return back()->withErrors([
-            'email' => 'The provided credentials do not match our records.',
+            'email' => 'Invalid credentials. Please try again.',
         ])->onlyInput('email');
     }
 
