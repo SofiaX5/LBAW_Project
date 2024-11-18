@@ -10,12 +10,14 @@ p {
   font-family: 'Nunito', sans-serif; 
 }
 
+/* Navigation bar */
 main > header {
   display: grid;                             
-  grid-template-columns: 1fr 2fr 2fr 0.5fr 0.5fr; 
+  grid-template-columns: 1fr 2fr 2fr auto; 
   gap: 30px;
   align-items: center;                       
-  background-color: #b8e2f2;                 
+  background-color: #bfe7f7;   
+  border-radius: 10px;              
   padding: 1em;                              
   margin: 1em;                              
 }
@@ -52,7 +54,108 @@ main > header h2 {
   color: #4CA7BB;
   margin: 0;
 }
+main > header a#button-profile {
+  color: #ffffff;
+  background-color: #4CA7BB;
+  border-radius: 40px;
+  padding: 1em;                              
+  margin: 1em; 
+}
 
+
+/* Content */
+#content {
+  padding: 1em;                              
+  margin: 1em;        
+}
+
+
+
+/* Buttons */
+.button {
+  height: 100%;
+  padding: 0.5rem 1.2rem;
+
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.4rem;
+  text-align: center;
+  color: #ffffff;
+  text-transform: none;
+
+  background-color: #4CA7BB;
+  border: 2px solid #4CA7BB;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.button:hover {
+  background-color: #3A91A2;
+  border-color: #3A91A2;
+  transform: scale(1.1);
+}
+
+
+/* Profile */
+#profile {
+  display: grid;
+  place-items: center;
+}
+#profile-container {
+  display: flex;
+  gap: 5rem;
+  padding: 20px;
+  align-items: flex-start;
+
+  background-color: #f5f5f5;
+  padding: 20px;
+  border-radius: 10px;
+}
+
+#profile img {
+  width: 180px;
+  height: auto;
+  border-radius: 50%;
+  margin-right: 1rem;
+}
+
+#profile #profile-info > * {
+  padding: 6px;         
+}
+#profile h1 {
+  font-weight: bold; 
+  font-size: 3.5rem; 
+  margin-bottom: 0.8rem;
+}
+#profile .title {
+  font-weight: bold; 
+  font-size: 2rem; 
+}
+#profile p { 
+  font-size: 1.7rem; 
+}
+
+#profile #profile-buttons{
+  margin-left: 5rem;
+}
+#profile #profile-buttons > *{
+  margin-left: 2rem;
+}
+
+
+/*
+width: 150px;
+
+#profile h1 {
+  font-weight: bold; 
+  font-size: 3rem; 
+}
+
+#profile .title {
+  font-weight: bold; 
+  font-size: 1.5rem; 
+}
+*/
 
 
 

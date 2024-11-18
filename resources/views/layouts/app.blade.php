@@ -39,7 +39,9 @@
                 </div>
                 
                 @if (Auth::check())
-                    <a class="button" href="{{ url('/logout') }}"> Logout </a> <span>{{ Auth::user()->name }}</span>
+                    <a id="button-profile" href="{{ url('/user/' . Auth::user()->id) }}"> 
+                        <p> {{ Auth::user()->name }} </p>
+                    </a> 
                 @endif
             </header>
             <section id="content">
