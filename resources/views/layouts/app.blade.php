@@ -43,6 +43,10 @@
                         <img id="profile-img" src="{{ asset('images/profile-icon.png') }}" alt="Profile Image">
                         <p> {{ Auth::user()->name }} </p>
                     </a> 
+                @else 
+                    <a id="button-login" href="{{ route('login') }}"> 
+                        Sign in
+                    </a>
                 @endif
             </header>
             <section id="content">

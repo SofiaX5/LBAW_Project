@@ -78,6 +78,15 @@ main > header #button-profile #profile-img {
 main > header #button-profile p {
   padding: 1rem;
 }
+main > header a#button-login {
+  color: #4CA7BB;
+  font-weight: 700;
+  font-size: 1.6rem;
+  border: 2px solid #4CA7BB;
+  background-color: rgba(76, 167, 187, 0.25);
+  border-radius: 15px;
+  padding: 1rem 2.5rem;
+}
 
 
 /* Content */
