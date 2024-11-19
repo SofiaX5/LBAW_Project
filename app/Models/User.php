@@ -25,6 +25,7 @@ class User extends Authenticatable
      */
     protected $fillable = [
         'name',
+        'username',
         'email',
         'password',
     ];
@@ -49,11 +50,9 @@ class User extends Authenticatable
         'password' => 'hashed',
     ];
 
-    /**
-     * Get the cards for a user.
-     */
-    public function cards(): HasMany
+
+    /*public function events(): HasMany
     {
-        return $this->hasMany(Card::class);
-    }
+        return $this->hasMany(Event::class);
+    }*/
 }
