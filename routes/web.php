@@ -58,5 +58,5 @@ Route::controller(RegisterController::class)->group(function () {
 
 // User
 Route::get('user/{id}', [UserController::class, 'show'])->name('profile');
-Route::get('user/{id}/edit', [UserController::class, 'edit']);
+Route::get('user/{id}/edit', [UserController::class, 'edit'])->name('editProfile');;
 Route::post('user/{id}', [UserController::class, 'update']); // ??????????????????????????????????????

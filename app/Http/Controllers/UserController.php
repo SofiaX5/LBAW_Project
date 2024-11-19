@@ -48,9 +48,14 @@ class UserController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(User $user)
+    public function edit(int $id)
     {
-        //
+        $user = User::find($id);
+        return view('pages.editProfile', ['user' => $user, 
+                                       'old' => ['name' => $user->name, 
+                                                 'username' => $user->username,
+                                                 'email' => $user->email,
+                                                 'password' => $user->password ] ]);
     }
 
     /**
