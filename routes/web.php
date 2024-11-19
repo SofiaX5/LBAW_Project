@@ -1,4 +1,3 @@
-<?php
 
 use Illuminate\Support\Facades\Route;
 
@@ -53,3 +52,7 @@ Route::controller(RegisterController::class)->group(function () {
     Route::get('/register', [RegisterController::class, 'showRegistrationForm'])->name('register.form');
     Route::post('/register', [RegisterController::class, 'processRegistration'])->name('register.action');
 });
+
+Route::get('user/{id}', [UserController::class, 'show'])->name('profile');
+Route::get('user/{id}/edit', [UserController::class, 'edit'])->name('editProfile');;
+Route::post('user/{id}', [UserController::class, 'update']); // ??????????????????????????????????????
