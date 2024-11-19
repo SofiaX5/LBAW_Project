@@ -11,7 +11,7 @@
         <title>{{ config('app.name', 'Laravel') }}</title>
 
         <!-- Styles -->
-        <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;550;700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
         <link href="{{ url('css/milligram.min.css') }}" rel="stylesheet">
         <link href="{{ url('css/app.css') }}" rel="stylesheet">
 
@@ -39,7 +39,8 @@
                 </div>
                 
                 @if (Auth::check())
-                    <a id="button-profile" href="{{ url('/user/' . Auth::user()->id) }}"> 
+                    <a id="button-profile" href="{{ route('profile', ['id' => Auth::user()->id]) }}"> 
+                        <img id="profile-img" src="{{ asset('images/profile-icon.png') }}" alt="Profile Image">
                         <p> {{ Auth::user()->name }} </p>
                     </a> 
                 @endif

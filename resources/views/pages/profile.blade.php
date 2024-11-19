@@ -22,6 +22,30 @@
             @endif
         </div>
     </div>
+
+    <!--
+    <div id="profile-edit-container">
+        <h1>Edit Profile</h1>
+
+        <img src="{{ asset('images/profile-icon.png') }}" alt="Profile Image">
+
+        <form action="" method="POST">
+            @csrf
+
+            <div class="form-group">
+                <label for="name"> Name </label>
+                <input type="text" name="name" id="name" value="{{ old('name', $user->name) }}" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email"> Email </label>
+                <input type="text" name="email" id="email" value="{{ old('email', $user->email) }}" required>
+            </div>
+
+            <button type="submit" class="button"> Save changes </button>
+        </form>
+    </div>
+    -->
 </section>
 
 @endsection
