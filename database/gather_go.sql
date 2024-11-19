@@ -319,13 +319,13 @@ INSERT INTO users (id, name, username, email, password, verified_host) VALUES
 
 
 INSERT INTO event (id, name, host_id, description, date_time, location, capacity, private) VALUES 
-(1,'Music Festival first night', 2, 'Annual music festival, day 1.', '2024-11-10 19:00:00', 'Central Park', 500, FALSE),
-(2,'Music Festival second night', 2, 'Annual music festival, day 2.', '2024-11-11 19:00:00', 'Central Park', 500, FALSE),
-(3,'Music Festival third night', 2, 'Annual music festival, day 3.', '2024-11-12 19:00:00', 'Central Park', 500, FALSE),
-(4,'Art Expo', 1, 'Modern art exposition.', '2024-11-15 14:00:00', 'Art Gallery', NULL, TRUE),
-(5,'Tech Conference', 3, 'Conference for tech enthusiasts.', '2024-11-17 09:00:00', 'Convention Center', 1000, FALSE),
-(6,'Food Fair', 4, 'Fair with various food trucks.', '2024-11-14 11:00:00', 'Downtown', 200, TRUE),
-(7,'Book Club', 5, 'Monthly book club meeting.', '2024-11-09 18:00:00', 'Library Room 101', NULL, FALSE);
+(1,'Music Festival first night', 2, 'Annual music festival, day 1.', '2024-12-10 19:00:00', 'Central Park', 500, FALSE),
+(2,'Music Festival second night', 2, 'Annual music festival, day 2.', '2024-12-12 19:00:00', 'Central Park', 500, FALSE),
+(3,'Music Festival third night', 2, 'Annual music festival, day 3.', '2024-12-12 19:00:00', 'Central Park', 500, FALSE),
+(4,'Art Expo', 1, 'Modern art exposition.', '2024-12-15 14:00:00', 'Art Gallery', NULL, TRUE),
+(5,'Tech Conference', 3, 'Conference for tech enthusiasts.', '2024-12-17 09:00:00', 'Convention Center', 1000, FALSE),
+(6,'Food Fair', 4, 'Fair with various food trucks.', '2024-12-14 12:00:00', 'Downtown', 200, TRUE),
+(7,'Book Club', 5, 'Monthly book club meeting.', '2024-12-09 18:00:00', 'Library Room 101', NULL, FALSE);
 
 
 INSERT INTO attendee (attendee_id, event_id) VALUES 
