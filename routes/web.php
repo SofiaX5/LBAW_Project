@@ -7,6 +7,9 @@ use App\Http\Controllers\ItemController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 
+use App\Http\Controllers\EventController;
+use App\Http\Controllers\UserController;
+
 Route::redirect('/', '/login');
 
 // Authentication
@@ -24,3 +27,5 @@ Route::controller(RegisterController::class)->group(function () {
 Route::get('user/{id}', [UserController::class, 'show'])->name('profile');
 Route::get('user/{id}/edit', [UserController::class, 'edit'])->name('editProfile');;
 Route::post('user/{id}', [UserController::class, 'update']); // ??????????????????????????????????????
+
+Route::get('events/{id}', [EventController::class, 'show']);
