@@ -12,7 +12,7 @@ Route::redirect('/', '/login');
 // Authentication
 Route::controller(LoginController::class)->group(function () {
     Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login.form'); 
-    Route::post('/login', [LoginController::class, 'processLogin'])->name('login.action'); 
+    Route::post('/login', [LoginController::class, 'authenticate'])->name('login.action'); 
     Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
 });
 

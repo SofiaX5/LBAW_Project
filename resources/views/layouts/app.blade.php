@@ -44,7 +44,7 @@
                         <p> {{ Auth::user()->name }} </p>
                     </a> 
                 @else 
-                    <a id="button-login" href="{{ route('login.action') }}"> 
+                    <a id="button-login" href="{{ route('login.form') }}"> 
                         Sign in
                     </a>
                 @endif

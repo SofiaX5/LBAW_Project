@@ -29,6 +29,7 @@ class LoginController extends Controller
      */
     public function authenticate(Request $request): RedirectResponse
     {
+        
         $credentials = $request->validate([
             'email' => 'required_without:username|email',
             'username' => 'required_without:email|string',
@@ -37,7 +38,7 @@ class LoginController extends Controller
  
         if (Auth::attempt($credentials, $request->filled('remember'))) {
             $request->session()->regenerate();
-            return redirect()->intended('/home');
+            return redirect()->intended('/register');
         }
  
         return back()->withErrors([

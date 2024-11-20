@@ -1,8 +1,8 @@
-@extends('layouts.app')
+
 <head>
     <link href="{{ url('css/auth.css') }}" rel="stylesheet">
 </head>
-@section('content')
+
     <form class = "login-box" method="POST" action="{{ route('login.action') }}">
         {{ csrf_field() }}
         <h1>GatherGo</h1>
@@ -29,16 +29,9 @@
                 {{ $errors->first('password') }}
             </span>
         @endif
-        
-        <div class="log-rem">
-            <div ontouchstart="" class="login-button">
-                <button type="submit" style="display:none">
+        <button type="submit" >
                     Login
-                </button>
-                <div class="button">
-                    <a href="#">LogIn</a>
-                </div>
-            </div>
+            </button>
             <label for="remember" class="remember-btn">
             <span class="btn"></span>
             Remember Me
@@ -55,4 +48,3 @@
             </p>
         @endif
     </form>
-@endsection
