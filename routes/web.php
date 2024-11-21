@@ -1,8 +1,7 @@
 <?php
 use Illuminate\Support\Facades\Route;
 
-use App\Http\Controllers\CardController;
-use App\Http\Controllers\ItemController;
+use App\Http\Controllers\UserController;
 
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
@@ -13,8 +12,9 @@ Route::redirect('/', '/login');
 Route::controller(LoginController::class)->group(function () {
     Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login.form'); 
     Route::post('/login', [LoginController::class, 'authenticate'])->name('login.action'); 
-    Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
+    Route::get('/logout', [LoginController::class, 'logout'])->name('logout');
 });
+
 
 Route::controller(RegisterController::class)->group(function () {
     Route::get('/register', [RegisterController::class, 'showRegistrationForm'])->name('register.form');

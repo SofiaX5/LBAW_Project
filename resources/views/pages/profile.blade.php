@@ -7,7 +7,7 @@
 <section id="profile">
     <div id="profile-container">
 
-        <img src="{{ asset('images/profile-icon.png') }}" alt="Profile Image">
+        <img src="/images/profile-icon.png" alt="Profile Image">
 
         <div id="profile-info">
             <h1>{{ $user->name }}</h1>

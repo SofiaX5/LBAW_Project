@@ -317,6 +317,9 @@ INSERT INTO users (id, name, username, email, password, verified_host) VALUES
 (4,'Comment, reply, vote', 'Diana', 'diana@example.com', 'hashed_password_4', FALSE),
 (5,'Answering pools', 'evea', 'eve@example.com', 'hashed_password_5', FALSE);
 
+INSERT INTO users VALUES 
+(6, 'John Doe', 'jonhy', 'admin@example.com', '$2y$10$HfzIhGCCaxqyaIdGgjARSuOKAcm1Uy82YfLuNaajn6JrjLWy9Sj/W', FALSE); -- Password is 1234. Generated using Hash::make('1234')
+
 
 INSERT INTO event (id, name, host_id, description, date_time, location, capacity, private) VALUES 
 (1,'Music Festival first night', 2, 'Annual music festival, day 1.', '2024-12-10 19:00:00', 'Central Park', 500, FALSE),

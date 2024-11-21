@@ -1,8 +1,8 @@
-
+@extends('layouts.app')
 <head>
     <link href="{{ url('css/auth.css') }}" rel="stylesheet">
 </head>
-
+@section('content')
     <form class = "login-box" method="POST" action="{{ route('login.action') }}">
         {{ csrf_field() }}
         <h1>GatherGo</h1>
@@ -48,3 +48,4 @@
             </p>
         @endif
     </form>
+@endsection
