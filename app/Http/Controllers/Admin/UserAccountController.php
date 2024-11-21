@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use App\Models\Admin;
 
 class UserAccountController extends Controller
 {
@@ -36,7 +37,13 @@ class UserAccountController extends Controller
      */
     public function show(string $id)
     {
-        //
+        $admin = Admin::find($id);
+
+        if ($admin) {
+            return view('pages.admin_profile', ['admin' => $admin]);    
+        } else {
+            // TRATAR ERRO
+        }
     }
 
     /**

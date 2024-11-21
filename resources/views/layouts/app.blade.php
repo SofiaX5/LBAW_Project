@@ -39,10 +39,10 @@
                 </div>
                 
                 @if (Auth::check())
-                    <a id="button-profile" href="{{ route('profile', ['id' => Auth::user()->id]) }}"> 
-                        <img id="profile-img" src="/images/profile-icon.png" alt="Profile Image">
-                        <p> {{ Auth::user()->name }} </p>
-                    </a> 
+                <a id="button-profile" href="{{ route('profile', ['id' => Auth::user()->id]) }}"> 
+                    <img id="profile-img" src="/images/profile-icon.png" alt="Profile Image">
+                    <p>{{ Auth::user()->name }}</p>
+                </a>
                 @else 
                     <a id="button-login" href="{{ route('login.form') }}"> 
                         Sign in

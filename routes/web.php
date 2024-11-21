@@ -2,7 +2,7 @@
 use Illuminate\Support\Facades\Route;
 
 use App\Http\Controllers\UserController;
-
+use App\Http\Controllers\Admin\UserAccountController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 
@@ -25,6 +25,7 @@ Route::get('user/{id}', [UserController::class, 'show'])->name('profile');
 Route::get('user/{id}/edit', [UserController::class, 'edit'])->name('editProfile');;
 Route::post('user/{id}', [UserController::class, 'update']); // ??????????????????????????????????????
 
+Route::get('admin/{id}', [UserAccountController::class, 'show'])->name('admin_profile');
 Route::get('admin/user-accounts', [UserAccountController::class, 'index'])->name('admin.user-accounts.search');  
 Route::get('admin/user-accounts/{id}', [UserAccountController::class, 'show'])->name('admin.user-accounts.view');  
 Route::get('admin/user-accounts/{id}/edit', [UserAccountController::class, 'edit'])->name('admin.user-accounts.edit.form');  

@@ -27,12 +27,13 @@ DROP TABLE IF EXISTS image CASCADE;
 ------------------------TABLES------------------------
 
 CREATE TABLE users (
-    id SERIAL PRIMARY KEY,
+    id SERIAL PRIMARY KEY ,
     name TEXT NOT NULL,
     username VARCHAR(20) UNIQUE NOT NULL,
     email TEXT UNIQUE NOT NULL,
     password TEXT NOT NULL,
-    verified_host BOOLEAN NOT NULL DEFAULT false
+    verified_host BOOLEAN NOT NULL DEFAULT false,
+    remember_token TEXT
 );
 
 CREATE TABLE event (
@@ -401,7 +402,7 @@ INSERT INTO ticket (buyer_id, event_id, price, status) VALUES
 (5, 6, 10.00, 'Active');        
 
 INSERT INTO admin (name, username, email, password) VALUES 
-('Admin 1', 'admin1', 'admin1@example.com', 'admin_password_1'),
+('Admin 1', 'admin1', 'admin1@example.com', '$2y$10$NVsUVwiesMYuLGy2TV24wO.8wVD30XezDlKXHBFObRFi9Xiwg5Sk6'),
 ('Admin 2', 'admin2', 'admin2@example.com', 'admin_password_2');
 
 

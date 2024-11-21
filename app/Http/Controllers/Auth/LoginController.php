@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 
 use Illuminate\View\View;
 
@@ -17,12 +18,12 @@ class LoginController extends Controller
      */
     public function showLoginForm()
     {
-        if (Auth::check()) {
-            return redirect('/profile');
-        } else {
+        //if (Auth::check()) {
+        //    return redirect('/profile');
+        //} else {
             return view('auth.login');
-        }
-    }
+        //}
+    }   
 
     /**
      * Handle an authentication attempt.
@@ -35,10 +36,16 @@ class LoginController extends Controller
             'username' => 'required_without:email|string',
             'password' => ['required'],
         ]);
- 
+        
+        $isAdmin = DB::table('admin')->where('username', $credentials['username'])->exists();
+
         if (Auth::attempt($credentials, $request->filled('remember'))) {
             $request->session()->regenerate();
-            return redirect()->intended('/register');
+            if ($isAdmin) {
+                return redirect()->intended('/admin/user-accounts');
+            }
+            $userId = Auth::user()->id;
+            return redirect()->route('profile', ['id' => $userId]);
         }
  
         return back()->withErrors([
