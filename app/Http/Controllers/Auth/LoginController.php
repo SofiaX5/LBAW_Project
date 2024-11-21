@@ -18,7 +18,7 @@ class LoginController extends Controller
     public function showLoginForm()
     {
         if (Auth::check()) {
-            return redirect('/profile');
+            //return redirect(route('profile', ['id' => Auth::user()->id]));
         } else {
             return view('auth.login');
         }

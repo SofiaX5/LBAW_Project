@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
 
 class UserController extends Controller
 {
@@ -61,9 +62,30 @@ class UserController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, User $user)
+    public function update(Request $request, int $id)
     {
-        //
+        // Validation
+        $request->validate([
+            'name' => 'required|string|max:255',
+            'username' => 'required|string|max:255|unique:users,username,' . $id,
+            'email' => 'required|email|max:255|unique:users,email,' . $id,
+        ]);
+
+        $user = User::find($id);
+        
+
+        // Update data
+        $user->name = $request->input('name');
+        $user->username= $request->input('username'); 
+        $user->email = $request->input('email');
+
+
+        // FALTA FAZER A MUDANÇA DE PASSWORD
+
+        $user->save();
+
+        return redirect()->route('profile', ['id' => $user->id])
+                        ->with('success', 'Profile updated successfully!');
     }
 
     /**

@@ -11,7 +11,7 @@
 
         <div id="profile-info">
             <h1>{{ $user->name }}</h1>
-            <p> <span class="title"> Username: </span> {{ $user->email }}</p>
+            <p> <span class="title"> Username: </span> {{ $user->username }}</p>
             <p> <span class="title"> Email:</span>  {{ $user->email }}</p>
         </div>
 
