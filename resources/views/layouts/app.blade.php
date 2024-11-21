@@ -29,7 +29,7 @@
                 <h1>GatherGo</h1>
             
                 <nav class="navbar">
-                    <h2><a href="{{ url('/') }}">Home</a></h2>
+                    <h2><a href="{{ url('/home') }}">Home</a></h2>
                     <h2><a href="{{ url('/my-events') }}">My events</a></h2>
                     <h2><a href="{{ url('/about-us') }}">About us</a></h2>
                 </nav>
@@ -40,11 +40,11 @@
                 
                 @if (Auth::check())
                     <a id="button-profile" href="{{ route('profile', ['id' => Auth::user()->id]) }}"> 
-                        <img id="profile-img" src="{{ asset('images/profile-icon.png') }}" alt="Profile Image">
+                        <img id="profile-img" src="/images/profile-icon.png" alt="Profile Image">
                         <p> {{ Auth::user()->name }} </p>
                     </a> 
                 @else 
-                    <a id="button-login" href="{{ route('login.action') }}"> 
+                    <a id="button-login" href="{{ route('login.form') }}"> 
                         Sign in
                     </a>
                 @endif

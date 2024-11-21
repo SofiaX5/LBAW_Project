@@ -29,16 +29,9 @@
                 {{ $errors->first('password') }}
             </span>
         @endif
-        
-        <div class="log-rem">
-            <div ontouchstart="" class="login-button">
-                <button type="submit" style="display:none">
+        <button type="submit" >
                     Login
-                </button>
-                <div class="button">
-                    <a href="#">LogIn</a>
-                </div>
-            </div>
+            </button>
             <label for="remember" class="remember-btn">
             <span class="btn"></span>
             Remember Me
