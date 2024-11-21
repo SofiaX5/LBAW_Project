@@ -37,8 +37,15 @@ class EventController extends Controller
     public function show(int $id)
     {
         $event = Event::find($id);
+
+        if ($event) {
+            return view('pages.single_event', ['event' => $event]);
+        }
+        else {
+            // Error handling
+        }
         
-        return $event->name();
+        return $event->name;
     }
 
     /**
