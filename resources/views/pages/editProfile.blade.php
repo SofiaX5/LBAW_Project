@@ -10,8 +10,9 @@
 
         <img src="/images/profile-icon.png" alt="Profile Image">
 
-        <form method="POST" action="">
+        <form method="POST" action="{{ route('updateProfile', ['id' => $user->id]) }}">
             {{ csrf_field() }}
+            <input type="hidden" name="_method" value="PUT">
 
             <div class="form-group">
                 <label for="name"> Name </label>
@@ -29,8 +30,8 @@
             </div>
 
             <div class="form-group">
-                <label for="password"> Password </label>
-                <input type="text" name="password" id="password" required>
+                <label for="new-password"> New Password </label>
+                <input type="password" name="new-password" id="new-password">
             </div>
 
             <button type="submit" class="button"> Save changes </button>

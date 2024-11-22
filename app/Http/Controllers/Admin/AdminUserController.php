@@ -37,13 +37,7 @@ class AdminUserController extends Controller
      */
     public function show(string $id)
     {
-        $admin = Admin::find($id);
-
-        if ($admin) {
-            return view('pages.admin_profile', ['admin' => $admin]);    
-        } else {
-            // TRATAR ERRO
-        }
+        
     }
 
     /**
