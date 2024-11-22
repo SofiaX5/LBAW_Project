@@ -14,6 +14,8 @@
         <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;550;700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
         <link href="{{ url('css/milligram.min.css') }}" rel="stylesheet">
         <link href="{{ url('css/app.css') }}" rel="stylesheet">
+        <link href="{{ url('css/single_event.css') }}" rel="stylesheet">
+
 
         <script src="https://cdn.tailwindcss.com"></script>
         <script type="text/javascript">
@@ -39,10 +41,10 @@
                 </div>
                 
                 @if (Auth::check())
-                    <a id="button-profile" href="{{ route('profile', ['id' => Auth::user()->id]) }}"> 
-                        <img id="profile-img" src="/images/profile-icon.png" alt="Profile Image">
-                        <p> {{ Auth::user()->name }} </p>
-                    </a> 
+                <a id="button-profile" href="{{ route('profile', ['id' => Auth::user()->id]) }}"> 
+                    <img id="profile-img" src="/images/profile-icon.png" alt="Profile Image">
+                    <p>{{ Auth::user()->name }}</p>
+                </a>
                 @else 
                     <a id="button-login" href="{{ route('login.form') }}"> 
                         Sign in
