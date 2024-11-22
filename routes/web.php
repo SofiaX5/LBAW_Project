@@ -28,7 +28,7 @@ Route::controller(RegisterController::class)->group(function () {
 Route::get('user/{id}', [UserController::class, 'show'])->name('profile');
 
 Route::get('user/{id}/edit', [UserController::class, 'edit'])->name('editProfile');
-Route::put('user/{id}', [UserController::class, 'update'])->name('updateProfile'); // ??????????????????????????????????????
+Route::put('user/{id}', [UserController::class, 'update'])->name('updateProfile');
 
 Route::get('events/{id}', [EventController::class, 'show']);
 

@@ -1,4 +1,4 @@
-@extends('layouts.app')
+@extends('layouts.auth')
 <head>
     <link href="{{ url('css/auth.css') }}" rel="stylesheet">
 </head>
