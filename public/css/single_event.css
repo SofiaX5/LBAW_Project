@@ -1,18 +1,88 @@
 #event {
+    display: flex;
 
-    #event_header {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        margin-bottom: 1em;
+    #event_images {
+        border: 2px solid black;
+        width: 50%;
+        height: 70vh;
+    }
 
-        button {
-            display: flex;
-            align-items: center;
-            padding: 1em;
+    #event_content {
+        margin-left: 2em;
+
+        h3 {
             font-size: x-large;
         }
+
+        h4 {
+            font-size: larger;
+        }
+
+        #event_header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 45vi;
+
+            #event_header_first {
+                display: flex;
+                align-items: end;
+
+                h2 {
+                    font-size: xx-large;
+                    font-weight: bold;
+                    margin-right: 1em;
+                }
+            }
+
+            #event_edit {
+                width: 12em;
+                text-align: end;
+
+                svg {
+                    display: inline-block;
+                }
+
+                div {
+                    p {
+                        width: 10.2em;
+                    }
+                }
+            }
+        }
+
+        #event_host {
+            margin-bottom: 0.5em;
+        }
+
+        #event_description {
+            min-height: 20em;
+
+            p {
+                margin-left: 1em;
+            }
+        }
+
+        #event_info {
+            display: flex;
+            align-items: center;
+            justify-content: space-evenly;
+
+
+            .event_pair {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+        }
     }
+
+    svg, path {
+        color: #606c76;
+    }
+}
+
+/* #event {
 
     #event_body {
         display: flex;
@@ -33,7 +103,27 @@
             }
 
             #event_info {
-                margin-bottom: 1em;
+
+                #event_header {
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    width: 45vmax;
+                }
+
+                button, span {
+                    display: flex;
+                    align-items: center;
+                    border: none;
+
+                    &:hover, &:focus {
+                        background-color: white;
+                    }
+
+                    svg {
+                        color: #606c76;
+                    }
+                }
             }
         }
     }
@@ -50,9 +140,5 @@
         font-size: x-large;
     }
 
-    #event_images {
-        border: 2px solid black;
-        width: 55%;
-        height: 70vh;
-    }
-}
+
+} */
