@@ -24,7 +24,7 @@ class RegisterController extends Controller
     /**
      * Register a new user.
      */
-    public function register(Request $request)
+    public function processRegistration(Request $request)
     {
         $request->validate([
             'name' => 'required|string|max:250',
@@ -43,7 +43,7 @@ class RegisterController extends Controller
         $credentials = $request->only('email', 'password');
         Auth::attempt($credentials);
         $request->session()->regenerate();
-        return redirect()->route('home')
-            ->withSuccess('You have successfully registered & logged in!');
+        $userId = Auth::user()->id;
+        return redirect()->route('profile', ['id' => $userId]);
     }
 }

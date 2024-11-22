@@ -17,7 +17,6 @@ class User extends Authenticatable
 
     // Don't add create and update timestamps in database.
     public $timestamps  = false;
-
     /**
      * The attributes that are mass assignable.
      *
@@ -49,7 +48,7 @@ class User extends Authenticatable
         'email_verified_at' => 'datetime',
         'password' => 'hashed',
     ];
-
+    
 
     /*public function events(): HasMany
     {
