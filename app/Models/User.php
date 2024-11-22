@@ -17,8 +17,6 @@ class User extends Authenticatable
 
     // Don't add create and update timestamps in database.
     public $timestamps  = false;
-    public $incrementing = true; // Certifique-se de que esta propriedade esteja definida
-    protected $keyType = 'int'; // Tipo da chave primária
     /**
      * The attributes that are mass assignable.
      *
