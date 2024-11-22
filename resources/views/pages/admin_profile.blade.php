@@ -10,14 +10,13 @@
         <img src="/images/profile-icon.png" alt="Profile Image">
 
         <div id="profile-info">
-            <h1>{{ $user->name }}</h1>
-            <p> <span class="title"> Username: </span> {{ $user->email }}</p>
-            <p> <span class="title"> Email:</span>  {{ $user->email }}</p>
-        </div>
-
+            <h1>{{ $admin->name }}</h1>
+            <p> <span class="title"> Username: </span> {{ $admin->email }}</p>
+            <p> <span class="title"> Email:</span>  {{ $admin->email }}</p>
+        </div>  
         <div id="profile-buttons">
             @if (Auth::check())
-                <a class="button" href="{{ route('editProfile', ['id' => Auth::user()->id]) }}"> Edit profile </a> 
+                <a class="button" href="{{ route('admin_profile', ['id' => Auth::admin()->id]) }}"> Edit profile </a> 
                 <a class="button" href="{{ url('/logout') }}"> Logout </a> 
             @endif
         </div>
