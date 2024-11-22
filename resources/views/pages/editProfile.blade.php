@@ -12,6 +12,7 @@
 
         <form method="POST" action="{{ route('updateProfile', ['id' => $user->id]) }}">
             {{ csrf_field() }}
+            <input type="hidden" name="_method" value="PUT">
 
             <div class="form-group">
                 <label for="name"> Name </label>

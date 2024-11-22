@@ -64,7 +64,7 @@ class UserController extends Controller
      */
     public function update(Request $request, int $id)
     {
-        // Validation
+        // Validation 
         $request->validate([
             'name' => 'required|string|max:255',
             'username' => 'required|string|max:255|unique:users,username,' . $id,
@@ -80,7 +80,10 @@ class UserController extends Controller
         $user->email = $request->input('email');
 
 
-        // FALTA FAZER A MUDANÇA DE PASSWORD
+        // IN PROGRESS --------------------
+        if (!empty($request->input('new-password'))) {
+            $user->password = Hash::make($request->input('new-password'));
+        }
 
         $user->save();
 
