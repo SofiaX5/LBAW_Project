@@ -6,7 +6,8 @@ use Illuminate\Http\Request;
 
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Auth;
-
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\View\View;
 
 class LoginController extends Controller
@@ -17,12 +18,12 @@ class LoginController extends Controller
      */
     public function showLoginForm()
     {
-        if (Auth::check()) {
-            return redirect('/profile');
-        } else {
+        //if (Auth::check()) {
+        //    return redirect('/profile');
+        //} else {
             return view('auth.login');
-        }
-    }
+        //}
+    }   
 
     /**
      * Handle an authentication attempt.
@@ -35,10 +36,20 @@ class LoginController extends Controller
             'username' => 'required_without:email|string',
             'password' => ['required'],
         ]);
- 
-        if (Auth::attempt($credentials, $request->filled('remember'))) {
-            $request->session()->regenerate();
-            return redirect()->intended('/register');
+        
+        $isAdmin = DB::table('admin')->where('username', $credentials['username'])->exists();
+
+        if (!$isAdmin) {
+            if (Auth::attempt(['email' => $credentials['email'], 'password' => $credentials['password']], $request->filled('remember'))) {
+                $request->session()->regenerate();
+                return redirect()->route('profile', ['id' => Auth::user()->id]);
+            }
+        } else {
+            $admin = DB::table('admin')->where('username', $credentials['username'])->first();
+            if ($admin && Hash::check($credentials['password'], $admin->password)) {
+                $request->session()->regenerate();
+                return redirect()->route('admin_profile', ['id' => $admin->id]);
+            }
         }
  
         return back()->withErrors([
