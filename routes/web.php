@@ -6,6 +6,9 @@ use App\Http\Controllers\Admin\AdminUserController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 
+use App\Http\Controllers\EventController;
+
+
 Route::redirect('/', '/login');
 
 // Authentication
@@ -25,6 +28,8 @@ Route::get('user/{id}', [UserController::class, 'show'])->name('profile');
 Route::get('user/{id}/edit', [UserController::class, 'edit'])->name('editProfile');;
 Route::post('user/{id}', [UserController::class, 'update']); // ??????????????????????????????????????
 
+Route::get('events/{id}', [EventController::class, 'show']);
+=======
 Route::get('admin/{id}', [UserAccountController::class, 'show'])->name('admin_profile');
 Route::get('admin/{id}/edit', [UserController::class, 'edit'])->name('editAdminProfile');;
 Route::post('admin/{id}', [UserController::class, 'update']); 
@@ -36,5 +41,4 @@ Route::get('admin/user-accounts/{id}/edit', [AdminUserController::class, 'edit']
 Route::put('admin/user-accounts/{id}', [AdminUserController::class, 'update'])->name('admin.user-accounts.edit.action'); 
 // Route::get('admin/user-accounts/create', [AdminUserController::class, 'create'])->name('admin.user-accounts.create.form');  
 // Route::post('admin/user-accounts', [AdminUserController::class, 'store'])->name('admin.user-accounts.create.action');  
-
 
