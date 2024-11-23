@@ -1,4 +1,10 @@
-@extends('layouts.app')
+@if (Auth::guard('admin')->check())
+    @php $layout = 'layouts.admin'; @endphp
+@else
+    @php $layout = 'layouts.app'; @endphp
+@endif
+
+@extends($layout)
 
 @section('title', 'User')
 
@@ -16,9 +22,14 @@
         </div>
 
         <div id="profile-buttons">
-            @if (Auth::check())
-                <a class="button" href="{{ route('editProfile', ['id' => Auth::user()->id]) }}"> Edit profile </a> 
+            @if (Auth::check() && !Auth::guard('admin')->check())
+                <a class="button" href="{{ route('editProfile', ['user' => Auth::user()) }}"> Edit profile </a> 
                 <a class="button" href="{{ url('/logout') }}"> Logout </a> 
+                <form action="{{ route('deleteUser', ['id' => $user->id]) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete your account?')">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="button">Delete</button>
+                                </form>
             @endif
         </div>
     </div>

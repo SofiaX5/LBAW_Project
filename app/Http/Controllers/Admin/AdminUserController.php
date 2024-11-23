@@ -2,18 +2,22 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Traits\UserTrait;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
-use App\Models\Admin;
+use App\Models\User;
 
 class AdminUserController extends Controller
 {
+    use UserTrait;
+
     /**
      * Display a listing of the resource.
      */
     public function index()
     {
-        //
+        $users = User::all();
+        return view('pages.adminUsers', ['users' => $users]);
     }
 
     /**
@@ -35,25 +39,27 @@ class AdminUserController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
+    public function show(int $id)
     {
-        
+        return $this->ShowUserAccount($id);
     }
 
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
+    public function edit(int $id)
     {
-        //
+        return $this->EditUserAccount($id);
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(Request $request, int $id)
     {
-        //
+      $this->UpdateUserAccount($request, $id);
+      return redirect()->route('showUsersAdmin')
+                        ->with('success', 'Profile updated successfully!');
     }
 
     /**
@@ -61,6 +67,14 @@ class AdminUserController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        $user = User::find($id);
+        try {
+            $user->delete();
+            return redirect()->route('showUsersAdmin')
+                             ->with('success', 'User deleted successfully.');
+        } catch (\Exception $e) {
+            return redirect()->route('showUsersAdmin')
+                             ->with('error', 'An error occurred while deleting the user.');
+        }
     }
 }
