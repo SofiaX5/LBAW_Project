@@ -5,7 +5,6 @@
 @section('content')
 
 <section id="event">
-    {{-- Missing privacy check. If the event is private show a different page with a not allowed message --}}
     @if (Auth::check())
         @php
             $user_id = Auth::user()->id;
@@ -13,11 +12,12 @@
         @endphp
     @else
         @php
+            $user_id = -1;
             $attendee = false;
         @endphp
     @endif
 
-    @if ($event->private && !$attendee)
+    @if ($event->private && !$attendee && $event->host_id != $user_id)
         <div class="not_allowed">
             <h2>You are not allowed to view this event.</h2>
         </div>
