@@ -11,8 +11,8 @@ p {
 }
 
 
-input[type="text"]:focus, input[type="password"]:focus  {
-  border: 1.5px solid #4CA7BB;  
+input[type="text"]:focus, input[type="email"]:focus, input[type="password"]:focus  {
+  border: 1.5px solid #8E64B0;  
   outline: none;
 }
 
@@ -110,16 +110,16 @@ main > header a#button-login {
   color: #ffffff;
   text-transform: none;
 
-  background-color: #4CA7BB;
-  border: 2px solid #4CA7BB;
+  background-color: #8E64B0;
+  border: 2px solid #8E64B0;
   border-radius: 10px;
   transition: all 0.3s ease;
   cursor: pointer;
 }
 
 .button:hover {
-  background-color: #3A91A2;
-  border-color: #3A91A2;
+  background-color: #835DA3;
+  border-color: #835DA3;
   transform: scale(1.1);
 }
 
@@ -134,7 +134,7 @@ main > header a#button-login {
   gap: 5rem;
   align-items: flex-start;
 
-  background-color: #f5f5f5;
+  background-color: #F0F0F0;
   padding: 20px;
   border-radius: 10px;
 }
@@ -194,7 +194,7 @@ main > header a#button-login {
   padding: 40px 40px 10px 40px;
   align-items: start;
   border-radius: 10px;
-  background-color: #f5f5f5;
+  background-color: #F0F0F0;
 }
 #profile-edit-container h1 {
   grid-column: 1 / 2;
