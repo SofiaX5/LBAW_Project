@@ -11,13 +11,14 @@
         <title>{{ config('app.name', 'Laravel') }}</title>
 
         <!-- Styles -->
-        <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;550;700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;550;700&family=Nunito:wght@400;550;700&display=swap" rel="stylesheet">
         <link href="{{ url('css/milligram.min.css') }}" rel="stylesheet">
         <link href="{{ url('css/app.css') }}" rel="stylesheet">
-        <link href="{{ url('css/single_event.css') }}" rel="stylesheet">
 
 
         <script src="https://cdn.tailwindcss.com"></script>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
         <script type="text/javascript">
             // Fix for Firefox autofocus CSS bug
             // See: http://stackoverflow.com/questions/18943276/html-5-autofocus-messes-up-css-loading/18945951#18945951
@@ -28,7 +29,7 @@
     <body>
         <main>
             <header>
-                <h1>GatherGo</h1>
+                <h1><span class="gather">Gather</span><span class="go">Go</span></h1>
             
                 <nav class="navbar">
                     <h2><a href="{{ url('/home') }}">Home</a></h2>
@@ -39,18 +40,26 @@
                 <div class="search-container">
                     <input type="text" placeholder="Search..." class="search-bar">
                 </div>
-                
-                @if (Auth::check())
-                <a id="button-profile" href="{{ route('profile', ['id' => Auth::user()->id]) }}"> 
-                    <img id="profile-img" src="/images/profile-icon.png" alt="Profile Image">
-                    <p>{{ Auth::user()->name }}</p>
-                </a>
-                @else 
-                    <a id="button-login" href="{{ route('login.form') }}"> 
-                        Sign in
+
+                <div class="profile-container">
+
+                    <a id="button-notification" href=""> 
+                        <img id="notification-img" src="/icons/notification.png" alt="Notification Icon">
                     </a>
-                @endif
+                    
+                    @if (Auth::check())
+                    <a id="button-profile" href="{{ route('profile', ['id' => Auth::user()->id]) }}"> 
+                        <img id="profile-img" src="/icons/profile.png" alt="Profile Image">
+                        <p>{{ Auth::user()->name }}</p>
+                    </a>
+                    @else 
+                        <a id="button-login" href="{{ route('login.form') }}"> 
+                            Sign in
+                        </a>
+                    @endif
+                </div>
             </header>
+
             <section id="content">
                 @yield('content')
             </section>

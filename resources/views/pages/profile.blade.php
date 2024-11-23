@@ -6,14 +6,18 @@
 
 @extends($layout)
 
-@section('title', 'User')
+<head>
+    <link href="{{ url('css/profile.css') }}" rel="stylesheet">
+</head>
+
+@section('title', 'Profile')
 
 @section('content')
 
 <section id="profile">
     <div id="profile-container">
 
-        <img src="/images/profile-icon.png" alt="Profile Image">
+        <img src="/icons/profile.png" alt="Profile Image">
 
         <div id="profile-info">
             <h1>{{ $user->name }}</h1>

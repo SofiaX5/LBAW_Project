@@ -6,6 +6,10 @@
 
 @extends($layout)
 
+<head>
+    <link href="{{ url('css/profile.css') }}" rel="stylesheet">
+</head>
+
 @section('title', 'User')
 
 @section('content')
@@ -14,7 +18,7 @@
     <div id="profile-edit-container">
         <h1>Edit Profile</h1>
 
-        <img src="/images/profile-icon.png" alt="Profile Image">
+        <img src="/icons/profile.png" alt="Profile Image">
 
         @if (Auth::guard('admin')->check())
         <form method="POST" action="{{ route('updateUserAdmin', ['id' => $user->id]) }}">
