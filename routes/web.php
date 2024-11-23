@@ -30,7 +30,10 @@ Route::get('user/{id}', [UserController::class, 'show'])->name('profile');
 Route::get('user/{id}/edit', [UserController::class, 'edit'])->name('editProfile');
 Route::put('user/{id}', [UserController::class, 'update'])->name('updateProfile'); // ??????????????????????????????????????
 
-Route::get('events/{id}', [EventController::class, 'show']);
+Route::get('events/{id}', [EventController::class, 'show'])->name('event');
+Route::get('events/{id}/edit', [EventController::class, 'edit'])->name('events.edit');
+Route::put('events/{id}', [EventController::class, 'update'])->name('events.update');
+
 
 Route::get('admin/{id}', [AdminController::class, 'show'])->name('admin_profile');
 Route::get('admin/{id}/edit', [AdminController::class, 'edit'])->name('editAdminProfile');;
