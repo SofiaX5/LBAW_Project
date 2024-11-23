@@ -14,7 +14,7 @@
     {{-- Might become an image slider if there are multiple images --}}
     <div id="event-left">
         <div id="images-container">
-            <img id="" src="/icons/profile.png" alt="Event Image">
+            <img id="image" src="https://images.unsplash.com/photo-1522158637959-30385a09e0da?fm=jpg&q=60&w=3000&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxleHBsb3JlLWZlZWR8OXx8fGVufDB8fHx8fA%3D%3D" alt="Event Image">
             {{-- Missing image --}}
         </div>
 
@@ -40,22 +40,22 @@
                     <svg class="w-[48px] h-[48px] text-gray-800 dark:text-black contextual-help-subject" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
                         <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4" d="M10 14v3m4-6V7a3 3 0 1 1 6 0v4M5 11h10a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1Z"/>
                     </svg>
-                    <div class="contextual-help"><p>This event is public</p></div>
+                    <div class="contextual-help">This event is public</div>
                 @endif
             </span>
             
 
             {{-- Missing host check --}}
-            <span id="event-edit">
+            <a id="event-edit" class="button" href="" >
                 <svg class="w-[48px] h-[48px] text-gray-800 dark:text-black contextual-help-subject" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
                     <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4" d="m14.304 4.844 2.852 2.852M7 7H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1v-4.5m2.409-9.91a2.017 2.017 0 0 1 0 2.853l-6.844 6.844L8 14l.713-3.565 6.844-6.844a2.015 2.015 0 0 1 2.852 0Z"/>
                 </svg>
-                <div class="contextual-help"><p>Edit event information</p></div>
-            </span>
+                <div class="contextual-help">Edit event information</div>
+            </a>
         </div>
 
-        <a href="{{ route('profile', ['id' => $event->host_id]) }}">
-            <h2 id="event-host"> <span id="bold"> By: </span> {{ $event->findHost($event->host_id)->username }} </h2>
+        <a id="event-host" href="{{ route('profile', ['id' => $event->host_id]) }}">
+            <h2> <span id="bold"> By: </span> {{ $event->findHost($event->host_id)->username }} </h2>
         </a>
 
         <p id="event-description"> <span id="bold"> Description: </span> {{ $event->description }}</p>

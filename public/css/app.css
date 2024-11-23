@@ -200,6 +200,10 @@ div.contextual-help {
   border-radius: 10px;
   background-color: white;
   opacity: 1;
+  white-space: nowrap;
+  font-size: 15px;
+  font-weight: 550;
+  margin: 0;
 }
 
 .contextual-help-subject:hover + div.contextual-help  {
