@@ -23,7 +23,11 @@
                             <td>
                                 <a href="{{ route('showUserAdmin', $user->id) }}" class="button">See</a>
                                 <a href="{{ route('editUserAdmin', $user->id) }}" class="button">Edit</a>
-                                <a href="" class="button">Delete</a>
+                                <form action="{{ route('deleteUserAdmin', ['id' => $user->id]) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this user?')">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="button">Delete</button>
+                                </form>
                             </td>
                         </tr>
                     @endforeach

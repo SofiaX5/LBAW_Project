@@ -3,6 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Traits\UserTrait;
+use App\Http\Controllers\Controller;
+use Illuminate\Http\Request;
+use App\Models\User;
 
 class UserController extends Controller
 {
@@ -63,6 +66,13 @@ class UserController extends Controller
      */
     public function destroy(User $user)
     {
-        //
+        try {
+            $user->delete();
+            return redirect()->route('login.form')
+                             ->with('success', 'Account deleted with sucess.');
+        } catch (\Exception $e) {
+            return redirect()->route('profile')
+                             ->with('error', 'An error occurred while deleting your account.');
+        }
     }
 }

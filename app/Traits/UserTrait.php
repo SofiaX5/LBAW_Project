@@ -49,5 +49,5 @@ trait UserTrait
 
         $user->save();
     }
-
+    
 }

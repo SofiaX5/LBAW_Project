@@ -67,6 +67,14 @@ class AdminUserController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        $user = User::find($id);
+        try {
+            $user->delete();
+            return redirect()->route('showUsersAdmin')
+                             ->with('success', 'User deleted successfully.');
+        } catch (\Exception $e) {
+            return redirect()->route('showUsersAdmin')
+                             ->with('error', 'An error occurred while deleting the user.');
+        }
     }
 }

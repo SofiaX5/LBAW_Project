@@ -29,6 +29,7 @@ Route::controller(RegisterController::class)->group(function () {
 Route::get('user/{id}', [UserController::class, 'show'])->name('profile');
 Route::get('user/{id}/edit', [UserController::class, 'edit'])->name('editProfile');
 Route::put('user/{id}', [UserController::class, 'update'])->name('updateProfile'); // ??????????????????????????????????????
+Route::delete('{id}', [UserController::class, 'destroy'])->name('deleteUser');
 
 Route::get('events/{id}', [EventController::class, 'show']);
 
@@ -42,6 +43,7 @@ Route::middleware('auth:admin')->group(function () {
         Route::get('{id}', [AdminUserController::class, 'show'])->name('showUserAdmin');  
         Route::get('{id}/edit', [AdminUserController::class, 'edit'])->name('editUserAdmin');  
         Route::put('{id}', [AdminUserController::class, 'update'])->name('updateUserAdmin');
+        Route::delete('{id}', [AdminUserController::class, 'destroy'])->name('deleteUserAdmin');
         // Route::get('admin/user-accounts/create', [AdminUserController::class, 'create'])->name('admin.user-accounts.create.form');  
         // Route::post('admin/user-accounts', [AdminUserController::class, 'store'])->name('admin.user-accounts.create.action'); 
     });
