@@ -50,8 +50,24 @@ class User extends Authenticatable
     ];
     
 
-    /*public function events(): HasMany
+    public function events(): BelongsToMany
     {
-        return $this->hasMany(Event::class);
-    }*/
+        return $this->hasMany(Event::class, 'attendee', 'attendee_id', 'event_id');
+    }
+
+    public function futureEvents() {
+        return $this->events()->where('date_time', '>', now()->format('Y-m-d H:i:s'));
+    }
+
+    public function myEvents() {
+
+    }
+
+    public function eventHistory() {
+
+    }
+
+    public function myEventsHistory() {
+
+    }
 }

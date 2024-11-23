@@ -40,4 +40,8 @@ class Event extends Model
     public function findHost($host_id) {
         return DB::table('users')->find($host_id);
     }
+
+    public function users() : BelongsToMany {
+        return $this->belongsToMany(User::class, 'attendee', 'event_id', 'attendee_id');
+    }
 }
