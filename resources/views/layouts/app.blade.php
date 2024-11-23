@@ -14,7 +14,6 @@
         <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;550;700&family=Nunito:wght@400;550;700&display=swap" rel="stylesheet">
         <link href="{{ url('css/milligram.min.css') }}" rel="stylesheet">
         <link href="{{ url('css/app.css') }}" rel="stylesheet">
-        <link href="{{ url('css/single_event.css') }}" rel="stylesheet">
 
 
         <script src="https://cdn.tailwindcss.com"></script>
