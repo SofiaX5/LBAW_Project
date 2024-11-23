@@ -26,4 +26,16 @@ class Image extends Model
         'user_id',
         'comment_id',
     ];
+
+    public function event() : BelongsTo {
+        return $this->belongsTo(Event::class);
+    }
+
+    public function user() : BelongsTo {
+        return $this->belongsTo(User::class);
+    }
+
+    // public function comment() : BelongsTo {
+    //     return $this->belongsTo(Comment::class);
+    // }
 }
