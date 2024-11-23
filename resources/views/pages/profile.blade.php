@@ -23,7 +23,7 @@
 
         <div id="profile-buttons">
             @if (Auth::check() && !Auth::guard('admin')->check())
-                <a class="button" href="{{ route('editProfile', ['user' => Auth::user()) }}"> Edit profile </a> 
+                <a class="button" href="{{ route('editProfile', ['id' => $user->id]) }}"> Edit profile </a> 
                 <a class="button" href="{{ url('/logout') }}"> Logout </a> 
                 <form action="{{ route('deleteUser', ['id' => $user->id]) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete your account?')">
                                     @csrf
