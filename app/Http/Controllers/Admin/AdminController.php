@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Admin;
 
+use App\Models\Admin;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
-use App\Models\Admin;
 
 class AdminController extends Controller
 {
@@ -38,7 +38,6 @@ class AdminController extends Controller
     public function show(string $id)
     {
         $admin = Admin::find($id);
-
         if ($admin) {
             return view('pages.admin_profile', ['admin' => $admin]);    
         } else {
@@ -51,7 +50,12 @@ class AdminController extends Controller
      */
     public function edit(string $id)
     {
-        //
+        $admin = Admin::find($id);
+        return view('pages.editAdminProfile', ['admin' => $admin, 
+                                       'old' => ['name' => $admin->name, 
+                                                 'username' => $admin->username,
+                                                 'email' => $admin->email,
+                                                 'password' => $admin->password ] ]);
     }
 
     /**
@@ -59,7 +63,31 @@ class AdminController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        // Validation 
+        $request->validate([
+            'name' => 'required|string|max:255',
+            'username' => 'required|string|max:255|unique:users,username,' . $id,
+            'email' => 'required|email|max:255|unique:users,email,' . $id,
+        ]);
+
+        $admin = Admin::find($id);
+        
+
+        // Update data
+        $admin->name = $request->input('name');
+        $admin->username= $request->input('username'); 
+        $admin->email = $request->input('email');
+
+
+        // IN PROGRESS --------------------
+        if (!empty($request->input('new-password'))) {
+            $admin->password = Hash::make($request->input('new-password'));
+        }
+
+        $admin->save();
+
+        return redirect()->route('admin_profile', ['id' => $admin->id])
+                        ->with('success', 'Profile updated successfully!');
     }
 
     /**

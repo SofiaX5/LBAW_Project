@@ -1,0 +1,42 @@
+@extends('layouts.admin')
+
+@section('title', 'Admin')
+
+@section('content')
+
+<section id="profile">
+    <div id="profile-edit-container">
+        <h1>Edit Profile</h1>
+
+        <img src="/images/profile-icon.png" alt="Profile Image">
+
+        <form method="POST" action="{{ route('updateAdminProfile', ['id' => $admin->id]) }}">
+            {{ csrf_field() }}
+            <input type="hidden" name="_method" value="PUT">
+
+            <div class="form-group">
+                <label for="name"> Name </label>
+                <input type="text" name="name" id="name" value="{{ old('name', $admin->name) }}" required>
+            </div>
+
+            <div class="form-group">
+                <label for="username"> Username </label>
+                <input type="text" name="username" id="username" value="{{ old('username', $admin->username) }}" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email"> Email </label>
+                <input type="text" name="email" id="email" value="{{ old('email', $admin->email) }}" required>
+            </div>
+
+            <div class="form-group">
+                <label for="new-password"> New Password </label>
+                <input type="password" name="new-password" id="new-password">
+            </div>
+
+            <button type="submit" class="button"> Save changes </button>
+        </form>
+    </div>
+</section>
+
+@endsection

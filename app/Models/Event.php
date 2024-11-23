@@ -40,4 +40,13 @@ class Event extends Model
     public function findHost($host_id) {
         return DB::table('users')->find($host_id);
     }
+
+    public function attendees() {
+        return $this->belongsToMany(User::class, 'attendee', 'event_id', 'attendee_id');
+    }
+
+    // Currently each event only has one image. In the future will have to change to many.
+    public function images() {
+        return $this->hasOne(Image::class);
+    }
 }

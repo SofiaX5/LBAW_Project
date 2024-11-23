@@ -116,7 +116,8 @@ CREATE TABLE admin (
     name TEXT NOT NULL,
     username TEXT UNIQUE NOT NULL,
     email TEXT UNIQUE NOT NULL,
-    password TEXT NOT NULL
+    password TEXT NOT NULL,
+    remember_token TEXT
 );
 
 CREATE TABLE report (

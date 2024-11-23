@@ -8,13 +8,30 @@
 
 @section('content')
 
+
 <div id="event-container">
-    {{-- Missing privacy check. If the event is private show a different page with a not allowed message --}}
+    @if (Auth::check())
+            @php
+                $user_id = Auth::user()->id;
+                $attendee = $event->attendees->where('attendee_id', '=', $user_id);
+            @endphp
+        @else
+            @php
+                $user_id = -1;
+                $attendee = false;
+            @endphp
+    @endif
+
+    @if ($event->private && !$attendee && $event->host_id != $user_id)
+        <div class="not_allowed">
+            <h2>You are not allowed to view this event.</h2>
+        </div>
+    @else
 
     {{-- Might become an image slider if there are multiple images --}}
     <div id="event-left">
         <div id="images-container">
-            <img id="image" src="https://images.unsplash.com/photo-1522158637959-30385a09e0da?fm=jpg&q=60&w=3000&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxleHBsb3JlLWZlZWR8OXx8fGVufDB8fHx8fA%3D%3D" alt="Event Image">
+            <img id="image" src="/images/{{ $event->images->url }}" alt="Event Image">
             {{-- Missing image --}}
         </div>
 
@@ -45,13 +62,14 @@
             </span>
             
 
-            {{-- Missing host check --}}
-            <a id="event-edit" class="button" href="" >
-                <svg class="w-[48px] h-[48px] text-gray-800 dark:text-black contextual-help-subject" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
-                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4" d="m14.304 4.844 2.852 2.852M7 7H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1v-4.5m2.409-9.91a2.017 2.017 0 0 1 0 2.853l-6.844 6.844L8 14l.713-3.565 6.844-6.844a2.015 2.015 0 0 1 2.852 0Z"/>
-                </svg>
-                <div class="contextual-help">Edit event information</div>
-            </a>
+            @if ($event->host_id == $user_id)
+                <a id="event-edit" class="button" href="" >
+                    <svg class="w-[48px] h-[48px] text-gray-800 dark:text-black contextual-help-subject" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4" d="m14.304 4.844 2.852 2.852M7 7H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1v-4.5m2.409-9.91a2.017 2.017 0 0 1 0 2.853l-6.844 6.844L8 14l.713-3.565 6.844-6.844a2.015 2.015 0 0 1 2.852 0Z"/>
+                    </svg>
+                    <div class="contextual-help">Edit event information</div>
+                </a>
+            @endif
         </div>
 
         <a id="event-host" href="{{ route('profile', ['id' => $event->host_id]) }}">
@@ -111,6 +129,9 @@
             </div>
         </div>
     </div>
+
+    @endif
 </div>
+
 @endsection
 
