@@ -1,4 +1,10 @@
-@extends('layouts.app')
+@if (Auth::guard('admin')->check())
+    @php $layout = 'layouts.admin'; @endphp
+@else
+    @php $layout = 'layouts.app'; @endphp
+@endif
+
+@extends($layout)
 
 @section('title', 'User')
 
@@ -16,7 +22,7 @@
         </div>
 
         <div id="profile-buttons">
-            @if (Auth::check())
+            @if (Auth::check() && !Auth::guard('admin')->check())
                 <a class="button" href="{{ route('editProfile', ['id' => Auth::user()->id]) }}"> Edit profile </a> 
                 <a class="button" href="{{ url('/logout') }}"> Logout </a> 
             @endif

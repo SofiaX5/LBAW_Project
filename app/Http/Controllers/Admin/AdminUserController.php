@@ -3,7 +3,9 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Traits\UserTrait;
-
+use App\Http\Controllers\Controller;
+use Illuminate\Http\Request;
+use App\Models\User;
 
 class AdminUserController extends Controller
 {
@@ -14,7 +16,8 @@ class AdminUserController extends Controller
      */
     public function index()
     {
-        //
+        $users = User::all();
+        return view('pages.adminUsers', ['users' => $users]);
     }
 
     /**
@@ -54,7 +57,9 @@ class AdminUserController extends Controller
      */
     public function update(Request $request, int $id)
     {
-      return $this->UpdateUserAccount($request, $id);
+      $this->UpdateUserAccount($request, $id);
+      return redirect()->route('showUsersAdmin')
+                        ->with('success', 'Profile updated successfully!');
     }
 
     /**

@@ -30,7 +30,6 @@ trait UserTrait
 
     public function UpdateUserAccount(Request $request, int $id)
     {
-        // Validation 
         $request->validate([
             'name' => 'required|string|max:255',
             'username' => 'required|string|max:255|unique:users,username,' . $id,
@@ -39,12 +38,9 @@ trait UserTrait
 
         $user = User::find($id);
         
-
-        // Update data
         $user->name = $request->input('name');
         $user->username= $request->input('username'); 
         $user->email = $request->input('email');
-
 
         // IN PROGRESS --------------------
         if (!empty($request->input('new-password'))) {
@@ -52,9 +48,6 @@ trait UserTrait
         }
 
         $user->save();
-
-        return redirect()->route('profile', ['id' => $user->id])
-                        ->with('success', 'Profile updated successfully!');
     }
 
 }

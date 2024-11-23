@@ -53,7 +53,9 @@ class UserController extends Controller
      */
     public function update(Request $request, int $id)
     {
-      return $this->UpdateUserAccount($request, $id);
+        $this->UpdateUserAccount($request, $id);
+        return redirect()->route('profile', ['id' => $id])
+                ->with('success', 'Profile updated successfully!');
     }
 
     /**

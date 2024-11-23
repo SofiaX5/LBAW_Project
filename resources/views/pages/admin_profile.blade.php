@@ -1,4 +1,4 @@
-@extends('layouts.app')
+@extends('layouts.admin')
 
 @section('title', 'Admin')
 
@@ -11,15 +11,19 @@
 
         <div id="profile-info">
             <h1>{{ $admin->name }}</h1>
-            <p> <span class="title"> Username: </span> {{ $admin->email }}</p>
+            <p> <span class="title"> Username: </span> {{ $admin->username }}</p>
             <p> <span class="title"> Email:</span>  {{ $admin->email }}</p>
         </div>  
         <div id="profile-buttons">
             @if (Auth::guard('admin')->check())
-                <a class="button" href="{{ route('admin_profile', ['id' => Auth::guard('admin')->user()->id]) }}"> Edit profile </a> 
-                <a class="button" href="{{ url('/logout') }}"> Logout </a> 
+            <a class="button" href="{{ route('editAdminProfile', ['id' => Auth::guard('admin')->user()->id]) }}"> Edit profile </a> 
+            <a class="button" href="{{ route('logout') }}"> Logout </a> 
             @endif      
         </div>
+        <a href="{{route('showUsersAdmin')}}" class="button">Users</a>
+        <a href="{{route('showEventsAdmin')}}" class="button">Events</a>
+        <a href="" class="button">Reports</a>
+
     </div>
 </section>
 
