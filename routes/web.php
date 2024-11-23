@@ -26,15 +26,16 @@ Route::controller(RegisterController::class)->group(function () {
 });
 
 Route::get('user/{id}', [UserController::class, 'show'])->name('profile');
-
 Route::get('user/{id}/edit', [UserController::class, 'edit'])->name('editProfile');
 Route::put('user/{id}', [UserController::class, 'update'])->name('updateProfile'); // ??????????????????????????????????????
 
 Route::get('events/{id}', [EventController::class, 'show']);
 
-Route::get('admin/{id}', [AdminController::class, 'show'])->name('admin_profile');
-Route::get('admin/{id}/edit', [AdminController::class, 'edit'])->name('editAdminProfile');;
-Route::post('admin/{id}', [AdminController::class, 'update']); 
+Route::middleware('auth:admin')->group(function () {
+    Route::get('admin/{id}', [AdminController::class, 'show'])->name('admin_profile');
+    Route::get('admin/{id}/edit', [AdminController::class, 'edit'])->name('editAdminProfile');;
+    Route::post('admin/{id}', [AdminController::class, 'update']);
+});
 
 
 Route::get('admin/user-accounts', [AdminUserController::class, 'index'])->name('admin.user-accounts.search');  

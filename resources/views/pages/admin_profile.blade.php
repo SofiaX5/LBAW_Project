@@ -15,10 +15,10 @@
             <p> <span class="title"> Email:</span>  {{ $admin->email }}</p>
         </div>  
         <div id="profile-buttons">
-            @if (Auth::check())
-                <a class="button" href="{{ route('admin_profile', ['id' => Auth::admin()->id]) }}"> Edit profile </a> 
+            @if (Auth::guard('admin')->check())
+                <a class="button" href="{{ route('admin_profile', ['id' => Auth::guard('admin')->user()->id]) }}"> Edit profile </a> 
                 <a class="button" href="{{ url('/logout') }}"> Logout </a> 
-            @endif
+            @endif      
         </div>
     </div>
 </section>
