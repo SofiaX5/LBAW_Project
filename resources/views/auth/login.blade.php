@@ -1,12 +1,6 @@
 @extends('layouts.auth')
 
 @section('content')
-<div id="login-container">
-    <div class="image-container">
-        <img id="background" src="https://images.unsplash.com/photo-1522158637959-30385a09e0da?fm=jpg&q=60&w=3000&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxleHBsb3JlLWZlZWR8OXx8fGVufDB8fHx8fA%3D%3D" alt="Background Login Image ">
-        <img id="logo" src="/images/logo-icon-2.png" alt="Logo Icon">
-    </div>
-
     <div class="form-container">
         <h1> Login </h1>
 
@@ -67,5 +61,4 @@
             </div>
         </form>
     </div>
-</div>
 @endsection

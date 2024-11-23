@@ -7,7 +7,7 @@ body {
   background-color: #F0F0F0;
 }
 
-#login-container, #register-container  {
+#auth-container {
   display: flex;
   height: 90vh; 
 }
@@ -30,11 +30,11 @@ body {
 
 .image-container #logo {
   position: absolute;
-  top: 88%;
+  top: 40%;
   left: 50%;
   transform: translate(-50%, -50%);
 
-  width: 400px;
+  width: 275px;
   height: auto;
   border-radius: 15px;
 }
