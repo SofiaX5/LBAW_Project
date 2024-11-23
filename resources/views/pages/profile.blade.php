@@ -1,6 +1,10 @@
 @extends('layouts.app')
 
-@section('title', 'User')
+<head>
+    <link href="{{ url('css/profile.css') }}" rel="stylesheet">
+</head>
+
+@section('title', 'Profile')
 
 @section('content')
 
