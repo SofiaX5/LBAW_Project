@@ -10,11 +10,11 @@
             <div class="form-group">
                 <div class="form-input">
                     <img src="/icons/user.png" alt="Profile Icon">
-                    <input id="email" type="text" name="email" placeholder="Email or Username" value="{{ old('email') }}" required autofocus>
+                    <input id="login" type="text" name="login" placeholder="Email or Username" value="{{ old('login') }}" required autofocus>
                 </div>
-                @if ($errors->has('email'))
+                @if ($errors->has('login'))
                     <span class="error">
-                    {{ $errors->first('email') }}
+                    {{ $errors->first('login') }}
                     </span>
                 @endif
             </div>
@@ -48,17 +48,6 @@
                     {{ session('success') }}
                 </p>
             @endif
-
-
-            <div class="form-group">
-                <label for="username" >Username</label>
-                <input id="username" type="text" name="username" required>
-                @if ($errors->has('username'))
-                    <span class="error">
-                        {{ $errors->first('username') }}
-                    </span>
-                @endif
-            </div>
         </form>
     </div>
 @endsection

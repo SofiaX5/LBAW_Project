@@ -30,38 +30,37 @@ class LoginController extends Controller
      * Handle an authentication attempt.
      */
     public function authenticate(Request $request): RedirectResponse
-{
-    $credentials = $request->validate([
-        'email' => 'required_without:username|email',
-        'username' => 'required_without:email|string',
-        'password' => ['required'],
-    ]);
+    {
+        $credentials = $request->validate([
+            'login' => 'required|string', 
+            'password' => 'required|string',
+        ]);
 
-    // Verificar se é admin (usando o guard 'admin')
-    if (Auth::guard('admin')->attempt(
-        ['username' => $credentials['username'], 'password' => $credentials['password']],
-        $request->filled('remember')
-    )) {
-        $request->session()->regenerate();
-        return redirect()->route('admin_profile', ['id' => Auth::guard('admin')->id()]);
+        $login = $credentials['login'];
+        $password = $credentials['password'];
+        $identifier = filter_var($login, FILTER_VALIDATE_EMAIL) ? 'email' : 'username';
+
+        // Admin
+        if (Auth::guard('admin')->attempt(
+            [$identifier => $login,  'password' => $password]
+        )) {
+            $request->session()->regenerate();
+            return redirect()->route('admin_profile', ['id' => Auth::guard('admin')->id()]);
+        }
+    
+        // User
+        if (Auth::attempt(
+            [$identifier => $login,  'password' => $password]
+        )) {
+            $request->session()->regenerate();
+            return redirect()->route('profile', ['id' => Auth::user()->id]);
+        }
+    
+        return back()->withErrors([
+            'login' => 'Invalid credentials. Please try again.',
+        ])->onlyInput('login');
+    
     }
-
-    // Caso não seja admin, tentar autenticar como usuário padrão
-    if (Auth::attempt(
-        ['email' => $credentials['email'], 'password' => $credentials['password']],
-        $request->filled('remember')
-    )) {
-        $request->session()->regenerate();
-        return redirect()->route('profile', ['id' => Auth::user()->id]);
-    }
-
-    // Retornar erro de autenticação
-    return back()->withErrors([
-        'email' => 'Invalid credentials. Please try again.',
-    ])->onlyInput('email');
-}
-
-
     /**
      * Log out the user from application.
      */
