@@ -9,7 +9,7 @@ body {
 
 #auth-container {
   display: flex;
-  height: 90vh; 
+  height: 86vh; 
 }
 
 
@@ -148,4 +148,21 @@ body {
 }
 .custom-checkbox:hover {
   background-color: #ddd; 
+}
+
+
+
+@media (max-width: 900px) {
+  .image-container {
+    display: none;
+  }
+  .form-container {
+    border-radius: 15px;
+  }
+}
+
+@media (max-height: 700px) {
+  #auth-container {
+    height: auto; 
+  }
 }

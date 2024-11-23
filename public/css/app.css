@@ -52,8 +52,8 @@ main > header {
   align-items: center;                     
   background-color: #bfe7f7;   
   border-radius: 10px;              
-  padding: 1em;                              
-  margin: 1em;                              
+  padding: 1.5rem;                              
+  margin: 1.5rem;                              
 }
 main > header .navbar {
   display: flex;           
@@ -84,6 +84,13 @@ main > header h1 {
   font-size: 4rem; 
   color: #4CA7BB;
   margin: 0;
+}
+main > header h1 .gather {
+  color: #4CA7BB;
+}
+
+main > header h1 .go {
+  color: #8E64B0;
 }
 main > header h2 {
   font-weight: 550; 
@@ -136,7 +143,7 @@ main > header a#button-login {
 @media (min-width: 860px) and (max-width: 1250px)  {
   main > header {
     grid-template-columns: 1fr 4fr auto; 
-    grid-template-rows: auto auto; 
+    grid-template-rows: auto 30px; 
   }
   main > header .search-container {
     grid-row: 2 / 3;

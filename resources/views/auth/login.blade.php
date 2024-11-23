@@ -9,7 +9,7 @@
 
             <div class="form-group">
                 <div class="form-input">
-                    <img src="/images/user-icon.png" alt="Profile Icon">
+                    <img src="/icons/user.png" alt="Profile Icon">
                     <input id="email" type="text" name="email" placeholder="Email or Username" value="{{ old('email') }}" required autofocus>
                 </div>
                 @if ($errors->has('email'))
@@ -21,7 +21,7 @@
 
             <div class="form-group">
                 <div class="form-input">
-                    <img src="/images/password-icon.png" alt="Profile Icon">
+                    <img src="/icons/password.png" alt="Profile Icon">
                     <input id="password" type="password" name="password" placeholder="Password" required>
                 </div>
                 @if ($errors->has('password'))

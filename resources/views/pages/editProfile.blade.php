@@ -12,7 +12,7 @@
     <div id="profile-edit-container">
         <h1>Edit Profile</h1>
 
-        <img src="/images/profile-icon.png" alt="Profile Image">
+        <img src="/icons/profile.png" alt="Profile Image">
 
         <form method="POST" action="{{ route('updateProfile', ['id' => $user->id]) }}">
             {{ csrf_field() }}

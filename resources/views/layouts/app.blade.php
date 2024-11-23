@@ -30,7 +30,7 @@
     <body>
         <main>
             <header>
-                <h1>GatherGo</h1>
+                <h1><span class="gather">Gather</span><span class="go">Go</span></h1>
             
                 <nav class="navbar">
                     <h2><a href="{{ url('/home') }}">Home</a></h2>
@@ -45,12 +45,12 @@
                 <div class="profile-container">
 
                     <a id="button-notification" href=""> 
-                        <img id="notification-img" src="/images/notification.png" alt="Notification Icon">
+                        <img id="notification-img" src="/icons/notification.png" alt="Notification Icon">
                     </a>
                     
                     @if (Auth::check())
                     <a id="button-profile" href="{{ route('profile', ['id' => Auth::user()->id]) }}"> 
-                        <img id="profile-img" src="/images/profile-icon.png" alt="Profile Image">
+                        <img id="profile-img" src="/icons/profile.png" alt="Profile Image">
                         <p>{{ Auth::user()->name }}</p>
                     </a>
                     @else 
