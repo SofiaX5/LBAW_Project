@@ -31,7 +31,7 @@
     {{-- Might become an image slider if there are multiple images --}}
     <div id="event-left">
         <div id="images-container">
-            <img id="image" src="/images/{{ $event->images->url }}" alt="Event Image">
+            <img id="image" src="" alt="Event Image">
             {{-- Missing image --}}
         </div>
 
@@ -70,6 +70,12 @@
                         </svg>
                         <div class="contextual_help"><p>Edit event information</p></div>
                     </a>
+
+                    <form action="{{ route('events.destroy', ['id' => $event->id]) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete the event?')">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit" class="button btn btn-danger"> Delete Event </button>
+                    </form>
                 </span>
             @endif
         </div>

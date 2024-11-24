@@ -85,8 +85,17 @@ class EventController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Event $event)
+    public function destroy(int $id)
     {
-        //
+        $event = Event::find($id);
+
+        try {
+            $event->delete();
+            return redirect()->route('/')
+                             ->with('success', 'Event deleted with sucess.');
+        } catch (\Exception $e) {
+            return redirect()->route('/')
+                             ->with('error', 'An error occurred while deleting the event.');
+        }
     }
 }

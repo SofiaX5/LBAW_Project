@@ -14,7 +14,7 @@
         <h1 class="fs-2"> Host Events </h1>
         <div class="row row-cols-1 row-cols-sm-1 row-cols-md-3 row-cols-ld-4 g-5 p-5">
             @foreach ($eventsHost as $eventHost)
-                @include('partials.myEventCard', ['event' => $eventHost, 'type' => "Host"])
+                @include('partials.eventCard', ['event' => $eventHost])
             @endforeach
         </div>
     </div>
