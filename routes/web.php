@@ -35,6 +35,10 @@ Route::delete('{id}', [UserController::class, 'destroy'])->name('deleteUser');
 Route::get('events/{id}', [EventController::class, 'show'])->name('event');
 Route::get('events/{id}/edit', [EventController::class, 'edit'])->name('events.edit');
 Route::put('events/{id}', [EventController::class, 'update'])->name('events.update');
+Route::delete('events/{id}', [EventController::class, 'destroy'])->name('events.destroy');
+
+Route::get('/user/{id}/myEvents', [UserController::class, 'myEvents'])->name('user.events');
+
 
 
 Route::middleware('auth:admin')->group(function () {
