@@ -13,16 +13,16 @@
     @if (Auth::check())
         @php
             $user_id = Auth::user()->id;
-            $is_attendee = $event->attendees()->where('attendee_id', '=', $user_id)->first() == NULL;
+            $is_attendee = $event->attendees()->where('attendee_id', '=', $user_id)->first() != NULL;
         @endphp
     @else
         @php
             $user_id = -1;
-            $attendee = false;
+            $is_attendee = false;
         @endphp
     @endif
 
-    @if ($event->private && $is_attendee && $event->host_id != $user_id)
+    @if ($event->private && !$is_attendee && $event->host_id != $user_id)
         <div class="not_allowed">
             <h2>You are not allowed to view this event.</h2>
         </div>
@@ -42,7 +42,7 @@
                         <input type="hidden" name="event_id" id="event_id" value="{{ $event->id }}">
                         <input type="hidden" name="user_id" id="user_id" value="{{ $user_id }}">
                         <button id="join-leave-event" class="button">
-                            @if ($attendee)
+                            @if (!$is_attendee)
                                 Join Event 
                             @else
                                 Leave Event
