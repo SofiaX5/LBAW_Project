@@ -18,12 +18,12 @@ class LoginController extends Controller
      */
     public function showLoginForm()
     {
-        if (Auth::check()) {
+        //if (Auth::check()) {
             //return redirect(route('profile', ['id' => Auth::user()->id]));
-        } else {
+        //} else {
 
             return view('auth.login');
-        }
+        //}
     }   
 
     /**
@@ -31,33 +31,36 @@ class LoginController extends Controller
      */
     public function authenticate(Request $request): RedirectResponse
     {
-        
         $credentials = $request->validate([
-            'email' => 'required_without:username|email',
-            'username' => 'required_without:email|string',
-            'password' => ['required'],
+            'login' => 'required|string', 
+            'password' => 'required|string',
         ]);
-        
-        $isAdmin = DB::table('admin')->where('username', $credentials['username'])->exists();
 
-        if (!$isAdmin) {
-            if (Auth::attempt(['email' => $credentials['email'], 'password' => $credentials['password']], $request->filled('remember'))) {
-                $request->session()->regenerate();
-                return redirect()->route('profile', ['id' => Auth::user()->id]);
-            }
-        } else {
-            $admin = DB::table('admin')->where('username', $credentials['username'])->first();
-            if ($admin && Hash::check($credentials['password'], $admin->password)) {
-                $request->session()->regenerate();
-                return redirect()->route('admin_profile', ['id' => $admin->id]);
-            }
+        $login = $credentials['login'];
+        $password = $credentials['password'];
+        $identifier = filter_var($login, FILTER_VALIDATE_EMAIL) ? 'email' : 'username';
+
+        // Admin
+        if (Auth::guard('admin')->attempt(
+            [$identifier => $login,  'password' => $password]
+        )) {
+            $request->session()->regenerate();
+            return redirect()->route('admin_profile', ['id' => Auth::guard('admin')->id()]);
         }
- 
+    
+        // User
+        if (Auth::attempt(
+            [$identifier => $login,  'password' => $password]
+        )) {
+            $request->session()->regenerate();
+            return redirect()->route('profile', ['id' => Auth::user()->id]);
+        }
+    
         return back()->withErrors([
-            'email' => 'Invalid credentials. Please try again.',
-        ])->onlyInput('email');
+            'login' => 'Invalid credentials. Please try again.',
+        ])->onlyInput('login');
+    
     }
-
     /**
      * Log out the user from application.
      */

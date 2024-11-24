@@ -116,7 +116,8 @@ CREATE TABLE admin (
     name TEXT NOT NULL,
     username TEXT UNIQUE NOT NULL,
     email TEXT UNIQUE NOT NULL,
-    password TEXT NOT NULL
+    password TEXT NOT NULL,
+    remember_token TEXT
 );
 
 CREATE TABLE report (
@@ -311,25 +312,25 @@ CREATE TRIGGER new_ticket
     EXECUTE PROCEDURE check_active_tickets();
 
 
-INSERT INTO users (id, name, username, email, password, verified_host) VALUES 
-(1,'Verified Host', 'Da Vinci', 'DaVinci@example.com', 'hashed_password_1', TRUE), -- To keep the simplicity, we have the 1000 attendees in the other files
-(2,'Host 3 events, Reported', 'Eventos MEO', 'meo@example.com', 'hashed_password_2', FALSE),
-(3,'Attending 3 events', 'Pedro', 'pedro@example.com', 'hashed_password_3', FALSE),
-(4,'Comment, reply, vote', 'Diana', 'diana@example.com', 'hashed_password_4', FALSE),
-(5,'Answering pools', 'evea', 'eve@example.com', 'hashed_password_5', FALSE);
-
-INSERT INTO users VALUES 
-(6, 'John Doe', 'jonhy', 'admin@example.com', '$2y$10$HfzIhGCCaxqyaIdGgjARSuOKAcm1Uy82YfLuNaajn6JrjLWy9Sj/W', FALSE); -- Password is 1234. Generated using Hash::make('1234')
+INSERT INTO users (name, username, email, password, verified_host) VALUES 
+('Verified Host', 'Da Vinci', 'DaVinci@example.com', 'hashed_password_1', TRUE), -- To keep the simplicity, we have the 1000 attendees in the other files
+('Host 3 events, Reported', 'Eventos MEO', 'meo@example.com', 'hashed_password_2', FALSE),
+('Attending 3 events', 'Pedro', 'pedro@example.com', 'hashed_password_3', FALSE),
+('Comment, reply, vote', 'Diana', 'diana@example.com', 'hashed_password_4', FALSE),
+('Answering pools', 'evea', 'eve@example.com', 'hashed_password_5', FALSE),
+('John Doe', 'jonhy', 'admin@example.com', '$2y$10$HfzIhGCCaxqyaIdGgjARSuOKAcm1Uy82YfLuNaajn6JrjLWy9Sj/W', FALSE); -- Password is 1234. Generated using Hash::make('1234');
 
 
-INSERT INTO event (id, name, host_id, description, date_time, location, capacity, private) VALUES 
-(1,'Music Festival first night', 2, 'Annual music festival, day 1.', '2024-12-10 19:00:00', 'Central Park', 500, FALSE),
-(2,'Music Festival second night', 2, 'Annual music festival, day 2.', '2024-12-12 19:00:00', 'Central Park', 500, FALSE),
-(3,'Music Festival third night', 2, 'Annual music festival, day 3.', '2024-12-12 19:00:00', 'Central Park', 500, FALSE),
-(4,'Art Expo', 1, 'Modern art exposition.', '2024-12-15 14:00:00', 'Art Gallery', NULL, TRUE),
-(5,'Tech Conference', 3, 'Conference for tech enthusiasts.', '2024-12-17 09:00:00', 'Convention Center', 1000, FALSE),
-(6,'Food Fair', 4, 'Fair with various food trucks.', '2024-12-14 12:00:00', 'Downtown', 200, TRUE),
-(7,'Book Club', 5, 'Monthly book club meeting.', '2024-12-09 18:00:00', 'Library Room 101', NULL, FALSE);
+
+
+INSERT INTO event (name, host_id, description, date_time, location, capacity, private) VALUES 
+('Music Festival first night', 2, 'Annual music festival, day 1.', '2024-12-10 19:00:00', 'Central Park', 500, FALSE),
+('Music Festival second night', 2, 'Annual music festival, day 2.', '2024-12-12 19:00:00', 'Central Park', 500, FALSE),
+('Music Festival third night', 2, 'Annual music festival, day 3.', '2024-12-12 19:00:00', 'Central Park', 500, FALSE),
+('Art Expo', 1, 'Modern art exposition.', '2024-12-15 14:00:00', 'Art Gallery', NULL, TRUE),
+('Tech Conference', 3, 'Conference for tech enthusiasts.', '2024-12-17 09:00:00', 'Convention Center', 1000, FALSE),
+('Food Fair', 4, 'Fair with various food trucks.', '2024-12-14 12:00:00', 'Downtown', 200, TRUE),
+('Book Club', 5, 'Monthly book club meeting.', '2024-12-09 18:00:00', 'Library Room 101', NULL, FALSE);
 
 
 INSERT INTO attendee (attendee_id, event_id) VALUES 
