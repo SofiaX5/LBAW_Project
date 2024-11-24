@@ -37,8 +37,10 @@ Route::get('events/{id}/edit', [EventController::class, 'edit'])->name('events.e
 Route::put('events/{id}', [EventController::class, 'update'])->name('events.update');
 Route::delete('events/{id}', [EventController::class, 'destroy'])->name('events.destroy');
 
-Route::get('/user/{id}/myEvents', [UserController::class, 'myEvents'])->name('user.events');
+Route::get('events/{id}/manage_attendees', [EventController::class, 'showAttendees'])->name('events.manage_attendees');
+Route::get('events/{id}/manage_attendees/{attendee_id}', [EventController::class, 'removeAttendee'])->name('events.manage_attendees.remove');
 
+Route::get('/user/{id}/myEvents', [UserController::class, 'myEvents'])->name('user.events');
 
 Route::get('events/{id}/attend', [AjaxController::class, 'changeAttendance'])->name('events.attend.update');
 

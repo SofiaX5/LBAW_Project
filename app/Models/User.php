@@ -68,4 +68,8 @@ class User extends Authenticatable
     {
         return $this->events()->where('date_time', '<', now()->format('Y-m-d H:i:s'));
     }
+
+    public function image() {
+        return $this->hasOne(Image::class, 'user_id');
+    }
 }
