@@ -31,7 +31,7 @@
     {{-- Might become an image slider if there are multiple images --}}
     <div id="event-left">
         <div id="images-container">
-            <img id="image" src="/images/{{ $event->images->url }}" alt="Event Image">
+            <img id="image" src="/images/{{ $event->images?->url ?? 'default_event_banner.png'}}" alt="Event Image">
             {{-- Missing image --}}
         </div>
 
