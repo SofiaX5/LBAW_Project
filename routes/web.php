@@ -7,8 +7,8 @@ use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Admin\AdminEventController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
-
 use App\Http\Controllers\EventController;
+use App\Http\Controllers\AjaxController;
 
 
 Route::redirect('/', '/login');
@@ -40,6 +40,7 @@ Route::delete('events/{id}', [EventController::class, 'destroy'])->name('events.
 Route::get('/user/{id}/myEvents', [UserController::class, 'myEvents'])->name('user.events');
 
 
+Route::get('events/{id}/attend', [AjaxController::class, 'changeAttendance'])->name('events.attend.update');
 
 Route::middleware('auth:admin')->group(function () {
     Route::get('admin/{id}', [AdminController::class, 'show'])->name('admin_profile');

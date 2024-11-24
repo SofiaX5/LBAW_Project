@@ -50,4 +50,12 @@ class Event extends Model
         return $this->hasOne(Image::class);
     
     }
+
+    public function addAttendee($user_id) {
+        $this->attendees()->attach($user_id);
+    }
+
+    public function removeAttendee($user_id) {
+        $this->attendees()->detach($user_id);
+    }
 }   
