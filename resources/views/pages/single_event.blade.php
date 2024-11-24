@@ -13,7 +13,7 @@
     @if (Auth::check())
         @php
             $user_id = Auth::user()->id;
-            $attendee = $event->attendees?->where('attendee_id', '=', $user_id);
+            $is_attendee = $event->attendees?->contains('id', $user_id);
         @endphp
     @else
         @php
@@ -22,7 +22,7 @@
         @endphp
     @endif
 
-    @if ($event->private && !$attendee && $event->host_id != $user_id)
+    @if ($event->private && !$is_attendee && $event->host_id != $user_id)
         <div class="not_allowed">
             <h2>You are not allowed to view this event.</h2>
         </div>
@@ -74,10 +74,18 @@
                     <form action="{{ route('events.destroy', ['id' => $event->id]) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete the event?')">
                         @csrf
                         @method('DELETE')
-                        <button type="submit" class="button btn btn-danger"> Delete Event </button>
+                        <button type="submit" class="button btn btn-danger h-[25px]"> Delete Event </button>
                     </form>
                 </span>
-            @endif
+            @endif 
+
+            @if ($is_attendee)
+                <form action="" method="POST" onsubmit="return confirm('Are you sure you want to leave the event?')">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit" class="button"> Leave Event </button>
+                </form>
+            @endif 
         </div>
 
         <a id="event-host" href="{{ route('profile', ['id' => $event->host_id]) }}">
@@ -92,6 +100,11 @@
                 $date_time = explode(' ', $event->date_time);
                 $date = $date_time[0];
                 $time = $date_time[1];
+
+                $dateParts = explode('-', $date);
+                $date2 = $dateParts[2] . '/' . $dateParts[1] . '/' . $dateParts[0];   // Day/Month/Year
+
+                $time2 = substr($time, 0, 2) . 'h' . substr($time, 3, 2);   // Hour h Minute
             @endphp
 
             <div class="event-pair">
@@ -100,7 +113,7 @@
                         <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5" />
                     </svg>
                 </span>
-                <p>{{ $date }}</p>
+                <p>{{ $date2 }}</p>
             </div>
 
             <div class="event-pair">
@@ -109,7 +122,7 @@
                         <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M12 8v4l3 3m6-3a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/>
                     </svg>                      
                 </span>
-                <p>{{ $time }}</p>
+                <p>{{ $time2 }}</p>
             </div>
 
             <div class="event-pair">

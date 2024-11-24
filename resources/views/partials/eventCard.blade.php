@@ -7,6 +7,11 @@
     $date_time = explode(' ', $event->date_time );
     $date = $date_time[0];
     $time = $date_time[1];
+
+    $dateParts = explode('-', $date);
+    $date2 = $dateParts[2] . '/' . $dateParts[1];   // Day/Month
+
+    $time2 = substr($time, 0, 2) . 'h' . substr($time, 3, 2);   // Hour h Minute
 @endphp
 
 
@@ -39,13 +44,13 @@
 
                 <div class="right d-flex flex-column gap-3">
                     <div id="time">
-                        <p class="card-text fs-3"> {{ $date }} </p>
+                        <p class="card-text fs-3"> {{ $date2 }} </p>
                     </div>
                     <div class="event-info d-flex align-items-center">
                         <svg class="w-[25px] h-[25px] text-gray-800 dark:text-black" aria-hidden="true" width="24" height="24" fill="none" viewBox="0 0 24 24">
                             <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M12 8v4l3 3m6-3a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/>
                         </svg>                      
-                        <p class="card-text fs-4 pl-2"> {{ $time }} </p>
+                        <p class="card-text fs-4 pl-2"> {{ $time2 }} </p>
                     </div>
                 </div>
             </div>
