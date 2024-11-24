@@ -1,3 +1,4 @@
+
 <head>
     <link href="{{ url('css/event.css') }}" rel="stylesheet">
 </head>
@@ -53,6 +54,4 @@
     </div>
     
 </div>
-
-
 
