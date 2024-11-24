@@ -13,7 +13,7 @@
     @if (Auth::check())
         @php
             $user_id = Auth::user()->id;
-            $attendee = $event->attendees?->where('attendee_id', '=', $user_id);
+            $attendee = $event->attendees()->where('attendee_id', '=', $user_id)->first() == NULL;
         @endphp
     @else
         @php
@@ -22,7 +22,7 @@
         @endphp
     @endif
 
-    @if ($event->private && !$attendee && $event->host_id != $user_id)
+    @if ($event->private && $attendee && $event->host_id != $user_id)
         <div class="not_allowed">
             <h2>You are not allowed to view this event.</h2>
         </div>
@@ -31,12 +31,30 @@
     {{-- Might become an image slider if there are multiple images --}}
     <div id="event-left">
         <div id="images-container">
-            <img id="image" src="/images/{{ $event->images->url }}" alt="Event Image">
+            <img id="image" src="/images/{{ $event->images?->url }}" alt="Event Image">
             {{-- Missing image --}}
         </div>
 
         <div id="left-buttons">
-            <a id="b" class="button" href=""> A </a>
+            @if ($event->host_id != $user_id)
+                @if (Auth::check())
+                    <form method="get" style="margin: 0;">
+                        {{ csrf_field() }}
+                        <input type="hidden" name="event_id" id="event_id" value="{{ $event->id }}">
+                        <input type="hidden" name="user_id" id="user_id" value="{{ $user_id }}">
+                        <button id="join-leave-event" class="button">
+                            @if ($attendee)
+                                Join Event 
+                            @else
+                                Leave Event
+                            @endif
+                        </button>
+                        <p id="success-message" style="display: none;"></p>
+                    </form>
+                @else
+                    <a class="button" href="{{ route('login.form') }}"> Join Event </a>
+                @endif
+            @endif
             <a id="b" class="button" href=""> B </a>
             <a id="b" class="button" href=""> C </a>
         </div>
@@ -48,7 +66,7 @@
             {{-- Add context clue --}}
 
             <span id="event-privacy">
-                @if ($event->privacy)
+                @if ($event->private)
                     <svg class="w-[48px] h-[48px] text-gray-800 dark:text-black contextual-help-subject" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
                         <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4" d="M12 14v3m-3-6V7a3 3 0 1 1 6 0v4m-8 0h10a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1Z"/>
                     </svg>
@@ -137,3 +155,46 @@
 
 @endsection
 
+@push('scripts')
+    <script defer>
+        function buttonSwitch(button, message) {
+            document.getElementById("join-leave-event").textContent = button;
+            document.getElementById("success-message").textContent = message;
+            $("#success-message").css({
+                display: "flex"
+            });
+
+            setTimeout(function() {
+                $("#success-message").css({
+                    display: "none"
+                });
+            }, 2000); 
+        }
+
+        $(document).ready(function() {
+            $('#join-leave-event').click(function(e){
+                e.preventDefault();
+
+                var _token = $("input[name='_token']").val();
+                var event_id = $("input[name='event_id']").val();
+                var user_id = $("input[name='user_id']").val();
+
+                $.ajax({
+                    url: "{{ route('events.attend.update', ['id' => $event->id]) }}",
+                    type: "GET",
+                    data: {_token: _token, event_id: event_id, user_id: user_id},
+                    success: function(data) {
+                        if ($.isEmptyObject(data.error)) {
+                            if (data.joined) buttonSwitch("Leave Event", "You have succesfully joined this event.");
+                            else buttonSwitch("Join Event", "You have succesfully left this event.");
+                        }
+                        else {
+                            alert(data.error);
+                            location.reload();
+                        }
+                    }
+                });
+            });
+        });
+    </script>
+@endpush
