@@ -21,7 +21,7 @@
             <input type="text" name="location" id="location" value="{{ $event->location }}">
 
             <label for="capacity">Capacity:</label>
-            <input type="number" name="capacity" id="capacity" value="{{ $event->capacity }}" min="0" title="This field should be 0 or blank if you want your event to have an unlimited capacity">
+            <input type="number" name="capacity" id="capacity" value="{{ $event->capacity }}" min="1" title="This field should be blank if you want your event to have an unlimited capacity">
 
             <label for="description">Description:</label>
             <textarea name="description" id="description" cols="100" rows="40">{{ $event->description }}</textarea>

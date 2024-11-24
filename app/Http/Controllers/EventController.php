@@ -74,8 +74,7 @@ class EventController extends Controller
         $datetime = join(' ', explode('T', $request->input('date_time'))) . ":00";
         $event->date_time = $datetime;
         $event->location = $request->input('location');
-        if ($request->input('capacity') == 0) $event->capacity = NULL;
-        else $event->capacity = $request->input('capacity');
+        $event->capacity = $request->input('capacity');
         $event->description = $request->input('description');
 
         $event->save();
