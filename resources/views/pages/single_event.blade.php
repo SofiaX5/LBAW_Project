@@ -8,7 +8,6 @@
 
 @section('content')
 
-
 <div id="event-container">
     @if (Auth::check())
         @php
@@ -54,7 +53,9 @@
                     <a class="button" href="{{ route('login.form') }}"> Join Event </a>
                 @endif
             @endif
-            <a id="b" class="button" href=""> B </a>
+            @if ($event->host_id == $user_id)
+                <a id="b" class="button" href="{{ route('events.manage_attendees', ['id' => $event->id]) }}"> Manage Attendees </a>
+            @endif
             <a id="b" class="button" href=""> C </a>
         </div>
     </div>

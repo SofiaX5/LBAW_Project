@@ -98,4 +98,25 @@ class EventController extends Controller
                              ->with('error', 'An error occurred while deleting the event.');
         }
     }
+
+    /**
+     * Show the manage attendees page
+     */
+    public function showAttendees($id) {
+        $event = Event::find($id);
+        $attendees = $event->attendees;
+        return view('pages.manage_attendees', [
+            'event' => $event,
+            'attendees' => $attendees,
+        ]);
+    }
+
+    /**
+     * Removes and attendee
+     */
+    public function removeAttendee($id, $attendee_id) {
+        $event = Event::find($id);
+        $event->removeAttendee($attendee_id);
+        return redirect()->route('events.manage_attendees', ['id' => $event->id]);
+    }
 }
