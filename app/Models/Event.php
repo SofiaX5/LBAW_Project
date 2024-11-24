@@ -48,5 +48,6 @@ class Event extends Model
     // Currently each event only has one image. In the future will have to change to many.
     public function images() {
         return $this->hasOne(Image::class);
+    
     }
-}
+}   

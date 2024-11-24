@@ -32,7 +32,10 @@ Route::get('user/{id}/edit', [UserController::class, 'edit'])->name('editProfile
 Route::put('user/{id}', [UserController::class, 'update'])->name('updateProfile');
 Route::delete('{id}', [UserController::class, 'destroy'])->name('deleteUser');
 
-Route::get('events/{id}', [EventController::class, 'show']);
+Route::get('events/{id}', [EventController::class, 'show'])->name('event');
+Route::get('events/{id}/edit', [EventController::class, 'edit'])->name('events.edit');
+Route::put('events/{id}', [EventController::class, 'update'])->name('events.update');
+
 
 Route::middleware('auth:admin')->group(function () {
     Route::get('admin/{id}', [AdminController::class, 'show'])->name('admin_profile');

@@ -50,9 +50,9 @@ class User extends Authenticatable
     ];
     
 
-    public function events(): BelongsToMany
+    public function events() : BelongsToMany
     {
-        return $this->hasMany(Event::class, 'attendee', 'attendee_id', 'event_id');
+        return $this->belongsToMany(Event::class, 'attendee', 'attendee_id', 'event_id');
     }
 
     public function futureEvents() {

@@ -11,15 +11,15 @@
 
 <div id="event-container">
     @if (Auth::check())
-            @php
-                $user_id = Auth::user()->id;
-                $attendee = $event->attendees->where('attendee_id', '=', $user_id);
-            @endphp
-        @else
-            @php
-                $user_id = -1;
-                $attendee = false;
-            @endphp
+        @php
+            $user_id = Auth::user()->id;
+            $attendee = $event->attendees?->where('attendee_id', '=', $user_id);
+        @endphp
+    @else
+        @php
+            $user_id = -1;
+            $attendee = false;
+        @endphp
     @endif
 
     @if ($event->private && !$attendee && $event->host_id != $user_id)
@@ -61,6 +61,7 @@
                 @endif
             </span>
             
+            <h3 id="event_host">By: <a href="{{ route('profile', ['id' => $event->host_id]) }}">{{ $event->findHost($event->host_id)->username }}</a></h3>            
 
             @if ($event->host_id == $user_id)
                 <a id="event-edit" class="button" href="" >

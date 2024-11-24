@@ -51,17 +51,35 @@ class EventController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(Event $event)
+    public function edit(int $id)
     {
-        //
+        $event = Event::find($id);
+
+        return view('pages.edit_event', ['event' => $event]);
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Event $event)
+    public function update(Request $request, int $id)
     {
-        //
+        /** 
+         * Missing validation
+        */
+
+        $event = Event::find($id);
+
+        // Updating the data
+        $event->name = $request->input('name');
+        $datetime = join(' ', explode('T', $request->input('date_time'))) . ":00";
+        $event->date_time = $datetime;
+        $event->location = $request->input('location');
+        $event->capacity = $request->input('capacity');
+        $event->description = $request->input('description');
+
+        $event->save();
+
+        return redirect()->route('event', ['id' => $event->id])->with('success', 'Event updated successfully!');
     }
 
     /**
