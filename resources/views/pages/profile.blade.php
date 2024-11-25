@@ -37,6 +37,11 @@
             @endif
         </div>
     </div>
+
+    <div id="invitesSection">
+        <h3>Your Invites</h3>
+        <ul id="inviteList"></ul>
+    </div>
 </section>
 
 @endsection

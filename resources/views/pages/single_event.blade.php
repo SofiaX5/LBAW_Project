@@ -28,10 +28,19 @@
         </div>
     @else
 
+    @if (!$event->private && $event->host_id == $user_id)
+        <button id="inviteUserButton">Invite Users</button>
+        <div id="invitePopup" style="display:none;">
+            <input type="text" id="usernameField" placeholder="Enter username">
+            <button id="sendInviteButton">Invite</button>
+            <p id="inviteMessage"></p>
+        </div>
+    @endif
+
     {{-- Might become an image slider if there are multiple images --}}
     <div id="event-left">
         <div id="images-container">
-            <img id="image" src="/images/{{ $event->images->url }}" alt="Event Image">
+            <img id="image" src="/images/{{ $event->images?->url }}" alt="Event Image">
             {{-- Missing image --}}
         </div>
 

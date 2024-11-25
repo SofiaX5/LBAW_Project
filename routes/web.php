@@ -7,6 +7,7 @@ use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Admin\AdminEventController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
+use App\Http\Controllers\InviteController;
 
 use App\Http\Controllers\EventController;
 
@@ -59,6 +60,8 @@ Route::middleware('auth:admin')->group(function () {
      
 });
 
-
+// Invites
+Route::post('/invites', [InviteController::class, 'create'])->middleware('auth');
+Route::post('/invites/{id}/respond', [InviteController::class, 'respond'])->middleware('auth');
 
 
