@@ -2,12 +2,14 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Traits\EventTrait;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Event;
 
 class AdminEventController extends Controller
 {
+    use EventTrait;
     /**
      * Display a listing of the resource.
      */
@@ -38,7 +40,7 @@ class AdminEventController extends Controller
      */
     public function show(string $id)
     {
-        //
+        return $this->ShowEvent($id);
     }
 
     /**
@@ -46,7 +48,7 @@ class AdminEventController extends Controller
      */
     public function edit(string $id)
     {
-        //
+        return $this->EditEvent($id);
     }
 
     /**
@@ -54,7 +56,8 @@ class AdminEventController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        $this->UpdateEvent($request, $id);
+        return redirect()->route('showEventsAdmin')->with('success', 'Event updated successfully!');
     }
 
     /**
@@ -62,6 +65,14 @@ class AdminEventController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        $event = Event::find($id);
+        try {
+            $event->delete();
+            return redirect()->route('showEventsAdmin')
+                             ->with('success', 'Event deleted with sucess.');
+        } catch (\Exception $e) {
+            return redirect()->route('showEventsAdmin')
+                             ->with('error', 'An error occurred while deleting the event.');
+        }
     }
 }
