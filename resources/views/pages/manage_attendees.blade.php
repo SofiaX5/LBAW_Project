@@ -5,16 +5,15 @@
 @section('content')
 
 <div id="attendee_table">
-    <h1>Attendees</h1>
 
-    @if (!$event->private)
-        <button id="inviteUserButton" class="button"> Invite Attendees </button>
-        <div id="invitePopup" style="display:none;">
-            <input type="text" id="usernameField" placeholder="Enter username">
-            <button id="sendInviteButton"> Invite </button>
-            <p id="inviteMessage"></p>
-        </div>
-    @endif
+    <h2> Want to invite more people? <br> Enter the username of who you want to invite: </h2>
+    <div id="inviteField">
+        <input type="text" id="usernameField" placeholder="Enter username">
+        <p id="inviteMessage"></p>
+        <button id="sendInviteButton" class="button"> Invite </button>
+    </div>
+    
+    <h1>Attendees</h1>
 
     @if (count($attendees) > 0)
         <table class="table table-striped">
@@ -56,3 +55,51 @@
 </div>
 
 @endsection
+
+@push('scripts')
+    <script defer>
+        $(document).ready(function () {
+            const inviteUserButton = $('#inviteUserButton');
+            const sendInviteButton = $('#sendInviteButton');
+            const usernameField = $('#usernameField');
+            const inviteMessage = $('#inviteMessage');
+
+            // Send invite when clicking the button
+            sendInviteButton.on('click', function () {
+                const username = usernameField.val().trim();
+                if (!username) {
+                    inviteMessage.text('Please enter a username.').css('color', 'red');
+                    return;
+                }
+
+                $.ajax({
+                    url: "{{ route('invites.send') }}", // Define this route in your web.php
+                    method: 'POST',
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content'),
+                    },
+                    data: {
+                        username: username,
+                        event_id: {{ $event->id }},
+                    },
+                    success: function (response) {
+                        if (response.status === 'success') {
+                            inviteMessage.text(response.message).css('color', 'green');
+                        } else if (response.status === 'error') {
+                            inviteMessage.text(response.message).css('color', 'red');
+                        }
+                    },
+                    error: function (xhr) {
+                        console.error(xhr.responseText);
+                        const errorResponse = xhr.responseJSON;
+                        if (errorResponse && errorResponse.message) {
+                            inviteMessage.text(errorResponse.message).css('color', 'red');
+                        } else {
+                            inviteMessage.text('An error occurred. Please try again later.').css('color', 'red');
+                        }
+                    },
+                });
+            });
+        });
+    </script>
+@endpush
