@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 use App\Models\Event;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 
 class EventController extends Controller
 {
@@ -38,7 +37,7 @@ class EventController extends Controller
             'private' => 'required|in:0,1'
         ]);
 
-        $userId = Auth::user()->id;
+        $userId = $request->user()->id;
 
         $event = Event::create([
             'name' => $request->name,
