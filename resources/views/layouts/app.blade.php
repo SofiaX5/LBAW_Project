@@ -31,13 +31,13 @@
     </head>
     <body>
         <main>
-            <header>
+            <header class="header fixed-top">
                 <h1><span class="gather">Gather</span><span class="go">Go</span></h1>
             
                 <nav class="navbar">
                     <h2><a href="{{ route('home') }}">Home</a></h2>
                     <h2><a href="{{ route('user.events', ['id' => Auth::user()->id]) }}">My events</a></h2>
-                    <h2><a href="{{ url('/about-us') }}">About us</a></h2>
+                    <h2><a href="">About us</a></h2>
                 </nav>
 
                 <div class="search-container">
@@ -72,5 +72,10 @@
                 @yield('content')
             </section>
         </main>
+
+        <footer class="footer fixed-bottom">
+            <h2> &copy; GatherGo </h2>
+            <a href=""> Contacts </a>
+        </footer>
     </body>
 </html>
