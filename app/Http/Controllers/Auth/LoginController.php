@@ -19,7 +19,7 @@ class LoginController extends Controller
     public function showLoginForm()
     {
         //if (Auth::check()) {
-            //return redirect(route('profile', ['id' => Auth::user()->id]));
+            //return redirect(route('users.profile', ['id' => Auth::user()->id]));
         //} else {
 
             return view('auth.login');
@@ -45,7 +45,7 @@ class LoginController extends Controller
             [$identifier => $login,  'password' => $password]
         )) {
             $request->session()->regenerate();
-            return redirect()->route('admin_profile', ['id' => Auth::guard('admin')->id()]);
+            return redirect()->route('admin.profile.show', ['id' => Auth::guard('admin')->id()]);
         }
     
         // User
@@ -53,7 +53,7 @@ class LoginController extends Controller
             [$identifier => $login,  'password' => $password]
         )) {
             $request->session()->regenerate();
-            return redirect()->route('profile', ['id' => Auth::user()->id]);
+            return redirect()->route('users.profile', ['id' => Auth::user()->id]);
         }
     
         return back()->withErrors([

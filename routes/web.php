@@ -11,17 +11,13 @@ use App\Http\Controllers\EventController;
 use App\Http\Controllers\AjaxController;
 use App\Http\Controllers\HomeController;
 
-
-Route::redirect('/', '/login');
-
 // Authentication
+Route::redirect('/', '/login');
 Route::controller(LoginController::class)->group(function () {
     Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login.form'); 
     Route::post('/login', [LoginController::class, 'authenticate'])->name('login.action'); 
     Route::get('/logout', [LoginController::class, 'logout'])->name('logout');
 });
-
-
 Route::controller(RegisterController::class)->group(function () {
     Route::get('/register', [RegisterController::class, 'showRegistrationForm'])->name('register.form');    
     Route::post('/register', [RegisterController::class, 'processRegistration'])->name('register.action');
@@ -29,53 +25,48 @@ Route::controller(RegisterController::class)->group(function () {
 
 Route::get('/home', [HomeController::class, 'index'])->name('home');
 
-Route::get('user/{id}', [UserController::class, 'show'])->name('profile');
-Route::get('user/{id}/edit', [UserController::class, 'edit'])->name('editProfile');
-
-Route::put('user/{id}', [UserController::class, 'update'])->name('updateProfile');
-Route::delete('{id}', [UserController::class, 'destroy'])->name('deleteUser');
+// User
+Route::get('users/{id}', [UserController::class, 'show'])->name('users.profile');
+Route::get('users/{id}/edit', [UserController::class, 'edit'])->name('users.profile.edit');
+Route::put('users/{id}', [UserController::class, 'update'])->name('users.profile.update');
+Route::delete('{id}', [UserController::class, 'destroy'])->name('users.destroy');
+Route::get('/users/{id}/myEvents', [UserController::class, 'myEvents'])->name('users.events');
 
 // Events
 Route::get('/events/create', [EventController::class, 'create'])->name('events.create')->middleware('auth');
 Route::post('/events', [EventController::class, 'store'])->name('events.store');
-
-Route::get('events/{id}', [EventController::class, 'show'])->name('event');
+Route::get('events/{id}', [EventController::class, 'show'])->name('events.show');
 Route::get('events/{id}/edit', [EventController::class, 'edit'])->name('events.edit');
 Route::put('events/{id}', [EventController::class, 'update'])->name('events.update');
 Route::delete('events/{id}', [EventController::class, 'destroy'])->name('events.destroy');
-
 Route::get('events/{id}/manage_attendees', [EventController::class, 'showAttendees'])->name('events.manage_attendees');
 Route::get('events/{id}/manage_attendees/{attendee_id}', [EventController::class, 'removeAttendee'])->name('events.manage_attendees.remove');
-
-Route::get('/user/{id}/myEvents', [UserController::class, 'myEvents'])->name('user.events');
-
 Route::get('events/{id}/attend', [AjaxController::class, 'changeAttendance'])->name('events.attend.update');
 
+// Admin
 Route::middleware('auth:admin')->group(function () {
-    Route::get('admin/{id}', [AdminController::class, 'show'])->name('admin_profile');
-    Route::get('admin/{id}/edit', [AdminController::class, 'edit'])->name('editAdminProfile');;
-    Route::put('admin/{id}', [AdminController::class, 'update'])->name('updateAdminProfile');
-
-    Route::prefix('admin_users')->group(function(){
-        Route::get('/', [AdminUserController::class, 'index'])->name('showUsersAdmin');  
-        Route::get('{id}', [AdminUserController::class, 'show'])->name('showUserAdmin');  
-        Route::get('{id}/edit', [AdminUserController::class, 'edit'])->name('editUserAdmin');  
-        Route::put('{id}', [AdminUserController::class, 'update'])->name('updateUserAdmin');
-        Route::delete('{id}', [AdminUserController::class, 'destroy'])->name('deleteUserAdmin');
-        // Route::get('admin/user-accounts/create', [AdminUserController::class, 'create'])->name('admin.user-accounts.create.form');  
-        // Route::post('admin/user-accounts', [AdminUserController::class, 'store'])->name('admin.user-accounts.create.action'); 
+    Route::prefix('admin/users')->group(function () {
+        Route::get('/', [AdminUserController::class, 'index'])->name('admin.users.index');
+        Route::get('{id}', [AdminUserController::class, 'show'])->name('admin.users.show');
+        Route::get('{id}/edit', [AdminUserController::class, 'edit'])->name('admin.users.edit');
+        Route::put('{id}', [AdminUserController::class, 'update'])->name('admin.users.update');
+        Route::delete('{id}', [AdminUserController::class, 'destroy'])->name('admin.users.destroy');
     });
-    Route::prefix('admin_events')->group(function(){
-        Route::get('/', [AdminEventController::class, 'index'])->name('showEventsAdmin');  
-        Route::get('/{id}', [AdminEventController::class, 'show'])->name('showEventAdmin');  
-        Route::get('/{id}/edit', [AdminEventController::class, 'edit'])->name('editEventAdmin');  
-        Route::put('/{id}', [AdminEventController::class, 'update'])->name('updateEventAdmin');
-        Route::delete('{id}', [AdminUserController::class, 'destroy'])->name('deleteEventAdmin');
-        // Route::get('admin/user-accounts/create', [AdminUserController::class, 'create'])->name('admin.user-accounts.create.form');  
-        // Route::post('admin/user-accounts', [AdminUserController::class, 'store'])->name('admin.user-accounts.create.action'); 
+    Route::prefix('admin/events')->group(function () {
+        Route::get('/', [AdminEventController::class, 'index'])->name('admin.events.index');
+        Route::get('{id}', [AdminEventController::class, 'show'])->name('admin.events.show');
+        Route::get('{id}/edit', [AdminEventController::class, 'edit'])->name('admin.events.edit');
+        Route::put('{id}', [AdminEventController::class, 'update'])->name('admin.events.update');
+        Route::delete('{id}', [AdminEventController::class, 'destroy'])->name('admin.events.destroy');
     });
-     
+    Route::prefix('admin')->group(function () {
+        Route::get('{id}', [AdminController::class, 'show'])->name('admin.profile.show');
+        Route::get('{id}/edit', [AdminController::class, 'edit'])->name('admin.profile.edit');
+        Route::put('{id}', [AdminController::class, 'update'])->name('admin.profile.update');
+    });
 });
+
+
 
 
 

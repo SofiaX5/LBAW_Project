@@ -16,7 +16,7 @@
 
 
 <div class="col">
-    <a class="" href="{{ route('event', ['id' => $event->id]) }}">
+    <a class="" href="{{ route('events.show', ['id' => $event->id]) }}">
         <div class="card event-card">
             <div class="image-container">
                 <img id="event-image"  src="/icons/profile.png" alt="Event image">

@@ -36,7 +36,7 @@
             
                 <nav class="navbar">
                     <h2><a href="{{ route('home') }}">Home</a></h2>
-                    <h2><a href="{{ route('user.events', ['id' => Auth::user()->id]) }}">My events</a></h2>
+                    <h2><a href="{{ route('users.events', ['id' => Auth::user()->id]) }}">My events</a></h2>
                     <h2><a href="">About us</a></h2>
                 </nav>
 
@@ -51,7 +51,7 @@
                     </a>
                     
                     @if (Auth::check())
-                    <a id="button-profile" href="{{ route('profile', ['id' => Auth::user()->id]) }}"> 
+                    <a id="button-profile" href="{{ route('users.profile', ['id' => Auth::user()->id]) }}"> 
                         @if (empty(Auth::user()->image->url))
                             <img id="profile-img" src="/icons/profile.png" alt="Profile Image">
                         @else
