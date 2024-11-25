@@ -17,7 +17,11 @@
 <section id="profile">
     <div id="profile-container">
 
-        <img src="/icons/profile.png" alt="Profile Image">
+        @if (empty($user->image->url))
+            <img src="/icons/profile.png" alt="Profile Image">
+        @else
+            <img src="{{ asset('storage/' . $user->image->url) }}" alt="Profile Image">
+        @endif
 
         <div id="profile-info">
             <h1>{{ $user->name }}</h1>
