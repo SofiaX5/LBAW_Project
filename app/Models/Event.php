@@ -28,6 +28,7 @@ class Event extends Model
         'name',
         'host_id',
         'description',
+        'date_time',
         'location',
         'capacity',
         'private',
