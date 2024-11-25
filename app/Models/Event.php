@@ -28,6 +28,7 @@ class Event extends Model
         'name',
         'host_id',
         'description',
+        'date_time',
         'location',
         'capacity',
         'private',
@@ -48,5 +49,14 @@ class Event extends Model
     // Currently each event only has one image. In the future will have to change to many.
     public function images() {
         return $this->hasOne(Image::class);
+    
     }
-}
+
+    public function addAttendee($user_id) {
+        $this->attendees()->attach($user_id);
+    }
+
+    public function removeAttendee($user_id) {
+        $this->attendees()->detach($user_id);
+    }
+}   

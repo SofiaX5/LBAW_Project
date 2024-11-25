@@ -1,4 +1,10 @@
-@extends('layouts.app')
+@if (Auth::guard('admin')->check())
+    @php $layout = 'layouts.admin'; @endphp
+@else
+    @php $layout = 'layouts.app'; @endphp
+@endif
+
+@extends($layout)
 
 <head>
     <link href="{{ url('css/single_event.css') }}" rel="stylesheet">
@@ -8,21 +14,20 @@
 
 @section('content')
 
-
 <div id="event-container">
     @if (Auth::check())
-            @php
-                $user_id = Auth::user()->id;
-                $attendee = $event->attendees->where('attendee_id', '=', $user_id);
-            @endphp
-        @else
-            @php
-                $user_id = -1;
-                $attendee = false;
-            @endphp
+        @php
+            $user_id = Auth::user()->id;
+            $is_attendee = $event->attendees()->where('attendee_id', '=', $user_id)->first() != NULL;
+        @endphp
+    @else
+        @php
+            $user_id = -1;
+            $is_attendee = false;
+        @endphp
     @endif
 
-    @if ($event->private && !$attendee && $event->host_id != $user_id)
+    @if ($event->private && !$is_attendee && $event->host_id != $user_id)
         <div class="not_allowed">
             <h2>You are not allowed to view this event.</h2>
         </div>
@@ -40,13 +45,32 @@
     {{-- Might become an image slider if there are multiple images --}}
     <div id="event-left">
         <div id="images-container">
-            <img id="image" src="/images/{{ $event->images?->url }}" alt="Event Image">
-            {{-- Missing image --}}
+            <img id="image" src="/images/{{ $event->images?->url ?? 'default_event_banner.png'}}" alt="Event Image">
         </div>
 
         <div id="left-buttons">
-            <a id="b" class="button" href=""> A </a>
-            <a id="b" class="button" href=""> B </a>
+            @if ($event->host_id != $user_id && !(Auth::guard('admin')->check())) 
+                @if (Auth::check())
+                    <form method="get" style="margin: 0;">
+                        {{ csrf_field() }}
+                        <input type="hidden" name="event_id" id="event_id" value="{{ $event->id }}">
+                        <input type="hidden" name="user_id" id="user_id" value="{{ $user_id }}">
+                        <button id="join-leave-event" class="button">
+                            @if (!$is_attendee)
+                                Join Event 
+                            @else
+                                Leave Event
+                            @endif
+                        </button>
+                        <p id="success-message" style="display: none;"></p>
+                    </form>
+                @else
+                    <a class="button" href="{{ route('login.form') }}"> Join Event </a>
+                @endif
+            @endif
+            @if ($event->host_id == $user_id)
+                <a id="b" class="button" href="{{ route('events.manage_attendees', ['id' => $event->id]) }}"> Manage Attendees </a>
+            @endif
             <a id="b" class="button" href=""> C </a>
         </div>
     </div>
@@ -57,7 +81,7 @@
             {{-- Add context clue --}}
 
             <span id="event-privacy">
-                @if ($event->privacy)
+                @if ($event->private)
                     <svg class="w-[48px] h-[48px] text-gray-800 dark:text-black contextual-help-subject" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
                         <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4" d="M12 14v3m-3-6V7a3 3 0 1 1 6 0v4m-8 0h10a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1Z"/>
                     </svg>
@@ -69,16 +93,24 @@
                     <div class="contextual-help">This event is public</div>
                 @endif
             </span>
-            
+                       
 
             @if ($event->host_id == $user_id)
-                <a id="event-edit" class="button" href="" >
-                    <svg class="w-[48px] h-[48px] text-gray-800 dark:text-black contextual-help-subject" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
-                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4" d="m14.304 4.844 2.852 2.852M7 7H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1v-4.5m2.409-9.91a2.017 2.017 0 0 1 0 2.853l-6.844 6.844L8 14l.713-3.565 6.844-6.844a2.015 2.015 0 0 1 2.852 0Z"/>
-                    </svg>
-                    <div class="contextual-help">Edit event information</div>
-                </a>
-            @endif
+                <span id="event_edit">
+                    <a href="{{ route('events.edit', ['id' => $event->id]) }} ">
+                        <svg class="w-[48px] h-[48px] text-gray-800 dark:text-black contextual_help_subject" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4" d="m14.304 4.844 2.852 2.852M7 7H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1v-4.5m2.409-9.91a2.017 2.017 0 0 1 0 2.853l-6.844 6.844L8 14l.713-3.565 6.844-6.844a2.015 2.015 0 0 1 2.852 0Z"/>
+                        </svg>
+                        <div class="contextual_help"><p>Edit event information</p></div>
+                    </a>
+
+                    <form action="{{ route('events.destroy', ['id' => $event->id]) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete the event?')">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit" class="button btn btn-danger h-[25px]"> Delete Event </button>
+                    </form>
+                </span>
+            @endif 
         </div>
 
         <a id="event-host" href="{{ route('profile', ['id' => $event->host_id]) }}">
@@ -93,6 +125,11 @@
                 $date_time = explode(' ', $event->date_time);
                 $date = $date_time[0];
                 $time = $date_time[1];
+
+                $dateParts = explode('-', $date);
+                $date2 = $dateParts[2] . '/' . $dateParts[1] . '/' . $dateParts[0];   // Day/Month/Year
+
+                $time2 = substr($time, 0, 2) . 'h' . substr($time, 3, 2);   // Hour h Minute
             @endphp
 
             <div class="event-pair">
@@ -101,7 +138,7 @@
                         <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5" />
                     </svg>
                 </span>
-                <p>{{ $date }}</p>
+                <p>{{ $date2 }}</p>
             </div>
 
             <div class="event-pair">
@@ -110,7 +147,7 @@
                         <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M12 8v4l3 3m6-3a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/>
                     </svg>                      
                 </span>
-                <p>{{ $time }}</p>
+                <p>{{ $time2 }}</p>
             </div>
 
             <div class="event-pair">
@@ -144,3 +181,46 @@
 
 @endsection
 
+@push('scripts')
+    <script defer>
+        function buttonSwitch(button, message) {
+            document.getElementById("join-leave-event").textContent = button;
+            document.getElementById("success-message").textContent = message;
+            $("#success-message").css({
+                display: "flex"
+            });
+
+            setTimeout(function() {
+                $("#success-message").css({
+                    display: "none"
+                });
+            }, 2000); 
+        }
+
+        $(document).ready(function() {
+            $('#join-leave-event').click(function(e){
+                e.preventDefault();
+
+                var _token = $("input[name='_token']").val();
+                var event_id = $("input[name='event_id']").val();
+                var user_id = $("input[name='user_id']").val();
+
+                $.ajax({
+                    url: "{{ route('events.attend.update', ['id' => $event->id]) }}",
+                    type: "GET",
+                    data: {_token: _token, event_id: event_id, user_id: user_id},
+                    success: function(data) {
+                        if ($.isEmptyObject(data.error)) {
+                            if (data.joined) buttonSwitch("Leave Event", "You have succesfully joined this event.");
+                            else buttonSwitch("Join Event", "You have succesfully left this event.");
+                        }
+                        else {
+                            alert(data.error);
+                            location.reload();
+                        }
+                    }
+                });
+            });
+        });
+    </script>
+@endpush

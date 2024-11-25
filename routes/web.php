@@ -10,6 +10,8 @@ use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\InviteController;
 
 use App\Http\Controllers\EventController;
+use App\Http\Controllers\AjaxController;
+use App\Http\Controllers\HomeController;
 
 
 Route::redirect('/', '/login');
@@ -27,13 +29,29 @@ Route::controller(RegisterController::class)->group(function () {
     Route::post('/register', [RegisterController::class, 'processRegistration'])->name('register.action');
 });
 
+Route::get('/home', [HomeController::class, 'index'])->name('home');
+
 Route::get('user/{id}', [UserController::class, 'show'])->name('profile');
 Route::get('user/{id}/edit', [UserController::class, 'edit'])->name('editProfile');
 
 Route::put('user/{id}', [UserController::class, 'update'])->name('updateProfile');
 Route::delete('{id}', [UserController::class, 'destroy'])->name('deleteUser');
 
-Route::get('events/{id}', [EventController::class, 'show']);
+// Events
+Route::get('/events/create', [EventController::class, 'create'])->name('events.create')->middleware('auth');
+Route::post('/events', [EventController::class, 'store'])->name('events.store');
+
+Route::get('events/{id}', [EventController::class, 'show'])->name('event');
+Route::get('events/{id}/edit', [EventController::class, 'edit'])->name('events.edit');
+Route::put('events/{id}', [EventController::class, 'update'])->name('events.update');
+Route::delete('events/{id}', [EventController::class, 'destroy'])->name('events.destroy');
+
+Route::get('events/{id}/manage_attendees', [EventController::class, 'showAttendees'])->name('events.manage_attendees');
+Route::get('events/{id}/manage_attendees/{attendee_id}', [EventController::class, 'removeAttendee'])->name('events.manage_attendees.remove');
+
+Route::get('/user/{id}/myEvents', [UserController::class, 'myEvents'])->name('user.events');
+
+Route::get('events/{id}/attend', [AjaxController::class, 'changeAttendance'])->name('events.attend.update');
 
 Route::middleware('auth:admin')->group(function () {
     Route::get('admin/{id}', [AdminController::class, 'show'])->name('admin_profile');
@@ -54,6 +72,7 @@ Route::middleware('auth:admin')->group(function () {
         Route::get('/{id}', [AdminEventController::class, 'show'])->name('showEventAdmin');  
         Route::get('/{id}/edit', [AdminEventController::class, 'edit'])->name('editEventAdmin');  
         Route::put('/{id}', [AdminEventController::class, 'update'])->name('updateEventAdmin');
+        Route::delete('{id}', [AdminUserController::class, 'destroy'])->name('deleteEventAdmin');
         // Route::get('admin/user-accounts/create', [AdminUserController::class, 'create'])->name('admin.user-accounts.create.form');  
         // Route::post('admin/user-accounts', [AdminUserController::class, 'store'])->name('admin.user-accounts.create.action'); 
     });

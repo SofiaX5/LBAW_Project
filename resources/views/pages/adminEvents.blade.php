@@ -25,7 +25,11 @@
                             <td>
                                 <a href="{{ route('showEventAdmin', $event->id) }}" class="button">See</a>
                                 <a href="{{ route('editEventAdmin', $event->id) }}" class="button">Edit</a>
-                                <a href="" class="button">Delete</a>
+                                <form action="{{ route('deleteEventAdmin', ['id' => $event->id]) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this event?')">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="button">Delete</button>
+                                </form>
                             </td>
                         </tr>
                     @endforeach

@@ -313,11 +313,11 @@ CREATE TRIGGER new_ticket
 
 
 INSERT INTO users (name, username, email, password, verified_host) VALUES 
-('Verified Host', 'Da Vinci', 'DaVinci@example.com', 'hashed_password_1', TRUE), -- To keep the simplicity, we have the 1000 attendees in the other files
-('Host 3 events, Reported', 'Eventos MEO', 'meo@example.com', 'hashed_password_2', FALSE),
-('Attending 3 events', 'Pedro', 'pedro@example.com', 'hashed_password_3', FALSE),
-('Comment, reply, vote', 'Diana', 'diana@example.com', 'hashed_password_4', FALSE),
-('Answering pools', 'evea', 'eve@example.com', 'hashed_password_5', FALSE),
+('Verified Host', 'Da Vinci', 'DaVinci@example.com', '$2y$10$ykaVKtR8J9Lik5LBgjD8cuqQWX.2bXPiQqcv8zxAOfcZKQ/EB5ff.', TRUE), -- To keep the simplicity, we have the 1000 attendees in the other files
+('Host 3 events, Reported', 'Eventos MEO', 'meo@example.com', '$2y$10$ykaVKtR8J9Lik5LBgjD8cuqQWX.2bXPiQqcv8zxAOfcZKQ/EB5ff.', FALSE),
+('Attending 3 events', 'Pedro', 'pedro@example.com', '$2y$10$ykaVKtR8J9Lik5LBgjD8cuqQWX.2bXPiQqcv8zxAOfcZKQ/EB5ff.', FALSE),
+('Comment, reply, vote', 'Diana', 'diana@example.com', '$2y$10$ykaVKtR8J9Lik5LBgjD8cuqQWX.2bXPiQqcv8zxAOfcZKQ/EB5ff.', FALSE),
+('Answering pools', 'evea', 'eve@example.com', '$2y$10$ykaVKtR8J9Lik5LBgjD8cuqQWX.2bXPiQqcv8zxAOfcZKQ/EB5ff.', FALSE),
 ('John Doe', 'jonhy', 'admin@example.com', '$2y$10$HfzIhGCCaxqyaIdGgjARSuOKAcm1Uy82YfLuNaajn6JrjLWy9Sj/W', FALSE); -- Password is 1234. Generated using Hash::make('1234');
 
 
