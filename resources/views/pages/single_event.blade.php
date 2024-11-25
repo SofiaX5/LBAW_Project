@@ -1,4 +1,10 @@
-@extends('layouts.app')
+@if (Auth::guard('admin')->check())
+    @php $layout = 'layouts.admin'; @endphp
+@else
+    @php $layout = 'layouts.app'; @endphp
+@endif
+
+@extends($layout)
 
 <head>
     <link href="{{ url('css/single_event.css') }}" rel="stylesheet">
@@ -34,7 +40,7 @@
         </div>
 
         <div id="left-buttons">
-            @if ($event->host_id != $user_id)
+            @if ($event->host_id != $user_id && !(Auth::guard('admin')->check())) 
                 @if (Auth::check())
                     <form method="get" style="margin: 0;">
                         {{ csrf_field() }}

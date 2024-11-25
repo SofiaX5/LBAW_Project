@@ -1,4 +1,10 @@
-@extends('layouts.app')
+@if (Auth::guard('admin')->check())
+    @php $layout = 'layouts.admin'; @endphp
+@else
+    @php $layout = 'layouts.app'; @endphp
+@endif
+
+@extends($layout)
 
 @section('title', '{{ $event->name }}')
 

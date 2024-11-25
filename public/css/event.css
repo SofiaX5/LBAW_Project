@@ -2,16 +2,50 @@
 .events-container {
     background-color: #F0F0F0;
     border-radius: 10px;
+    overflow-x: auto; 
+    white-space: nowrap; 
+    padding: 2rem;
+}
+
+.events-container .row {
+    display: flex; 
+    gap: 2rem;
+    flex-wrap: nowrap; 
 }
 
 .event-card {
     border: 1.5px solid #4CA7BB;
     border-radius: 30px;
     transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: inline-block;
 }
 .event-card:hover {
     transform: scale(1.05);
     box-shadow: 0px 5px 15px 5px rgba(0, 0, 0, 0.4);
+}
+
+.banner-container {
+    background-color: #47A7B3; 
+    padding: 8rem 2rem; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.banner {
+    max-width: 1400px; 
+    font-size: 6rem; 
+    line-height: 1.2; 
+    p {
+        color: black;
+        
+    }
+}
+
+.banner .highlight {
+    color: white; 
+    font-weight: bold;
 }
 
  /*
