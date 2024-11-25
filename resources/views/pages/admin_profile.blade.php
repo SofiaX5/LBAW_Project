@@ -20,12 +20,12 @@
         </div>  
         <div id="profile-buttons">
             @if (Auth::guard('admin')->check())
-            <a class="button" href="{{ route('editAdminProfile', ['id' => Auth::guard('admin')->user()->id]) }}"> Edit profile </a> 
+            <a class="button" href="{{ route('admin.profile.edit', ['id' => Auth::guard('admin')->user()->id]) }}"> Edit profile </a> 
             <a class="button" href="{{ route('logout') }}"> Logout </a> 
             @endif      
         </div>
-        <a href="{{route('showUsersAdmin')}}" class="button">Users</a>
-        <a href="{{route('showEventsAdmin')}}" class="button">Events</a>
+        <a href="{{route('admin.users.index')}}" class="button">Users</a>
+        <a href="{{route('admin.events.index')}}" class="button">Events</a>
         <a href="" class="button">Reports</a>
 
     </div>

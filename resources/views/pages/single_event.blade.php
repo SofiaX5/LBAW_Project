@@ -104,7 +104,7 @@
             @endif 
         </div>
 
-        <a id="event-host" href="{{ route('profile', ['id' => $event->host_id]) }}">
+        <a id="event-host" href="{{ route('users.profile', ['id' => $event->host_id]) }}">
             <h2> <span id="bold"> By: </span> {{ $event->findHost($event->host_id)->username }} </h2>
         </a>
 

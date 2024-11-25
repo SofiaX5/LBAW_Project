@@ -10,7 +10,7 @@
 
         <img src="/images/profile-icon.png" alt="Profile Image">
 
-        <form method="POST" action="{{ route('updateAdminProfile', ['id' => $admin->id]) }}">
+        <form method="POST" action="{{ route('admin.profile.update', ['id' => $admin->id]) }}">
             {{ csrf_field() }}
             <input type="hidden" name="_method" value="PUT">
 

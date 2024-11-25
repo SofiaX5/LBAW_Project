@@ -25,9 +25,9 @@
         @endif
 
         @if (Auth::guard('admin')->check())
-        <form method="POST" action="{{ route('updateUserAdmin', ['id' => $user->id]) }}">
+        <form method="POST" action="{{ route('admin.users.update', ['id' => $user->id]) }}">
         @else
-        <form method="POST" action="{{ route('updateProfile', ['id' => $user->id]) }}" enctype="multipart/form-data">
+        <form method="POST" action="{{ route('users.profile.update', ['id' => $user->id]) }}" enctype="multipart/form-data">
         @endif
             {{ csrf_field() }}
             <input type="hidden" name="_method" value="PUT">
