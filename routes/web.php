@@ -9,6 +9,7 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\EventController;
 use App\Http\Controllers\AjaxController;
+use App\Http\Controllers\HomeController;
 
 
 Route::redirect('/', '/login');
@@ -25,6 +26,8 @@ Route::controller(RegisterController::class)->group(function () {
     Route::get('/register', [RegisterController::class, 'showRegistrationForm'])->name('register.form');    
     Route::post('/register', [RegisterController::class, 'processRegistration'])->name('register.action');
 });
+
+Route::get('/home', [HomeController::class, 'index'])->name('home');
 
 Route::get('user/{id}', [UserController::class, 'show'])->name('profile');
 Route::get('user/{id}/edit', [UserController::class, 'edit'])->name('editProfile');
@@ -63,6 +66,7 @@ Route::middleware('auth:admin')->group(function () {
         Route::get('/{id}', [AdminEventController::class, 'show'])->name('showEventAdmin');  
         Route::get('/{id}/edit', [AdminEventController::class, 'edit'])->name('editEventAdmin');  
         Route::put('/{id}', [AdminEventController::class, 'update'])->name('updateEventAdmin');
+        Route::delete('{id}', [AdminUserController::class, 'destroy'])->name('deleteEventAdmin');
         // Route::get('admin/user-accounts/create', [AdminUserController::class, 'create'])->name('admin.user-accounts.create.form');  
         // Route::post('admin/user-accounts', [AdminUserController::class, 'store'])->name('admin.user-accounts.create.action'); 
     });

@@ -35,7 +35,7 @@
                 <h1><span class="gather">Gather</span><span class="go">Go</span></h1>
             
                 <nav class="navbar">
-                    <h2><a href="{{ url('/home') }}">Home</a></h2>
+                    <h2><a href="{{ route('home') }}">Home</a></h2>
                     <h2><a href="{{ route('user.events', ['id' => Auth::user()->id]) }}">My events</a></h2>
                     <h2><a href="{{ url('/about-us') }}">About us</a></h2>
                 </nav>
