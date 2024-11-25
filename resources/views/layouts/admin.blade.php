@@ -25,6 +25,8 @@
         </script>
         <script type="text/javascript" src={{ url('js/app.js') }} defer>
         </script>
+
+        @stack('scripts') {{-- Allows for custom scripts in each page --}}
     </head>
     <body>
         <main>

@@ -7,6 +7,15 @@
 <div id="attendee_table">
     <h1>Attendees</h1>
 
+    @if (!$event->private)
+        <button id="inviteUserButton" class="button"> Invite Attendees </button>
+        <div id="invitePopup" style="display:none;">
+            <input type="text" id="usernameField" placeholder="Enter username">
+            <button id="sendInviteButton"> Invite </button>
+            <p id="inviteMessage"></p>
+        </div>
+    @endif
+
     @if (count($attendees) > 0)
         <table class="table table-striped">
             <thead>
