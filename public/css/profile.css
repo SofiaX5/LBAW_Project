@@ -25,6 +25,10 @@
     padding: 6px;
 }
 
+input[type="text"], input[type="email"], input[type="password"], input[type="file"] {
+    margin-top: 5px;
+}
+
 #profile h1 {
     font-weight: bold;
     font-size: 3.5rem;
