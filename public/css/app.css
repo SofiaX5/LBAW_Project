@@ -126,8 +126,10 @@ main > header a#button-profile p{
 }
 main > header #button-profile #profile-img {
   height: 40px;
-  width: auto;
+  width: 40px;
   border-radius: 50%;
+  object-fit: cover;
+  
 }
 main > header #button-profile p {
   padding: 1rem;
