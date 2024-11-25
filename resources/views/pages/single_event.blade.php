@@ -96,14 +96,6 @@
                     </form>
                 </span>
             @endif 
-
-            @if ($is_attendee)
-                <form action="" method="POST" onsubmit="return confirm('Are you sure you want to leave the event?')">
-                        @csrf
-                        @method('DELETE')
-                        <button type="submit" class="button"> Leave Event </button>
-                </form>
-            @endif 
         </div>
 
         <a id="event-host" href="{{ route('profile', ['id' => $event->host_id]) }}">
