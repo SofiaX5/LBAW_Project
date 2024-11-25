@@ -31,13 +31,13 @@
     </head>
     <body>
         <main>
-            <header>
+            <header class="header fixed-top">
                 <h1><span class="gather">Gather</span><span class="go">Go</span></h1>
             
                 <nav class="navbar">
                     <h2><a href="{{ route('home') }}">Home</a></h2>
                     <h2><a href="{{ route('users.events', ['id' => Auth::user()->id]) }}">My events</a></h2>
-                    <h2><a href="{{ url('/about-us') }}">About us</a></h2>
+                    <h2><a href="">About us</a></h2>
                 </nav>
 
                 <div class="search-container">
@@ -52,10 +52,10 @@
                     
                     @if (Auth::check())
                     <a id="button-profile" href="{{ route('users.profile', ['id' => Auth::user()->id]) }}"> 
-                        @if (empty($user->image->url))
+                        @if (empty(Auth::user()->image->url))
                             <img id="profile-img" src="/icons/profile.png" alt="Profile Image">
                         @else
-                            <img id="profile-img" src="{{ asset('storage/' . $user->image->url) }}" alt="Profile Image">
+                            <img id="profile-img" src="{{ asset('storage/' . Auth::user()->image->url) }}" alt="Profile Image">
                         @endif
                         
                         <p>{{ Auth::user()->name }}</p>
@@ -72,5 +72,10 @@
                 @yield('content')
             </section>
         </main>
+
+        <footer class="footer fixed-bottom">
+            <h2> &copy; GatherGo </h2>
+            <a href=""> Contacts </a>
+        </footer>
     </body>
 </html>
