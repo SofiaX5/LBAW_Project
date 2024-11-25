@@ -52,10 +52,10 @@
                     
                     @if (Auth::check())
                     <a id="button-profile" href="{{ route('profile', ['id' => Auth::user()->id]) }}"> 
-                        @if (empty($user->image->url))
+                        @if (empty(Auth::user()->image->url))
                             <img id="profile-img" src="/icons/profile.png" alt="Profile Image">
                         @else
-                            <img id="profile-img" src="{{ asset('storage/' . $user->image->url) }}" alt="Profile Image">
+                            <img id="profile-img" src="{{ asset('storage/' . Auth::user()->image->url) }}" alt="Profile Image">
                         @endif
                         
                         <p>{{ Auth::user()->name }}</p>

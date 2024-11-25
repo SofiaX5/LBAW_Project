@@ -3,7 +3,7 @@
     width: 100%;
     min-width: 200px;
     max-width: 400px; 
-    height: 300px;
+    height: 315px;
     overflow: hidden;
 }
 .image-container {
@@ -16,7 +16,19 @@
     height: 100%;
     object-fit: cover;
 }
+#event-body {
+    border-top: 1px solid #4CA7BB;
+}
 
+#time {
+    background-color: #8E64B0;
+    border-radius: 10px;
+    padding: 10px;
+    align-self: center;
+}
+#time p {
+    color: #ffffff;
+}
 
 .events-container {
     background-color: #F0F0F0;
