@@ -48,6 +48,10 @@
     font-weight: bold;
 }
 
+#createEventButton {
+    height:auto;
+}
+
  /*
 #event-body {
     margin-top: 100px;
