@@ -50,30 +50,19 @@ trait UserTrait
             $user->password = Hash::make($request->input('new-password'));
         }
 
-        if ($request->hasFile('profile_image')) {
-            // Delete image, if not default
-            /*
-            if ($user->image != "storage/app/public/profile_images/profile.png") {
-                Storage::delete($user->profile_image);
-            }
-            
-    
-            $path = $request->file('profile_image')->store('images', 'public'); 
-            $user->image = $path;
-            */
-            
+        /* Passar para image controller as funções
+        if ($request->hasFile('profile_image')) { 
             $url = $request->file('profile_image')->store('profile_images', 'public');
 
             if ($user->image) {
-                Storage::delete($user->image);
+                Storage::disk('public')->delete($user->image->url);
 
                 $user->image->update(['url' => $url]);
             } else {
                 $user->image()->create(['url' => $url]);
             }
-
-            
         }
+        */
 
         $user->save();
     }
