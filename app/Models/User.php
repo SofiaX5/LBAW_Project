@@ -49,25 +49,27 @@ class User extends Authenticatable
         'password' => 'hashed',
     ];
     
-
-    public function events(): BelongsToMany
+    public function hostEvents()
     {
-        return $this->hasMany(Event::class, 'attendee', 'attendee_id', 'event_id');
+        return $this->hasMany(Event::class, 'host_id');
     }
 
-    public function futureEvents() {
+    public function events()
+    {
+        return $this->belongsToMany(Event::class, 'attendee', 'attendee_id', 'event_id');
+    }
+
+    public function futureEvents() 
+    {
         return $this->events()->where('date_time', '>', now()->format('Y-m-d H:i:s'));
     }
 
-    public function myEvents() {
-
+    public function pastEvents() 
+    {
+        return $this->events()->where('date_time', '<', now()->format('Y-m-d H:i:s'));
     }
 
-    public function eventHistory() {
-
-    }
-
-    public function myEventsHistory() {
-
+    public function image() {
+        return $this->hasOne(Image::class, 'user_id');
     }
 }

@@ -75,4 +75,18 @@ class UserController extends Controller
                              ->with('error', 'An error occurred while deleting your account.');
         }
     }
+
+
+    public function myEvents(int $id)
+    {
+
+        $user = User::find($id);
+        
+        $eventsHost = $user->hostEvents;
+        $eventsAttend = $user->futureEvents;
+        $eventsAttended = $user->pastEvents;
+        
+        return view('pages.myEvents', ['eventsHost' => $eventsHost, 'eventsAttend' => $eventsAttend, 'eventsAttended' => $eventsAttended]);
+
+    }
 }

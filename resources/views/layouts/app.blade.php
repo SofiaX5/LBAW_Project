@@ -19,12 +19,15 @@
         <script src="https://cdn.tailwindcss.com"></script>
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
         <script type="text/javascript">
             // Fix for Firefox autofocus CSS bug
             // See: http://stackoverflow.com/questions/18943276/html-5-autofocus-messes-up-css-loading/18945951#18945951
         </script>
         <script type="text/javascript" src={{ url('js/app.js') }} defer>
         </script>
+
+        @stack('scripts') {{-- Allows for custom scripts in each page --}}
     </head>
     <body>
         <main>
@@ -33,7 +36,7 @@
             
                 <nav class="navbar">
                     <h2><a href="{{ url('/home') }}">Home</a></h2>
-                    <h2><a href="{{ url('/my-events') }}">My events</a></h2>
+                    <h2><a href="{{ route('user.events', ['id' => Auth::user()->id]) }}">My events</a></h2>
                     <h2><a href="{{ url('/about-us') }}">About us</a></h2>
                 </nav>
 
@@ -49,7 +52,12 @@
                     
                     @if (Auth::check())
                     <a id="button-profile" href="{{ route('profile', ['id' => Auth::user()->id]) }}"> 
-                        <img id="profile-img" src="/icons/profile.png" alt="Profile Image">
+                        @if (empty($user->image->url))
+                            <img id="profile-img" src="/icons/profile.png" alt="Profile Image">
+                        @else
+                            <img id="profile-img" src="{{ asset('storage/' . $user->image->url) }}" alt="Profile Image">
+                        @endif
+                        
                         <p>{{ Auth::user()->name }}</p>
                     </a>
                     @else 

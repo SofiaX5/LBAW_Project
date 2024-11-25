@@ -49,7 +49,7 @@ class EventController extends Controller
             'private' => $request->private, 
         ]);
 
-        return redirect()->route('events.show', ['id' => $event->id]);
+        return redirect()->route('event', ['id' => $event->id]);
     }
 
     /**
@@ -72,24 +72,72 @@ class EventController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(Event $event)
+    public function edit(int $id)
     {
-        //
+        $event = Event::find($id);
+
+        return view('pages.edit_event', ['event' => $event]);
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Event $event)
+    public function update(Request $request, int $id)
     {
-        //
+        /** 
+         * Missing validation
+        */
+
+        $event = Event::find($id);
+
+        // Updating the data
+        $event->name = $request->input('name');
+        $datetime = join(' ', explode('T', $request->input('date_time'))) . ":00";
+        $event->date_time = $datetime;
+        $event->location = $request->input('location');
+        $event->capacity = $request->input('capacity');
+        $event->description = $request->input('description');
+
+        $event->save();
+
+        return redirect()->route('event', ['id' => $event->id])->with('success', 'Event updated successfully!');
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Event $event)
+    public function destroy(int $id)
     {
-        //
+        $event = Event::find($id);
+
+        try {
+            $event->delete();
+            return redirect()->route('/')
+                             ->with('success', 'Event deleted with sucess.');
+        } catch (\Exception $e) {
+            return redirect()->route('/')
+                             ->with('error', 'An error occurred while deleting the event.');
+        }
+    }
+
+    /**
+     * Show the manage attendees page
+     */
+    public function showAttendees($id) {
+        $event = Event::find($id);
+        $attendees = $event->attendees;
+        return view('pages.manage_attendees', [
+            'event' => $event,
+            'attendees' => $attendees,
+        ]);
+    }
+
+    /**
+     * Removes and attendee
+     */
+    public function removeAttendee($id, $attendee_id) {
+        $event = Event::find($id);
+        $event->removeAttendee($attendee_id);
+        return redirect()->route('events.manage_attendees', ['id' => $event->id]);
     }
 }
