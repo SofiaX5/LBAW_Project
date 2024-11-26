@@ -88,7 +88,7 @@
 }
 
 
-/* Create Event */
+/* Create and Edit Event */
 .container-content {
     background-color: #F0F0F0;
     padding: 20px;
@@ -96,8 +96,8 @@
 }
 
 input[type="text"], input[type="datetime-local"], input[type="number"], input[type="checkbox"] {
-    margin-top: 5px; margin-bottom: 10px;
-   
+    margin-top: 5px; 
+    margin-bottom: 10px;
 }
 #event-image {
     object-fit: cover;
