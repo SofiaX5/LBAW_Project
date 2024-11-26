@@ -51,6 +51,8 @@ Route::get('/user/{id}/myEvents', [UserController::class, 'myEvents'])->name('us
 
 Route::get('events/{id}/attend', [AjaxController::class, 'changeAttendance'])->name('events.attend.update');
 
+Route::get('/search', [EventController::class, 'search'])->name('events.search');
+
 Route::middleware('auth:admin')->group(function () {
     Route::get('admin/{id}', [AdminController::class, 'show'])->name('admin_profile');
     Route::get('admin/{id}/edit', [AdminController::class, 'edit'])->name('editAdminProfile');;
