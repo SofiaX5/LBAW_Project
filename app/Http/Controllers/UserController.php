@@ -57,7 +57,7 @@ class UserController extends Controller
     public function update(Request $request, int $id)
     {
         $this->UpdateUserAccount($request, $id);
-        return redirect()->route('profile', ['id' => $id])
+        return redirect()->route('users.profile', ['id' => $id])
                 ->with('success', 'Profile updated successfully!');
     }
 
@@ -71,7 +71,7 @@ class UserController extends Controller
             return redirect()->route('login.form')
                              ->with('success', 'Account deleted with sucess.');
         } catch (\Exception $e) {
-            return redirect()->route('profile')
+            return redirect()->route('users.profile')
                              ->with('error', 'An error occurred while deleting your account.');
         }
     }
@@ -82,9 +82,9 @@ class UserController extends Controller
 
         $user = User::find($id);
         
-        $eventsHost = $user->hostEvents;
-        $eventsAttend = $user->futureEvents;
-        $eventsAttended = $user->pastEvents;
+        $eventsHost = $user->hostEvents()->withCount('attendees')->get(); 
+        $eventsAttend = $user->futureEvents()->withCount('attendees')->get();
+        $eventsAttended = $user->pastEvents()->withCount('attendees')->get();
         
         return view('pages.myEvents', ['eventsHost' => $eventsHost, 'eventsAttend' => $eventsAttend, 'eventsAttended' => $eventsAttended]);
 

@@ -19,7 +19,7 @@
         <script src="https://cdn.tailwindcss.com"></script>
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
-        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+
         <script type="text/javascript">
             // Fix for Firefox autofocus CSS bug
             // See: http://stackoverflow.com/questions/18943276/html-5-autofocus-messes-up-css-loading/18945951#18945951
@@ -31,13 +31,15 @@
     </head>
     <body>
         <main>
-            <header>
+            <header class="header fixed-top">
                 <h1><span class="gather">Gather</span><span class="go">Go</span></h1>
             
                 <nav class="navbar">
                     <h2><a href="{{ route('home') }}">Home</a></h2>
-                    <h2><a href="{{ route('user.events', ['id' => Auth::user()->id]) }}">My events</a></h2>
-                    <h2><a href="{{ url('/about-us') }}">About us</a></h2>
+                    @if (Auth::check()) 
+                        <h2><a href="{{ route('users.events', ['id' => Auth::user()->id]) }}">My events</a></h2>
+                    @endif
+                    <h2><a href="">About us</a></h2>
                 </nav>
 
                 <div class="search-container">
@@ -53,11 +55,11 @@
                     </a>
                     
                     @if (Auth::check())
-                    <a id="button-profile" href="{{ route('profile', ['id' => Auth::user()->id]) }}"> 
-                        @if (empty($user->image->url))
+                    <a id="button-profile" href="{{ route('users.profile', ['id' => Auth::user()->id]) }}"> 
+                        @if (empty(Auth::user()->image->url))
                             <img id="profile-img" src="/icons/profile.png" alt="Profile Image">
                         @else
-                            <img id="profile-img" src="{{ asset('storage/' . $user->image->url) }}" alt="Profile Image">
+                            <img id="profile-img" src="{{ asset('images/' . Auth::user()->image->url) }}" alt="Profile Image">
                         @endif
                         
                         <p>{{ Auth::user()->name }}</p>
@@ -74,5 +76,10 @@
                 @yield('content')
             </section>
         </main>
+
+        <footer class="footer fixed-bottom">
+            <h2> &copy; GatherGo </h2>
+            <a href=""> Contacts </a>
+        </footer>
     </body>
 </html>

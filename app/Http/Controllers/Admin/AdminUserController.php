@@ -58,7 +58,8 @@ class AdminUserController extends Controller
     public function update(Request $request, int $id)
     {
       $this->UpdateUserAccount($request, $id);
-      return redirect()->route('showUsersAdmin')
+      $user = User::find($id);
+      return redirect()->route('admin.users.show', ['id' => $id])
                         ->with('success', 'Profile updated successfully!');
     }
 
@@ -70,10 +71,10 @@ class AdminUserController extends Controller
         $user = User::find($id);
         try {
             $user->delete();
-            return redirect()->route('showUsersAdmin')
+            return redirect()->route('admin.users.show', ['id' => $id])
                              ->with('success', 'User deleted successfully.');
         } catch (\Exception $e) {
-            return redirect()->route('showUsersAdmin')
+            return redirect()->route('admin.users.show', ['id' => $id])
                              ->with('error', 'An error occurred while deleting the user.');
         }
     }

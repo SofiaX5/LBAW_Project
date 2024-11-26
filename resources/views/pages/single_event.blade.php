@@ -14,19 +14,19 @@
 
 @section('content')
 
-<div id="event-container">
-    @if (Auth::check())
-        @php
-            $user_id = Auth::user()->id;
-            $is_attendee = $event->attendees()->where('attendee_id', '=', $user_id)->first() != NULL;
-        @endphp
-    @else
-        @php
-            $user_id = -1;
-            $is_attendee = false;
-        @endphp
-    @endif
+@if (Auth::check())
+    @php
+        $user_id = Auth::user()->id;
+        $is_attendee = $event->attendees()->where('attendee_id', '=', $user_id)->first() != NULL;
+    @endphp
+@else
+    @php
+        $user_id = -1;
+        $is_attendee = false;
+    @endphp
+@endif
 
+<div id="event-container" class="d-flex flex-md-row flex-sm-column flex-column justify-content-around gap-6">
     @if ($event->private && !$is_attendee && $event->host_id != $user_id)
         <div class="not_allowed">
             <h2>You are not allowed to view this event.</h2>
@@ -34,12 +34,11 @@
     @else
 
     {{-- Might become an image slider if there are multiple images --}}
-    <div id="event-left">
+    <div id="event-left" class="d-flex flex-column gap-6">
         <div id="images-container">
             <img id="image" src="/images/{{ $event->images?->url ?? 'default_event_banner.png'}}" alt="Event Image">
         </div>
-
-        <div id="left-buttons">
+        <div class="d-flex justify-content-around">
             @if ($event->host_id != $user_id && !(Auth::guard('admin')->check())) 
                 @if (Auth::check())
                     <form method="get" style="margin: 0;">
@@ -66,52 +65,53 @@
         </div>
     </div>
 
-    <div id="event-content">
-        <div id="event-header">
-            <h1 id="event-name"> {{ $event->name }} </h1>
-            {{-- Add context clue --}}
+    <div id="event-content" class="d-flex flex-column justify-content-start">
+        <div class="d-flex justify-content-start align-items-center gap-6">
+            <div class="d-flex align-items-center gap-3">
+                <h1 id="event-name" class="fw-bold mb-2"> {{ $event->name }} </h1>
+                {{-- Add context clue --}}
 
-            <span id="event-privacy">
-                @if ($event->private)
-                    <svg class="w-[48px] h-[48px] text-gray-800 dark:text-black contextual-help-subject" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
-                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4" d="M12 14v3m-3-6V7a3 3 0 1 1 6 0v4m-8 0h10a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1Z"/>
-                    </svg>
-                    <div class="contextual-help"><p>This event is private</p></div>
-                @else
-                    <svg class="w-[48px] h-[48px] text-gray-800 dark:text-black contextual-help-subject" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
-                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4" d="M10 14v3m4-6V7a3 3 0 1 1 6 0v4M5 11h10a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1Z"/>
-                    </svg>
-                    <div class="contextual-help">This event is public</div>
-                @endif
-            </span>
-                       
+                <span id="event-privacy" class="mb-6">
+                    @if ($event->private)
+                        <svg class="w-[48px] h-[48px] text-gray-800 dark:text-black contextual-help-subject" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4" d="M12 14v3m-3-6V7a3 3 0 1 1 6 0v4m-8 0h10a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1Z"/>
+                        </svg>
+                        <div class="contextual-help"><p>This event is private</p></div>
+                    @else
+                        <svg class="w-[48px] h-[48px] text-gray-800 dark:text-black contextual-help-subject" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4" d="M10 14v3m4-6V7a3 3 0 1 1 6 0v4M5 11h10a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1Z"/>
+                        </svg>
+                        <div class="contextual-help"><p>This event is public</p></div>
+                    @endif
+                </span>
+            </div>  
 
             @if ($event->host_id == $user_id)
-                <span id="event_edit">
+                <span id="event_edit" class="mb-6 ml-6">
                     <a href="{{ route('events.edit', ['id' => $event->id]) }} ">
-                        <svg class="w-[48px] h-[48px] text-gray-800 dark:text-black contextual_help_subject" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                        <svg class="w-[48px] h-[48px] text-gray-800 dark:text-black contextual-help-subject" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
                             <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4" d="m14.304 4.844 2.852 2.852M7 7H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1v-4.5m2.409-9.91a2.017 2.017 0 0 1 0 2.853l-6.844 6.844L8 14l.713-3.565 6.844-6.844a2.015 2.015 0 0 1 2.852 0Z"/>
                         </svg>
-                        <div class="contextual_help"><p>Edit event information</p></div>
+                        <div class="contextual-help"><p>Edit event information</p></div>
                     </a>
-
-                    <form action="{{ route('events.destroy', ['id' => $event->id]) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete the event?')">
-                        @csrf
-                        @method('DELETE')
-                        <button type="submit" class="button btn btn-danger h-[25px]"> Delete Event </button>
-                    </form>
                 </span>
+
+                <form  action="{{ route('events.destroy', ['id' => $event->id]) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete the event?')">
+                    @csrf
+                    @method('DELETE')
+                    <button type="submit" class="button btn btn-danger h-[25px] mt-6 ml-3"> Delete Event </button>
+                </form>
             @endif 
         </div>
 
-        <a id="event-host" href="{{ route('profile', ['id' => $event->host_id]) }}">
-            <h2> <span id="bold"> By: </span> {{ $event->findHost($event->host_id)->username }} </h2>
+        <a id="event-host" class="mb-2" href="{{ route('users.profile', ['id' => $event->host_id]) }}">
+            <h2> <span class="fw-bold"> By: </span> {{ $event->findHost($event->host_id)->username }} </h2>
         </a>
 
         <p id="event-description"> <span id="bold"> Description: </span> {{ $event->description }}</p>
         
 
-        <div id="event-info">
+        <div id="event-info" class="d-flex justify-content-around align-items-center gap-6 mt-6">
             @php
                 $date_time = explode(' ', $event->date_time);
                 $date = $date_time[0];
@@ -165,6 +165,8 @@
                 </p>
             </div>
         </div>
+
+        <div id="inviteSection"></div>
     </div>
 
     @endif
@@ -176,42 +178,103 @@
     <script defer>
         function buttonSwitch(button, message) {
             document.getElementById("join-leave-event").textContent = button;
-            document.getElementById("success-message").textContent = message;
-            $("#success-message").css({
-                display: "flex"
-            });
+            var message_box = document.getElementById("success-message");
+            message_box.textContent = message;
+            message_box.style.display = "flex";
 
             setTimeout(function() {
-                $("#success-message").css({
-                    display: "none"
-                });
+                message_box.style.display = "none";
             }, 2000); 
         }
 
-        $(document).ready(function() {
-            $('#join-leave-event').click(function(e){
-                e.preventDefault();
+        window.onload = function() {
+            var inviteSection = document.getElementById("inviteSection");
+            const buf = 
+                `<h2> Want to invite your friends? </h2>
+                <div id="inviteField">
+                    <input type="text" id="usernameField" placeholder="Enter username">
+                    <p id="inviteMessage"></p>
+                    <button id="sendInviteButton" class="button"> Invite </button>
+                </div>`;
+            if ({{ ($is_attendee || $event->host_id == $user_id) ? 'true' : 'false'}}) {
+                inviteSection.innerHTML = buf; 
+            }
 
-                var _token = $("input[name='_token']").val();
-                var event_id = $("input[name='event_id']").val();
-                var user_id = $("input[name='user_id']").val();
+            // Joining and leaving events javascript
+            button = document.getElementById("join-leave-event");
+            if (button) {
+                button.addEventListener("click", async function(e) {
+                    e.preventDefault();
 
-                $.ajax({
-                    url: "{{ route('events.attend.update', ['id' => $event->id]) }}",
-                    type: "GET",
-                    data: {_token: _token, event_id: event_id, user_id: user_id},
-                    success: function(data) {
-                        if ($.isEmptyObject(data.error)) {
-                            if (data.joined) buttonSwitch("Leave Event", "You have succesfully joined this event.");
-                            else buttonSwitch("Join Event", "You have succesfully left this event.");
-                        }
-                        else {
-                            alert(data.error);
-                            location.reload();
+                    var response = await fetch("{{ route('events.attend.update', ['id' => $event->id, 'user_id' => Auth::user()->id]) }}", {
+                        method: "GET",
+                        headers: {},
+                    });
+
+                    response = await response.json();
+                    if (response["error"] == undefined) {
+                        if (response['joined']) {
+                            inviteSection.innerHTML = buf;
+                            buttonSwitch("Leave Event", "You have succesfully joined this event.");
+                        } else {
+                            inviteSection.innerHTML = ``;
+                            buttonSwitch("Join Event", "You have succesfully left this event.");
                         }
                     }
+                    else {
+                        alert(response["error"]);
+                        location.reload();
+                    }
                 });
-            });
-        });
+            }
+
+            // Invites javascript
+            const inviteUserButton = document.getElementById('inviteUserButton');
+            const sendInviteButton = document.getElementById('sendInviteButton');
+            const usernameField = document.getElementById('usernameField');
+            const inviteMessage = document.getElementById('inviteMessage');
+
+            // Send invite when clicking the button
+            if (sendInviteButton) {
+                sendInviteButton.addEventListener('click', async function (e) {
+                    e.preventDefault();
+                    const username = usernameField.value.trim();
+                    if (!username) {
+                        inviteMessage.textContent = 'Please enter a username.';
+                        inviteMessage.style.color = 'red';
+                        return;
+                    }
+
+                    try {
+                        const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
+
+                        const response = await fetch("{{ route('invites.send') }}", {
+                            method: 'POST',
+                            headers: {
+                                'X-CSRF-TOKEN': csrfToken,
+                                'Content-Type': 'application/json',
+                            },
+                            body: JSON.stringify({
+                                username: username,
+                                event_id: {{ $event->id }},
+                            }),
+                        });
+
+                        const responseData = await response.json();
+                        if (responseData.status === "error") {
+                            inviteMessage.textContent = responseData.message;
+                            inviteMessage.style.color = 'red';
+                        } else if (responseData.status === "success") {
+                            inviteMessage.textContent = responseData.message;
+                            inviteMessage.style.color = 'green';
+                        }
+                    } catch (error) {
+                        inviteMessage.textContent = 'An error occurred. Please try again.';
+                        inviteMessage.style.color = 'red';
+                        console.error(error);
+                    }
+                });
+            }
+        }
     </script>
 @endpush

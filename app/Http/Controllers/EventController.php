@@ -49,7 +49,7 @@ class EventController extends Controller
             'private' => $request->private, 
         ]);
 
-        return redirect()->route('event', ['id' => $event->id]);
+        return redirect()->route('events.show', ['id' => $event->id]);
     }
 
     /**
@@ -100,7 +100,7 @@ class EventController extends Controller
 
         $event->save();
 
-        return redirect()->route('event', ['id' => $event->id])->with('success', 'Event updated successfully!');
+        return redirect()->route('events.show', ['id' => $event->id])->with('success', 'Event updated successfully!');
     }
 
     /**

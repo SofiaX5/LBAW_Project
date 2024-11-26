@@ -5,6 +5,7 @@
 @section('content')
 
 <div id="attendee_table">
+
     <h1>Attendees</h1>
 
     @if (count($attendees) > 0)
@@ -27,7 +28,7 @@
                         <td>{{ $attendee->username }}</td>
                         <td>{{ $attendee->email }}</td>
                         <td>
-                            <a href="{{ route('profile', $attendee->id) }}" class="button">See</a>
+                            <a href="{{ route('users.profile', $attendee->id) }}" class="button">See</a>
                             <form action="{{ route('events.manage_attendees.remove', ['id' => $event->id, 'attendee_id' => $attendee->id]) }}" method="GET" onsubmit="return confirm('Are you sure you want to remove this attendee?')">
                                 {{ csrf_field() }}
                                 <button type="submit" class="button">

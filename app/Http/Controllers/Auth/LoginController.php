@@ -18,12 +18,12 @@ class LoginController extends Controller
      */
     public function showLoginForm()
     {
-        //if (Auth::check()) {
-            //return redirect(route('profile', ['id' => Auth::user()->id]));
-        //} else {
+        if (Auth::check()) {
+            return redirect(route('users.profile', ['id' => Auth::user()->id]));
+        } else {
 
             return view('auth.login');
-        //}
+        }
     }   
 
     /**
@@ -42,18 +42,18 @@ class LoginController extends Controller
 
         // Admin
         if (Auth::guard('admin')->attempt(
-            [$identifier => $login,  'password' => $password]
+            [$identifier => $login,  'password' => $password], $request->has('remember')
         )) {
             $request->session()->regenerate();
-            return redirect()->route('admin_profile', ['id' => Auth::guard('admin')->id()]);
+            return redirect()->route('admin.profile.show', ['id' => Auth::guard('admin')->id()]);
         }
     
         // User
         if (Auth::attempt(
-            [$identifier => $login,  'password' => $password]
+            [$identifier => $login,  'password' => $password], $request->has('remember')
         )) {
             $request->session()->regenerate();
-            return redirect()->route('profile', ['id' => Auth::user()->id]);
+            return redirect()->route('users.profile', ['id' => Auth::user()->id]);
         }
     
         return back()->withErrors([

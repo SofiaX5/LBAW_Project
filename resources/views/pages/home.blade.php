@@ -8,10 +8,10 @@
 
 @section('content')
 
-<div class="banner-container">
+<div class="banner-container mb-5">
     <div class="banner">
         <p><span class="highlight">Gather</span> friends</p>
-        <p>Go <span class="highlight">make</span> memories</p>
+        <p><span class="highlight">Go</span> make memories</p>
     </div>
 </div>
 
