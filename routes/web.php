@@ -46,6 +46,8 @@ Route::get('events/{id}/manage_attendees', [EventController::class, 'showAttende
 Route::get('events/{id}/manage_attendees/{attendee_id}', [EventController::class, 'removeAttendee'])->name('events.manage_attendees.remove');
 Route::get('events/{id}/attend/{user_id}', [AjaxController::class, 'changeAttendance'])->name('events.attend.update');
 
+Route::get('/search', [EventController::class, 'search'])->name('events.search');
+
 // Admin
 Route::middleware('auth:admin')->group(function () {
     Route::prefix('admin/users')->group(function () {

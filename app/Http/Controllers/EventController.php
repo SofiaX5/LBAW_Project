@@ -140,4 +140,32 @@ class EventController extends Controller
         $event->removeAttendee($attendee_id);
         return redirect()->route('events.manage_attendees', ['id' => $event->id]);
     }
+
+    /**
+     * Searches events
+     */
+    public function search(Request $request)
+    {
+        $query = $request->input('query');
+
+        if (!$query) {
+            return redirect()->route('home');
+        }
+
+        // Use full-text search in PostgreSQL
+        $events = Event::select('id', 'name', 'description', 'location', 'date_time')
+            ->whereRaw("tsvectors @@ plainto_tsquery('simple', ?)", [$query])
+            ->orderByRaw("ts_rank(tsvectors, plainto_tsquery('simple', ?)) DESC", [$query])
+            ->paginate(10)
+            ->appends(['query' => $query]);
+
+        // Also display trending events
+        $trendingEvents = Event::withCount('attendees')
+                                ->where('date_time', '>=', now())
+                                ->where('private', false)
+                                ->orderBy('attendees_count', 'desc')
+                                ->get();
+
+        return view('pages.search_results', compact('events', 'query', 'trendingEvents'));
+    }
 }

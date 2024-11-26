@@ -43,7 +43,9 @@
                 </nav>
 
                 <div class="search-container">
-                    <input type="text" placeholder="Search..." class="search-bar">
+                    <form action="{{ route('events.search') }}" method="GET">
+                        <input type="text" name="query" placeholder="Search..." class="search-bar">
+                    </form>
                 </div>
 
                 <div class="profile-container">
