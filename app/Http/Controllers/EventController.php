@@ -149,15 +149,23 @@ class EventController extends Controller
         $query = $request->input('query');
 
         if (!$query) {
-            return redirect()->back()->with('error', 'Please enter a search term.');
+            return redirect()->route('home');
         }
 
         // Use full-text search in PostgreSQL
         $events = Event::select('id', 'name', 'description', 'location', 'date_time')
             ->whereRaw("tsvectors @@ plainto_tsquery('simple', ?)", [$query])
             ->orderByRaw("ts_rank(tsvectors, plainto_tsquery('simple', ?)) DESC", [$query])
-            ->get();
+            ->paginate(10)
+            ->appends(['query' => $query]);
 
-        return view('pages.search_results', compact('events', 'query'));
+        // Also display trending events
+        $trendingEvents = Event::withCount('attendees')
+                                ->where('date_time', '>=', now())
+                                ->where('private', false)
+                                ->orderBy('attendees_count', 'desc')
+                                ->get();
+
+        return view('pages.search_results', compact('events', 'query', 'trendingEvents'));
     }
 }

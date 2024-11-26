@@ -1,20 +1,32 @@
 @extends('layouts.app')
 
 @section('content')
-    <h2>Search Results for "{{ $query }}"</h2>
-
     @if ($events->isEmpty())
-        <p>No events found matching your search criteria.</p>
+        <div class="events-container p-5">
+            <h1 class="fs-2 fw-bold"> No events found matching your search criteria. </h1>
+        </div>
     @else
-        <ul>
-            @foreach ($events as $event)
-                <li>
-                    <h3><a href="{{ route('event', $event->id) }}">{{ $event->name }}</a></h3>
-                    <p>{{ $event->description }}</p>
-                    <p><strong>Location:</strong> {{ $event->location }}</p>
-                    <p><strong>Date & Time:</strong> {{ \Carbon\Carbon::parse($event->date_time)->toDayDateTimeString() }}</p>
-                </li>
-            @endforeach
-        </ul>
+        <div class="events-container p-5">
+            <h1 class="fs-2 fw-bold"> Search Results for "{{ $query }}" </h1>
+            <div class="row row-cols-1 row-cols-sm-1 row-cols-md-3 row-cols-lg-4 g-5 p-5">
+                @foreach ($events as $event)
+                    @include('partials.eventCard', ['event' => $event])
+                @endforeach
+            </div>
+        </div>
+
+        <div class="pagination-container">
+            {{ $events->links('pagination::bootstrap-5') }}
+        </div>
     @endif
+
+    <div class="events-container p-5">
+        <h1 class="fs-2 fw-bold"> Other Trending Events </h1>
+        <div class="row row-cols-1 row-cols-sm-1 row-cols-md-3 row-cols-lg-4 g-5 p-5">
+            @foreach ($trendingEvents as $event)
+                @include('partials.eventCard', ['event' => $event])
+            @endforeach
+        </div>
+    </div>
+
 @endsection
