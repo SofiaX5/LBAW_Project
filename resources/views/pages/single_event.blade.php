@@ -196,7 +196,7 @@
                     <p id="inviteMessage"></p>
                     <button id="sendInviteButton" class="button"> Invite </button>
                 </div>`;
-            if ({{ ($is_attendee || $event->host_id == $user_id) ? 'true' : 'false'}}) {
+            if ({{ (($is_attendee && !$event->private) || $event->host_id == $user_id) ? 'true' : 'false'}}) {
                 inviteSection.innerHTML = buf; 
             }
 
@@ -214,7 +214,7 @@
                     response = await response.json();
                     if (response["error"] == undefined) {
                         if (response['joined']) {
-                            inviteSection.innerHTML = buf;
+                            if ({{ !$event->private ? 'true' : 'false'}}) inviteSection.innerHTML = buf; // if statement acts as a failsafe
                             buttonSwitch("Leave Event", "You have succesfully joined this event.");
                         } else {
                             inviteSection.innerHTML = ``;
