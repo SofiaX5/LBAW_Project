@@ -8,21 +8,20 @@ use App\Models\Event;
 
 class AjaxController extends Controller
 {
-    public function changeAttendance(Request $request)
+    public function changeAttendance(Request $request, $id, $user_id)
     {
         /** 
          * Missing validation
         */
 
-        $event = Event::findOrFail($request->event_id);
+        $event = Event::find($id);
 
-        $attendee = $event->attendees()->where('attendee_id', '=', (int)$request->user_id)->first() == NULL;
+        $attendee = $event->attendees()->where('attendee_id', '=', (int)$user_id)->first() == NULL;
 
         $joined = false;
 
-
         if (!$attendee) {
-            $event->removeAttendee($request->user_id);
+            $event->removeAttendee($user_id);
         }
         else {
             if ($event->private) {
@@ -30,7 +29,7 @@ class AjaxController extends Controller
                     "error" => "This event is private. You must be invited to join.",
                 ]);
             }
-            $event->addAttendee($request->user_id);
+            $event->addAttendee($user_id);
             $joined = true;   
         }
 

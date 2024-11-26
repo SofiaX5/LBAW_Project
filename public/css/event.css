@@ -1,4 +1,35 @@
 
+.card {
+    width: 100%;
+    min-width: 200px;
+    max-width: 400px; 
+    height: 315px;
+    overflow: hidden;
+}
+.image-container {
+    width: 100%;
+    height: 175px;
+    overflow: hidden;
+}
+#event-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+#event-body {
+    border-top: 1px solid #4CA7BB;
+}
+
+#time {
+    background-color: #8E64B0;
+    border-radius: 10px;
+    padding: 10px;
+    align-self: center;
+}
+#time p {
+    color: #ffffff;
+}
+
 .events-container {
     background-color: #F0F0F0;
     border-radius: 10px;
@@ -6,7 +37,6 @@
     white-space: nowrap; 
     padding: 2rem;
 }
-
 .events-container .row {
     display: flex; 
     gap: 2rem;
@@ -24,25 +54,28 @@
     box-shadow: 0px 5px 15px 5px rgba(0, 0, 0, 0.4);
 }
 
+
+/* Home */
 .banner-container {
-    background-color: #47A7B3; 
+    background-color: #8E64B0;
+    opacity: 85%; 
+    border-radius: 10px;
     padding: 8rem 2rem; 
     display: flex;
     justify-content: center;
     align-items: center;
     text-align: center;
 }
-
 .banner {
     max-width: 1400px; 
     font-size: 6rem; 
     line-height: 1.2; 
-    p {
-        color: black;
-        
-    }
+    
 }
-
+.banner p {
+    color: #47A7B3;
+    font-weight: 550;
+}
 .banner .highlight {
     color: white; 
     font-weight: bold;

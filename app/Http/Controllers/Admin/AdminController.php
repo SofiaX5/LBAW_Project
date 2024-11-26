@@ -86,7 +86,7 @@ class AdminController extends Controller
 
         $admin->save();
 
-        return redirect()->route('admin_profile', ['id' => $admin->id])
+        return redirect()->route('admin.profile.show', ['id' => $admin->id])
                         ->with('success', 'Profile updated successfully!');
     }
 

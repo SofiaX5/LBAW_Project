@@ -34,7 +34,7 @@
                 <h1>GatherGo</h1>
                 <h1>Admin</h1>
                 @if (Auth::guard('admin')->check())
-                <a id="button-profile" href="{{ route('admin_profile', ['id' => Auth::guard('admin')->user()->id]) }}"> 
+                <a id="button-profile" href="{{ route('admin.profile.show', ['id' => Auth::guard('admin')->user()->id]) }}"> 
                     <img id="profile-img" src="/images/profile-icon.png" alt="Profile Image">
                     <p>{{ Auth::guard('admin')->user()->name }}</p>
                 </a>

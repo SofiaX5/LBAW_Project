@@ -57,7 +57,7 @@ class AdminEventController extends Controller
     public function update(Request $request, string $id)
     {
         $this->UpdateEvent($request, $id);
-        return redirect()->route('showEventsAdmin')->with('success', 'Event updated successfully!');
+        return redirect()->route('admin.events.show')->with('success', 'Event updated successfully!');
     }
 
     /**
@@ -68,10 +68,10 @@ class AdminEventController extends Controller
         $event = Event::find($id);
         try {
             $event->delete();
-            return redirect()->route('showEventsAdmin')
+            return redirect()->route('admin.events.show')
                              ->with('success', 'Event deleted with sucess.');
         } catch (\Exception $e) {
-            return redirect()->route('showEventsAdmin')
+            return redirect()->route('admin.events.show')
                              ->with('error', 'An error occurred while deleting the event.');
         }
     }

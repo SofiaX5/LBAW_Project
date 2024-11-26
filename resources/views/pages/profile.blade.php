@@ -31,9 +31,9 @@
 
         <div id="profile-buttons">
             @if (Auth::check() && (Auth::user()->id == $user->id) && !Auth::guard('admin')->check())
-                <a class="button" href="{{ route('editProfile', ['id' => $user->id]) }}"> Edit profile </a> 
+                <a class="button" href="{{ route('users.profile.edit', ['id' => $user->id]) }}"> Edit profile </a> 
                 <a class="button" href="{{ url('/logout') }}"> Logout </a> 
-                <form action="{{ route('deleteUser', ['id' => $user->id]) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete your account?')">
+                <form action="{{ route('users.destroy', ['id' => $user->id]) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete your account?')">
                     @csrf
                     @method('DELETE')
                     <button type="submit" class="button"> Delete </button>
