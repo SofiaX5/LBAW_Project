@@ -3,12 +3,25 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use App\Models\Invite;
 use App\Models\User;
 use App\Models\Event;
+use App\Models\Attendee;
 
 class InviteController extends Controller
 {
+    public function getPending()
+    {
+        $invites = Invite::join('event', 'invite.event_id', '=', 'event.id')
+        ->select('invite.id as invite_id', 'event.name as event_name', 'invite.invited_id as invited_id', 'invite.status as status')
+        ->where('invited_id', Auth::user()->id)
+        ->where('status', 'Pending')
+        ->get();
+
+        return response()->json($invites);
+    }
+
     public function create(Request $request)
     {
         $validated = $request->validate([
@@ -53,27 +66,28 @@ class InviteController extends Controller
         return response()->json(['status' => 'success', 'message' => 'Invitation sent successfully!']);
     }
 
-    public function respond(Request $request, $id)
+    public function respond(Request $request)
     {
         $validated = $request->validate([
+            'invite_id' => 'required',
             'status' => 'required|in:Accepted,Declined',
         ]);
 
-        $invite = Invite::findOrFail($id);
+        $invite = Invite::findOrFail($validated['invite_id']);
 
         if ($invite->invited_id !== $request->user()->id) {
-            return response()->json(['error' => 'Unauthorized'], 403);
+            return response()->json(['status' => 'error', 'message' => 'Unauthorized'], 403);
         }
 
         $invite->update(['status' => $validated['status']]);
 
         if ($validated['status'] === 'Accepted') {
-            \App\Models\Attendee::create([
+            Attendee::create([
                 'attendee_id' => $request->user()->id,
                 'event_id' => $invite->event_id,
             ]);
         }
 
-        return response()->json(['message' => 'Response recorded successfully!']);
+        return response()->json(['status' => 'success', 'message' => 'Response recorded successfully!']);
     }
 }

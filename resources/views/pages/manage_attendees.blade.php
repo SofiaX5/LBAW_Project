@@ -73,7 +73,7 @@
                 }
 
                 $.ajax({
-                    url: "{{ route('invites.send') }}", // Define this route in your web.php
+                    url: "{{ route('invites.send') }}",
                     method: 'POST',
                     headers: {
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content'),

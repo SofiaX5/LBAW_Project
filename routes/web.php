@@ -80,7 +80,8 @@ Route::middleware('auth:admin')->group(function () {
 });
 
 // Invites
+Route::get('/invites', [InviteController::class, 'getPending'])->name('invites.get_pending')->middleware('auth');
 Route::post('/invites', [InviteController::class, 'create'])->name('invites.send')->middleware('auth');
-Route::post('/invites/{id}/respond', [InviteController::class, 'respond'])->name('invites.respond')->middleware('auth');
+Route::put('/invites/respond', [InviteController::class, 'respond'])->name('invites.respond')->middleware('auth');
 
 
