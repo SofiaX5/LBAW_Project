@@ -38,7 +38,6 @@
         <div id="images-container">
             <img id="image" src="/images/{{ $event->images?->url ?? 'default_event_banner.png'}}" alt="Event Image">
         </div>
-
         <div id="left-buttons">
             @if ($event->host_id != $user_id && !(Auth::guard('admin')->check())) 
                 @if (Auth::check())
@@ -176,42 +175,35 @@
     <script defer>
         function buttonSwitch(button, message) {
             document.getElementById("join-leave-event").textContent = button;
-            document.getElementById("success-message").textContent = message;
-            $("#success-message").css({
-                display: "flex"
-            });
+            var message_box = document.getElementById("success-message");
+            message_box.textContent = message;
+            message_box.style.display = "flex";
 
             setTimeout(function() {
-                $("#success-message").css({
-                    display: "none"
-                });
+                message_box.style.display = "none";
             }, 2000); 
         }
 
-        $(document).ready(function() {
-            $('#join-leave-event').click(function(e){
+        window.onload = function() {
+            button = document.getElementById("join-leave-event");
+            button.addEventListener("click", async function(e) {
                 e.preventDefault();
 
-                var _token = $("input[name='_token']").val();
-                var event_id = $("input[name='event_id']").val();
-                var user_id = $("input[name='user_id']").val();
-
-                $.ajax({
-                    url: "{{ route('events.attend.update', ['id' => $event->id]) }}",
-                    type: "GET",
-                    data: {_token: _token, event_id: event_id, user_id: user_id},
-                    success: function(data) {
-                        if ($.isEmptyObject(data.error)) {
-                            if (data.joined) buttonSwitch("Leave Event", "You have succesfully joined this event.");
-                            else buttonSwitch("Join Event", "You have succesfully left this event.");
-                        }
-                        else {
-                            alert(data.error);
-                            location.reload();
-                        }
-                    }
+                var response = await fetch("{{ route('events.attend.update', ['id' => $event->id, 'user_id' => Auth::user()->id]) }}", {
+                    method: "GET",
+                    headers: {},
                 });
+
+                response = await response.json();
+                if (response["error"] == undefined) {
+                    if (response['joined']) buttonSwitch("Leave Event", "You have succesfully joined this event.");
+                    else buttonSwitch("Join Event", "You have succesfully left this event.");
+                }
+                else {
+                    alert(response["error"]);
+                    location.reload();
+                }
             });
-        });
+        }
     </script>
 @endpush
