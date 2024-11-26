@@ -73,7 +73,7 @@
     
 }
 .banner p {
-    color: #47A7B3;
+    color: #5bc9d8;
     font-weight: 550;
 }
 .banner .highlight {
@@ -83,6 +83,41 @@
 
 #createEventButton {
     height:auto;
+}
+
+
+/* Create Event */
+.container-content {
+    background-color: #F0F0F0;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+input[type="text"], input[type="datetime-local"], input[type="number"], input[type="checkbox"] {
+    margin-top: 5px; margin-bottom: 10px;
+   
+}
+#event-image {
+    object-fit: cover;
+}
+
+@media (min-width: 770px) {
+    #event-image {
+        width: 50%;
+        height: 500px;
+    }
+    #event-forms {
+        width: 50%;
+        margin: 10px;
+    }
+}
+@media (max-width: 770px) {
+    #event-image {
+        width: 100%;
+    }
+    #event-forms {
+        width: 100%;
+    }
 }
 
  /*

@@ -9,7 +9,7 @@ document.addEventListener("DOMContentLoaded", function () {
           const navbarHeight = navbar.offsetHeight;
           const footerHeight = footer.offsetHeight;
 
-          content.style.paddingTop = navbarHeight + 20 + "px";
+          content.style.paddingTop = navbarHeight + 10 + "px";
           content.style.paddingBottom = footerHeight + "px";
       } else {
           console.error("Navbar or Content not found.");
