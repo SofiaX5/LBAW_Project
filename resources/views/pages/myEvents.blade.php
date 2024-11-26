@@ -12,6 +12,7 @@
 <section id="my-events" class="d-flex flex-column gap-4">
     <div class="events-container p-5">
         <h1 class="fs-1 fw-bold"> Host Events </h1>
+        <a id="createEventButton" class="button" href="{{ route('events.create') }}"> Create New Event </a>
         @if ($eventsHost->isEmpty())
             <p class="fs-4 pt-3"> You don't have hosted events. </p>
         @else
@@ -33,7 +34,7 @@
                 @include('partials.eventCard', ['event' => $eventAttend])
             @endforeach
         </div>
-        @endif
+        @endif<a id="createEventButton" class="button" href="{{ route('events.create') }}"> Create New Event </a>
     </div>
 
     <div class="events-container p-5">

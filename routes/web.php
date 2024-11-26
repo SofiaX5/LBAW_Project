@@ -12,7 +12,7 @@ use App\Http\Controllers\AjaxController;
 use App\Http\Controllers\HomeController;
 
 // Authentication
-Route::redirect('/', '/login');
+Route::redirect('/', '/home');
 Route::controller(LoginController::class)->group(function () {
     Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login.form'); 
     Route::post('/login', [LoginController::class, 'authenticate'])->name('login.action'); 
