@@ -90,7 +90,6 @@ main > header h1 {
 main > header h1 .gather {
   color: #4CA7BB;
 }
-
 main > header h1 .go {
   color: #8E64B0;
 }
@@ -99,6 +98,9 @@ main > header h2 {
   font-size: 2rem; 
   color: #4CA7BB;
   margin: 0;
+}
+main > header .navbar h2 a:hover {
+  color: #8E64B0;
 }
 
 main > header .profile-container {
