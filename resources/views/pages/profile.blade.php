@@ -54,76 +54,87 @@
 
 @push('scripts')
     <script defer>
-        $(document).ready(function () {
-            const inviteList = $('#pending-invites');
+        window.onload = function () {
+            const inviteList = document.getElementById('pending-invites');
 
             // Fetch and display pending invites
-            function loadInvites() {
-                $.ajax({
-                    url: "{{ route('invites.get_pending') }}",
-                    method: 'GET',
-                    success: function (invites) {
-                        inviteList.empty(); // Clear the list
-                        if (invites.length === 0) {
-                            inviteList.append('<li>No pending invites</li>');
-                            return;
-                        }
+            async function loadInvites() {
+                try {
+                    const response = await fetch("{{ route('invites.get_pending') }}", {
+                        method: 'GET',
+                    });
 
-                        invites.forEach(invite => {
-                            const listItem = $(`
-                                <li data-id="${invite.invite_id}">
-                                    <span>${invite.event_name}</span>
-                                    <button class="button accept-btn" title="Accept">✔️</button>
-                                    <button class="button reject-btn" title="Reject">❌</button>
-                                </li>
-                            `);
-                            inviteList.append(listItem);
-                        });
-                    },
-                    error: function () {
-                        console.error('Failed to load invites.');
-                    },
-                });
+                    const invites = await response.json();
+
+                    inviteList.innerHTML = ''; // Clear the list
+                    if (invites.length === 0) {
+                        inviteList.innerHTML = '<li>No pending invites</li>';
+                        return;
+                    }
+
+                    invites.forEach(invite => {
+                        const listItem = document.createElement('li');
+                        listItem.setAttribute('data-id', invite.invite_id);
+                        listItem.innerHTML = `
+                            <span>${invite.event_name}</span>
+                            <button class="button accept-btn" title="Accept">✔️</button>
+                            <button class="button reject-btn" title="Reject">❌</button>
+                        `;
+                        inviteList.appendChild(listItem);
+                    });
+                } catch (error) {
+                    console.error('Failed to load invites.', error);
+                }
             }
 
             // Accept or reject invite
-            function handleInvite(inviteId, status) {
-                $.ajax({
-                    url: "{{ route('invites.respond') }}",
-                    method: 'PUT',
-                    headers: {
-                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content'),
-                    },
-                    data: {
-                        invite_id: inviteId,
-                        status: status,
-                    },
-                    success: function (response) {
-                        if (response.status === 'success') {
-                            $(`li[data-id="${inviteId}"]`).remove(); // Remove invite from the list
-                        } else {
-                            console.error(response.message);
+            async function handleInvite(inviteId, status) {
+                try {
+                    const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
+
+                    const response = await fetch("{{ route('invites.respond') }}", {
+                        method: 'PUT',
+                        headers: {
+                            'X-CSRF-TOKEN': csrfToken,
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({
+                            invite_id: inviteId,
+                            status: status,
+                        }),
+                    });
+
+                    const responseData = await response.json();
+
+                    if (responseData.status === 'success') {
+                        const inviteElement = document.querySelector(`li[data-id="${inviteId}"]`);
+                        if (inviteElement) {
+                            inviteElement.remove(); // Remove invite from the list
                         }
-                    },
-                    error: function () {
-                        console.error('Failed to update invite.');
-                    },
-                });
+                    } else {
+                        console.error(responseData.message);
+                    }
+                } catch (error) {
+                    console.error('Failed to update invite.', error);
+                }
             }
 
-            // Event listeners for accept and reject buttons
-            inviteList.on('click', '.accept-btn', function () {
-                const inviteId = $(this).closest('li').data('id');
-                handleInvite(inviteId, 'Accepted');
-            });
+            // Event delegation for accept and reject buttons
+            if (inviteList) {
+                inviteList.addEventListener('click', function (e) {
+                    const target = e.target;
+                    if (target.classList.contains('accept-btn')) {
+                        const inviteId = target.closest('li').getAttribute('data-id');
+                        handleInvite(inviteId, 'Accepted');
+                    } else if (target.classList.contains('reject-btn')) {
+                        const inviteId = target.closest('li').getAttribute('data-id');
+                        handleInvite(inviteId, 'Declined');
+                    }
+                });
 
-            inviteList.on('click', '.reject-btn', function () {
-                const inviteId = $(this).closest('li').data('id');
-                handleInvite(inviteId, 'Declined');
-            });
-
-            // Load invites on page load
-            loadInvites();
-        });
+                // Load invites on page load
+                loadInvites();
+            }
+        };
     </script>
 @endpush

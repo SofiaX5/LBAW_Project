@@ -25,7 +25,7 @@ class InviteController extends Controller
     public function create(Request $request)
     {
         $validated = $request->validate([
-            'username' => 'required|string|exists:users,username',
+            'username' => 'required|string',
             'event_id' => 'required|integer|exists:event,id'
         ]);
 
@@ -39,11 +39,6 @@ class InviteController extends Controller
 
         if ($invitee->id === $inviter->id) {
             return response()->json(['status' => 'error', 'message' => 'You cannot invite yourself.']);
-        }
-
-        // Ensure inviter is the host
-        if ($event->host_id !== $request->user()->id) {
-            return response()->json(['status' =>'error', 'message' => 'Unauthorized'], 403);
         }
 
         // Check if an invite already exists
