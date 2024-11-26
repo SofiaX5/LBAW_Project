@@ -1,4 +1,4 @@
-
+/* Event Card */
 .card {
     width: 100%;
     min-width: 200px;
@@ -28,19 +28,6 @@
 }
 #time p {
     color: #ffffff;
-}
-
-.events-container {
-    background-color: #F0F0F0;
-    border-radius: 10px;
-    overflow-x: auto; 
-    white-space: nowrap; 
-    padding: 2rem;
-}
-.events-container .row {
-    display: flex; 
-    gap: 2rem;
-    flex-wrap: nowrap; 
 }
 
 .event-card {
@@ -81,6 +68,21 @@
     font-weight: bold;
 }
 
+.events-container {
+    background-color: #F0F0F0;
+    border-radius: 10px;
+    overflow-x: auto; 
+    white-space: nowrap; 
+    padding: 2rem;
+}
+.events-container .row {
+    display: flex; 
+    gap: 2rem;
+    flex-wrap: nowrap; 
+}
+
+
+/* My events */
 #createEventButton {
     height:auto;
 }
@@ -102,7 +104,7 @@ input[type="text"], input[type="datetime-local"], input[type="number"], input[ty
 }
 
 @media (min-width: 770px) {
-    #event-image {
+    #event-image-forms {
         width: 50%;
         height: 500px;
     }
@@ -112,7 +114,7 @@ input[type="text"], input[type="datetime-local"], input[type="number"], input[ty
     }
 }
 @media (max-width: 770px) {
-    #event-image {
+    #event-image-forms  {
         width: 100%;
     }
     #event-forms {

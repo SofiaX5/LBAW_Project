@@ -14,19 +14,19 @@
 
 @section('content')
 
-<div id="event-container">
-    @if (Auth::check())
-        @php
-            $user_id = Auth::user()->id;
-            $is_attendee = $event->attendees()->where('attendee_id', '=', $user_id)->first() != NULL;
-        @endphp
-    @else
-        @php
-            $user_id = -1;
-            $is_attendee = false;
-        @endphp
-    @endif
+@if (Auth::check())
+    @php
+        $user_id = Auth::user()->id;
+        $is_attendee = $event->attendees()->where('attendee_id', '=', $user_id)->first() != NULL;
+    @endphp
+@else
+    @php
+        $user_id = -1;
+        $is_attendee = false;
+    @endphp
+@endif
 
+<div id="event-container" class="d-flex flex-md-row flex-sm-column flex-column justify-content-around gap-6">
     @if ($event->private && !$is_attendee && $event->host_id != $user_id)
         <div class="not_allowed">
             <h2>You are not allowed to view this event.</h2>
@@ -34,11 +34,11 @@
     @else
 
     {{-- Might become an image slider if there are multiple images --}}
-    <div id="event-left">
+    <div id="event-left" class="d-flex flex-column gap-6">
         <div id="images-container">
             <img id="image" src="/images/{{ $event->images?->url ?? 'default_event_banner.png'}}" alt="Event Image">
         </div>
-        <div id="left-buttons">
+        <div class="d-flex justify-content-around">
             @if ($event->host_id != $user_id && !(Auth::guard('admin')->check())) 
                 @if (Auth::check())
                     <form method="get" style="margin: 0;">
@@ -65,52 +65,53 @@
         </div>
     </div>
 
-    <div id="event-content">
-        <div id="event-header">
-            <h1 id="event-name"> {{ $event->name }} </h1>
-            {{-- Add context clue --}}
+    <div id="event-content" class="d-flex flex-column justify-content-start">
+        <div class="d-flex justify-content-start align-items-center gap-6">
+            <div class="d-flex align-items-center gap-3">
+                <h1 id="event-name" class="fw-bold mb-2"> {{ $event->name }} </h1>
+                {{-- Add context clue --}}
 
-            <span id="event-privacy">
-                @if ($event->private)
-                    <svg class="w-[48px] h-[48px] text-gray-800 dark:text-black contextual-help-subject" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
-                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4" d="M12 14v3m-3-6V7a3 3 0 1 1 6 0v4m-8 0h10a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1Z"/>
-                    </svg>
-                    <div class="contextual-help"><p>This event is private</p></div>
-                @else
-                    <svg class="w-[48px] h-[48px] text-gray-800 dark:text-black contextual-help-subject" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
-                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4" d="M10 14v3m4-6V7a3 3 0 1 1 6 0v4M5 11h10a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1Z"/>
-                    </svg>
-                    <div class="contextual-help">This event is public</div>
-                @endif
-            </span>
-                       
+                <span id="event-privacy" class="mb-6">
+                    @if ($event->private)
+                        <svg class="w-[48px] h-[48px] text-gray-800 dark:text-black contextual-help-subject" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4" d="M12 14v3m-3-6V7a3 3 0 1 1 6 0v4m-8 0h10a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1Z"/>
+                        </svg>
+                        <div class="contextual-help"><p>This event is private</p></div>
+                    @else
+                        <svg class="w-[48px] h-[48px] text-gray-800 dark:text-black contextual-help-subject" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4" d="M10 14v3m4-6V7a3 3 0 1 1 6 0v4M5 11h10a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1Z"/>
+                        </svg>
+                        <div class="contextual-help"><p>This event is public</p></div>
+                    @endif
+                </span>
+            </div>  
 
             @if ($event->host_id == $user_id)
-                <span id="event_edit">
+                <span id="event_edit" class="mb-6 ml-6">
                     <a href="{{ route('events.edit', ['id' => $event->id]) }} ">
-                        <svg class="w-[48px] h-[48px] text-gray-800 dark:text-black contextual_help_subject" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                        <svg class="w-[48px] h-[48px] text-gray-800 dark:text-black contextual-help-subject" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
                             <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4" d="m14.304 4.844 2.852 2.852M7 7H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1v-4.5m2.409-9.91a2.017 2.017 0 0 1 0 2.853l-6.844 6.844L8 14l.713-3.565 6.844-6.844a2.015 2.015 0 0 1 2.852 0Z"/>
                         </svg>
-                        <div class="contextual_help"><p>Edit event information</p></div>
+                        <div class="contextual-help"><p>Edit event information</p></div>
                     </a>
-
-                    <form action="{{ route('events.destroy', ['id' => $event->id]) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete the event?')">
-                        @csrf
-                        @method('DELETE')
-                        <button type="submit" class="button btn btn-danger h-[25px]"> Delete Event </button>
-                    </form>
                 </span>
+
+                <form  action="{{ route('events.destroy', ['id' => $event->id]) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete the event?')">
+                    @csrf
+                    @method('DELETE')
+                    <button type="submit" class="button btn btn-danger h-[25px] mt-6 ml-3"> Delete Event </button>
+                </form>
             @endif 
         </div>
 
-        <a id="event-host" href="{{ route('users.profile', ['id' => $event->host_id]) }}">
-            <h2> <span id="bold"> By: </span> {{ $event->findHost($event->host_id)->username }} </h2>
+        <a id="event-host" class="mb-2" href="{{ route('users.profile', ['id' => $event->host_id]) }}">
+            <h2> <span class="fw-bold"> By: </span> {{ $event->findHost($event->host_id)->username }} </h2>
         </a>
 
         <p id="event-description"> <span id="bold"> Description: </span> {{ $event->description }}</p>
         
 
-        <div id="event-info">
+        <div id="event-info" class="d-flex justify-content-around align-items-center gap-6 mt-6">
             @php
                 $date_time = explode(' ', $event->date_time);
                 $date = $date_time[0];
