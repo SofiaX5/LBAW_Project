@@ -5,6 +5,7 @@
 @section('content')
 
 <div id="attendee_table">
+
     <h1>Attendees</h1>
 
     @if (count($attendees) > 0)

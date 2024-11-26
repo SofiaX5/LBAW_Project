@@ -165,6 +165,8 @@
                 </p>
             </div>
         </div>
+
+        <div id="inviteSection"></div>
     </div>
 
     @endif
@@ -186,25 +188,93 @@
         }
 
         window.onload = function() {
+            var inviteSection = document.getElementById("inviteSection");
+            const buf = 
+                `<h2> Want to invite your friends? </h2>
+                <div id="inviteField">
+                    <input type="text" id="usernameField" placeholder="Enter username">
+                    <p id="inviteMessage"></p>
+                    <button id="sendInviteButton" class="button"> Invite </button>
+                </div>`;
+            if ({{ ($is_attendee || $event->host_id == $user_id) ? 'true' : 'false'}}) {
+                inviteSection.innerHTML = buf; 
+            }
+
+            // Joining and leaving events javascript
             button = document.getElementById("join-leave-event");
-            button.addEventListener("click", async function(e) {
-                e.preventDefault();
+            if (button) {
+                button.addEventListener("click", async function(e) {
+                    e.preventDefault();
 
-                var response = await fetch("{{ route('events.attend.update', ['id' => $event->id, 'user_id' => Auth::user()->id]) }}", {
-                    method: "GET",
-                    headers: {},
+                    var response = await fetch("{{ route('events.attend.update', ['id' => $event->id, 'user_id' => Auth::user()->id]) }}", {
+                        method: "GET",
+                        headers: {},
+                    });
+
+                    response = await response.json();
+                    if (response["error"] == undefined) {
+                        if (response['joined']) {
+                            inviteSection.innerHTML = buf;
+                            buttonSwitch("Leave Event", "You have succesfully joined this event.");
+                        } else {
+                            inviteSection.innerHTML = ``;
+                            buttonSwitch("Join Event", "You have succesfully left this event.");
+                        }
+                    }
+                    else {
+                        alert(response["error"]);
+                        location.reload();
+                    }
                 });
+            }
 
-                response = await response.json();
-                if (response["error"] == undefined) {
-                    if (response['joined']) buttonSwitch("Leave Event", "You have succesfully joined this event.");
-                    else buttonSwitch("Join Event", "You have succesfully left this event.");
-                }
-                else {
-                    alert(response["error"]);
-                    location.reload();
-                }
-            });
+            // Invites javascript
+            const inviteUserButton = document.getElementById('inviteUserButton');
+            const sendInviteButton = document.getElementById('sendInviteButton');
+            const usernameField = document.getElementById('usernameField');
+            const inviteMessage = document.getElementById('inviteMessage');
+
+            // Send invite when clicking the button
+            if (sendInviteButton) {
+                sendInviteButton.addEventListener('click', async function (e) {
+                    e.preventDefault();
+                    const username = usernameField.value.trim();
+                    if (!username) {
+                        inviteMessage.textContent = 'Please enter a username.';
+                        inviteMessage.style.color = 'red';
+                        return;
+                    }
+
+                    try {
+                        const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
+
+                        const response = await fetch("{{ route('invites.send') }}", {
+                            method: 'POST',
+                            headers: {
+                                'X-CSRF-TOKEN': csrfToken,
+                                'Content-Type': 'application/json',
+                            },
+                            body: JSON.stringify({
+                                username: username,
+                                event_id: {{ $event->id }},
+                            }),
+                        });
+
+                        const responseData = await response.json();
+                        if (responseData.status === "error") {
+                            inviteMessage.textContent = responseData.message;
+                            inviteMessage.style.color = 'red';
+                        } else if (responseData.status === "success") {
+                            inviteMessage.textContent = responseData.message;
+                            inviteMessage.style.color = 'green';
+                        }
+                    } catch (error) {
+                        inviteMessage.textContent = 'An error occurred. Please try again.';
+                        inviteMessage.style.color = 'red';
+                        console.error(error);
+                    }
+                });
+            }
         }
     </script>
 @endpush
