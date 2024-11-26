@@ -36,7 +36,9 @@
             
                 <nav class="navbar">
                     <h2><a href="{{ route('home') }}">Home</a></h2>
+                    @if (Auth::check())
                     <h2><a href="{{ route('users.events', ['id' => Auth::user()->id]) }}">My events</a></h2>
+                    @endif                    
                     <h2><a href="">About us</a></h2>
                 </nav>
 
