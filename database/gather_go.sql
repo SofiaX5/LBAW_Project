@@ -89,7 +89,7 @@ CREATE TABLE invite (
     inviter_id INT REFERENCES users(id) ON UPDATE CASCADE,
     invited_id INT NOT NULL REFERENCES users(id) ON UPDATE CASCADE ON DELETE CASCADE,
     event_id INT NOT NULL REFERENCES event(id) ON UPDATE CASCADE ON DELETE CASCADE,
-    status TEXT NOT NULL  DEFAULT 'Pending' CHECK (status IN ('Pending', 'Accepted', 'Declined')),
+    status TEXT NOT NULL DEFAULT 'Pending' CHECK (status IN ('Pending', 'Accepted', 'Declined')),
     CHECK (inviter_id != invited_id),
     UNIQUE (inviter_id, invited_id, event_id)
 );
@@ -98,6 +98,7 @@ CREATE TABLE notification (
     id SERIAL PRIMARY KEY,
     content TEXT NOT NULL, 
     date_time TIMESTAMP NOT NULL DEFAULT NOW(),
+    type TEXT NOT NULL CHECK (type IN ('Invite','Event')),
     invite_id INT REFERENCES invite(id),
     receiver_id INT REFERENCES users(id) ON UPDATE CASCADE ON DELETE CASCADE
 );
@@ -127,6 +128,7 @@ CREATE TABLE report (
     admin_id INT REFERENCES admin(id) ON UPDATE CASCADE,
     message TEXT NOT NULL,
     date_time TIMESTAMP NOT NULL DEFAULT NOW(),
+    type TEXT NOT NULL CHECK (type IN ('Verified Host','Event')),
     status TEXT NOT NULL DEFAULT 'Pending' CHECK (status IN ('Pending', 'Resolved'))
 );
 
@@ -166,7 +168,7 @@ CREATE TABLE image (
 
 CREATE INDEX idx_event_date ON event USING btree (date_time); CLUSTER event USING idx_event_date;
 
-CREATE INDEX idx_comment_event ON comment USING btree (event_id); CLUSTER comment USING idx_comment_event;
+CREATE INDEX idx_comment_event ON comment USING hash (event_id);
 
 CREATE INDEX idx_receiver_notification ON notification USING hash (receiver_id);
 
@@ -385,14 +387,14 @@ INSERT INTO invite (inviter_id, invited_id, event_id, status) VALUES
 (4, 1, 6, 'Pending');    
 
 
-INSERT INTO notification (content, invite_id, receiver_id) VALUES 
-('You have been invited to Music Festival first night', 1, 4),
-('You have been invited to Food Fair', 2, 5),
-('You have been invited to Music Festival first night', 3, 5),
-('You have been invited to Food Fair', 4, 2),
-('You have been invited to Music Festival first night', 5, 3),
-('You have been invited to Food Fair', 6, 1),
-('Your book club event is comming soon', NULL, 5);
+INSERT INTO notification (content, type, invite_id, receiver_id) VALUES 
+('You have been invited to Music Festival first night', 'Invite', 1, 4),
+('You have been invited to Food Fair', 'Invite', 2, 5),
+('You have been invited to Music Festival first night', 'Invite', 3, 5),
+('You have been invited to Food Fair', 'Invite', 4, 2),
+('You have been invited to Music Festival first night', 'Invite', 5, 3),
+('You have been invited to Food Fair', 'Invite', 6, 1),
+('Your book club event is comming soon', 'Event', NULL, 5);
 
 
 INSERT INTO ticket (buyer_id, event_id, price, status) VALUES 
@@ -407,11 +409,11 @@ INSERT INTO admin (name, username, email, password) VALUES
 ('Admin 2', 'admin2', 'admin2@example.com', 'admin_password_2');
 
 
-INSERT INTO report (reporter_id, event_id, message, status) VALUES 
-(3, 1, 'Excessive noise during event', 'Pending');
+INSERT INTO report (reporter_id, event_id, message, type, status) VALUES 
+(3, 1, 'Excessive noise during event', 'Event','Pending');
 
-INSERT INTO report (reporter_id, event_id, admin_id, message, status) VALUES 
-(1, NULL, 1, 'I think i already deserve to be a verified host, i have host an event with +1000 people', 'Resolved'); -- asking to be verified host
+INSERT INTO report (reporter_id, event_id, admin_id, message, type, status) VALUES 
+(1, NULL, 1, 'I think i already deserve to be a verified host, i have host an event with +1000 people', 'Verified Host', 'Resolved'); -- asking to be verified host
 
 
 INSERT INTO poll (event_id, question) VALUES 
