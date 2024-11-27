@@ -68,10 +68,10 @@ class AdminEventController extends Controller
         $event = Event::find($id);
         try {
             $event->delete();
-            return redirect()->route('admin.events.show')
+            return redirect()->route('admin.events.index')
                              ->with('success', 'Event deleted with sucess.');
         } catch (\Exception $e) {
-            return redirect()->route('admin.events.show')
+            return redirect()->route('admin.events.index')
                              ->with('error', 'An error occurred while deleting the event.');
         }
     }

@@ -35,7 +35,11 @@
                 <h1>Admin</h1> <h1></h1>
                 @if (Auth::guard('admin')->check())
                 <a id="button-profile" href="{{ route('admin.profile.show', ['id' => Auth::guard('admin')->user()->id]) }}"> 
-                    <img id="profile-img" src="/images/profile-icon.png" alt="Profile Image">
+                    @if (empty(Auth::guard('admin')->user()->image->url))
+                        <img id="profile-img" src="/icons/profile.png" alt="Profile Image">
+                    @else
+                        <img id="profile-img" src="{{ asset('images/' . Auth::guard('admin')->user()->image->url) }}" alt="Profile Image">
+                    @endif
                     <p>{{ Auth::guard('admin')->user()->name }}</p>
                 </a>
                 @else 

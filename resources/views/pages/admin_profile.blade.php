@@ -11,7 +11,11 @@
 <section id="profile" class="d-grid place-items-center gap-6">
     <div id="profile-container" class="container-content w-75 d-flex flex-lg-row flex-md-column flex-sm-column flex-column align-items-start justify-content-around gap-6">
 
-        <img class="w-[150px] h-[150px]" src="/images/profile-icon.png" alt="Profile Image">
+        @if (empty($user->image->url))
+            <img class="w-[150px] h-[150px]" src="/icons/profile.png" alt="Profile Image">
+        @else
+            <img class="w-[150px] h-[150px]" src="{{ asset('storage/' . $admin->image->url) }}" alt="Profile Image">
+        @endif
 
         <div id="profile-info">
             <h1>{{ $admin->name }}</h1>
