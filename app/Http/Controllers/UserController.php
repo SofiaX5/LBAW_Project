@@ -64,8 +64,9 @@ class UserController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(User $user)
+    public function destroy(int $id)
     {
+        $user = User::find($id);
         try {
             $user->delete();
             return redirect()->route('login.form')
