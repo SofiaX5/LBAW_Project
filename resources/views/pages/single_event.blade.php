@@ -107,9 +107,8 @@
             <h2> <span class="fw-bold"> By: </span> {{ $event->findHost($event->host_id)->username }} </h2>
         </a>
 
-        <p id="event-description"> <span id="bold"> Description: </span> {{ $event->description }}</p>
+        <p id="event-description"> {{ $event->description }}</p>
         
-
         <div id="event-info" class="d-flex justify-content-around align-items-center gap-6 mt-6">
             @php
                 $date_time = explode(' ', $event->date_time);

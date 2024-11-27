@@ -34,6 +34,9 @@
     font-size: 1.7rem;
 }
 
+#event-description {
+    max-width: 60vh; 
+}
 #event-host {
     width: fit-content; 
 }

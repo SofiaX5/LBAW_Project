@@ -40,7 +40,7 @@
                     <h2><a href=""> Reports </a></h2>
                 </nav>
                 
-                <h1>Admin</h1> 
+                <h1 id="admin "class="fs-1">Admin</h1> 
                 @if (Auth::guard('admin')->check())
                 <a id="button-profile" href="{{ route('admin.profile.show', ['id' => Auth::guard('admin')->user()->id]) }}"> 
                     @if (empty(Auth::guard('admin')->user()->image->url))
