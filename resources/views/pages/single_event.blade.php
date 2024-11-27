@@ -43,7 +43,6 @@
                 @if (Auth::check())
                     <form method="get" style="margin: 0;">
                         {{ csrf_field() }}
-                        <input type="hidden" name="user_id" id="user_id" value="{{ $user_id }}">
                         <button id="join-leave-event" class="button">
                             @if (!$is_attendee)
                                 Join Event 
@@ -60,7 +59,6 @@
             @if ($event->host_id == $user_id)
                 <a id="b" class="button" href="{{ route('events.manage_attendees', ['id' => $event->id]) }}"> Manage Attendees </a>
             @endif
-            <a id="b" class="button" href=""> C </a>
         </div>
     </div>
 
@@ -205,8 +203,7 @@
                 button.addEventListener("click", async function(e) {
                     e.preventDefault();
 
-                    var user_id = document.getElementById("user_id").value
-                    var response = await fetch("{{ route('events.attend.update', ['id' => $event->id, 'user_id' =>" + user_id + " ]) }}", {
+                    var response = await fetch("{{ route('events.attend.update', ['id' => $event->id, 'user_id' => $user_id]) }}", {
                         method: "GET",
                         headers: {},
                     });
