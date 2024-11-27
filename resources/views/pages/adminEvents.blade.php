@@ -38,7 +38,7 @@
                 </tbody>
             </table>
         @else
-            <p>No events available.</p>
+            <p class="fs-3">No events. </p>
         @endif
     </div>
 </section>

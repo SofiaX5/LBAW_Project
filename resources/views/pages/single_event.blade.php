@@ -27,9 +27,9 @@
 @endif
 
 <div id="event-container" class="d-flex flex-md-row flex-sm-column flex-column justify-content-around gap-6">
-    @if ($event->private && !$is_attendee && $event->host_id != $user_id)
+    @if ($event->private && !$is_attendee && $event->host_id != $user_id && !(Auth::guard('admin')->check()))
         <div class="not_allowed">
-            <h2>You are not allowed to view this event.</h2>
+            <h2 class="fs-2 p-6">You are not allowed to view this event.</h2>
         </div>
     @else
 
@@ -56,7 +56,7 @@
                     <a class="button" href="{{ route('login.form') }}"> Join Event </a>
                 @endif
             @endif
-            @if ($event->host_id == $user_id)
+            @if ($event->host_id == $user_id && !(Auth::guard('admin')->check()))
                 <a id="b" class="button" href="{{ route('events.manage_attendees', ['id' => $event->id]) }}"> Manage Attendees </a>
             @endif
         </div>
@@ -83,7 +83,7 @@
                 </span>
             </div>  
 
-            @if ($event->host_id == $user_id)
+            @if ($event->host_id == $user_id && !(Auth::guard('admin')->check()))
                 <span id="event_edit" class="mb-6 ml-6">
                     <a href="{{ route('events.edit', ['id' => $event->id]) }} ">
                         <svg class="w-[48px] h-[48px] text-gray-800 dark:text-black contextual-help-subject" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
@@ -170,18 +170,30 @@
 </div>
 
 @endsection
-
 @push('scripts')
-    <script defer>
-        function buttonSwitch(button, message) {
-            document.getElementById("join-leave-event").textContent = button;
-            var message_box = document.getElementById("success-message");
-            message_box.textContent = message;
-            message_box.style.display = "flex";
+<script defer>
+    function buttonSwitch(button, message) {
+        document.getElementById("join-leave-event").textContent = button;
+        var message_box = document.getElementById("success-message");
+        message_box.textContent = message;
+        message_box.style.display = "flex";
+        setTimeout(function() {
+            message_box.style.display = "none";
+        }, 2000); 
+    }
 
-            setTimeout(function() {
-                message_box.style.display = "none";
-            }, 2000); 
+    window.onload = function() {
+        var inviteSection = document.getElementById("inviteSection");
+        const isAuthenticated = @json(Auth::check());
+        const buf = 
+            `<h2> Want to invite your friends? </h2>
+            <div id="inviteField">
+                <input type="text" id="usernameField" placeholder="Enter username">
+                <p id="inviteMessage"></p>
+                <button id="sendInviteButton" class="button"> Invite </button>
+            </div>`;
+        if (isAuthenticated && {{ (($is_attendee && !$event->private) || $event->host_id == $user_id) ? 'true' : 'false'}}) {
+            inviteSection.innerHTML = buf; 
         }
 
         window.onload = function() {
@@ -208,70 +220,21 @@
                         headers: {},
                     });
 
-                    response = await response.json();
-                    if (response["error"] == undefined) {
-                        if (response['joined']) {
-                            if ({{ !$event->private ? 'true' : 'false'}}) inviteSection.innerHTML = buf; // if statement acts as a failsafe
-                            buttonSwitch("Leave Event", "You have succesfully joined this event.");
-                        } else {
-                            inviteSection.innerHTML = ``;
-                            buttonSwitch("Join Event", "You have succesfully left this event.");
-                        }
-                    }
-                    else {
-                        alert(response["error"]);
-                        location.reload();
-                    }
-                });
-            }
-
-            // Invites javascript
-            const inviteUserButton = document.getElementById('inviteUserButton');
-            const sendInviteButton = document.getElementById('sendInviteButton');
-            const usernameField = document.getElementById('usernameField');
-            const inviteMessage = document.getElementById('inviteMessage');
-
-            // Send invite when clicking the button
-            if (sendInviteButton) {
-                sendInviteButton.addEventListener('click', async function (e) {
-                    e.preventDefault();
-                    const username = usernameField.value.trim();
-                    if (!username) {
-                        inviteMessage.textContent = 'Please enter a username.';
+                    const responseData = await response.json();
+                    if (responseData.status === "error") {
+                        inviteMessage.textContent = responseData.message;
                         inviteMessage.style.color = 'red';
-                        return;
+                    } else if (responseData.status === "success") {
+                        inviteMessage.textContent = responseData.message;
+                        inviteMessage.style.color = 'green';
                     }
-
-                    try {
-                        const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
-
-                        const response = await fetch("{{ route('invites.send') }}", {
-                            method: 'POST',
-                            headers: {
-                                'X-CSRF-TOKEN': csrfToken,
-                                'Content-Type': 'application/json',
-                            },
-                            body: JSON.stringify({
-                                username: username,
-                                event_id: {{ $event->id }},
-                            }),
-                        });
-
-                        const responseData = await response.json();
-                        if (responseData.status === "error") {
-                            inviteMessage.textContent = responseData.message;
-                            inviteMessage.style.color = 'red';
-                        } else if (responseData.status === "success") {
-                            inviteMessage.textContent = responseData.message;
-                            inviteMessage.style.color = 'green';
-                        }
-                    } catch (error) {
-                        inviteMessage.textContent = 'An error occurred. Please try again.';
-                        inviteMessage.style.color = 'red';
-                        console.error(error);
-                    }
-                });
-            }
+                } catch (error) {
+                    inviteMessage.textContent = 'An error occurred. Please try again.';
+                    inviteMessage.style.color = 'red';
+                    console.error(error);
+                }
+            });
         }
-    </script>
+    }
+</script>
 @endpush
