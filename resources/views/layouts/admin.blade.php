@@ -4,6 +4,7 @@
         <meta charset="utf-8">
         <meta http-equiv="X-UA-Compatible" content="IE=edge">
         <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="icon" type="image/png" href="/icons/logo3.png">
 
         <!-- CSRF Token -->
         <meta name="csrf-token" content="{{ csrf_token() }}">
@@ -39,7 +40,7 @@
                     <h2><a href=""> Reports </a></h2>
                 </nav>
                 
-                <h1>Admin</h1> 
+                <h1 id="admin "class="fs-1">Admin</h1> 
                 @if (Auth::guard('admin')->check())
                 <a id="button-profile" href="{{ route('admin.profile.show', ['id' => Auth::guard('admin')->user()->id]) }}"> 
                     @if (empty(Auth::guard('admin')->user()->image->url))

@@ -107,9 +107,8 @@
             <h2> <span class="fw-bold"> By: </span> {{ $event->findHost($event->host_id)->username }} </h2>
         </a>
 
-        <p id="event-description"> <span id="bold"> Description: </span> {{ $event->description }}</p>
+        <p id="event-description"> {{ $event->description }}</p>
         
-
         <div id="event-info" class="d-flex justify-content-around align-items-center gap-6 mt-6">
             @php
                 $date_time = explode(' ', $event->date_time);
@@ -188,11 +187,13 @@
         var inviteSection = document.getElementById("inviteSection");
         const isAuthenticated = @json(Auth::check());
         const buf = 
-            `<h2> Want to invite your friends? </h2>
-            <div class="mt-4" id="inviteField">
-                <input type="text" id="usernameField" placeholder="Enter username">
-                <p id="inviteMessage" style="height: 10px"></p>
-                <button id="sendInviteButton" class="button mt-4"> Invite </button>
+            `<h2 class="mt-5"> Want to invite your friends? </h2>
+            <div id="inviteField">
+                <input type="text" id="usernameField" class="mt-3 mb-2" placeholder="Enter username">
+                <p id="inviteMessage" class="mb-1"></p>
+                <div class="d-flex justify-content-center mt-1">
+                    <button id="sendInviteButton" class="button" class="mt-3"> Invite </button>
+                </div>
             </div>`;
         if (isAuthenticated && !@json(Auth::guard('admin')->check()) && {{ (($is_attendee && !$event->private) || $event->host_id == $user_id) ? 'true' : 'false'}}) {
             inviteSection.innerHTML = buf; 

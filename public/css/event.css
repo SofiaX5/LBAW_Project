@@ -115,13 +115,3 @@ input[type="text"], input[type="datetime-local"], input[type="number"], input[ty
         width: 100%;
     }
 }
-
- /*
-#event-body {
-    margin-top: 100px;
-    background: rgba(0, 0, 0, 0.5);
-}
-#event-body p{
-    color: #fff;
-}
-*/

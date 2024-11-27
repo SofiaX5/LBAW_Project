@@ -31,6 +31,11 @@
                 </div>
 
                 <div class="form-group">
+                    <label for="description">Description:</label>
+                    <textarea name="description" id="description" class="fs-4 mt-1 mb-3 p-2" cols="100" rows="40">{{ $event->description }}</textarea>
+                </div>
+
+                <div class="form-group">
                     <label for="date_time">Date & Time: </label>
                     <input type="datetime-local" name="date_time" id="date_time" value="{{ $event->date_time }}" min="{{ now()->format('Y-m-d\TH:i') }}" title="You can't create an event in the past">
                 </div>
@@ -43,11 +48,6 @@
                 <div class="form-group">
                     <label for="capacity">Capacity:</label>
                     <input type="number" name="capacity" id="capacity" value="{{ $event->capacity }}" min="1" title="This field should be blank if you want your event to have an unlimited capacity">
-                </div>
-
-                <div class="form-group">
-                    <label for="description">Description:</label>
-                    <textarea name="description" id="description" cols="100" rows="40">{{ $event->description }}</textarea>
                 </div>
 
                 <div class="d-flex justify-content-center mt-6">
