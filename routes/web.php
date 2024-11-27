@@ -44,7 +44,7 @@ Route::delete('events/{id}', [EventController::class, 'destroy'])->name('events.
 
 Route::get('events/{id}/manage_attendees', [EventController::class, 'showAttendees'])->name('events.manage_attendees')->middleware('event.host');
 Route::get('events/{id}/manage_attendees/{attendee_id}', [EventController::class, 'removeAttendee'])->name('events.manage_attendees.remove');
-Route::get('events/{id}/attend/{user_id}', [AjaxController::class, 'changeAttendance'])->name('events.attend.update');
+Route::get('events/{id}/attend/{user_id}', [AjaxController::class, 'changeAttendance'])->name('events.attend.update')->middleware('auth');
 
 Route::get('/search', [EventController::class, 'search'])->name('events.search');
 
