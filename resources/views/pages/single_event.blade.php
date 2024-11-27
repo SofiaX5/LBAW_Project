@@ -43,8 +43,6 @@
                 @if (Auth::check())
                     <form method="get" style="margin: 0;">
                         {{ csrf_field() }}
-                        <input type="hidden" name="event_id" id="event_id" value="{{ $event->id }}">
-                        <input type="hidden" name="user_id" id="user_id" value="{{ $user_id }}">
                         <button id="join-leave-event" class="button">
                             @if (!$is_attendee)
                                 Join Event 
@@ -198,73 +196,28 @@
             inviteSection.innerHTML = buf; 
         }
 
-        // Joining and leaving events javascript
-        const button = document.getElementById("join-leave-event");
-        if (button) {
-            button.addEventListener("click", async function(e) {
-                e.preventDefault();
-                if (!isAuthenticated) {
-                    // Redirect to login if not authenticated
-                    window.location.href = "{{ route('login.form') }}";
-                    return;
-                }
+        window.onload = function() {
+            var inviteSection = document.getElementById("inviteSection");
+            const buf = 
+                `<h2> Want to invite your friends? </h2>
+                <div id="inviteField">
+                    <input type="text" id="usernameField" placeholder="Enter username">
+                    <p id="inviteMessage"></p>
+                    <button id="sendInviteButton" class="button"> Invite </button>
+                </div>`;
+            if ({{ (($is_attendee && !$event->private) || $event->host_id == $user_id) ? 'true' : 'false'}}) {
+                inviteSection.innerHTML = buf; 
+            }
+    
+            // Joining and leaving events javascript
+            button = document.getElementById("join-leave-event");
+            if (button) {
+                button.addEventListener("click", async function(e) {
+                    e.preventDefault();
 
-                var response = await fetch("{{ route('events.attend.update', ['id' => $event->id, 'user_id' => 1]) }}", {
-                    method: "GET",
-                    headers: {},
-                });
-
-                response = await response.json();
-                if (response["error"] == undefined) {
-                    if (response['joined']) {
-                        if ({{ !$event->private ? 'true' : 'false'}}) inviteSection.innerHTML = buf; // if statement acts as a failsafe
-                        buttonSwitch("Leave Event", "You have successfully joined this event.");
-                    } else {
-                        inviteSection.innerHTML = ``;
-                        buttonSwitch("Join Event", "You have successfully left this event.");
-                    }
-                } else {
-                    alert(response["error"]);
-                    location.reload();
-                }
-            });
-        }
-
-        // Invites javascript
-        const sendInviteButton = document.getElementById('sendInviteButton');
-        const usernameField = document.getElementById('usernameField');
-        const inviteMessage = document.getElementById('inviteMessage');
-
-        // Send invite when clicking the button
-        if (sendInviteButton) {
-            sendInviteButton.addEventListener('click', async function (e) {
-                e.preventDefault();
-                if (!isAuthenticated) {
-                    // Redirect to login if not authenticated
-                    window.location.href = "{{ route('login.form') }}";
-                    return;
-                }
-
-                const username = usernameField.value.trim();
-                if (!username) {
-                    inviteMessage.textContent = 'Please enter a username.';
-                    inviteMessage.style.color = 'red';
-                    return;
-                }
-
-                try {
-                    const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
-
-                    const response = await fetch("{{ route('invites.send') }}", {
-                        method: 'POST',
-                        headers: {
-                            'X-CSRF-TOKEN': csrfToken,
-                            'Content-Type': 'application/json',
-                        },
-                        body: JSON.stringify({
-                            username: username,
-                            event_id: {{ $event->id }},
-                        }),
+                    var response = await fetch("{{ route('events.attend.update', ['id' => $event->id, 'user_id' => $user_id]) }}", {
+                        method: "GET",
+                        headers: {},
                     });
 
                     const responseData = await response.json();
