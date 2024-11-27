@@ -31,8 +31,8 @@
     <body>
         <main>
             <header>
-                <h1>GatherGo</h1>
-                <h1>Admin</h1>
+                <h1><span class="gather">Gather</span><span class="go">Go</span></h1>
+                <h1>Admin</h1> <h1></h1>
                 @if (Auth::guard('admin')->check())
                 <a id="button-profile" href="{{ route('admin.profile.show', ['id' => Auth::guard('admin')->user()->id]) }}"> 
                     <img id="profile-img" src="/images/profile-icon.png" alt="Profile Image">

@@ -2,15 +2,23 @@
 
 @section('title', 'Admin')
 
+<head>
+    <link href="{{ url('css/profile.css') }}" rel="stylesheet">
+</head>
+
 @section('content')
 
 <section id="profile">
     <div id="profile-edit-container">
         <h1>Edit Profile</h1>
 
-        <img src="/images/profile-icon.png" alt="Profile Image">
+        @if (empty($user->image->url))
+            <img src="/icons/profile.png" alt="Profile Image">
+        @else
+            <img class="profile-img" src="{{ asset('storage/' . $user->image->url) }}" alt="Profile Image">
+        @endif
 
-        <form method="POST" action="{{ route('admin.profile.update', ['id' => $admin->id]) }}">
+        <form method="POST" action="{{ route('admin.profile.update', ['id' => $admin->id]) }}" enctype="multipart/form-data">
             {{ csrf_field() }}
             <input type="hidden" name="_method" value="PUT">
 
@@ -32,6 +40,11 @@
             <div class="form-group">
                 <label for="new-password"> New Password </label>
                 <input type="password" name="new-password" id="new-password">
+            </div>
+
+            <div class="form-group">
+                <label for="profile_image" class="form-label"> Update Profile Image </label>
+                <input type="file" name="profile_image" id="profile_image" class="form-control">
             </div>
 
             <button type="submit" class="button"> Save changes </button>

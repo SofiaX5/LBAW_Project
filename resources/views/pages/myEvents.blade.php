@@ -6,10 +6,9 @@
 
 @section('title', '{{ $event->name }}')
 
-
 @section('content')
 
-<section id="my-events" class="d-flex flex-column gap-4">
+<section id="my-events" class="d-flex flex-column gap-5">
     <div class="events-container p-5">
         <div class="d-flex align-items-center gap-5">
             <h1 class="fs-1 fw-bold"> Host Events </h1>

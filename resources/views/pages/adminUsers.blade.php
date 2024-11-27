@@ -1,26 +1,28 @@
 @extends('layouts.admin')
 
 @section('content')
-    <div class="container">
-        <h1>USERS</h1>
+
+<section>
+    <div class="container-content p-5">
+        <h1 class="fs-1 fw-bold mb-6"> Users </h1>
 
         @if (count($users) > 0)
             <table class="table table-striped">
                 <thead>
                     <tr>
-                        <th>Name</th>
-                        <th>Username</th>
-                        <th>Email</th>
-                        <th>Actions</th>
+                        <th class="fs-4 p-3">Name</th>
+                        <th class="fs-4 p-3">Username</th>
+                        <th class="fs-4 p-3">Email</th>
+                        <th class="fs-4 p-3">Actions</th>
                     </tr>
                 </thead>
                 <tbody>
                     @foreach ($users as $user)
                         <tr>
-                            <td>{{ $user->name }}</td>
-                            <td>{{ $user->username }}</td>
-                            <td>{{ $user->email }}</td>
-                            <td>
+                            <td class="fs-5 p-3">{{ $user->name }}</td>
+                            <td class="fs-5 p-3">{{ $user->username }}</td>
+                            <td class="fs-5 p-3">{{ $user->email }}</td>
+                            <td class="fs-5 p-3">
                                 <a href="{{ route('admin.users.show', $user->id) }}" class="button">See</a>
                                 <a href="{{ route('admin.users.edit', $user->id) }}" class="button">Edit</a>
                                 <form action="{{ route('admin.users.destroy', ['id' => $user->id]) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this user?')">
@@ -37,4 +39,5 @@
             <p>Não há usuários cadastrados.</p>
         @endif
     </div>
+</section>
 @endsection
