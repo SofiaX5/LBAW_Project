@@ -43,7 +43,6 @@
                 @if (Auth::check())
                     <form method="get" style="margin: 0;">
                         {{ csrf_field() }}
-                        <input type="hidden" name="event_id" id="event_id" value="{{ $event->id }}">
                         <input type="hidden" name="user_id" id="user_id" value="{{ $user_id }}">
                         <button id="join-leave-event" class="button">
                             @if (!$is_attendee)
@@ -199,14 +198,15 @@
             if ({{ (($is_attendee && !$event->private) || $event->host_id == $user_id) ? 'true' : 'false'}}) {
                 inviteSection.innerHTML = buf; 
             }
-
+    
             // Joining and leaving events javascript
             button = document.getElementById("join-leave-event");
             if (button) {
                 button.addEventListener("click", async function(e) {
                     e.preventDefault();
 
-                    var response = await fetch("{{ route('events.attend.update', ['id' => $event->id, 'user_id' => Auth::user()->id]) }}", {
+                    var user_id = document.getElementById("user_id").value
+                    var response = await fetch("{{ route('events.attend.update', ['id' => $event->id, 'user_id' =>" + user_id + " ]) }}", {
                         method: "GET",
                         headers: {},
                     });
