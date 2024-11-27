@@ -31,7 +31,7 @@ Route::get('/home', [HomeController::class, 'index'])->name('home');
 Route::get('users/{id}', [UserController::class, 'show'])->name('users.profile');
 Route::get('users/{id}/edit', [UserController::class, 'edit'])->name('users.profile.edit');
 Route::put('users/{id}', [UserController::class, 'update'])->name('users.profile.update');
-Route::delete('{id}', [UserController::class, 'destroy'])->name('users.destroy');
+Route::delete('users/{id}', [UserController::class, 'destroy'])->name('users.destroy');
 Route::get('/users/{id}/myEvents', [UserController::class, 'myEvents'])->name('users.events');
 
 // Events

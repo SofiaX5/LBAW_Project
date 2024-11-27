@@ -194,7 +194,7 @@
                 <p id="inviteMessage"></p>
                 <button id="sendInviteButton" class="button"> Invite </button>
             </div>`;
-        if (isAuthenticated && {{ (($is_attendee && !$event->private) || $event->host_id == $user_id) ? 'true' : 'false'}}) {
+        if (isAuthenticated && !@json(Auth::guard('admin')->check()) && {{ (($is_attendee && !$event->private) || $event->host_id == $user_id) ? 'true' : 'false'}}) {
             inviteSection.innerHTML = buf; 
         }
 
@@ -209,7 +209,7 @@
                     return;
                 }
 
-                var response = await fetch("{{ route('events.attend.update', ['id' => $event->id, 'user_id' => 1]) }}", {
+                var response = await fetch("{{ route('events.attend.update', ['id' => $event->id, 'user_id' => $user_id]) }}", {
                     method: "GET",
                     headers: {},
                 });

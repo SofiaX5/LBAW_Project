@@ -74,7 +74,6 @@ class AdminUserController extends Controller
             return redirect()->route('admin.users.index')
                              ->with('success', 'User deleted successfully.');
         } catch (\Exception $e) {
-            dd($e);
             return redirect()->route('admin.users.index')
                              ->with('error', 'An error occurred while deleting the user.');
         }

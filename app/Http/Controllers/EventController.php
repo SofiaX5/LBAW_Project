@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Event;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class EventController extends Controller
 {
@@ -31,10 +32,22 @@ class EventController extends Controller
         $request->validate([
             'name' => 'required|string|max:250',
             'description' => 'required|string|max:500',
-            'date_time' => 'required|date',
+            'date_time' => [
+                'required',
+                'date',
+                function ($attribute, $value, $fail) {
+                    $eventDateTime = new \DateTime($value);
+                    $now = new \DateTime();
+                    $nowPlus24Hours = $now->add(new \DateInterval('PT24H'));
+    
+                    if ($eventDateTime <= $nowPlus24Hours) {
+                        $fail('The event must be scheduled at least 24 hours from now.');
+                    }
+                },
+            ],
             'location' => 'required|string|max:250',
             'capacity' => 'nullable|integer|min:1',
-            'private' => 'required|in:0,1'
+            'private' => 'required|in:0,1',
         ]);
 
         $userId = $request->user()->id;
@@ -84,9 +97,25 @@ class EventController extends Controller
      */
     public function update(Request $request, int $id)
     {
-        /** 
-         * Missing validation
-        */
+        $request->validate([
+            'name' => 'required|string|max:250',
+            'description' => 'required|string|max:500',
+            'date_time' => [
+                'required',
+                'date',
+                function ($attribute, $value, $fail) {
+                    $eventDateTime = new \DateTime($value);
+                    $now = new \DateTime();
+                    $nowPlus24Hours = $now->add(new \DateInterval('PT24H'));
+    
+                    if ($eventDateTime <= $nowPlus24Hours) {
+                        $fail('The event must be scheduled at least 24 hours from now.');
+                    }
+                },
+            ],
+            'location' => 'required|string|max:250',
+            'capacity' => 'nullable|integer|min:1',
+        ]);
 
         $event = Event::find($id);
 
