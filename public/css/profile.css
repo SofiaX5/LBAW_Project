@@ -1,64 +1,48 @@
 /* Profile */
-#profile {
-    display: grid;
-    place-items: center;
-}
-
-#profile-container {
-    display: flex;
-    gap: 5rem;
-    align-items: flex-start;
-
-    background-color: #F0F0F0;
-    padding: 20px;
-    border-radius: 10px;
-}
-
 #profile img {
-    width: 150px;
-    height: 150px;
     border-radius: 50%;
-    margin-right: 1rem;
     object-fit: cover;
 }
 
 #profile #profile-info>* {
     padding: 6px;
 }
-
-input[type="text"], input[type="email"], input[type="password"], input[type="file"] {
-    margin-top: 5px;
-}
-
 #profile h1 {
     font-weight: bold;
     font-size: 3.5rem;
     margin-bottom: 0.8rem;
 }
-
 #profile .title {
     font-weight: bold;
     font-size: 2rem;
 }
-
 #profile p {
     font-size: 1.7rem;
 }
 
-#profile #profile-buttons {
-    margin-left: 5rem;
+#profile-container, #invite-container {
+    width: 60%;
+}
+.container-content {
+    background-color: #F0F0F0;
+    padding: 20px;
+    border-radius: 10px;
 }
 
-#profile #profile-buttons>* {
-    margin-left: 2rem;
+#profile #profile-buttons {
+    margin-left: 8rem;
 }
+#delete-button {
+    background-color: #d91d1d;
+    border-color: #d91d1d;
+}
+#delete-button:hover {
+    background-color: #c91414;
+    border-color: #c91414;
+}
+
 
 @media (max-width: 770px) {
-    #profile-container {
-        flex-direction: column;
-        align-items: center;
-    }
-
     #profile #profile-buttons {
         margin-left: 0rem;
         display: flex;
@@ -69,6 +53,7 @@ input[type="text"], input[type="email"], input[type="password"], input[type="fil
         margin-left: 0rem;
     }
 }
+
 
 
 /* Edit Profile */
@@ -107,21 +92,3 @@ input[type="text"], input[type="email"], input[type="password"], input[type="fil
     margin-top: 10px;
 }
 
-.contextual_help_subject {
-    position: relative;
-}
-
-div.contextual_help {
-    display: none;
-    position: absolute;
-    z-index: 9999;
-    padding: 0.5em 1em;
-    border: 2px solid black;
-    border-radius: 10px;
-    background-color: white;
-    opacity: 1;
-}
-
-.contextual_help_subject:hover+div.contextual_help {
-    display: block;
-}

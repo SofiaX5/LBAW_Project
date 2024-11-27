@@ -14,13 +14,12 @@
 
 @section('content')
 
-<section id="profile">
-    <div id="profile-container">
-
+<section id="profile" class="d-grid place-items-center gap-6">
+    <div id="profile-container" class="container-content d-flex flex-lg-row flex-md-column flex-sm-column flex-column align-items-start justify-content-around gap-6">
         @if (empty($user->image->url))
-            <img src="/icons/profile.png" alt="Profile Image">
+            <img class="w-[150px] h-[150px]" src="/icons/profile.png" alt="Profile Image">
         @else
-            <img src="{{ asset('storage/' . $user->image->url) }}" alt="Profile Image">
+            <img class="w-[150px] h-[150px]" src="{{ asset('storage/' . $user->image->url) }}" alt="Profile Image">
         @endif
 
         <div id="profile-info">
@@ -29,22 +28,27 @@
             <p> <span class="title"> Email:</span>  {{ $user->email }}</p>
         </div>
 
-        <div id="profile-buttons">
+        <div id="profile-buttons" class="d-flex flex-column">
             @if (Auth::check() && (Auth::user()->id == $user->id) && !Auth::guard('admin')->check())
-                <a class="button" href="{{ route('users.profile.edit', ['id' => $user->id]) }}"> Edit profile </a> 
-                <a class="button" href="{{ url('/logout') }}"> Logout </a> 
-                <form action="{{ route('users.destroy', ['id' => $user->id]) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete your account?')">
-                    @csrf
-                    @method('DELETE')
-                    <button type="submit" class="button"> Delete </button>
-                </form>
+                <div class="d-flex">
+                    <a class="button ml-2 mr-2" href="{{ route('users.profile.edit', ['id' => $user->id]) }}"> Edit profile </a> 
+                    <a class="button ml-2 mr-2" href="{{ url('/logout') }}"> Logout </a> 
+                </div>
+                
+                <div class="d-flex justify-content-center mt-1">
+                    <form action="{{ route('users.destroy', ['id' => $user->id]) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete your account?')">
+                        @csrf
+                        @method('DELETE')
+                        <button id="delete-button" class="button ml-2 mr-2" type="submit"> Delete account </button>
+                    </form>
+                </div>
             @endif
         </div>
     </div>
 
     @if (Auth::check() && (Auth::user()->id == $user->id) && !Auth::guard('admin')->check())
-        <div id="invite-list">
-            <h3>Your Pending Invites</h3>
+        <div id="invite-container" class="container-content">
+            <h1 class="fs-1 fw-bold mb-4"> Your Pending Invites </h1>
             <ul id="pending-invites"></ul>
         </div>
     @endif
@@ -68,7 +72,7 @@
 
                     inviteList.innerHTML = ''; // Clear the list
                     if (invites.length === 0) {
-                        inviteList.innerHTML = '<li>No pending invites</li>';
+                        inviteList.innerHTML = '<li class="fs-4">No pending invites</li>';
                         return;
                     }
 
@@ -76,9 +80,9 @@
                         const listItem = document.createElement('li');
                         listItem.setAttribute('data-id', invite.invite_id);
                         listItem.innerHTML = `
-                            <span>${invite.event_name}</span>
-                            <button class="button accept-btn" title="Accept">✔️</button>
-                            <button class="button reject-btn" title="Reject">❌</button>
+                            <span class="fs-4 mr-6"> ${invite.event_name} </span>
+                            <button class="button accept-btn mr-2" title="Accept">Accept ✔</button>
+                            <button class="button reject-btn" title="Reject"> Reject ❌</button>
                         `;
                         inviteList.appendChild(listItem);
                     });

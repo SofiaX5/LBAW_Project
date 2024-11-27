@@ -70,10 +70,10 @@
 
 .events-container {
     background-color: #F0F0F0;
+    padding: 20px;
     border-radius: 10px;
     overflow-x: auto; 
     white-space: nowrap; 
-    padding: 2rem;
 }
 .events-container .row {
     display: flex; 
