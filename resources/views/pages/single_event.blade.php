@@ -164,7 +164,7 @@
             </div>
         </div>
 
-        <div id="inviteSection"></div>
+        <div class="mt-5" id="inviteSection"></div>
     </div>
 
     @endif
@@ -204,11 +204,6 @@
         if (button) {
             button.addEventListener("click", async function(e) {
                 e.preventDefault();
-                if (!isAuthenticated) {
-                    // Redirect to login if not authenticated
-                    window.location.href = "{{ route('login.form') }}";
-                    return;
-                }
 
                 var response = await fetch("{{ route('events.attend.update', ['id' => $event->id, 'user_id' => $user_id]) }}", {
                     method: "GET",
