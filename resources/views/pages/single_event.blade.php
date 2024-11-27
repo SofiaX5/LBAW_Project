@@ -165,7 +165,7 @@
             </div>
         </div>
 
-        <div id="inviteSection"></div>
+        <div class="mt-5" id="inviteSection"></div>
     </div>
 
     @endif
@@ -189,10 +189,10 @@
         const isAuthenticated = @json(Auth::check());
         const buf = 
             `<h2> Want to invite your friends? </h2>
-            <div id="inviteField">
+            <div class="mt-4" id="inviteField">
                 <input type="text" id="usernameField" placeholder="Enter username">
-                <p id="inviteMessage"></p>
-                <button id="sendInviteButton" class="button"> Invite </button>
+                <p id="inviteMessage" style="height: 10px"></p>
+                <button id="sendInviteButton" class="button mt-4"> Invite </button>
             </div>`;
         if (isAuthenticated && !@json(Auth::guard('admin')->check()) && {{ (($is_attendee && !$event->private) || $event->host_id == $user_id) ? 'true' : 'false'}}) {
             inviteSection.innerHTML = buf; 
@@ -203,11 +203,6 @@
         if (button) {
             button.addEventListener("click", async function(e) {
                 e.preventDefault();
-                if (!isAuthenticated) {
-                    // Redirect to login if not authenticated
-                    window.location.href = "{{ route('login.form') }}";
-                    return;
-                }
 
                 var response = await fetch("{{ route('events.attend.update', ['id' => $event->id, 'user_id' => $user_id]) }}", {
                     method: "GET",
