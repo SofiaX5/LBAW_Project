@@ -32,7 +32,7 @@
     <body>
         <main>
             <header class="header fixed-top">
-                <h1><span class="gather">Gather</span><span class="go">Go</span></h1>
+                <h1><a href="{{ route('home') }}"><span class="gather">Gather</span><span class="go">Go</span></a></h1>
             
                 <nav class="navbar">
                     <h2><a href="{{ route('home') }}">Home</a></h2>
