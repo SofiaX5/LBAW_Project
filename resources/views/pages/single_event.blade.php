@@ -43,6 +43,8 @@
                 @if (Auth::check())
                     <form method="get" style="margin: 0;">
                         {{ csrf_field() }}
+                        <input type="hidden" name="event_id" id="event_id" value="{{ $event->id }}">
+                        <input type="hidden" name="user_id" id="user_id" value="{{ $user_id }}">
                         <button id="join-leave-event" class="button">
                             @if (!$is_attendee)
                                 Join Event 
@@ -196,24 +198,16 @@
             inviteSection.innerHTML = buf; 
         }
 
-        window.onload = function() {
-            var inviteSection = document.getElementById("inviteSection");
-            const buf = 
-                `<h2> Want to invite your friends? </h2>
-                <div id="inviteField">
-                    <input type="text" id="usernameField" placeholder="Enter username">
-                    <p id="inviteMessage"></p>
-                    <button id="sendInviteButton" class="button"> Invite </button>
-                </div>`;
-            if ({{ (($is_attendee && !$event->private) || $event->host_id == $user_id) ? 'true' : 'false'}}) {
-                inviteSection.innerHTML = buf; 
-            }
-    
-            // Joining and leaving events javascript
-            button = document.getElementById("join-leave-event");
-            if (button) {
-                button.addEventListener("click", async function(e) {
-                    e.preventDefault();
+        // Joining and leaving events javascript
+        const button = document.getElementById("join-leave-event");
+        if (button) {
+            button.addEventListener("click", async function(e) {
+                e.preventDefault();
+                if (!isAuthenticated) {
+                    // Redirect to login if not authenticated
+                    window.location.href = "{{ route('login.form') }}";
+                    return;
+                }
 
                 var response = await fetch("{{ route('events.attend.update', ['id' => $event->id, 'user_id' => $user_id]) }}", {
                     method: "GET",
