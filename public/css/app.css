@@ -107,7 +107,7 @@ main > header h2 {
   color: #4CA7BB;
   margin: 0;
 }
-main > header .navbar h2 a:hover {
+main > header .navbar h2 a:hover, footer a:hover {
   color: #8E64B0;
 }
 
@@ -187,7 +187,6 @@ main > header a#button-login {
   main > header .search-container {
     justify-self: center; 
     width: 90%;
-    margin-top: 10px;
   }
   main > header .profile-container {
     gap:5%;

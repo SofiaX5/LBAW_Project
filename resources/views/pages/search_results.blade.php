@@ -1,5 +1,9 @@
 @extends('layouts.app')
 
+<head>
+    <link href="{{ url('css/event.css') }}" rel="stylesheet">
+</head>
+
 @section('content')
 
 <section class="d-flex flex-column gap-3">

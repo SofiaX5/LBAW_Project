@@ -29,7 +29,7 @@
 
             <div class="form-group">
                 <label for="username" >Username</label>
-                <input id="username" type="text" name="username" required>
+                <input id="username" type="text" name="username" value="{{ old('username') }}" required>
                 @if ($errors->has('username'))
                     <span class="error">
                         {{ $errors->first('username') }}

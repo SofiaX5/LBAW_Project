@@ -188,11 +188,13 @@
         var inviteSection = document.getElementById("inviteSection");
         const isAuthenticated = @json(Auth::check());
         const buf = 
-            `<h2> Want to invite your friends? </h2>
+            `<h2 class="mt-5"> Want to invite your friends? </h2>
             <div id="inviteField">
-                <input type="text" id="usernameField" placeholder="Enter username">
-                <p id="inviteMessage"></p>
-                <button id="sendInviteButton" class="button"> Invite </button>
+                <input type="text" id="usernameField" class="mt-3 mb-2" placeholder="Enter username">
+                <p id="inviteMessage" class="mb-1"></p>
+                <div class="d-flex justify-content-center mt-1">
+                    <button id="sendInviteButton" class="button" class="mt-3"> Invite </button>
+                </div>
             </div>`;
         if (isAuthenticated && !@json(Auth::guard('admin')->check()) && {{ (($is_attendee && !$event->private) || $event->host_id == $user_id) ? 'true' : 'false'}}) {
             inviteSection.innerHTML = buf; 

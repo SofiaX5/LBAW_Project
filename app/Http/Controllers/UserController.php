@@ -72,6 +72,7 @@ class UserController extends Controller
             return redirect()->route('login.form')
                              ->with('success', 'Account deleted with sucess.');
         } catch (\Exception $e) {
+            dd($e);
             return redirect()->route('users.profile')
                              ->with('error', 'An error occurred while deleting your account.');
         }
