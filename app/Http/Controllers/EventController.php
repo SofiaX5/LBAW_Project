@@ -112,10 +112,10 @@ class EventController extends Controller
 
         try {
             $event->delete();
-            return redirect()->route('/')
+            return redirect()->route('users.events', ['id' => Auth::user()->id])
                              ->with('success', 'Event deleted with sucess.');
         } catch (\Exception $e) {
-            return redirect()->route('/')
+            return redirect()->route('users.events', ['id' => Auth::user()->id])
                              ->with('error', 'An error occurred while deleting the event.');
         }
     }

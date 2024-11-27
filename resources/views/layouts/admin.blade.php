@@ -32,10 +32,21 @@
         <main>
             <header>
                 <h1><span class="gather">Gather</span><span class="go">Go</span></h1>
-                <h1>Admin</h1> <h1></h1>
+
+                <nav class="navbar">
+                    <h2><a href="{{route('admin.users.index')}}">Users</a></h2>
+                    <h2><a href="{{route('admin.events.index')}}"> Events </a></h2>
+                    <h2><a href=""> Reports </a></h2>
+                </nav>
+                
+                <h1>Admin</h1> 
                 @if (Auth::guard('admin')->check())
                 <a id="button-profile" href="{{ route('admin.profile.show', ['id' => Auth::guard('admin')->user()->id]) }}"> 
-                    <img id="profile-img" src="/images/profile-icon.png" alt="Profile Image">
+                    @if (empty(Auth::guard('admin')->user()->image->url))
+                        <img id="profile-img" src="/icons/profile.png" alt="Profile Image">
+                    @else
+                        <img id="profile-img" src="{{ asset('images/' . Auth::guard('admin')->user()->image->url) }}" alt="Profile Image">
+                    @endif
                     <p>{{ Auth::guard('admin')->user()->name }}</p>
                 </a>
                 @else 

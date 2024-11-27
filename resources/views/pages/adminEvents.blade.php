@@ -11,7 +11,7 @@
                 <thead>
                     <tr>
                         <th class="fs-4 p-3">Name</th>
-                        <th class="fs-4 p-3">Host</th>
+                        <th class="fs-4 p-3">Host Username</th>
                         <th class="fs-4 p-3">Date</th>
                         <th class="fs-4 p-3">Location</th>
                         <th class="fs-4 p-3">Actions</th>
@@ -21,8 +21,8 @@
                     @foreach ($events as $event)
                         <tr>
                             <td class="fs-5 p-3">{{ $event->name }}</td>
-                            <td class="fs-5 p-3">{{ $event->host_id }}</td>
-                            <td class="fs-5 p-3">{{ $event->date_time }}</td>
+                            <td class="fs-5 p-3">{{ $event->host->username }}</td>
+                            <td class="fs-5 p-3">{{ $event->date_time->format('d/m/Y H:i') }}</td>
                             <td class="fs-5 p-3">{{ $event->location }}</td>
                             <td>
                                 <a href="{{ route('admin.events.show', $event->id) }}" class="button">See</a>
