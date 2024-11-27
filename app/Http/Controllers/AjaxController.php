@@ -15,7 +15,6 @@ class AjaxController extends Controller
         */
 
         $event = Event::find($id);
-
         $attendee = $event->attendees()->where('attendee_id', '=', (int)$user_id)->first() == NULL;
 
         $joined = false;

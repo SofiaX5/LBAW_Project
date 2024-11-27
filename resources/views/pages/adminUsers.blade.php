@@ -36,7 +36,7 @@
                 </tbody>
             </table>
         @else
-            <p>Não há usuários cadastrados.</p>
+            <p class="fs-3"> No users.</p>
         @endif
     </div>
 </section>

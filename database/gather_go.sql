@@ -39,7 +39,7 @@ CREATE TABLE users (
 CREATE TABLE event (
     id SERIAL PRIMARY KEY,
     name TEXT NOT NULL,
-    host_id INT NOT NULL REFERENCES users(id) ON UPDATE CASCADE,
+    host_id INT NOT NULL REFERENCES users(id) ON UPDATE CASCADE ON DELETE CASCADE,
     description VARCHAR(500),   
     date_time TIMESTAMP NOT NULL CHECK (date_time > NOW() + INTERVAL '24 hours'),
     location TEXT NOT NULL,
@@ -86,7 +86,7 @@ CREATE TABLE vote (
 
 CREATE TABLE invite (
     id SERIAL PRIMARY KEY,
-    inviter_id INT REFERENCES users(id) ON UPDATE CASCADE,
+    inviter_id INT REFERENCES users(id) ON UPDATE CASCADE ON DELETE CASCADE,
     invited_id INT NOT NULL REFERENCES users(id) ON UPDATE CASCADE ON DELETE CASCADE,
     event_id INT NOT NULL REFERENCES event(id) ON UPDATE CASCADE ON DELETE CASCADE,
     status TEXT NOT NULL DEFAULT 'Pending' CHECK (status IN ('Pending', 'Accepted', 'Declined')),
@@ -99,7 +99,7 @@ CREATE TABLE notification (
     content TEXT NOT NULL, 
     date_time TIMESTAMP NOT NULL DEFAULT NOW(),
     type TEXT NOT NULL CHECK (type IN ('Invite','Event')),
-    invite_id INT REFERENCES invite(id),
+    invite_id INT REFERENCES invite(id) ON UPDATE CASCADE ON DELETE CASCADE,
     receiver_id INT REFERENCES users(id) ON UPDATE CASCADE ON DELETE CASCADE
 );
 
@@ -123,7 +123,7 @@ CREATE TABLE admin (
 
 CREATE TABLE report (
     id SERIAL PRIMARY KEY,
-    reporter_id INT NOT NULL REFERENCES users(id) ON UPDATE CASCADE,
+    reporter_id INT NOT NULL REFERENCES users(id) ON UPDATE CASCADE ON DELETE CASCADE,
     event_id INT REFERENCES event(id) ON UPDATE CASCADE ON DELETE CASCADE,
     admin_id INT REFERENCES admin(id) ON UPDATE CASCADE,
     message TEXT NOT NULL,
