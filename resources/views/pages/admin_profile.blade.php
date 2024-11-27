@@ -8,17 +8,17 @@
 
 @section('content')
 
-<section id="profile">
-    <div id="profile-container">
+<section id="profile" class="d-grid place-items-center gap-6">
+    <div id="profile-container" class="container-content w-75 d-flex flex-lg-row flex-md-column flex-sm-column flex-column align-items-start justify-content-around gap-6">
 
-        <img src="/images/profile-icon.png" alt="Profile Image">
+        <img class="w-[150px] h-[150px]" src="/images/profile-icon.png" alt="Profile Image">
 
         <div id="profile-info">
             <h1>{{ $admin->name }}</h1>
             <p> <span class="title"> Username: </span> {{ $admin->username }}</p>
             <p> <span class="title"> Email:</span>  {{ $admin->email }}</p>
         </div>  
-        <div id="profile-buttons">
+        <div id="profile-buttons" class="d-flex flex-column align-items-center justify-content-center">
             @if (Auth::guard('admin')->check())
             <a class="button" href="{{ route('admin.profile.edit', ['id' => Auth::guard('admin')->user()->id]) }}"> Edit profile </a> 
             <a class="button" href="{{ route('logout') }}"> Logout </a> 

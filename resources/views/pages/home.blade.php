@@ -15,7 +15,7 @@
     </div>
 </div>
 
-<section id="my-events" class="d-flex flex-column gap-5">
+<section class="d-flex flex-column gap-5">
     <div class="events-container p-5">
         <h1 class="fs-2 fw-bold"> Upcoming Events </h1>
         <div class="row row-cols-1 row-cols-sm-1 row-cols-md-3 row-cols-lg-4 g-5 p-5">

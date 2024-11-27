@@ -70,10 +70,10 @@
 
 .events-container {
     background-color: #F0F0F0;
+    padding: 20px;
     border-radius: 10px;
     overflow-x: auto; 
     white-space: nowrap; 
-    padding: 2rem;
 }
 .events-container .row {
     display: flex; 
@@ -89,12 +89,6 @@
 
 
 /* Create and Edit Event */
-.container-content {
-    background-color: #F0F0F0;
-    padding: 20px;
-    border-radius: 10px;
-}
-
 input[type="text"], input[type="datetime-local"], input[type="number"], input[type="checkbox"] {
     margin-top: 5px; 
     margin-bottom: 10px;

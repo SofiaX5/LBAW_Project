@@ -1,27 +1,29 @@
 @extends('layouts.admin')
 
 @section('content')
-    <div class="container">
-        <h1>Events</h1>
+
+<section>
+    <div class="container-content p-5">
+        <h1 class="fs-1 fw-bold mb-6">Events</h1>
 
         @if (count($events) > 0)
             <table class="table table-striped">
                 <thead>
                     <tr>
-                        <th>Name</th>
-                        <th>Host</th>
-                        <th>Date</th>
-                        <th>Location</th>
-                        <th>Actions</th>
+                        <th class="fs-4 p-3">Name</th>
+                        <th class="fs-4 p-3">Host</th>
+                        <th class="fs-4 p-3">Date</th>
+                        <th class="fs-4 p-3">Location</th>
+                        <th class="fs-4 p-3">Actions</th>
                     </tr>
                 </thead>
                 <tbody>
                     @foreach ($events as $event)
                         <tr>
-                            <td>{{ $event->name }}</td>
-                            <td>{{ $event->host_id }}</td>
-                            <td>{{ $event->date_time }}</td>
-                            <td>{{ $event->location }}</td>
+                            <td class="fs-5 p-3">{{ $event->name }}</td>
+                            <td class="fs-5 p-3">{{ $event->host_id }}</td>
+                            <td class="fs-5 p-3">{{ $event->date_time }}</td>
+                            <td class="fs-5 p-3">{{ $event->location }}</td>
                             <td>
                                 <a href="{{ route('admin.events.show', $event->id) }}" class="button">See</a>
                                 <a href="{{ route('admin.events.edit', $event->id) }}" class="button">Edit</a>
@@ -39,4 +41,5 @@
             <p>No events available.</p>
         @endif
     </div>
+</section>
 @endsection

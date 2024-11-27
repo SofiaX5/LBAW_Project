@@ -1,6 +1,8 @@
 @extends('layouts.app')
 
 @section('content')
+
+<section class="d-flex flex-column gap-3">
     @if ($events->isEmpty())
         <div class="events-container p-5">
             <h1 class="fs-2 fw-bold"> No events found matching your search criteria. </h1>
