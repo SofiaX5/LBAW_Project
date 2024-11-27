@@ -33,9 +33,12 @@ class Event extends Model
         'capacity',
         'private',
     ];
+    protected $casts = [
+        'date_time' => 'datetime',
+    ];
     
     public function host() {
-        return $this->hasOne(User::class, 'host_id');
+        return $this->belongsTo(User::class, 'host_id');
     }
 
     public function findHost($host_id) {
