@@ -183,6 +183,8 @@ class EventController extends Controller
 
         // Use full-text search in PostgreSQL
         $events = Event::select('id', 'name', 'description', 'location', 'date_time')
+            ->withCount('attendees')
+            ->where('private', false)
             ->whereRaw("tsvectors @@ plainto_tsquery('simple', ?)", [$query])
             ->orderByRaw("ts_rank(tsvectors, plainto_tsquery('simple', ?)) DESC", [$query])
             ->paginate(10)
