@@ -20,6 +20,9 @@
     object-fit: cover; 
     object-position: center;
 }
+#join-leave-event {
+    width: 150px;
+}
 
 
 /* Content */

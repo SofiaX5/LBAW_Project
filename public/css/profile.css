@@ -73,8 +73,10 @@
 
 #profile-edit-container img {
     grid-column: 1 / 2;
-    max-width: 100%;
+    max-width: 50vh;
+    border-radius: 50vh;
     border-radius: 50%;
+    object-fit: cover;
 }
 
 #profile-edit-container form {

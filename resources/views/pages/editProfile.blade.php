@@ -52,11 +52,6 @@
                 <input type="password" name="new-password" id="new-password">
             </div>
 
-            <div class="form-group">
-                <label for="profile_image" class="form-label"> Update Profile Image </label>
-                <input type="file" name="profile_image" id="profile_image" class="form-control">
-            </div>
-
             <button type="submit" class="button"> Save changes </button>
         </form>
     </div>
