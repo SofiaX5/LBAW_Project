@@ -27,18 +27,19 @@ DROP TABLE IF EXISTS image CASCADE;
 ------------------------TABLES------------------------
 
 CREATE TABLE users (
-    id SERIAL PRIMARY KEY,
+    id SERIAL PRIMARY KEY ,
     name TEXT NOT NULL,
     username VARCHAR(20) UNIQUE NOT NULL,
     email TEXT UNIQUE NOT NULL,
     password TEXT NOT NULL,
-    verified_host BOOLEAN NOT NULL DEFAULT false
+    verified_host BOOLEAN NOT NULL DEFAULT false,
+    remember_token TEXT
 );
 
 CREATE TABLE event (
     id SERIAL PRIMARY KEY,
     name TEXT NOT NULL,
-    host_id INT NOT NULL REFERENCES users(id) ON UPDATE CASCADE,
+    host_id INT NOT NULL REFERENCES users(id) ON UPDATE CASCADE ON DELETE CASCADE,
     description VARCHAR(500),   
     date_time TIMESTAMP NOT NULL CHECK (date_time > NOW() + INTERVAL '24 hours'),
     location TEXT NOT NULL,
@@ -48,7 +49,7 @@ CREATE TABLE event (
 
 CREATE TABLE attendee (
     id SERIAL PRIMARY KEY,
-    attendee_id INT NOT NULL REFERENCES users(id) ON UPDATE CASCADE,
+    attendee_id INT NOT NULL REFERENCES users(id) ON UPDATE CASCADE ON DELETE CASCADE,
     event_id INT NOT NULL REFERENCES event(id) ON UPDATE CASCADE ON DELETE CASCADE
 );
 
@@ -58,14 +59,14 @@ CREATE TABLE tag (
 );
 
 CREATE TABLE tagged_event (
-    tag_id INT NOT NULL REFERENCES tag(id) ON UPDATE CASCADE,
+    tag_id INT NOT NULL REFERENCES tag(id) ON UPDATE CASCADE ON DELETE CASCADE,
     event_id INT NOT NULL REFERENCES event(id) ON UPDATE CASCADE ON DELETE CASCADE,
     PRIMARY KEY (tag_id, event_id)
 );
 
 CREATE TABLE comment (
     id SERIAL PRIMARY KEY,
-    author_id INT NOT NULL REFERENCES users(id) ON UPDATE CASCADE,
+    author_id INT NOT NULL REFERENCES users(id) ON UPDATE CASCADE ON DELETE CASCADE,
     event_id INT NOT NULL REFERENCES event(id) ON UPDATE CASCADE ON DELETE CASCADE,
     content TEXT NOT NULL,
     date_time TIMESTAMP NOT NULL DEFAULT NOW()
@@ -80,15 +81,15 @@ CREATE TABLE reply (
 CREATE TABLE vote (
     id SERIAL PRIMARY KEY,
     comment_id INT NOT NULL REFERENCES comment(id) ON UPDATE CASCADE ON DELETE CASCADE,
-    voter_id INT NOT NULL REFERENCES users(id) ON UPDATE CASCADE
+    voter_id INT NOT NULL REFERENCES users(id) ON UPDATE CASCADE ON DELETE CASCADE
 );
 
 CREATE TABLE invite (
     id SERIAL PRIMARY KEY,
-    inviter_id INT REFERENCES users(id) ON UPDATE CASCADE,
+    inviter_id INT REFERENCES users(id) ON UPDATE CASCADE ON DELETE CASCADE,
     invited_id INT NOT NULL REFERENCES users(id) ON UPDATE CASCADE ON DELETE CASCADE,
     event_id INT NOT NULL REFERENCES event(id) ON UPDATE CASCADE ON DELETE CASCADE,
-    status TEXT NOT NULL  DEFAULT 'Pending' CHECK (status IN ('Pending', 'Accepted', 'Declined')),
+    status TEXT NOT NULL DEFAULT 'Pending' CHECK (status IN ('Pending', 'Accepted', 'Declined')),
     CHECK (inviter_id != invited_id),
     UNIQUE (inviter_id, invited_id, event_id)
 );
@@ -97,13 +98,14 @@ CREATE TABLE notification (
     id SERIAL PRIMARY KEY,
     content TEXT NOT NULL, 
     date_time TIMESTAMP NOT NULL DEFAULT NOW(),
-    invite_id INT REFERENCES invite(id),
+    type TEXT NOT NULL CHECK (type IN ('Invite','Event')),
+    invite_id INT REFERENCES invite(id) ON UPDATE CASCADE ON DELETE CASCADE,
     receiver_id INT REFERENCES users(id) ON UPDATE CASCADE ON DELETE CASCADE
 );
 
 CREATE TABLE ticket (
     id SERIAL PRIMARY KEY,
-    buyer_id INT NOT NULL REFERENCES users(id) ON UPDATE CASCADE,
+    buyer_id INT NOT NULL REFERENCES users(id) ON UPDATE CASCADE ON DELETE CASCADE,
     event_id INT NOT NULL REFERENCES event(id) ON UPDATE CASCADE ON DELETE CASCADE,
     purchase_date TIMESTAMP NOT NULL DEFAULT NOW(),
     price NUMERIC CHECK (price > 0),
@@ -115,16 +117,18 @@ CREATE TABLE admin (
     name TEXT NOT NULL,
     username TEXT UNIQUE NOT NULL,
     email TEXT UNIQUE NOT NULL,
-    password TEXT NOT NULL
+    password TEXT NOT NULL,
+    remember_token TEXT
 );
 
 CREATE TABLE report (
     id SERIAL PRIMARY KEY,
-    reporter_id INT NOT NULL REFERENCES users(id) ON UPDATE CASCADE,
+    reporter_id INT NOT NULL REFERENCES users(id) ON UPDATE CASCADE ON DELETE CASCADE,
     event_id INT REFERENCES event(id) ON UPDATE CASCADE ON DELETE CASCADE,
-    admin_id INT REFERENCES admin(id) ON UPDATE CASCADE,
+    admin_id INT REFERENCES admin(id) ON UPDATE CASCADE ON DELETE CASCADE,
     message TEXT NOT NULL,
     date_time TIMESTAMP NOT NULL DEFAULT NOW(),
+    type TEXT NOT NULL CHECK (type IN ('Verified Host','Event')),
     status TEXT NOT NULL DEFAULT 'Pending' CHECK (status IN ('Pending', 'Resolved'))
 );
 
@@ -164,7 +168,7 @@ CREATE TABLE image (
 
 CREATE INDEX idx_event_date ON event USING btree (date_time); CLUSTER event USING idx_event_date;
 
-CREATE INDEX idx_comment_event ON comment USING btree (event_id); CLUSTER comment USING idx_comment_event;
+CREATE INDEX idx_comment_event ON comment USING hash (event_id);
 
 CREATE INDEX idx_receiver_notification ON notification USING hash (receiver_id);
 
@@ -308,4 +312,3 @@ CREATE TRIGGER new_ticket
     BEFORE INSERT OR UPDATE ON ticket
     FOR EACH ROW
     EXECUTE PROCEDURE check_active_tickets();
-

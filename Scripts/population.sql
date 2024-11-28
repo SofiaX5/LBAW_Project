@@ -1,3 +1,4 @@
+
 INSERT INTO users (name, username, email, password, verified_host) VALUES 
 ('Verified Host', 'Da Vinci', 'DaVinci@example.com', '$2y$10$ykaVKtR8J9Lik5LBgjD8cuqQWX.2bXPiQqcv8zxAOfcZKQ/EB5ff.', TRUE), -- To keep the simplicity, we have the 1000 attendees in the other files
 ('Host 3 events, Reported', 'Eventos MEO', 'meo@example.com', '$2y$10$ykaVKtR8J9Lik5LBgjD8cuqQWX.2bXPiQqcv8zxAOfcZKQ/EB5ff.', FALSE),
@@ -3603,6 +3604,435 @@ insert into attendee (attendee_id, event_id) values (222, 74);
 insert into attendee (attendee_id, event_id) values (223, 75);
 insert into attendee (attendee_id, event_id) values (224, 75);
 insert into attendee (attendee_id, event_id) values (225, 75);
+insert into attendee (attendee_id, event_id) values (226, 76);
+insert into attendee (attendee_id, event_id) values (227, 76);
+insert into attendee (attendee_id, event_id) values (228, 76);
+insert into attendee (attendee_id, event_id) values (229, 77);
+insert into attendee (attendee_id, event_id) values (230, 77);
+insert into attendee (attendee_id, event_id) values (231, 77);
+insert into attendee (attendee_id, event_id) values (232, 78);
+insert into attendee (attendee_id, event_id) values (233, 78);
+insert into attendee (attendee_id, event_id) values (234, 78);
+insert into attendee (attendee_id, event_id) values (235, 79);
+insert into attendee (attendee_id, event_id) values (236, 79);
+insert into attendee (attendee_id, event_id) values (237, 79);
+insert into attendee (attendee_id, event_id) values (238, 80);
+insert into attendee (attendee_id, event_id) values (239, 80);
+insert into attendee (attendee_id, event_id) values (240, 80);
+insert into attendee (attendee_id, event_id) values (241, 81);
+insert into attendee (attendee_id, event_id) values (242, 81);
+insert into attendee (attendee_id, event_id) values (243, 81);
+insert into attendee (attendee_id, event_id) values (244, 82);
+insert into attendee (attendee_id, event_id) values (245, 82);
+insert into attendee (attendee_id, event_id) values (246, 82);
+insert into attendee (attendee_id, event_id) values (247, 83);
+insert into attendee (attendee_id, event_id) values (248, 83);
+insert into attendee (attendee_id, event_id) values (249, 83);
+insert into attendee (attendee_id, event_id) values (250, 84);
+insert into attendee (attendee_id, event_id) values (251, 84);
+insert into attendee (attendee_id, event_id) values (252, 84);
+insert into attendee (attendee_id, event_id) values (253, 85);
+insert into attendee (attendee_id, event_id) values (254, 85);
+insert into attendee (attendee_id, event_id) values (255, 85);
+insert into attendee (attendee_id, event_id) values (256, 86);
+insert into attendee (attendee_id, event_id) values (257, 86);
+insert into attendee (attendee_id, event_id) values (258, 86);
+insert into attendee (attendee_id, event_id) values (259, 87);
+insert into attendee (attendee_id, event_id) values (260, 87);
+insert into attendee (attendee_id, event_id) values (261, 87);
+insert into attendee (attendee_id, event_id) values (262, 88);
+insert into attendee (attendee_id, event_id) values (263, 88);
+insert into attendee (attendee_id, event_id) values (264, 88);
+insert into attendee (attendee_id, event_id) values (265, 89);
+insert into attendee (attendee_id, event_id) values (266, 89);
+insert into attendee (attendee_id, event_id) values (267, 89);
+insert into attendee (attendee_id, event_id) values (268, 90);
+insert into attendee (attendee_id, event_id) values (269, 90);
+insert into attendee (attendee_id, event_id) values (270, 90);
+insert into attendee (attendee_id, event_id) values (271, 91);
+insert into attendee (attendee_id, event_id) values (272, 91);
+insert into attendee (attendee_id, event_id) values (273, 91);
+insert into attendee (attendee_id, event_id) values (274, 92);
+insert into attendee (attendee_id, event_id) values (275, 92);
+insert into attendee (attendee_id, event_id) values (276, 92);
+insert into attendee (attendee_id, event_id) values (277, 93);
+insert into attendee (attendee_id, event_id) values (278, 93);
+insert into attendee (attendee_id, event_id) values (279, 93);
+insert into attendee (attendee_id, event_id) values (280, 94);
+insert into attendee (attendee_id, event_id) values (281, 94);
+insert into attendee (attendee_id, event_id) values (282, 94);
+insert into attendee (attendee_id, event_id) values (283, 95);
+insert into attendee (attendee_id, event_id) values (284, 95);
+insert into attendee (attendee_id, event_id) values (285, 95);
+insert into attendee (attendee_id, event_id) values (286, 96);
+insert into attendee (attendee_id, event_id) values (287, 96);
+insert into attendee (attendee_id, event_id) values (288, 96);
+insert into attendee (attendee_id, event_id) values (289, 97);
+insert into attendee (attendee_id, event_id) values (290, 97);
+insert into attendee (attendee_id, event_id) values (291, 97);
+insert into attendee (attendee_id, event_id) values (292, 98);
+insert into attendee (attendee_id, event_id) values (293, 98);
+insert into attendee (attendee_id, event_id) values (294, 98);
+insert into attendee (attendee_id, event_id) values (295, 99);
+insert into attendee (attendee_id, event_id) values (296, 99);
+insert into attendee (attendee_id, event_id) values (297, 99);
+insert into attendee (attendee_id, event_id) values (298, 100);
+insert into attendee (attendee_id, event_id) values (299, 100);
+insert into attendee (attendee_id, event_id) values (300, 100);
+insert into attendee (attendee_id, event_id) values (301, 1);
+insert into attendee (attendee_id, event_id) values (302, 2);
+insert into attendee (attendee_id, event_id) values (303, 3);
+insert into attendee (attendee_id, event_id) values (304, 4);
+insert into attendee (attendee_id, event_id) values (305, 5);
+insert into attendee (attendee_id, event_id) values (306, 6);
+insert into attendee (attendee_id, event_id) values (307, 7);
+insert into attendee (attendee_id, event_id) values (308, 8);
+insert into attendee (attendee_id, event_id) values (309, 9);
+insert into attendee (attendee_id, event_id) values (310, 10);
+insert into attendee (attendee_id, event_id) values (311, 11);
+insert into attendee (attendee_id, event_id) values (312, 12);
+insert into attendee (attendee_id, event_id) values (313, 13);
+insert into attendee (attendee_id, event_id) values (314, 14);
+insert into attendee (attendee_id, event_id) values (315, 15);
+insert into attendee (attendee_id, event_id) values (316, 16);
+insert into attendee (attendee_id, event_id) values (317, 17);
+insert into attendee (attendee_id, event_id) values (318, 18);
+insert into attendee (attendee_id, event_id) values (319, 19);
+insert into attendee (attendee_id, event_id) values (320, 20);
+insert into attendee (attendee_id, event_id) values (321, 21);
+insert into attendee (attendee_id, event_id) values (322, 22);
+insert into attendee (attendee_id, event_id) values (323, 23);
+insert into attendee (attendee_id, event_id) values (324, 24);
+insert into attendee (attendee_id, event_id) values (325, 25);
+insert into attendee (attendee_id, event_id) values (326, 26);
+insert into attendee (attendee_id, event_id) values (327, 27);
+insert into attendee (attendee_id, event_id) values (328, 28);
+insert into attendee (attendee_id, event_id) values (329, 29);
+insert into attendee (attendee_id, event_id) values (330, 30);
+insert into attendee (attendee_id, event_id) values (331, 31);
+insert into attendee (attendee_id, event_id) values (332, 32);
+insert into attendee (attendee_id, event_id) values (333, 33);
+insert into attendee (attendee_id, event_id) values (334, 34);
+insert into attendee (attendee_id, event_id) values (335, 35);
+insert into attendee (attendee_id, event_id) values (336, 36);
+insert into attendee (attendee_id, event_id) values (337, 37);
+insert into attendee (attendee_id, event_id) values (338, 38);
+insert into attendee (attendee_id, event_id) values (339, 39);
+insert into attendee (attendee_id, event_id) values (340, 40);
+insert into attendee (attendee_id, event_id) values (341, 41);
+insert into attendee (attendee_id, event_id) values (342, 42);
+insert into attendee (attendee_id, event_id) values (343, 43);
+insert into attendee (attendee_id, event_id) values (344, 44);
+insert into attendee (attendee_id, event_id) values (345, 45);
+insert into attendee (attendee_id, event_id) values (346, 46);
+insert into attendee (attendee_id, event_id) values (347, 47);
+insert into attendee (attendee_id, event_id) values (348, 48);
+insert into attendee (attendee_id, event_id) values (349, 49);
+insert into attendee (attendee_id, event_id) values (350, 50);
+insert into attendee (attendee_id, event_id) values (351, 51);
+insert into attendee (attendee_id, event_id) values (352, 52);
+insert into attendee (attendee_id, event_id) values (353, 53);
+insert into attendee (attendee_id, event_id) values (354, 54);
+insert into attendee (attendee_id, event_id) values (355, 55);
+insert into attendee (attendee_id, event_id) values (356, 56);
+insert into attendee (attendee_id, event_id) values (357, 57);
+insert into attendee (attendee_id, event_id) values (358, 58);
+insert into attendee (attendee_id, event_id) values (359, 59);
+insert into attendee (attendee_id, event_id) values (360, 60);
+insert into attendee (attendee_id, event_id) values (361, 61);
+insert into attendee (attendee_id, event_id) values (362, 62);
+insert into attendee (attendee_id, event_id) values (363, 63);
+insert into attendee (attendee_id, event_id) values (364, 64);
+insert into attendee (attendee_id, event_id) values (365, 65);
+insert into attendee (attendee_id, event_id) values (366, 66);
+insert into attendee (attendee_id, event_id) values (367, 67);
+insert into attendee (attendee_id, event_id) values (368, 68);
+insert into attendee (attendee_id, event_id) values (369, 69);
+insert into attendee (attendee_id, event_id) values (370, 70);
+insert into attendee (attendee_id, event_id) values (371, 71);
+insert into attendee (attendee_id, event_id) values (372, 72);
+insert into attendee (attendee_id, event_id) values (373, 73);
+insert into attendee (attendee_id, event_id) values (374, 74);
+insert into attendee (attendee_id, event_id) values (375, 75);
+insert into attendee (attendee_id, event_id) values (376, 76);
+insert into attendee (attendee_id, event_id) values (377, 77);
+insert into attendee (attendee_id, event_id) values (378, 78);
+insert into attendee (attendee_id, event_id) values (379, 79);
+insert into attendee (attendee_id, event_id) values (380, 80);
+insert into attendee (attendee_id, event_id) values (381, 81);
+insert into attendee (attendee_id, event_id) values (382, 82);
+insert into attendee (attendee_id, event_id) values (383, 83);
+insert into attendee (attendee_id, event_id) values (384, 84);
+insert into attendee (attendee_id, event_id) values (385, 85);
+insert into attendee (attendee_id, event_id) values (386, 86);
+insert into attendee (attendee_id, event_id) values (387, 87);
+insert into attendee (attendee_id, event_id) values (388, 88);
+insert into attendee (attendee_id, event_id) values (389, 89);
+insert into attendee (attendee_id, event_id) values (390, 90);
+insert into attendee (attendee_id, event_id) values (391, 91);
+insert into attendee (attendee_id, event_id) values (392, 92);
+insert into attendee (attendee_id, event_id) values (393, 93);
+insert into attendee (attendee_id, event_id) values (394, 94);
+insert into attendee (attendee_id, event_id) values (395, 95);
+insert into attendee (attendee_id, event_id) values (396, 96);
+insert into attendee (attendee_id, event_id) values (397, 97);
+insert into attendee (attendee_id, event_id) values (398, 98);
+insert into attendee (attendee_id, event_id) values (399, 99);
+insert into attendee (attendee_id, event_id) values (400, 100);
+insert into attendee (attendee_id, event_id) values (401, 101);
 
 
+INSERT INTO invite (inviter_id, invited_id, event_id, status) VALUES
+(1, 401, 4, 'Pending'),
+(1, 403, 4, 'Pending'),
+(2, 405, 5, 'Pending'),
+(2, 406, 5, 'Pending'),
+(3, 410, 6, 'Pending'),
+(3, 412, 6, 'Pending'),
+(4, 413, 7, 'Pending'),
+(4, 415, 7, 'Pending'),
+(5, 417, 8, 'Pending'),
+(5, 420, 8, 'Pending'),
+(6, 421, 9, 'Pending'),
+(6, 423, 9, 'Pending'),
+(7, 425, 10, 'Pending'),
+(7, 426, 10, 'Pending'),
+(8, 429, 11, 'Pending'),
+(8, 430, 11, 'Pending'),
+(9, 435, 12, 'Pending'),
+(9, 436, 12, 'Pending'),
+(10, 439, 13, 'Pending'),
+(10, 440, 13, 'Pending'),
+(11, 442, 14, 'Pending'),
+(11, 445, 14, 'Pending'),
+(12, 447, 15, 'Pending'),
+(12, 450, 15, 'Pending'),
+(13, 453, 16, 'Pending'),
+(13, 455, 16, 'Pending'),
+(14, 460, 17, 'Pending'),
+(14, 462, 17, 'Pending'),
+(15, 464, 18, 'Pending'),
+(15, 465, 18, 'Pending'),
+(16, 467, 19, 'Pending'),
+(16, 470, 19, 'Pending'),
+(17, 472, 20, 'Pending'),
+(17, 475, 20, 'Pending'),
+(18, 477, 21, 'Pending'),
+(18, 480, 21, 'Pending'),
+(19, 485, 22, 'Pending'),
+(19, 487, 22, 'Pending'),
+(20, 490, 23, 'Pending'),
+(20, 495, 23, 'Pending'),
+(21, 498, 24, 'Pending'),
+(21, 499, 24, 'Pending'),
+(22, 502, 25, 'Pending'),
+(22, 505, 25, 'Pending'),
+(23, 508, 26, 'Pending'),
+(23, 510, 26, 'Pending'),
+(24, 513, 27, 'Pending'),
+(24, 515, 27, 'Pending'),
+(25, 518, 28, 'Pending'),
+(25, 520, 28, 'Pending'),
+(26, 522, 29, 'Pending'),
+(26, 525, 29, 'Pending'),
+(27, 528, 30, 'Pending'),
+(27, 530, 30, 'Pending'),
+(28, 533, 31, 'Pending'),
+(28, 535, 31, 'Pending'),
+(29, 538, 32, 'Pending'),
+(29, 540, 32, 'Pending'),
+(30, 542, 33, 'Pending'),
+(30, 545, 33, 'Pending'),
+(31, 548, 34, 'Pending'),
+(31, 550, 34, 'Pending'),
+(32, 553, 35, 'Pending'),
+(32, 555, 35, 'Pending'),
+(33, 558, 36, 'Pending'),
+(33, 560, 36, 'Pending'),
+(34, 563, 37, 'Pending'),
+(34, 565, 37, 'Pending'),
+(35, 567, 38, 'Pending'),
+(35, 570, 38, 'Pending'),
+(36, 572, 39, 'Pending'),
+(36, 575, 39, 'Pending'),
+(37, 578, 40, 'Pending'),
+(37, 580, 40, 'Pending'),
+(38, 583, 41, 'Pending'),
+(38, 585, 41, 'Pending'),
+(39, 588, 42, 'Pending'),
+(39, 590, 42, 'Pending'),
+(40, 593, 43, 'Pending'),
+(40, 595, 43, 'Pending');
 
+INSERT INTO invite (inviter_id, invited_id, event_id, status) VALUES
+(41, 598, 44, 'Pending'),
+(41, 600, 44, 'Pending'),
+(42, 603, 45, 'Pending'),
+(42, 605, 45, 'Pending'),
+(43, 608, 46, 'Pending'),
+(43, 610, 46, 'Pending'),
+(44, 612, 47, 'Pending'),
+(44, 615, 47, 'Pending'),
+(45, 617, 48, 'Pending'),
+(45, 620, 48, 'Pending'),
+(46, 623, 49, 'Pending'),
+(46, 625, 49, 'Pending'),
+(47, 628, 50, 'Pending'),
+(47, 630, 50, 'Pending'),
+(48, 633, 51, 'Pending'),
+(48, 635, 51, 'Pending'),
+(49, 637, 52, 'Pending'),
+(49, 640, 52, 'Pending'),
+(50, 642, 53, 'Pending'),
+(50, 645, 53, 'Pending'),
+(51, 648, 54, 'Pending'),
+(51, 650, 54, 'Pending'),
+(52, 653, 55, 'Pending'),
+(52, 655, 55, 'Pending'),
+(53, 658, 56, 'Pending'),
+(53, 660, 56, 'Pending'),
+(54, 663, 57, 'Pending'),
+(54, 665, 57, 'Pending'),
+(55, 668, 58, 'Pending'),
+(55, 670, 58, 'Pending'),
+(56, 673, 59, 'Pending'),
+(56, 675, 59, 'Pending'),
+(57, 678, 60, 'Pending'),
+(57, 680, 60, 'Pending'),
+(58, 683, 61, 'Pending'),
+(58, 685, 61, 'Pending'),
+(59, 688, 62, 'Pending'),
+(59, 690, 62, 'Pending'),
+(60, 693, 63, 'Pending'),
+(60, 695, 63, 'Pending'),
+(61, 698, 64, 'Pending'),
+(61, 700, 64, 'Pending'),
+(62, 703, 65, 'Pending'),
+(62, 705, 65, 'Pending'),
+(63, 708, 66, 'Pending'),
+(63, 710, 66, 'Pending'),
+(64, 713, 67, 'Pending'),
+(64, 715, 67, 'Pending'),
+(65, 718, 68, 'Pending'),
+(65, 720, 68, 'Pending'),
+(66, 723, 69, 'Pending'),
+(66, 725, 69, 'Pending'),
+(67, 728, 70, 'Pending'),
+(67, 730, 70, 'Pending');
+
+INSERT INTO invite (inviter_id, invited_id, event_id, status) VALUES
+(68, 731, 71, 'Pending'),
+(68, 734, 71, 'Pending'),
+(69, 736, 72, 'Pending'),
+(69, 739, 72, 'Pending'),
+(70, 742, 73, 'Pending'),
+(70, 744, 73, 'Pending'),
+(71, 747, 74, 'Pending'),
+(71, 750, 74, 'Pending'),
+(72, 753, 75, 'Pending'),
+(72, 755, 75, 'Pending'),
+(73, 758, 76, 'Pending'),
+(73, 760, 76, 'Pending'),
+(74, 763, 77, 'Pending'),
+(74, 765, 77, 'Pending'),
+(75, 768, 78, 'Pending'),
+(75, 770, 78, 'Pending'),
+(76, 773, 79, 'Pending'),
+(76, 775, 79, 'Pending'),
+(77, 778, 80, 'Pending'),
+(77, 780, 80, 'Pending'),
+(78, 783, 81, 'Pending'),
+(78, 785, 81, 'Pending'),
+(79, 788, 82, 'Pending'),
+(79, 790, 82, 'Pending'),
+(80, 793, 83, 'Pending'),
+(80, 795, 83, 'Pending'),
+(81, 798, 84, 'Pending'),
+(81, 800, 84, 'Pending'),
+(82, 803, 85, 'Pending'),
+(82, 805, 85, 'Pending'),
+(83, 808, 86, 'Pending'),
+(83, 810, 86, 'Pending'),
+(84, 813, 87, 'Pending'),
+(84, 815, 87, 'Pending'),
+(85, 818, 88, 'Pending'),
+(85, 820, 88, 'Pending'),
+(86, 823, 89, 'Pending'),
+(86, 825, 89, 'Pending'),
+(87, 828, 90, 'Pending'),
+(87, 830, 90, 'Pending'),
+(88, 833, 91, 'Pending'),
+(88, 835, 91, 'Pending'),
+(89, 838, 92, 'Pending'),
+(89, 840, 92, 'Pending'),
+(90, 843, 93, 'Pending'),
+(90, 845, 93, 'Pending'),
+(91, 848, 94, 'Pending'),
+(91, 850, 94, 'Pending'),
+(92, 853, 95, 'Pending'),
+(92, 855, 95, 'Pending'),
+(93, 858, 96, 'Pending'),
+(93, 860, 96, 'Pending');
+
+INSERT INTO invite (inviter_id, invited_id, event_id, status) VALUES
+(300, 401, 100, 'Accepted'),
+(301, 402, 1, 'Accepted'),
+(302, 403, 2, 'Accepted'),
+(303, 404, 3, 'Accepted'),
+(304, 405, 4, 'Accepted'),
+(305, 406, 5, 'Accepted'),
+(306, 407, 6, 'Accepted'),
+(307, 408, 7, 'Accepted'),
+(308, 409, 8, 'Accepted'),
+(309, 410, 9, 'Accepted'),
+(310, 411, 10, 'Accepted'),
+(311, 412, 11, 'Accepted'),
+(312, 413, 12, 'Accepted'),
+(313, 414, 13, 'Accepted'),
+(314, 415, 14, 'Accepted'),
+(315, 416, 15, 'Accepted'),
+(316, 417, 16, 'Accepted'),
+(317, 418, 17, 'Accepted'),
+(318, 419, 18, 'Accepted'),
+(319, 420, 19, 'Accepted'),
+(320, 421, 20, 'Accepted'),
+(321, 422, 21, 'Accepted'),
+(322, 423, 22, 'Accepted'),
+(323, 424, 23, 'Accepted'),
+(324, 425, 24, 'Accepted'),
+(325, 426, 25, 'Accepted'),
+(326, 427, 26, 'Accepted'),
+(327, 428, 27, 'Accepted'),
+(328, 429, 28, 'Accepted'),
+(329, 430, 29, 'Accepted'),
+(330, 431, 30, 'Accepted'),
+(331, 432, 31, 'Accepted'),
+(332, 433, 32, 'Accepted'),
+(333, 434, 33, 'Accepted'),
+(334, 435, 34, 'Accepted'),
+(335, 436, 35, 'Accepted'),
+(336, 437, 36, 'Accepted'),
+(337, 438, 37, 'Accepted'),
+(338, 439, 38, 'Accepted'),
+(339, 440, 39, 'Accepted'),
+(340, 441, 40, 'Accepted'),
+(341, 442, 41, 'Accepted'),
+(342, 443, 42, 'Accepted'),
+(343, 444, 43, 'Accepted'),
+(344, 445, 44, 'Accepted'),
+(345, 446, 45, 'Accepted'),
+(346, 447, 46, 'Accepted'),
+(347, 448, 47, 'Accepted'),
+(348, 449, 48, 'Accepted'),
+(349, 450, 49, 'Accepted'),
+(350, 451, 50, 'Accepted'),
+(351, 452, 51, 'Accepted'),
+(352, 453, 52, 'Accepted'),
+(353, 454, 53, 'Accepted'),
+(354, 455, 54, 'Accepted'),
+(355, 456, 55, 'Accepted'),
+(356, 457, 56, 'Accepted'),
+(357, 458, 57, 'Accepted'),
+(358, 459, 58, 'Accepted'),
+(359, 460, 59, 'Accepted'),
+(360, 461, 60, 'Accepted');
