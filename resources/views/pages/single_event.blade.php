@@ -61,7 +61,7 @@
                                     Leave Event
                                 @endif
                             </button>
-                            <p id="success-message"> </p>   
+                            <p id="success-message" class="position absolute"> </p>   
                         </form>
                     @else
                         <a class="button" href="{{ route('login.form') }}"> Join Event </a>
