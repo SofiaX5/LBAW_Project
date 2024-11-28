@@ -12,11 +12,6 @@ servers:
   description: Production server
 
 
-externalDocs:
- description: Find more info here.
- url: https://web.fe.up.pt/~ssn/wiki/teach/lbaw/medialib/a07
-
-
 tags:
   - name: 'M01: Authentication'
   - name: 'M02: User Profile'
@@ -423,15 +418,17 @@ paths:
                  type: string
                 description:
                  type: string
+                date_time:
+                 type: datetime
                 location:
                  type: string
+                capacity:
+                 type: integer
              required:
                 - name
                 - description
                 - location
-                - date
-                - picture
-                - private            
+                - datetime
      responses:
        '302':
          description: 'Redirect after editing event.'
