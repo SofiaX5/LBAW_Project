@@ -1,0 +1,994 @@
+openapi: 3.0.0
+
+
+info:
+ version: '1.0'
+ title: 'GatherGO Web API'
+ description: 'Web Resources Specification (A7) for GatherGO'
+
+
+servers:
+- url: http://lbaw.fe.up.pt
+  description: Production server
+
+
+externalDocs:
+ description: Find more info here.
+ url: https://web.fe.up.pt/~ssn/wiki/teach/lbaw/medialib/a07
+
+
+tags:
+  - name: 'M01: Authentication'
+  - name: 'M02: User Profile'
+  - name: 'M03: Event'
+  - name: 'M04: Attendee'
+  - name: 'M05: Search'
+  - name: 'M06: Administration'
+
+
+paths:
+### Auth ###
+ /register:
+   get:
+     operationId: R101
+     summary: 'R101: Register Form'
+     description: 'Provide new user registration form. Access: VST'
+     tags:
+       - 'M01: Authentication'
+     responses:
+       '200':
+         description: 'Ok. Show Sign-Up UI'
+   post:
+     operationId: R102
+     summary: 'R102: Register Action'
+     description: 'Processes the new user registration form submission. Access: VST'
+     tags:
+       - 'M01: Authentication'
+
+     requestBody:
+       required: true
+       content:
+         application/x-www-form-urlencoded:
+           schema:
+             type: object
+             properties:
+                name:
+                 type: string
+                password:
+                 type: string
+                username:
+                 type: string
+                email:
+                 type: string
+                picture:
+                 type: string
+                 format: binary
+             required:
+                - name
+                - email
+                - username
+                - password
+                - confirm_password
+
+     responses:
+       '302':
+         description: 'Redirect after processing the new user information.'
+         headers:
+           Location:
+             schema:
+               type: string
+             examples:
+               302Success:
+                 description: 'Successful authentication. Redirect to user profile.'
+                 value: '/home'
+               302Failure:
+                 description: 'Failed authentication. Redirect to login form.'
+                 value: '/login'
+ /login:
+   get:
+     operationId: R103
+     summary: 'R103: Login Form'
+     description: 'Provide login form. Access: VST'
+     tags:
+       - 'M01: Authentication'
+     responses:
+       '200':
+         description: 'Ok. Show Log-in UI'
+   post:
+     operationId: R104
+     summary: 'R104: Login Action'
+     description: 'Processes the login form submission. Access: VST'
+     tags:
+       - 'M01: Authentication'
+     requestBody:
+       required: true
+       content:
+         application/x-www-form-urlencoded:
+           schema:
+             type: object
+             properties:
+               email:          
+                 type: string
+               password:    
+                 type: string
+             anyOf:
+                - required: [username,password]
+                - required: [email,password]
+     responses:
+       '302':
+         description: 'Redirect after processing the login credentials.'
+         headers:
+           Location:
+             schema:
+               type: string
+             examples:
+               302Success:
+                 description: 'Successful authentication. Redirect to user profile.'
+                 value: '/home'
+               302Error:
+                 description: 'Failed authentication. Redirect to login form.'
+                 value: '/login'
+ /logout: 
+   post:
+     operationId: R105
+     summary: 'R105: Logout Action'
+     description: 'Logout the current authenticated user. Access: USR, ADM'
+     tags:
+       - 'M01: Authentication'
+     responses:
+       '302':
+         description: 'Redirect after processing logout.'
+         headers:
+           Location:
+             schema:
+               type: string
+             examples:
+               302Success:
+                 description: 'Successful logout. Redirect to login page.'
+                 value: '/login'
+               302Error:
+                 description: 'Failed logout. Redirect to user profile page.'
+                 value: '/users/{id}'
+
+### User Profile ### 
+ /users/{id}:
+   get:
+     operationId: R201
+     summary: 'R201: View profile'
+     description: 'Show the individual user profile. Access: AU, ADM'
+     tags:
+       - 'M02: User Profile'
+     parameters:
+       - in: path
+         name: id
+         schema:
+           type: integer
+         required: true
+     responses:
+       '200':
+         description: 'Ok. Show User Profile UI'
+       '302':
+         description: 'Redirect after no login yet.'
+         headers:
+           Location:
+             schema:
+               type: string
+             example:
+               302Failure:
+                 description: 'User is not logged in. Redirect to login page.'
+                 value: '/login'      
+ /users/{id}/edit:
+   parameters:
+       - in: path
+         name: id
+         schema:
+           type: integer
+         required: true
+   get:
+     operationId: R202
+     summary: 'R202: Edit Profile Form'
+     description: 'Edit user profile form. Access: AU, ADM'
+     tags:
+       - 'M02: User Profile'
+     responses:
+       '200':
+         description: 'Show edit User Profile UI'
+       '404':
+         description: 'Cannot edit user profile.'
+         headers:
+           Location:
+             schema:
+               type: string
+             example:
+               404Failure:
+                 description: 'Error. Redirect to profile page'
+                 value: '/users/{id}'
+   put:
+     operationId: R203
+     summary: 'R203: Edit Profile Action'
+     description: 'Edit user profile action. Access: AU, ADM'
+     tags:
+       - 'M02: User Profile'
+     requestBody:
+       required: true
+       content:
+         application/x-www-form-urlencoded:
+           schema:
+             type: object
+             properties:
+                name:
+                 type: string
+                username:
+                 type: string
+                picture:
+                 type: string
+                 format: binary
+             required:
+                - name
+                - username
+                - email
+                - password
+                - picture
+     responses:
+       '302':
+         description: 'Redirect after editing profile.'
+         headers:
+           Location:
+             schema:
+               type: string
+             examples:
+               302Success:
+                 description: 'Successful editing. Redirect to profile page.'
+                 value: '/users/{id}'
+               302Error:
+                 description: 'Failed editing. Redirect to user edit profile form.'
+                 value: '/users/{id}/edit'
+                 
+### View created events ###
+
+ /users/{id}/myEvents:
+   get:
+     operationId: R312
+     summary: 'R312: View created Events'
+     description: 'Show my own events. Access: AU'
+     tags:
+       - 'M02: User Profile'
+     parameters:
+       - in: path
+         name: id
+         schema:
+           type: integer
+         required: true
+     responses:
+       '200':
+         description: 'Ok. Show Events'
+       '302':
+         description: 'Redirect after no login yet.'
+         headers:
+           Location:
+             schema:
+               type: string
+             example:
+               302Failure:
+                 description: 'User is not logged in. Redirect to login page.'
+                 value: '/login'    
+                 
+### Creating event (form/action)###
+
+ /events/create:
+   get:
+     operationId: R301
+     summary: 'R301: Create Event Form'
+     description: 'Provide create event form. Access: AU'
+     tags:
+       - 'M03: Event'
+     responses:
+       '200':
+         description: 'Ok. Show create event UI'
+   post:
+     operationId: R302
+     summary: 'R302: Create Event Action'
+     description: 'Processes the event creation form submission. Access: AU'
+     tags:
+       - 'M03: Event'
+     requestBody:
+       required: true
+       content:
+         application/x-www-form-urlencoded:
+           schema:
+             type: object
+             properties:
+                name:
+                 type: string
+                description:
+                 type: string
+                location:
+                 type: string
+                private:
+                 type: boolean
+                capacity:
+                 type: integer
+             required:
+                - name
+                - description
+                - location
+                - date
+                - picture
+                - private
+     responses:
+       '302':
+         description: 'Redirect after creating the event.'
+         headers:
+           Location:
+             schema:
+               type: string
+             examples:
+               302Success:
+                 description: 'Successful creation. Redirect to event page.'
+                 value: '/myEvents'
+               302Failure:
+                 description: 'Failed to create event. Redirect to create event form.'
+                 value: '/event/create'
+                 
+### Delete event (form/action)###
+
+ /events/{id}:
+  parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+  delete:
+    operationId: R305
+    summary: 'R305: Delete Event'
+    description: 'Delete event. Access: EVH'
+    tags:
+      - 'M03: Event'
+    responses:
+      '204':
+        description: 'No Content. Event deleted successfully.'
+        headers:
+          Location:
+            schema:
+              type: string
+            example: '/myEvents'
+      '400':
+        description: 'Bad Request. Event cannot be deleted (less than 24 hours before the event).'
+        headers:
+          Location:
+            schema:
+              type: string
+            example: '/event/{id}'
+  get:
+     operationId: R501
+     summary: 'R501: View Event'
+     description: 'View details of a specific event. Access: AU, ADM'
+     tags:
+      - 'M03: Event'
+     responses:
+      '200':
+        description: 'Ok. Show event details UI.'
+      '404':
+        description: 'Event not found.'
+            
+ ### Edit event (form/action)###
+ 
+ /events/{id}/edit:
+   parameters:
+       - in: path
+         name: id
+         schema:
+           type: integer
+         required: true
+   get:
+     operationId: R303
+     summary: 'R303: Edit Event Form'
+     description: 'Edit event form. Access: EVH'
+     tags:
+       - 'M03: Event'
+     responses:
+       '200':
+         description: 'Ok. Show edit Event UI'
+       '404':
+         description: 'Cannot edit Event.'
+         headers:
+           Location:
+             schema:
+               type: string
+             example:
+               404Failure:
+                 description: 'Error. Redirect to profile page'
+                 value: '/users/{id}'     
+   put:
+     operationId: R304
+     summary: 'R304: Edit Event Action'
+     description: 'Edit Event action. Access: AU'
+     tags:
+       - 'M03: Event'
+     requestBody:
+       required: true
+       content:
+         application/x-www-form-urlencoded:
+           schema:
+             type: object
+             properties:
+                name:
+                 type: string
+                description:
+                 type: string
+                location:
+                 type: string
+             required:
+                - name
+                - description
+                - location
+                - date
+                - picture
+                - private            
+     responses:
+       '302':
+         description: 'Redirect after editing event.'
+         headers:
+           Location:
+             schema:
+               type: string
+             examples:
+               302Success:
+                 description: 'Successful editing. Redirect to event page.'
+                 value: '/events/{id}'
+               302Error:
+                 description: 'Failed editing. Redirect to user event editing form.'
+                 value: '/events/{id}/edit'
+
+### Attendeee ### 
+
+ /events/{id}/manage_attendees:
+   parameters:
+    - in: path
+      name: id
+      schema:
+        type: integer
+      required: true
+   get:
+     operationId: R401
+     summary: 'R401: View Attendees'
+     description: 'View a list of attendees for a specific event. Access: EVH'
+     tags:
+      - 'M04: Attendee'
+     responses:
+      '200':
+        description: 'Ok. Show list of event attendees.'
+      '302':
+         description: 'Redirect if no user is logged in or if logged in user is not host.'
+         headers:
+           Location:
+             schema:
+               type: string
+             examples:
+               302Error:
+                 description: 'Failed to list attendees. No user is logged in or logged in user is not host.'
+                 value: '/home'
+      '404':
+        description: 'Event not found.'
+
+ /events/{id}/attend/{user_id}:
+   parameters:
+    - in: path
+      name: id
+      schema:
+        type: integer
+      required: true
+    - in: path
+      name: user_id
+      schema:
+        type: integer
+      required: true
+   get:
+     operationId: R402
+     summary: 'R402: User Join or Leave Event'
+     description: 'A user can join any public event or leave any event they are already attending. Access: AU'
+     tags:
+      - 'M04: Attendee'
+     responses:
+      '200':
+        description: 'Ok. Attendee successfully added or removed.'
+      '404':
+        description: 'Event or attendee not found.'
+      '400':
+        description: 'Bad Request. Cannot add or remove attendee.'
+      '302':
+         description: 'Redirect if no user is logged in.'
+         headers:
+           Location:
+             schema:
+               type: string
+             examples:
+               302Error:
+                 description: 'Failed to join event. No user is logged in.'
+                 value: '/login'
+
+ /events/{id}/manage_attendees/{attendee_id}:
+   parameters:
+    - in: path
+      name: id
+      schema:
+        type: integer
+      required: true
+    - in: path
+      name: attendee_id
+      schema:
+        type: integer
+      required: true
+   get:
+     operationId: R403
+     summary: 'R403: Remove Attendee'
+     description: 'An event host can remove any attendee they wish. Access: EVH'
+     tags:
+      - 'M04: Attendee'
+     responses:
+      '200':
+        description: 'Ok. Attendee successfully removed.'
+      '404':
+        description: 'Event or attendee not found.'
+      '400':
+        description: 'Bad Request. Cannot remove attendee.'
+
+ /invites:
+   get:
+    operationId: R404
+    summary: 'R404: Get Pending Invites'
+    description: 'Retrieve a list of pending invites for the current user. Access: AU'
+    tags:
+      - 'M04: Attendee'
+
+    responses:
+      '200':
+        description: 'Ok. Show list of pending invites.'
+      '302':
+         description: 'Redirect if no user is logged in.'
+         headers:
+           Location:
+             schema:
+               type: string
+             examples:
+               302Error:
+                 description: 'No user is logged in. Cannot get pending invites'
+                 value: '/login'
+
+   post:
+    operationId: R405
+    summary: 'R405: Send invite to user'
+    description: 'Send an invite to a user for a specific event. Access: EVH, ATD'
+    tags:
+      - 'M04: Attendee'
+
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              event_id:
+                type: integer
+              user_id:
+                type: integer
+            required:
+              - event_id
+              - user_id
+    responses:
+      '200':
+        description: 'Ok. Invite sent successfully.'
+      '400':
+        description: 'Bad Request. Invalid user or event.'
+
+ /invites/respond:
+   put:
+    operationId: R406
+    summary: 'R406: Accept/Reject invite'
+    description: 'Accept or reject an event invite. Access: AU'
+    tags:
+      - 'M04: Attendee'
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              invite_id:
+                type: integer
+              response:
+                type: string
+                enum: ['accept', 'reject']
+            required:
+              - invite_id
+              - response
+    responses:
+      '200':
+        description: 'Ok. Invitation response recorded.'
+      '400':
+        description: 'Bad Request. Invalid invite ID or response.'
+      '404':
+        description: 'Invite not found.'
+
+### Search ###
+
+ /home:
+   get:
+     operationId: R502
+     summary: 'R502: Browse Public Events'
+     description: 'Browse the list of public events available. Access: AU, VST'
+     tags:
+      - 'M05: Search'
+     responses:
+      '200':
+        description: 'Ok. Show list of public events.'
+
+ /search:
+   get:
+     operationId: R503
+     summary: 'R503: Search Events'
+     description: 'Search for events based on query parameters. Access: AU, VST'
+     tags:
+      - 'M05: Search'
+
+     parameters:
+      - in: query
+        name: query
+        schema:
+          type: string
+        required: true
+        description: 'The search query string to filter events.'
+
+     responses:
+      '200':
+        description: 'Ok. Show search results for events.'
+      '302':
+        description: 'Redirect if query is empty.'
+        headers:
+          Location:
+            schema:
+              type: string
+            example:
+              302Failure:
+                description: 'Query is empty. Redirect to home page.'
+                value: '/home'
+                             
+#### Admin ####
+ /admins/{id}:
+   get:
+     operationId: R601
+     summary: 'R601: View Admin Profile'
+     description: 'Show the individual admin profile. Access: ADM'
+     tags:
+      - 'M06: Administration'
+
+     parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+
+     responses:
+      '200':
+        description: 'Show Admin Profile UI'
+      '302':
+        description: 'Redirect after no login yet.'
+        headers:
+          Location:
+            schema:
+              type: string
+            example:
+              302Failure:
+                description: 'Admin is not logged in. Redirect to login page.'
+                value: '/login'
+
+ /admins/{id}/edit:
+   parameters:
+    - in: path
+      name: id
+      schema:
+        type: integer
+      required: true
+   get:
+     operationId: R602
+     summary: 'R602: Edit Admin Profile Form'
+     description: 'Edit admin profile form. Access: ADM'
+     tags:
+      - 'M06: Administration'
+     responses:
+      '200':
+        description: 'Show edit Admin Profile UI'
+      '404':
+        description: 'Cannot edit admin profile.'
+        headers:
+          Location:
+            schema:
+              type: string
+            example:
+              404Failure:
+                description: 'Error. Redirect to admin profile page'
+                value: '/admins/{id}'
+   put:
+    operationId: R603
+    summary: 'R603: Edit Admin Profile Action'
+    description: 'Edit admin profile action. Access: ADM'
+    tags:
+      - 'M06: Administration'
+    requestBody:
+      required: true
+      content:
+        application/x-www-form-urlencoded:
+          schema:
+            type: object
+            properties:
+              name:
+                type: string
+              username:
+                type: string
+              picture:
+                type: string
+                format: binary
+            required:
+              - name
+              - username
+              - email
+              - password
+              - picture
+    responses:
+      '302':
+        description: 'Redirect after editing admin profile.'
+        headers:
+          Location:
+            schema:
+              type: string
+            examples:
+              302Success:
+                description: 'Successful editing. Redirect to admin profile page.'
+                value: '/admins/{id}'
+              302Error:
+                description: 'Failed editing. Redirect to admin edit profile form.'
+                value: '/admins/{id}/edit'
+                
+### Admin_Users ###
+
+ /admin/users:
+   get:
+     operationId: R604
+     summary: 'R604: Search User Accounts'
+     description: 'Search and view a list of user accounts. Access: ADM'
+     tags:
+      - 'M06: Administration'
+
+     responses:
+      '200':
+        description: 'Ok. Show the user accounts list.'
+      '302':
+        description: 'Redirect after no login yet.'
+        headers:
+          Location:
+            schema:
+              type: string
+            example: '/login'
+
+ /admin/users/{id}:
+   parameters:
+    - in: path
+      name: id
+      schema:
+        type: integer
+      required: true
+   get:
+     operationId: R605
+     summary: 'R605: Show User Account'
+     description: 'View details of a specific user account. Access: ADM'
+     tags:
+      - 'M06: Administration'
+
+     responses:
+      '200':
+        description: 'Ok. Show user account details UI.'
+      '404':
+        description: 'User not found.'
+
+   delete:
+     operationId: R608
+     summary: 'R608: Delete User Account'
+     description: 'Delete a specific user account. Access: ADM'
+     tags:
+      - 'M06: Administration'
+
+     responses:
+      '204':
+        description: 'No Content. User account deleted successfully.'
+      '400':
+        description: 'Bad Request. Cannot delete the user account.'
+
+ /admin/users/{id}/edit:
+   parameters:
+    - in: path
+      name: id
+      schema:
+        type: integer
+      required: true
+   get:
+     operationId: R606
+     summary: 'R606: Edit User Account Form'
+     description: 'Show form to edit a user account. Access: ADM'
+     tags:
+      - 'M06: Administration'
+
+     responses:
+      '200':
+        description: 'Ok. Show edit user account form UI.'
+      '404':
+        description: 'User not found.'
+
+   put:
+     operationId: R607
+     summary: 'R607: Edit User Account Action'
+     description: 'Process the form to edit a user account. Access: ADM'
+     tags:
+      - 'M06: Administration'
+
+     requestBody:
+       required: true
+       content:
+        application/x-www-form-urlencoded:
+          schema:
+            type: object
+            properties:
+              name:
+                type: string
+              username:
+                type: string
+              email:
+                type: string
+              picture:
+                type: string
+                format: binary
+            required:
+              - name
+              - username
+              - email
+
+     responses:
+      '302':
+        description: 'Redirect after editing the user account.'
+        headers:
+          Location:
+            schema:
+              type: string
+            examples:
+              302Success:
+                description: 'Successful edit. Redirect to user account details.'
+                value: '/admin/users/{id}'
+              302Error:
+                description: 'Failed to edit user account. Redirect to edit user account form.'
+                value: '/admin/users/{id}/edit'
+
+### Admin_Events ###
+
+ /admin/events:
+   get:
+     operationId: R609
+     summary: 'R609: Search Event Accounts'
+     description: 'Search and view a list of event accounts. Access: ADM'
+     tags:
+      - 'M06: Administration'
+
+     responses:
+      '200':
+        description: 'Ok. Show the event accounts list.'
+      '302':
+        description: 'Redirect after no login yet.'
+        headers:
+          Location:
+            schema:
+              type: string
+            example: '/login'
+
+ /admin/events/{id}:
+   parameters:
+    - in: path
+      name: id
+      schema:
+        type: integer
+      required: true
+   get:
+     operationId: R610
+     summary: 'R610: Show Event Account'
+     description: 'View details of a specific event account. Access: ADM'
+     tags:
+      - 'M06: Administration'
+
+     responses:
+      '200':
+        description: 'Ok. Show event account details UI.'
+      '404':
+        description: 'Event not found.'
+
+   delete:
+     operationId: R613
+     summary: 'R613: Delete Event Account'
+     description: 'Delete a specific event account. Access: ADM'
+     tags:
+      - 'M06: Administration'
+
+     responses:
+      '204':
+        description: 'No Content. Event account deleted successfully.'
+      '400':
+        description: 'Bad Request. Cannot delete the event account.'
+
+ /admin/events/{id}/edit:
+   parameters:
+    - in: path
+      name: id
+      schema:
+        type: integer
+      required: true
+   get:
+     operationId: R611
+     summary: 'R611: Edit Event Account Form'
+     description: 'Show form to edit an event account. Access: ADM'
+     tags:
+       - 'M06: Administration'
+
+     responses:
+      '200':
+        description: 'Ok. Show edit event account form UI.'
+      '404':
+        description: 'Event not found.'
+
+   put:
+     operationId: R612
+     summary: 'R612: Edit Event Account Action'
+     description: 'Process the form to edit an event account. Access: ADM'
+     tags:
+      - 'M06: Administration'
+
+     requestBody:
+      required: true
+      content:
+        application/x-www-form-urlencoded:
+          schema:
+            type: object
+            properties:
+              name:
+                type: string
+              description:
+                type: string
+              location:
+                type: string
+              date:
+                type: string
+                format: date-time
+              picture:
+                type: string
+                format: binary
+            required:
+              - name
+              - description
+              - location
+              - date
+              - picture
+
+     responses:
+      '302':
+        description: 'Redirect after editing the event account.'
+        headers:
+          Location:
+            schema:
+              type: string
+            examples:
+              302Success:
+                description: 'Successful edit. Redirect to event account details.'
+                value: '/admin/events/{id}'
+              302Error:
+                description: 'Failed to edit event account. Redirect to edit event account form.'
+                value: '/admin/events/{id}/edit'
+ 
