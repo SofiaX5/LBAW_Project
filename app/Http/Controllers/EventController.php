@@ -3,11 +3,13 @@
 namespace App\Http\Controllers;
 
 use App\Models\Event;
+use App\Traits\EventTrait;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
 class EventController extends Controller
 {
+    use EventTrait;
     /**
      * Display a listing of the resource.
      */
@@ -70,16 +72,7 @@ class EventController extends Controller
      */
     public function show(int $id)
     {
-        $event = Event::find($id);
-
-        if ($event) {
-            return view('pages.single_event', ['event' => $event]);
-        }
-        else {
-            return view('pages.single_event', ['event' => $event, 'error' => true]);
-        }
-        
-        return $event->name;
+        return $this->ShowEvent($id);
     }
 
     /**
@@ -87,9 +80,7 @@ class EventController extends Controller
      */
     public function edit(int $id)
     {
-        $event = Event::find($id);
-
-        return view('pages.edit_event', ['event' => $event]);
+        return $this->EditEvent($id);
     }
 
     /**
@@ -97,39 +88,7 @@ class EventController extends Controller
      */
     public function update(Request $request, int $id)
     {
-        $request->validate([
-            'name' => 'required|string|max:250',
-            'description' => 'required|string|max:500',
-            'date_time' => [
-                'required',
-                'date',
-                function ($attribute, $value, $fail) {
-                    $eventDateTime = new \DateTime($value);
-                    $now = new \DateTime();
-                    $nowPlus24Hours = $now->add(new \DateInterval('PT24H'));
-    
-                    if ($eventDateTime <= $nowPlus24Hours) {
-                        $fail('The event must be scheduled at least 24 hours from now.');
-                    }
-                },
-            ],
-            'location' => 'required|string|max:250',
-            'capacity' => 'nullable|integer|min:1',
-        ]);
-
-        $event = Event::find($id);
-
-        // Updating the data
-        $event->name = $request->input('name');
-        $datetime = join(' ', explode('T', $request->input('date_time'))) . ":00";
-        $event->date_time = $datetime;
-        $event->location = $request->input('location');
-        $event->capacity = $request->input('capacity');
-        $event->description = $request->input('description');
-
-        $event->save();
-
-        return redirect()->route('events.show', ['id' => $event->id])->with('success', 'Event updated successfully!');
+        return $this->UpdateEvent($request, $id);
     }
 
     /**

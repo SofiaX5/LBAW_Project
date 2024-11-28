@@ -14,45 +14,56 @@
 
 @section('content')
 
-<section id="profile" class="d-grid place-items-center gap-6">
-    <div id="profile-container" class="container-content d-flex flex-lg-row flex-md-column flex-sm-column flex-column align-items-start justify-content-around gap-6">
-        @if (empty($user->image->url))
-            <img class="w-[150px] h-[150px]" src="/icons/profile.png" alt="Profile Image">
-        @else
-            <img class="w-[150px] h-[150px]" src="{{ asset('images/' . $user->image->url) }}" alt="Profile Image">
-        @endif
-
-        <div id="profile-info">
-            <h1>{{ $user->name }}</h1>
-            <p> <span class="title"> Username: </span> {{ $user->username }}</p>
-            <p> <span class="title"> Email:</span>  {{ $user->email }}</p>
-        </div>
-
-        <div id="profile-buttons" class="d-flex flex-column">
-            @if (Auth::check() && (Auth::user()->id == $user->id) && !Auth::guard('admin')->check())
-                <div class="d-flex">
-                    <a class="button ml-2 mr-2" href="{{ route('users.profile.edit', ['id' => $user->id]) }}"> Edit profile </a> 
-                    <a class="button ml-2 mr-2" href="{{ url('/logout') }}"> Logout </a> 
-                </div>
-                
-                <div class="d-flex justify-content-center mt-1">
-                    <form action="{{ route('users.destroy', ['id' => $user->id]) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete your account?')">
-                        @csrf
-                        @method('DELETE')
-                        <button id="delete-button" class="button ml-2 mr-2" type="submit"> Delete account </button>
-                    </form>
-                </div>
-            @endif
+@if ($error)
+    <div class="d-grid place-items-center">
+        <div class="container-content d-flex w-50 h-100 text-center align-items-center justify-content-center">
+            <div class="m-auto">
+                <h2 class="display-5">This user doesn't exist.</h2>
+            </div>
         </div>
     </div>
 
-    @if (Auth::check() && (Auth::user()->id == $user->id) && !Auth::guard('admin')->check())
-        <div id="invite-container" class="container-content">
-            <h1 class="fs-1 fw-bold mb-4"> Your Pending Invites </h1>
-            <ul id="pending-invites"></ul>
+@else
+    <section id="profile" class="d-grid place-items-center gap-6">
+        <div id="profile-container" class="container-content d-flex flex-lg-row flex-md-column flex-sm-column flex-column align-items-start justify-content-around gap-6">
+            @if (empty($user->image->url))
+                <img class="w-[150px] h-[150px]" src="/icons/profile.png" alt="Profile Image">
+            @else
+                <img class="w-[150px] h-[150px]" src="{{ asset('images/' . $user->image->url) }}" alt="Profile Image">
+            @endif
+
+            <div id="profile-info">
+                <h1>{{ $user->name }}</h1>
+                <p> <span class="title"> Username: </span> {{ $user->username }}</p>
+                <p> <span class="title"> Email:</span>  {{ $user->email }}</p>
+            </div>
+
+            <div id="profile-buttons" class="d-flex flex-column">
+                @if (Auth::check() && (Auth::user()->id == $user->id) && !Auth::guard('admin')->check())
+                    <div class="d-flex">
+                        <a class="button ml-2 mr-2" href="{{ route('users.profile.edit', ['id' => $user->id]) }}"> Edit profile </a> 
+                        <a class="button ml-2 mr-2" href="{{ url('/logout') }}"> Logout </a> 
+                    </div>
+                    
+                    <div class="d-flex justify-content-center mt-1">
+                        <form action="{{ route('users.destroy', ['id' => $user->id]) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete your account?')">
+                            @csrf
+                            @method('DELETE')
+                            <button id="delete-button" class="button ml-2 mr-2" type="submit"> Delete account </button>
+                        </form>
+                    </div>
+                @endif
+            </div>
         </div>
-    @endif
-</section>
+
+        @if (Auth::check() && (Auth::user()->id == $user->id) && !Auth::guard('admin')->check())
+            <div id="invite-container" class="container-content">
+                <h1 class="fs-1 fw-bold mb-4"> Your Pending Invites </h1>
+                <ul id="pending-invites"></ul>
+            </div>
+        @endif
+    </section>
+@endif
 
 @endsection
 

@@ -15,9 +15,9 @@
 @section('content')
 
 @if ($error)
-    <div class="d-flex h-75 text-center align-items-center justify-content-center">
+    <div class="container-content d-flex h-75 text-center align-items-center justify-content-center">
         <div class="m-auto">
-            <h2 class="display-1">This event doesn't exist.</h2>
+            <h2 class="display-5">This event doesn't exist.</h2>
         </div>
     </div>
 @else
@@ -33,13 +33,15 @@
         @endphp
     @endif
 
-    <div id="event-container" class="d-flex flex-md-row flex-sm-column flex-column justify-content-around gap-6">
-        @if ($event->private && !$is_attendee && $event->host_id != $user_id && !(Auth::guard('admin')->check()))
-            <div class="not_allowed">
-                <h2 class="fs-2 p-6">You are not allowed to view this event.</h2>
+    @if ($event->private && !$is_attendee && $event->host_id != $user_id && !(Auth::guard('admin')->check()))
+        <div class="container-content d-flex h-75 text-center align-items-center justify-content-center">
+            <div class="m-auto">
+                <h2 class="display-5"> You are not allowed to view this event. </h2>
             </div>
-        @else
+        </div>
+    @else
 
+    <div id="event-container" class="d-flex flex-md-row flex-sm-column flex-column justify-content-around gap-6">
         {{-- Might become an image slider if there are multiple images --}}
         <div id="event-left" class="d-flex flex-column gap-6">
             <div id="images-container">
@@ -48,18 +50,20 @@
             <div class="d-flex justify-content-around">
                 @if ($event->host_id != $user_id && !(Auth::guard('admin')->check())) 
                     @if (Auth::check())
-                        <form method="get" style="margin: 0;">
+                        <form method="get">
                             {{ csrf_field() }}
                             <input type="hidden" name="event_id" id="event_id" value="{{ $event->id }}">
                             <input type="hidden" name="user_id" id="user_id" value="{{ $user_id }}">
-                            <button id="join-leave-event" class="button">
-                                @if (!$is_attendee)
-                                    Join Event 
-                                @else
-                                    Leave Event
-                                @endif
-                            </button>
-                            <p id="success-message" style="display: none;"></p>
+                            <div class="d-flex flex-column justify-content-center">
+                                <button id="join-leave-event" class="button">
+                                    @if (!$is_attendee)
+                                        Join Event 
+                                    @else
+                                        Leave Event
+                                    @endif
+                                </button>
+                                <p id="success-message"></p>
+                            </div>
                         </form>
                     @else
                         <a class="button" href="{{ route('login.form') }}"> Join Event </a>
@@ -171,7 +175,7 @@
                 </div>
             </div>
 
-            <div class="mt-5" id="inviteSection"></div>
+            <div class="mt-4" id="inviteSection"></div>
         </div>
 
         @endif

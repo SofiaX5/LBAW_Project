@@ -14,10 +14,9 @@ trait UserTrait
         
         $user = User::find($id);
         if ($user) {
-            return view('pages.profile', ['user' => $user]);    
+            return view('pages.profile', ['user' => $user, 'error' => false]);    
         } else {
-            // TRATAR ERRO
-            
+            return view('pages.profile', ['user' => $user, 'error' => true]); 
         }
     }
 
@@ -49,20 +48,6 @@ trait UserTrait
         if (!empty($request->input('new-password'))) {
             $user->password = Hash::make($request->input('new-password'));
         }
-
-        /* Passar para image controller as funções
-        if ($request->hasFile('profile_image')) { 
-            $url = $request->file('profile_image')->store('profile_images', 'public');
-
-            if ($user->image) {
-                Storage::disk('public')->delete($user->image->url);
-
-                $user->image->update(['url' => $url]);
-            } else {
-                $user->image()->create(['url' => $url]);
-            }
-        }
-        */
 
         $user->save();
     }
