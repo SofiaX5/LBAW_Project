@@ -7,7 +7,6 @@ use Illuminate\Support\Facades\Auth;
 use App\Models\Invite;
 use App\Models\User;
 use App\Models\Event;
-use App\Models\Attendee;
 
 class InviteController extends Controller
 {
@@ -77,10 +76,8 @@ class InviteController extends Controller
         $invite->update(['status' => $validated['status']]);
 
         if ($validated['status'] === 'Accepted') {
-            Attendee::create([
-                'attendee_id' => $request->user()->id,
-                'event_id' => $invite->event_id,
-            ]);
+            $event = Event::findOrFail($invite->event_id);
+            $event->addAttendee($invite->invited_id);
         }
 
         return response()->json(['status' => 'success', 'message' => 'Response recorded successfully!']);
