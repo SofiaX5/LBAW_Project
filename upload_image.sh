@@ -4,7 +4,7 @@
 set -e
 
 # Replace with your group's image name
-IMAGE_NAME=gitlab.up.pt:5050/lbaw/lbaw2425/lbaw2424
+IMAGE_NAME=gitlab.up.pt:5050/lbaw/lbaw2425/lbaw24024
 
 # Ensure that dependencies are available
 composer install
@@ -12,6 +12,6 @@ php artisan config:clear
 php artisan clear-compiled
 php artisan optimize
 
-# docker buildx build --push --platform linux/amd64 -t $IMAGE_NAME .
+docker buildx build --push --platform linux/amd64 -t $IMAGE_NAME .
 docker build -t $IMAGE_NAME --provenance=false .
 docker push $IMAGE_NAME
