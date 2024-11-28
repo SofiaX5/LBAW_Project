@@ -76,7 +76,7 @@ class EventController extends Controller
             return view('pages.single_event', ['event' => $event]);
         }
         else {
-            // Error handling
+            return view('pages.single_event', ['event' => $event, 'error' => true]);
         }
         
         return $event->name;
