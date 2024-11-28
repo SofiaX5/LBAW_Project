@@ -54,16 +54,14 @@
                             {{ csrf_field() }}
                             <input type="hidden" name="event_id" id="event_id" value="{{ $event->id }}">
                             <input type="hidden" name="user_id" id="user_id" value="{{ $user_id }}">
-                            <div class="d-flex flex-column justify-content-center">
-                                <button id="join-leave-event" class="button">
-                                    @if (!$is_attendee)
-                                        Join Event 
-                                    @else
-                                        Leave Event
-                                    @endif
-                                </button>
-                                <p id="success-message"></p>
-                            </div>
+                            <button id="join-leave-event" class="button">
+                                @if (!$is_attendee)
+                                    Join Event 
+                                @else
+                                    Leave Event
+                                @endif
+                            </button>
+                            <p id="success-message"> </p>   
                         </form>
                     @else
                         <a class="button" href="{{ route('login.form') }}"> Join Event </a>
