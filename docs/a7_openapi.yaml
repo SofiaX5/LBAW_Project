@@ -273,7 +273,34 @@ paths:
                302Error:
                  description: 'Failed editing. Redirect to user edit profile form.'
                  value: '/users/{id}/edit'
-     
+  
+  ### View created events ###
+ /users/{id}/myEvents:
+   get:
+     operationId: R205
+     summary: 'R205: View created Events'
+     description: 'Show my own events. Access: AU'
+     tags:
+       - 'M02: User Profile'
+     parameters:
+       - in: path
+         name: id
+         schema:
+           type: integer
+         required: true
+     responses:
+       '200':
+         description: 'Ok. Show the user events.'
+       '302':
+         description: 'Redirect after no login yet.'
+         headers:
+           Location:
+             schema:
+               type: string
+             example:
+               302Failure:
+                 description: 'User is not logged in. Redirect to login page.'
+                 value: '/login'   
                  
 ### Creating event (form/action)###
  /events/create:
@@ -419,7 +446,8 @@ paths:
                 description:
                  type: string
                 date_time:
-                 type: datetime
+                 type: string
+                 format: date-time
                 location:
                  type: string
                 capacity:
