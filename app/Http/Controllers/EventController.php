@@ -181,13 +181,15 @@ class EventController extends Controller
             return redirect()->route('home');
         }
 
-        // Use full-text search in PostgreSQL
-        // Use full-text search in PostgreSQL
+        $modifiedQuery = implode(' | ', array_map(function ($term) {
+            return $term . ':*';
+        }, explode(' ', $query)));
+
         $events = Event::select('id', 'name', 'description', 'location', 'date_time')
             ->withCount('attendees')
             ->where('private', false)
-            ->whereRaw("tsvectors @@ plainto_tsquery('simple', ?)", [$query])
-            ->orderByRaw("ts_rank(tsvectors, plainto_tsquery('simple', ?)) DESC", [$query])
+            ->whereRaw("tsvectors @@ to_tsquery('simple', ?)", [$modifiedQuery])
+            ->orderByRaw("ts_rank(tsvectors, to_tsquery('simple', ?)) DESC", [$modifiedQuery])
             ->paginate(10)
             ->appends(['query' => $query]);
 
