@@ -12,11 +12,6 @@ servers:
   description: Production server
 
 
-externalDocs:
- description: Find more info here.
- url: https://web.fe.up.pt/~ssn/wiki/teach/lbaw/medialib/a07
-
-
 tags:
   - name: 'M01: Authentication'
   - name: 'M02: User Profile'
@@ -155,7 +150,7 @@ paths:
    get:
      operationId: R201
      summary: 'R201: View profile'
-     description: 'Show the individual user profile. Access: AU, ADM'
+     description: 'Show the individual user profile. Access: VS, AU, ADM'
      tags:
        - 'M02: User Profile'
      parameters:
@@ -166,17 +161,53 @@ paths:
          required: true
      responses:
        '200':
-         description: 'Ok. Show User Profile UI'
-       '302':
-         description: 'Redirect after no login yet.'
+         description: 'Ok. Show the user profile UI.'
+         content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                  name:
+                    type: string
+                  username:
+                    type: string
+                  email:
+                    type: string
+                example:
+                  id: 1
+                  name: "John Doe"
+                  username: "johny"
+                  email: "john.doe@example.com"
+       '404':
+         description: 'User not found.'
+         
+   delete:
+     operationId: R204
+     summary: 'R204: Delete User'
+     description: 'Delete an user account. Access: AU, ADM'
+     tags:
+       - 'M02: User Profile'
+     parameters:
+       - in: path
+         name: id
+         schema:
+           type: integer
+         required: true
+     responses:
+      '302':
+         description: 'Delete user account successful. Redirect to login page.'
          headers:
            Location:
-             schema:
-               type: string
-             example:
-               302Failure:
-                 description: 'User is not logged in. Redirect to login page.'
-                 value: '/login'      
+              description: URL of the login page.
+              schema:
+                type: string
+                example: '/login'
+      '400':
+        description: 'Bad Request. Cannot delete the user account.'
+
+
  /users/{id}/edit:
    parameters:
        - in: path
@@ -192,7 +223,7 @@ paths:
        - 'M02: User Profile'
      responses:
        '200':
-         description: 'Show edit User Profile UI'
+         description: 'Ok. Show edit user profile UI.'
        '404':
          description: 'Cannot edit user profile.'
          headers:
@@ -201,7 +232,7 @@ paths:
                type: string
              example:
                404Failure:
-                 description: 'Error. Redirect to profile page'
+                 description: 'Error. Redirect to profile page.'
                  value: '/users/{id}'
    put:
      operationId: R203
@@ -228,10 +259,9 @@ paths:
                 - username
                 - email
                 - password
-                - picture
      responses:
        '302':
-         description: 'Redirect after editing profile.'
+         description: 'Redirect after handling the new user data.'
          headers:
            Location:
              schema:
@@ -243,13 +273,12 @@ paths:
                302Error:
                  description: 'Failed editing. Redirect to user edit profile form.'
                  value: '/users/{id}/edit'
-                 
-### View created events ###
-
+  
+  ### View created events ###
  /users/{id}/myEvents:
    get:
-     operationId: R312
-     summary: 'R312: View created Events'
+     operationId: R205
+     summary: 'R205: View created Events'
      description: 'Show my own events. Access: AU'
      tags:
        - 'M02: User Profile'
@@ -261,7 +290,7 @@ paths:
          required: true
      responses:
        '200':
-         description: 'Ok. Show Events'
+         description: 'Ok. Show the user events.'
        '302':
          description: 'Redirect after no login yet.'
          headers:
@@ -271,10 +300,9 @@ paths:
              example:
                302Failure:
                  description: 'User is not logged in. Redirect to login page.'
-                 value: '/login'    
+                 value: '/login'   
                  
 ### Creating event (form/action)###
-
  /events/create:
    get:
      operationId: R301
@@ -417,15 +445,18 @@ paths:
                  type: string
                 description:
                  type: string
+                date_time:
+                 type: string
+                 format: date-time
                 location:
                  type: string
+                capacity:
+                 type: integer
              required:
                 - name
                 - description
                 - location
-                - date
-                - picture
-                - private            
+                - datetime
      responses:
        '302':
          description: 'Redirect after editing event.'
@@ -661,7 +692,7 @@ paths:
    get:
      operationId: R601
      summary: 'R601: View Admin Profile'
-     description: 'Show the individual admin profile. Access: ADM'
+     description: 'Show the admin profile. Access: ADM'
      tags:
       - 'M06: Administration'
 
@@ -676,7 +707,7 @@ paths:
       '200':
         description: 'Show Admin Profile UI'
       '302':
-        description: 'Redirect after no login yet.'
+        description: 'Redirect if admin is not logged yet.'
         headers:
           Location:
             schema:
@@ -729,15 +760,15 @@ paths:
                 type: string
               username:
                 type: string
-              picture:
+              email:
                 type: string
-                format: binary
+              password:
+                type: string
             required:
               - name
               - username
               - email
               - password
-              - picture
     responses:
       '302':
         description: 'Redirect after editing admin profile.'
@@ -790,7 +821,7 @@ paths:
 
      responses:
       '200':
-        description: 'Ok. Show user account details UI.'
+        description: 'Show user account details UI.'
       '404':
         description: 'User not found.'
 
@@ -940,7 +971,7 @@ paths:
 
      responses:
       '200':
-        description: 'Ok. Show edit event account form UI.'
+        description: 'Show edit event account form.'
       '404':
         description: 'Event not found.'
 
@@ -967,15 +998,11 @@ paths:
               date:
                 type: string
                 format: date-time
-              picture:
-                type: string
-                format: binary
             required:
               - name
               - description
               - location
               - date
-              - picture
 
      responses:
       '302':
@@ -991,4 +1018,3 @@ paths:
               302Error:
                 description: 'Failed to edit event account. Redirect to edit event account form.'
                 value: '/admin/events/{id}/edit'
- 

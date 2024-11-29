@@ -30,6 +30,8 @@
                     </span>
                 @endif
             </div>
+
+            <a href="{{ route('email.send.form') }}" class="">Forgot Pass ?</a>
             
             <div id="remember-container">
                 <label for="remember" class="remember-btn">

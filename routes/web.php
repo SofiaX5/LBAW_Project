@@ -8,6 +8,7 @@ use App\Http\Controllers\Admin\AdminEventController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\InviteController;
+use App\Http\Controllers\MailController;
 
 use App\Http\Controllers\EventController;
 use App\Http\Controllers\AjaxController;
@@ -26,6 +27,9 @@ Route::controller(RegisterController::class)->group(function () {
     Route::get('/register', [RegisterController::class, 'showRegistrationForm'])->name('register.form');    
     Route::post('/register', [RegisterController::class, 'processRegistration'])->name('register.action');
 });
+
+Route::get('/toSend', [MailController::class, 'toSend'])->name('email.send.form');
+Route::post('/send', [MailController::class, 'send'])->name('email.send.action');
 
 Route::get('/home', [HomeController::class, 'index'])->name('home');
 

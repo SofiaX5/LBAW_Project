@@ -23,6 +23,7 @@ class EventController extends Controller
      */
     public function create()
     {
+        $this->authorize('create', Event::class);
         return view('pages.create_event');
     }
 
@@ -80,6 +81,7 @@ class EventController extends Controller
      */
     public function edit(int $id)
     {
+        $this->authorize('edit', Event::class);
         return $this->EditEvent($id);
     }
 
@@ -88,6 +90,7 @@ class EventController extends Controller
      */
     public function update(Request $request, int $id)
     {
+        $this->authorize('update', Event::class);
         return $this->UpdateEvent($request, $id);
     }
 
@@ -97,7 +100,7 @@ class EventController extends Controller
     public function destroy(int $id)
     {
         $event = Event::find($id);
-
+        $this->authorize('delete', Event::class);
         try {
             $event->delete();
             return redirect()->route('users.events', ['id' => Auth::user()->id])
@@ -134,8 +137,9 @@ class EventController extends Controller
      */
     public function search(Request $request)
     {
+        $this->authorize('search', Event::class);
         $query = $request->input('query');
-
+        
         if (!$query) {
             return redirect()->route('home');
         }
