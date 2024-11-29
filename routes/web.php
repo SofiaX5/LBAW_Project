@@ -30,6 +30,8 @@ Route::controller(RegisterController::class)->group(function () {
 
 Route::get('/toSend', [MailController::class, 'toSend'])->name('email.send.form');
 Route::post('/send', [MailController::class, 'send'])->name('email.send.action');
+Route::get('/password/edit/{email}/{code}', [MailController::class, 'editPassword'])->name('password.edit');
+Route::post('/password/update', [MailController::class, 'updatePassword'])->name('password.update');
 
 Route::get('/home', [HomeController::class, 'index'])->name('home');
 

@@ -15,17 +15,18 @@ class MailModel extends Mailable
 
     // Necessary to pass data from the controller.
     public $mailData;
-
+    public $cod;
 
     /**
      * Create a new message instance.
      *
      * @return void
      */
-    public function __construct($mailData)
+    public function __construct($mailData, $cod)
     {
         // Necessary to pass data from the controller.
         $this->mailData = $mailData;
+        $this->cod = $cod;
     }
 
     /**
@@ -37,7 +38,7 @@ class MailModel extends Mailable
     {
         return new Envelope(
             from: new Address(env('MAIL_FROM_ADDRESS'), env('MAIL_FROM_NAME')),
-            subject: 'LBAW Tutorial 01 - Send Email',
+            subject: 'Recover GatherGo password',
         );
     }
     
@@ -49,7 +50,7 @@ class MailModel extends Mailable
     public function content()
     {
         return new Content(
-            view: 'emails.example',
+            view: 'emails.example'
         );
     }
 

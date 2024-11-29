@@ -1,6 +1,5 @@
-<h3>Hi {{ $mailData['name'] }},</h3>
-<h4>Welcome to LBAW Tutorial 01</h4>
-<h4>You should personalize your email according to your needs</h4>
+<h3>Hello user,</h3>
 <h5>-------</h5>
-<h5>LBAW Staff</h5>
-    
+<h4>Here is your code : {{ $cod }}</h4>
+<h5>-------</h5>
+<h5>GatherGo Staff</h5>
