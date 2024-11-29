@@ -1018,4 +1018,3 @@ paths:
               302Error:
                 description: 'Failed to edit event account. Redirect to edit event account form.'
                 value: '/admin/events/{id}/edit'
- 

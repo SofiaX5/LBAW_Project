@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Traits\UserTrait;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use App\Models\User;
 
 class UserController extends Controller
@@ -40,6 +41,7 @@ class UserController extends Controller
      */
     public function show(int $id)
     {
+        $this->authorize('show', Auth::user());
         return $this->ShowUserAccount($id);
     }
 
@@ -48,6 +50,7 @@ class UserController extends Controller
      */
     public function edit(int $id)
     {
+        $this->authorize('edit', Auth::user());
         return $this->EditUserAccount($id);
     }
 
@@ -56,6 +59,7 @@ class UserController extends Controller
      */
     public function update(Request $request, int $id)
     {
+        $this->authorize('update', Auth::user());
         $this->UpdateUserAccount($request, $id);
         return redirect()->route('users.profile', ['id' => $id])
                 ->with('success', 'Profile updated successfully!');
@@ -67,6 +71,7 @@ class UserController extends Controller
     public function destroy(int $id)
     {
         $user = User::find($id);
+        $this->authorize('delete', Auth::user());
         try {
             $user->delete();
             return redirect()->route('login.form')
