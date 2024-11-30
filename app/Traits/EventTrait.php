@@ -62,4 +62,9 @@ trait EventTrait
 
         return redirect()->route('events.show', ['id' => $event->id])->with('success', 'Event updated successfully!');
     }
+
+    //public function searchEvents(Request $request){
+        
+    //    return $events;
+    //}
 }

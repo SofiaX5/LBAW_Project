@@ -13,11 +13,36 @@ class AdminEventController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
-    {
-        $events = Event::all();
-        return view('pages.adminEvents', ['events' => $events]);
+    public function index(Request $request)
+{
+    $query = $request->input('query'); // Obter a query do request
+
+    if (!empty($query)) {
+        // Modificar a query para o formato usado pelo full text search
+        $modifiedQuery = implode(' | ', array_map(function ($term) {
+            return $term . ':*';
+        }, explode(' ', $query)));
+
+        // Buscar eventos usando full text search
+        $events = Event::select('id', 'name', 'description', 'location', 'date_time', 'host_id')
+            ->with(['host']) 
+            ->withCount('attendees')
+            ->whereRaw("tsvectors @@ to_tsquery('simple', ?)", [$modifiedQuery])
+            ->orderByRaw("ts_rank(tsvectors, to_tsquery('simple', ?)) DESC", [$modifiedQuery])
+            ->paginate(10)
+            ->appends(['query' => $query]);
+    } else {
+        // Sem query, apenas exibir todos os eventos públicos
+        $events = Event::select('id', 'name', 'description', 'location', 'date_time', 'host_id')
+            ->with(['host']) 
+            ->withCount('attendees')
+            ->paginate(10);
     }
+
+    // Retornar a view com os eventos e a query atual (se houver)
+    return view('pages.adminEvents', compact('events', 'query'));
+}
+
 
     /**
      * Show the form for creating a new resource.
