@@ -3,10 +3,15 @@
 namespace App\Http\Controllers;
 
 use App\Models\Notification;
+use App\Events\EventNotif;
 use Illuminate\Http\Request;
 
 class NotificationController extends Controller
 {
+    function eventNotification(Request $request) {
+        event(new EventNotif($request->data));
+    }
+
     /**
      * Display a listing of the resource.
      */
@@ -34,8 +39,7 @@ class NotificationController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(Notification $notification)
-    {
+    function show(Request $request) {
         //
     }
 

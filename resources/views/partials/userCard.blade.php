@@ -3,10 +3,6 @@
     <link href="{{ url('css/user.css') }}" rel="stylesheet">
 </head>
 
-@php
-
-@endphp
-
 
 <div class="col">
     <div class="card user-card d-flex flex-column align-items-center w-[200px] gap-6 p-6">

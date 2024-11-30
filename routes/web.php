@@ -8,6 +8,7 @@ use App\Http\Controllers\Admin\AdminEventController;
 use App\Http\Controllers\Admin\AdminReportController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
+use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\InviteController;
 use App\Http\Controllers\MailController;
 
@@ -100,3 +101,8 @@ Route::middleware('auth:admin')->group(function () {
 Route::get('/invites', [InviteController::class, 'getPending'])->name('invites.get_pending')->middleware('auth');
 Route::post('/invites', [InviteController::class, 'create'])->name('invites.send')->middleware('auth');
 Route::put('/invites/respond', [InviteController::class, 'respond'])->name('invites.respond')->middleware('auth');
+
+
+
+
+Route::post('/notification/event', [NotificationController::class, 'eventNotification']);
