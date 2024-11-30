@@ -5,7 +5,6 @@ namespace App\Traits;
 use App\Models\Event;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\Auth;
 
 trait EventTrait
 {
@@ -23,15 +22,12 @@ trait EventTrait
     }
         
     public function EditEvent(int $id){
-        $this->authorize('edit', Auth::user(), Event::class);
         $event = Event::find($id);
 
         return view('pages.edit_event', ['event' => $event]);
     }
 
     public function UpdateEvent(Request $request, int $id){
-        $this->authorize('update', Auth::user(), Event::class);
-
         $request->validate([
             'name' => 'required|string|max:250',
             'description' => 'required|string|max:500',

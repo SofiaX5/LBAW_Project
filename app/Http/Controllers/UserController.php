@@ -42,8 +42,7 @@ class UserController extends Controller
      */
     public function show(int $id)
     {
-        $user = User::find($id); 
-        if (Gate::allows('view', $user)) {
+        if (Gate::allows('view',User::class)) {
             return $this->ShowUserAccount($id);
         }
         return redirect()->route('login.form')->with('error', 'Login to see user accounts.');

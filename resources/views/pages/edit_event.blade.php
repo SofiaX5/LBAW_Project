@@ -21,7 +21,11 @@
         <div class="d-flex justify-content-around flex-md-row flex-sm-column flex-column gap-6">
             <img id="event-image-forms" src="/images/default_event_banner.png" alt="Event Banner Image">
 
-            <form action="{{ route('events.update', ['id' => $event->id]) }}" method="post">
+            @if (Auth::guard('admin')->check())
+            <form method="POST" action="{{ route('admin.events.update', ['id' => $event->id]) }}">
+            @else
+            <form method="POST" action="{{ route('events.update', ['id' => $event->id]) }}">
+            @endif
                 {{ csrf_field() }}
                 <input type="hidden" name="_method" value="PUT">
                 

@@ -11,7 +11,7 @@ class UserPolicy
 {
     use HandlesAuthorization;
     
-    public function view(User $auth_user, User $user)
+    public function view(User $auth_user)
     {
       return (Auth::check());
     }

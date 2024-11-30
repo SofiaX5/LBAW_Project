@@ -81,6 +81,8 @@ class EventController extends Controller
      */
     public function edit(int $id)
     {
+        $event = Event::find($id);
+        $this->authorize('edit', $event);
         return $this->EditEvent($id);
     }
 
@@ -89,6 +91,8 @@ class EventController extends Controller
      */
     public function update(Request $request, int $id)
     {
+        $event = Event::find($id);
+        $this->authorize('update', $event);
         return $this->UpdateEvent($request, $id);
     }
 
@@ -98,7 +102,7 @@ class EventController extends Controller
     public function destroy(int $id)
     {
         $event = Event::find($id);
-        $this->authorize('delete',  Auth::user(), Event::class);
+        $this->authorize('delete', $event);
         try {
             $event->delete();
             return redirect()->route('users.events', ['id' => Auth::user()->id])

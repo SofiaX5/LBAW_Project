@@ -58,7 +58,6 @@ class AdminUserController extends Controller
     public function update(Request $request, int $id)
     {
       $this->UpdateUserAccount($request, $id);
-      $user = User::find($id);
       return redirect()->route('admin.users.show', ['id' => $id])
                         ->with('success', 'Profile updated successfully!');
     }
