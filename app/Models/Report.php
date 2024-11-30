@@ -8,4 +8,36 @@ use Illuminate\Database\Eloquent\Model;
 class Report extends Model
 {
     use HasFactory;
+
+    protected $table = 'report';
+
+    protected $fillable = [
+        'reporter_id',
+        'event_id',
+        'admin_id',
+        'message',
+        'type',
+        'status',
+    ];
+
+    protected $casts = [
+        'date_time' => 'datetime',
+    ];
+
+    public $timestamps = false;
+    
+    public function reporter()
+    {
+        return $this->belongsTo(User::class, 'reporter_id');
+    }
+
+    public function event()
+    {
+        return $this->belongsTo(Event::class, 'event_id');
+    }
+
+    public function admin()
+    {
+        return $this->belongsTo(Admin::class, 'admin_id');
+    }
 }

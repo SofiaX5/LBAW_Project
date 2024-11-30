@@ -5,6 +5,7 @@ use App\Http\Controllers\UserController;
 use App\Http\Controllers\Admin\AdminUserController;
 use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Admin\AdminEventController;
+use App\Http\Controllers\Admin\AdminReportController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\InviteController;
@@ -45,6 +46,8 @@ Route::delete('/users/{id}', [UserController::class, 'destroy'])->name('users.de
 Route::get('/users/{id}/myEvents', [UserController::class, 'myEvents'])->name('users.events');
 
 // Events
+Route::post('/events/{id}/report', [EventController::class, 'report'])->name('events.report');
+
 Route::get('/events/create', [EventController::class, 'create'])->name('events.create')->middleware('auth');
 Route::post('/events', [EventController::class, 'store'])->name('events.store');
 Route::get('/events/{id}', [EventController::class, 'show'])->name('events.show');
@@ -69,6 +72,7 @@ Route::middleware('auth:admin')->group(function () {
         Route::put('/{id}', [AdminUserController::class, 'update'])->name('admin.users.update');
         Route::delete('/{id}', [AdminUserController::class, 'destroy'])->name('admin.users.destroy');
     });
+    
     Route::prefix('/admin/events')->group(function () {
         Route::get('/', [AdminEventController::class, 'index'])->name('admin.events.index');
         Route::get('/{id}', [AdminEventController::class, 'show'])->name('admin.events.show');
@@ -76,11 +80,20 @@ Route::middleware('auth:admin')->group(function () {
         Route::put('/{id}', [AdminEventController::class, 'update'])->name('admin.events.update');
         Route::delete('/{id}', [AdminEventController::class, 'destroy'])->name('admin.events.destroy');
     });
+
+    Route::prefix('/admin/reports')->group(function () {
+        Route::get('/', [AdminReportController::class, 'index'])->name('admin.reports.index');        
+        Route::get('/{id}', [AdminReportController::class, 'show'])->name('admin.reports.show');   
+        Route::put('/{id}', [AdminReportController::class, 'update'])->name('admin.reports.update');
+
+    });
+
     Route::prefix('/admin')->group(function () {
         Route::get('/{id}', [AdminController::class, 'show'])->name('admin.profile.show');
         Route::get('/{id}/edit', [AdminController::class, 'edit'])->name('admin.profile.edit');
         Route::put('/{id}', [AdminController::class, 'update'])->name('admin.profile.update');
     });
+    
 });
 
 // Invites

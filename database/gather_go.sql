@@ -406,7 +406,11 @@ INSERT INTO ticket (buyer_id, event_id, price, status) VALUES
 
 INSERT INTO admin (name, username, email, password) VALUES 
 ('Admin 1', 'admin1', 'admin1@example.com', '$2y$10$NVsUVwiesMYuLGy2TV24wO.8wVD30XezDlKXHBFObRFi9Xiwg5Sk6'),
-('Admin 2', 'admin2', 'admin2@example.com', 'admin_password_2');
+('Admin 2', 'admin2', 'admin2@example.com', '$2y$10$NVsUVwiesMYuLGy2TV24wO.8wVD30XezDlKXHBFObRFi9Xiwg5Sk6'),
+('Admin 3', 'admin3', 'admin3@example.com', '$2y$10$NVsUVwiesMYuLGy2TV24wO.8wVD30XezDlKXHBFObRFi9Xiwg5Sk6'),
+('Admin 4', 'admin4', 'admin4@example.com', '$2y$10$NVsUVwiesMYuLGy2TV24wO.8wVD30XezDlKXHBFObRFi9Xiwg5Sk6'),
+('Admin 5', 'admin5', 'admin5@example.com', '$2y$10$NVsUVwiesMYuLGy2TV24wO.8wVD30XezDlKXHBFObRFi9Xiwg5Sk6'),
+('Admin 6', 'admin6', 'admin6@example.com', '$2y$10$NVsUVwiesMYuLGy2TV24wO.8wVD30XezDlKXHBFObRFi9Xiwg5Sk6');
 
 
 INSERT INTO report (reporter_id, event_id, message, type, status) VALUES 

@@ -37,7 +37,7 @@
                 <nav class="navbar">
                     <h2><a href="{{route('admin.users.index')}}">Users</a></h2>
                     <h2><a href="{{route('admin.events.index')}}"> Events </a></h2>
-                    <h2><a href=""> Reports </a></h2>
+                    <h2><a href="{{route('admin.reports.index')}}"> Reports </a></h2>
                 </nav>
                 
                 <h1 id="admin "class="fs-1">Admin</h1> 

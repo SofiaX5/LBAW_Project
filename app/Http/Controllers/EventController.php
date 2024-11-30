@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Event;
+use App\Models\Report;
 use App\Traits\EventTrait;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -175,4 +176,21 @@ class EventController extends Controller
 
         return view('pages.search_results', compact('events', 'query', 'trendingEvents'));
     }
+
+    public function report(Request $request, $id){
+        $validatedData = $request->validate([
+            'message' => 'required|string',
+        ]);
+
+        Report::create([
+            'reporter_id' => auth()->id(),
+            'event_id' => $id,
+            'message' => $validatedData['message'],
+            'type' => 'Event',
+            'status' => 'Pending',
+        ]);
+
+        return redirect()->back()->with('success', 'Report submitted successfully!');
+    }
+
 }
