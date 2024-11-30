@@ -125,9 +125,9 @@ CREATE TABLE report (
     id SERIAL PRIMARY KEY,
     reporter_id INT NOT NULL REFERENCES users(id) ON UPDATE CASCADE ON DELETE CASCADE,
     event_id INT REFERENCES event(id) ON UPDATE CASCADE ON DELETE CASCADE,
-    admin_id INT REFERENCES admin(id) ON UPDATE CASCADE ON DELETE CASCADE,
+    admin_id INT REFERENCES admin(id) ON UPDATE CASCADE,
     message TEXT NOT NULL,
-    date_time TIMESTAMP NOT NULL DEFAULT NOW(),
+    date_time TIMESTAMP NOT NULL DEFAULT NOW(), 
     type TEXT NOT NULL CHECK (type IN ('Verified Host','Event')),
     status TEXT NOT NULL DEFAULT 'Pending' CHECK (status IN ('Pending', 'Resolved'))
 );

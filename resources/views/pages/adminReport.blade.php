@@ -22,8 +22,13 @@
             <p class="card-text"><strong>Date:</strong> {{ $report->date_time->format('d/m/Y H:i') }}</p>
         </div>
     </div>
-    <a href="{{ route('admin.reports.index') }}" class="button">Back to Reports</a>
+    
     @if ($report->status == 'Pending')
+    <form action="{{ route('admin.events.destroy', ['id' => $report->event->id]) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this event?')">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="button">Delete</button>
+                                </form>
         <form action="{{ route('admin.reports.update', ['id' => $report->id]) }}" method="POST">
             @csrf
             @method('PUT')
