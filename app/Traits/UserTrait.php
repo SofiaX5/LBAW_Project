@@ -10,8 +10,7 @@ use Illuminate\Support\Facades\Storage;
 
 trait UserTrait
 {
-    public function ShowUserAccount(int $id){
-        
+    public function ShowUserAccount(int $id) {
         $user = User::find($id);
         if ($user) {
             return view('pages.profile', ['user' => $user, 'error' => false]);    

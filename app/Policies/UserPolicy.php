@@ -11,22 +11,22 @@ class UserPolicy
 {
     use HandlesAuthorization;
     
-    public function show(User $me, User $user)
+    public function view(User $auth_user, User $user)
     {
-      return Auth::user()->id == $user->id;
+      return (Auth::check());
     }
 
-    public function edit(User $user)
+    public function edit(User $auth_user, User $user)
     {
-      return $user->id == Auth::user()->id;
+      return $auth_user->id == $user->id;
     }
 
-    public function delete(User $user) {
-      return $user->id == Auth::user()->id;
+    public function update(User $auth_user, User $user) {
+      return $auth_user->id == $user->id;
     }
 
-    public function update(User $user) {
-      return $user->id == Auth::user()->id;
+    public function delete(User $auth_user, User $user) {
+      return $auth_user->id == $user->id;
     }
 
 }

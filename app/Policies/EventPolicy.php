@@ -2,6 +2,7 @@
 
 namespace App\Policies;
 
+use App\Models\User;
 use App\Models\Event;
 
 use Illuminate\Auth\Access\HandlesAuthorization;
@@ -23,12 +24,14 @@ class EventPolicy
 
     public function edit(User $user, Event $event)
     {
-      return ($user->id == Auth::user()->id );
+      dd(Auth::guard('admin')->check());
+      return (($user->id == Auth::user()->id) || Auth::guard('admin')->check());
     }
 
     public function update(User $user, Event $event)
     {
-      return ($user->id == Auth::user()->id && $user->id == $event->host_id);
+      
+      return (($user->id == Auth::user()->id && $user->id == $event->host_id) || Auth::guard('admin')->check());
     }
 
     public function search(User $user, Event $event)

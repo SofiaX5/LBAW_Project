@@ -49,12 +49,11 @@
                 </div>
 
                 <div class="profile-container">
-
+                    @if (Auth::check())
                     <a id="button-notification" href=""> 
                         <img id="notification-img" src="/icons/notification.png" alt="Notification Icon">
                     </a>
-                    
-                    @if (Auth::check())
+
                     <a id="button-profile" href="{{ route('users.profile', ['id' => Auth::user()->id]) }}"> 
                         @if (empty(Auth::user()->image->url))
                             <img id="profile-img" src="/icons/profile.png" alt="Profile Image">
