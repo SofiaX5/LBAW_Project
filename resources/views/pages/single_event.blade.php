@@ -60,9 +60,25 @@
                                 @else
                                     Leave Event
                                 @endif
+
                             </button>
                             <p id="success-message" class="position absolute"> </p>   
                         </form>
+                        
+                        <a class="button" href="#" onclick="document.getElementById('report-modal').style.display='block'; return false;">Report Event</a>
+
+<div id="report-modal" style="display: none;">
+    <div class="modal-content">
+        <h2>Report Event</h2>
+        <form action="{{ route('events.report', $event->id) }}" method="POST">
+            @csrf
+            <textarea name="message" placeholder="Describe the issue..." required></textarea>
+            <button type="submit">Submit Report</button>
+            <button type="button" onclick="document.getElementById('report-modal').style.display='none';">Cancel</button>
+        </form>
+    </div>
+</div>
+
                     @else
                         <a class="button" href="{{ route('login.form') }}"> Join Event </a>
                     @endif
