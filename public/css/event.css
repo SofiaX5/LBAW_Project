@@ -33,7 +33,7 @@
 .event-card {
     border: 1.5px solid #4CA7BB;
     border-radius: 30px;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    transition: all 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
     display: inline-block;
 }
 .event-card:hover {

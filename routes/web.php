@@ -13,6 +13,7 @@ use App\Http\Controllers\MailController;
 use App\Http\Controllers\EventController;
 use App\Http\Controllers\AjaxController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\StaticController;
 
 
 Route::redirect('/', '/home');
@@ -34,6 +35,7 @@ Route::get('/password/edit/{email}/{code}', [MailController::class, 'editPasswor
 Route::post('/password/update', [MailController::class, 'updatePassword'])->name('password.update');
 
 Route::get('/home', [HomeController::class, 'index'])->name('home');
+Route::get('/about_us', [StaticController::class, 'about_us'])->name('about_us');
 
 // User
 Route::get('/users/{id}', [UserController::class, 'show'])->name('users.profile');

@@ -39,7 +39,7 @@
                     @if (Auth::check()) 
                         <h2><a href="{{ route('users.events', ['id' => Auth::user()->id]) }}">My events</a></h2>
                     @endif
-                    <h2><a href="">About us</a></h2>
+                    <h2><a href="{{ route('about_us') }}">About us</a></h2>
                 </nav>
 
                 <div class="search-container">
