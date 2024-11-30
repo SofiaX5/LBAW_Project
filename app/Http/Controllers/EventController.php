@@ -102,14 +102,23 @@ class EventController extends Controller
     public function destroy(int $id)
     {
         $event = Event::find($id);
-        $this->authorize('delete', $event);
-        try {
-            $event->delete();
-            return redirect()->route('users.events', ['id' => Auth::user()->id])
-                             ->with('success', 'Event deleted with sucess.');
-        } catch (\Exception $e) {
-            return redirect()->route('users.events', ['id' => Auth::user()->id])
-                             ->with('error', 'An error occurred while deleting the event.');
+        
+        $now = new \DateTime();
+        $nowPlus24Hours = $now->add(new \DateInterval('PT24H'));
+    
+        if ($event->date_time > $nowPlus24Hours) {
+            $this->authorize('delete', $event);
+            try {
+                $event->delete();
+                return redirect()->route('users.events', ['id' => Auth::user()->id])
+                                ->with('success', 'Event deleted with sucess.');
+            } catch (\Exception $e) {
+                return redirect()->route('users.events', ['id' => Auth::user()->id])
+                                ->with('error', 'An error occurred while deleting the event.');
+            }
+        } else {
+            return redirect()->route('events.show', ['id' => $event->id])
+                            ->with('error', 'You cannot cancel an event within 24 hours of its start time.');
         }
     }
 

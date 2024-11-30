@@ -32,14 +32,6 @@
 #profile #profile-buttons {
     margin-left: 8rem;
 }
-#delete-button {
-    background-color: #d91d1d;
-    border-color: #d91d1d;
-}
-#delete-button:hover {
-    background-color: #c91414;
-    border-color: #c91414;
-}
 
 
 @media (max-width: 770px) {
