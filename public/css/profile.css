@@ -94,3 +94,29 @@
     margin-top: 10px;
 }
 
+
+/* User Card */
+#user-image {
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.user-card {
+    background-color: #ffffff;
+    border: 1px solid #8E64B0;
+    border-radius: 30px;
+    transition: all 0.3s ease;
+}
+.user-card:hover {
+    background-color: #8E64B0;
+    color: #ffffff;
+    transform: scale(1.05);
+    box-shadow: 0px 5px 8px 5px rgba(0, 0, 0, 0.2);
+}
+
+.user-card .image-container img {
+    transition: transform 0.3s ease-in-out;
+}
+.user-card:hover .image-container img {
+    transform: scale(1.1);
+}
