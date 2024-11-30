@@ -82,7 +82,7 @@ class AdminEventController extends Controller
     public function update(Request $request, string $id)
     {
         $this->UpdateEvent($request, $id);
-        return redirect()->route('admin.events.show')->with('success', 'Event updated successfully!');
+        return redirect()->route('admin.events.show', ['id' => $id])->with('success', 'Event updated successfully!');
     }
 
     /**

@@ -1,6 +1,6 @@
 @extends('layouts.app')
 <head>
-    <link href="{{ url('css/profile.css') }}" rel="stylesheet">
+    <link href="{{ url('css/user.css') }}" rel="stylesheet">
 </head>
 @section('content')
     <div class="form-container">

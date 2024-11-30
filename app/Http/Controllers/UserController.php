@@ -7,6 +7,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Models\User;
+use Illuminate\Support\Facades\Gate;
 
 class UserController extends Controller
 {
@@ -41,8 +42,10 @@ class UserController extends Controller
      */
     public function show(int $id)
     {
-        $this->authorize('show', Auth::user());
-        return $this->ShowUserAccount($id);
+        if (Gate::allows('view',User::class)) {
+            return $this->ShowUserAccount($id);
+        }
+        return redirect()->route('login.form')->with('error', 'Login to see user accounts.');
     }
 
     /**
@@ -50,7 +53,8 @@ class UserController extends Controller
      */
     public function edit(int $id)
     {
-        $this->authorize('edit', Auth::user());
+        $user = User::find($id);
+        $this->authorize('edit', $user);
         return $this->EditUserAccount($id);
     }
 
@@ -59,7 +63,8 @@ class UserController extends Controller
      */
     public function update(Request $request, int $id)
     {
-        $this->authorize('update', Auth::user());
+        $user = User::find($id);
+        $this->authorize('update', $user);
         $this->UpdateUserAccount($request, $id);
         return redirect()->route('users.profile', ['id' => $id])
                 ->with('success', 'Profile updated successfully!');
@@ -71,7 +76,9 @@ class UserController extends Controller
     public function destroy(int $id)
     {
         $user = User::find($id);
-        $this->authorize('delete', Auth::user());
+        $this->authorize('delete', $user);
+        
+        $user = User::find($id);
         try {
             $user->delete();
             return redirect()->route('login.form')
@@ -86,7 +93,6 @@ class UserController extends Controller
 
     public function myEvents(int $id)
     {
-
         $user = User::find($id);
         
         $eventsHost = $user->hostEvents()->withCount('attendees')->get(); 
@@ -94,6 +100,5 @@ class UserController extends Controller
         $eventsAttended = $user->pastEvents()->withCount('attendees')->get();
         
         return view('pages.myEvents', ['eventsHost' => $eventsHost, 'eventsAttend' => $eventsAttend, 'eventsAttended' => $eventsAttended]);
-
     }
 }
