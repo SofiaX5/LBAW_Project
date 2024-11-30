@@ -81,6 +81,17 @@
     flex-wrap: nowrap; 
 }
 
+#roulette-container {
+    position: relative;
+    width: 100%;
+    overflow: hidden; /* Garante que os itens fora da visualização sejam ocultados */
+}
+
+#roulette-list {
+    display: flex;
+    transition: transform 2s cubic-bezier(0.17, 0.67, 0.83, 0.67); /* Para animação suave */
+    gap: 2rem; /* Espaçamento entre os elementos */
+}
 
 /* My events */
 #createEventButton {
