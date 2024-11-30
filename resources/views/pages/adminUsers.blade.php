@@ -2,9 +2,17 @@
 
 @section('content')
 
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+
 <section>
     <div class="container-content p-5">
         <h1 class="fs-1 fw-bold mb-6"> Users </h1>
+        <a id="createUserButton" class="button pt-0 pb-0" href="{{ route('admin.users.create') }}"> Create New User </a>
+        <div class="search-container">
+            <form action="{{ route('admin.users.index') }}" method="GET">
+                <input type="text" name="query" placeholder="Search..." class="search-bar" value="{{ request('query') }}">
+            </form>
+        </div>
 
         @if (count($users) > 0)
             <table class="table table-striped">
@@ -38,6 +46,9 @@
         @else
             <p class="fs-3"> No users.</p>
         @endif
+    </div>
+    <div class="pagination">
+        {{ $users->links() }}
     </div>
 </section>
 @endsection

@@ -5,8 +5,12 @@
 <section>
     <div class="container-content p-5">
         <h1 class="fs-1 fw-bold mb-6">Events</h1>
-
-        @if (count($events) > 0)
+        <div class="search-container">
+            <form action="{{ route('admin.events.index') }}" method="GET">
+                <input type="text" name="query" placeholder="Search..." class="search-bar" value="{{ request('query') }}">
+            </form>
+        </div>
+        @if (!$events->isEmpty())
             <table class="table table-striped">
                 <thead>
                     <tr>
@@ -21,7 +25,7 @@
                     @foreach ($events as $event)
                         <tr>
                             <td class="fs-5 p-3">{{ $event->name }}</td>
-                            <td class="fs-5 p-3">{{ $event->host->username }}</td>
+                            <td class="fs-5 p-3">{{ $event->host ? $event->host->username : 'No host assigned' }}</td>
                             <td class="fs-5 p-3">{{ $event->date_time->format('d/m/Y H:i') }}</td>
                             <td class="fs-5 p-3">{{ $event->location }}</td>
                             <td>
@@ -40,6 +44,9 @@
         @else
             <p class="fs-3">No events. </p>
         @endif
+    </div>
+    <div class="pagination">
+        {{ $events->links() }}
     </div>
 </section>
 @endsection
