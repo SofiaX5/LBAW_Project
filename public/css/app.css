@@ -51,6 +51,15 @@ input[type="text"]:focus, input[type="email"]:focus, input[type="password"]:focu
   transform: scale(1.1);
 }
 
+#delete-button {
+  background-color: #d91d1d;
+  border-color: #d91d1d;
+}
+#delete-button:hover {
+  background-color: #c91414;
+  border-color: #c91414;
+}
+
 
 /* Navigation bar */
 main > header {
