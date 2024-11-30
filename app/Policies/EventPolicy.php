@@ -33,10 +33,13 @@ class EventPolicy
       // return ($auth_user->id == $event->host_id) || Auth::guard('admin')->check(); -> PORQUE NÃO FUNCIONA?
     }
 
+    /* 
+    $this->authorize('search', Event::class);
 
     public function search(User $user, Event $event)
     {
       return ($user->id == Auth::user()->id && $user->id == $event->host_id);
     }
+    */
 
 }

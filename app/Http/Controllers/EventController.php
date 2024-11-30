@@ -139,7 +139,6 @@ class EventController extends Controller
      */
     public function search(Request $request)
     {
-        $this->authorize('search', Event::class);
         $query = $request->input('query');
         
         if (!$query) {
