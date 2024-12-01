@@ -197,6 +197,12 @@
                 </div>
             </div>
 
+            <p><strong>Tags:</strong> 
+                @foreach ($event->tags as $tag)
+                    <span class="">{{ $tag->name }}</span>
+                @endforeach
+            </p>
+
             <div class="mt-4" id="inviteSection"></div>
         </div>
 
