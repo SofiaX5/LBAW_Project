@@ -136,6 +136,19 @@ class EventController extends Controller
     }
 
     /**
+     * Show the manage attendees list page
+     */
+    public function showAttendeesList($id) {
+        $event = Event::find($id);
+        $attendees = $event->attendees;
+        return view('pages.list_attendees', [
+            'event' => $event,
+            'attendees' => $attendees,
+        ]);
+    }
+
+
+    /**
      * Removes and attendee
      */
     public function removeAttendee($id, $attendee_id) {
