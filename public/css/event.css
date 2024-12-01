@@ -122,3 +122,37 @@ input[type="text"], input[type="datetime-local"], input[type="number"], input[ty
         width: 100%;
     }
 }
+
+
+/* Search */
+.filter-group {
+    margin-top: 15px;
+}
+.tag {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 10px;
+
+    font-weight: bold;
+    border: 2px solid #ccc;
+    border-radius: 12px;
+
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.tag input[type="checkbox"] {
+    display: none;
+}
+.tag:hover {
+    background-color: #e6e6e6;
+    border-color: #999;
+}
+.tag.selected {
+    background-color: #4CA7BB;
+    border-color: #4CA7BB;
+}
+.tag.selected p {
+    color: #ffffff;
+    font-weight: normal;
+}
