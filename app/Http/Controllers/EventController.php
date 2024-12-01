@@ -202,7 +202,7 @@ class EventController extends Controller
             $eventsQuery->where('capacity', '<=', $maxCapacityChecked);
         }
 
-        $events = $eventsQuery->paginate(10)->appends([
+        $events = $eventsQuery->paginate(6)->appends([
             'query' => $query,
             'tags' => $tagsChecked,
             'min_capacity' => $minCapacityChecked,

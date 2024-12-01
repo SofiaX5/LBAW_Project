@@ -25,7 +25,7 @@
                         <div class="tag">
                             <input type="checkbox" name="tags[]" value="{{ $tag->id }}" 
                                 {{ in_array($tag->id, old('tags', $tagsChecked)) ? 'checked' : '' }}>
-                            <p class="fs-5"> {{ $tag->name }} </p>
+                            <p class="fs-5 fw-bold"> {{ $tag->name }} </p>
                         </div>
                     @endforeach
                 </div>
@@ -54,16 +54,16 @@
             <h1 class="fs-2 fw-bold"> No events found matching your search criteria. </h1>
         @else
             <h1 class="fs-2 fw-bold"> Search Results for "{{ $query }}" </h1>
-            <div class="pagination-container fs-4">
+            <div class="pagination-container fs-4 mt-3 mb-3">
                 {{ $events->links('pagination::bootstrap-5') }}
             </div>
-            <div class="events-container p-5">
-                <div class="row row-cols-1 row-cols-sm-1 row-cols-md-2 row-cols-lg-3">
-                    @foreach ($events as $event)
-                        @include('partials.eventCard', ['event' => $event])
-                    @endforeach
-                </div>
+            
+            <div class="row row-cols-1 row-cols-sm-1 row-cols-md-2 row-cols-lg-3 g-5">
+                @foreach ($events as $event)
+                    @include('partials.eventCard', ['event' => $event])
+                @endforeach
             </div>
+            
         @endif
 @endsection
 
