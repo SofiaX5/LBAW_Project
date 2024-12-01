@@ -20,23 +20,28 @@ $team = [
 @endphp
 
 <section id="about-us">
-    <div class="container-content text-center">
-        
-        <p class="fs-3 p-3 mb-3"> It is our ambition to create a community where everyone can meet friends, old and new, through various events especially catered toward them. </p>
+    <div class="container-content p-6">
+        <h1 class="fs-1 fw-bold pl-3 pt-3"> About us </h1>
+        <p class="fs-4 pl-3 pr-3 pt-2"> Welcome to <span class="gather fw-bold">Gather</span><span class="go fw-bold">Go</span>, a platform for managing all <span class="fw-bold"> your social agenda</span> in <span class="fw-bold">one place</span>, with simplicity and efficiency. </p>
+        <p class="fs-4 pl-3 pr-3 pt-2"> <span class="fw-bold">Host</span> private events for friends or open them to everyone — our website makes it easy to create memorable experiences. <span class="fw-bold">Attend</span> endless activities, all overseen by our dedicated admins. </p>
+        <p class="fs-4 pl-3 pr-3 pt-2"> Our ambition is to create a <span class="fw-bold">community</span> where everyone can <span class="fw-bold">meet friends</span>, old and new, through various <span class="fw-bold">events</span> especially catered toward them. Here, we make it easy for you to organize, discover and enjoy your <span class="fw-bold">social life</span>. </p>
+        <p class="fs-4 pl-3 pr-3 pt-2"> Explore the <span class="fw-bold">innovative features</span> we have to offer and meet the <span class="fw-bold">wonderfull team</span> behind this project! </p>
 
-        <div class="d-flex flex-column align-items-center">
-            <h1 class="fs-1 fw-bold p-6 ml-6 mr-6"> The Team </h1>
-            <div class="row row-cols-1 row-cols-sm-1 row-cols-md-6 row-cols-ld-6 justify-content-center gap-5 pt-2">
-                @foreach ($team as $member)
-                    @include('partials.userCard', ['name' => $member['name'], 'image' => $member['image']])
-                @endforeach
-            </div>
-        </div>
+        <div class="text-center">
+            <div class="d-flex flex-column align-items-center">
+                <div class="d-flex flex-column align-items-center mt-6 pt-6">
+                    <h1 class="fs-1 fw-bold p-6 ml-6 mr-6"> Main features </h1>
+                    <div id="features" class="w-100">
+                        In progress
+                    </div>
+                </div>
 
-        <div class="d-flex flex-column align-items-center mt-6 pt-6">
-            <h1 class="fs-1 fw-bold p-6 ml-6 mr-6"> Main features </h1>
-            <div id="features" class="w-100">
-                In progress
+                <h1 class="fs-1 fw-bold p-6 ml-6 mr-6"> The Team </h1>
+                <div class="row row-cols-1 row-cols-sm-1 row-cols-md-6 row-cols-ld-6 justify-content-center gap-5 pt-2">
+                    @foreach ($team as $member)
+                        @include('partials.userCard', ['name' => $member['name'], 'image' => $member['image']])
+                    @endforeach
+                </div>
             </div>
         </div>
     </div>
