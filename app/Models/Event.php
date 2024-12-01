@@ -62,4 +62,10 @@ class Event extends Model
     public function removeAttendee($user_id) {
         $this->attendees()->detach($user_id);
     }
+
+    public function tags(){
+        return $this->belongsToMany(Tag::class, 'tagged_event', 'event_id', 'tag_id');
+    }
+
+
 }   

@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Event;
 use App\Models\Report;
+use App\Models\Tag;
 use App\Traits\EventTrait;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -149,47 +150,67 @@ class EventController extends Controller
         ]);
     }
 
-
-    /**
-     * Removes and attendee
-     */
     public function removeAttendee($id, $attendee_id) {
         $event = Event::find($id);
         $event->removeAttendee($attendee_id);
         return redirect()->route('events.manage_attendees', ['id' => $event->id]);
     }
 
-    /**
-     * Searches events
-     */
-    public function search(Request $request)
-    {
+
+    public function search(Request $request){
         $query = $request->input('query');
-        
-        if (!$query) {
+        $tagsChecked = $request->input('tags', []);  
+        $minCapacityChecked = $request->input('min_capacity', null);  
+        $maxCapacityChecked = $request->input('max_capacity', null);  
+        $unlimitedCapacityChecked = $request->input('unlimited_capacity', false);
+
+        $tags = Tag::all();
+        $minCapacity = Event::min('capacity');
+        $maxCapacity = Event::max('capacity');
+
+        if (!$query && !$tagsChecked && !$minCapacityChecked && !$maxCapacityChecked && !$unlimitedCapacityChecked) {
             return redirect()->route('home');
         }
 
-        $modifiedQuery = implode(' | ', array_map(function ($term) {
-            return $term . ':*';
-        }, explode(' ', $query)));
-
-        $events = Event::select('id', 'name', 'description', 'location', 'date_time')
+        $eventsQuery = Event::select('id', 'name', 'description', 'location', 'date_time')
             ->withCount('attendees')
-            ->where('private', false)
-            ->whereRaw("tsvectors @@ to_tsquery('simple', ?)", [$modifiedQuery])
-            ->orderByRaw("ts_rank(tsvectors, to_tsquery('simple', ?)) DESC", [$modifiedQuery])
-            ->paginate(10)
-            ->appends(['query' => $query]);
+            ->where('date_time', '>=', now())
+            ->where('private', false);
 
-        // Also display trending events
-        $trendingEvents = Event::withCount('attendees')
-                                ->where('date_time', '>=', now())
-                                ->where('private', false)
-                                ->orderBy('attendees_count', 'desc')
-                                ->get();
+        if ($query) {
+            $modifiedQuery = implode(' | ', array_map(function ($term) {
+                return $term . ':*';
+            }, explode(' ', $query)));
 
-        return view('pages.search_results', compact('events', 'query', 'trendingEvents'));
+            $eventsQuery->whereRaw("tsvectors @@ to_tsquery('simple', ?)", [$modifiedQuery]);
+        }
+
+        if (!empty($tagsChecked)) {
+            $eventsQuery->whereHas('tags', function ($query) use ($tagsChecked) {
+                $query->whereIn('tag.id', $tagsChecked);
+            });
+        }
+
+        // Filtro de capacidade
+        if ($unlimitedCapacityChecked) {
+            $eventsQuery->whereNull('capacity'); 
+        } elseif ($minCapacityChecked && $maxCapacityChecked) {
+            $eventsQuery->whereBetween('capacity', [$minCapacityChecked, $maxCapacityChecked]);
+        } elseif ($minCapacityChecked) {
+            $eventsQuery->where('capacity', '>=', $minCapacityChecked);
+        } elseif ($maxCapacityChecked) {
+            $eventsQuery->where('capacity', '<=', $maxCapacityChecked);
+        }
+
+        $events = $eventsQuery->paginate(10)->appends([
+            'query' => $query,
+            'tags' => $tagsChecked,
+            'min_capacity' => $minCapacityChecked,
+            'max_capacity' => $maxCapacityChecked,
+            'unlimited_capacity' => $unlimitedCapacityChecked,
+        ]);
+
+        return view('pages.search_results', compact('events', 'query', 'tags', 'tagsChecked', 'minCapacity', 'maxCapacity', 'minCapacityChecked', 'maxCapacityChecked', 'unlimitedCapacityChecked'));
     }
 
     public function report(Request $request, $id){
