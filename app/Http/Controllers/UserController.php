@@ -101,4 +101,11 @@ class UserController extends Controller
         
         return view('pages.myEvents', ['eventsHost' => $eventsHost, 'eventsAttend' => $eventsAttend, 'eventsAttended' => $eventsAttended]);
     }
+
+    public function notifications(int $id)
+    {
+        $user = User::find($id);
+        
+        return view('pages.notifications');
+    }
 }

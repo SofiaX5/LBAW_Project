@@ -44,6 +44,7 @@ Route::get('/users/{id}/edit', [UserController::class, 'edit'])->name('users.pro
 Route::put('/users/{id}', [UserController::class, 'update'])->name('users.profile.update');
 Route::delete('/users/{id}', [UserController::class, 'destroy'])->name('users.destroy');
 Route::get('/users/{id}/myEvents', [UserController::class, 'myEvents'])->name('users.events');
+Route::get('/events/{id}/notifications', [UserController::class, 'notifications'])->name('users.notifications');
 
 // Events
 Route::post('/events/{id}/report', [EventController::class, 'report'])->name('events.report');
@@ -58,7 +59,6 @@ Route::delete('/events/{id}', [EventController::class, 'destroy'])->name('events
 Route::get('/events/{id}/manage_attendees', [EventController::class, 'showAttendees'])->name('events.manage_attendees')->middleware('event.host');
 Route::get('/events/{id}/manage_attendees/{attendee_id}', [EventController::class, 'removeAttendee'])->name('events.manage_attendees.remove');
 Route::get('/events/{id}/attend/{user_id}', [AjaxController::class, 'changeAttendance'])->name('events.attend.update')->middleware('auth');
-
 Route::get('/events/{id}/list_attendees', [EventController::class, 'showAttendeesList'])->name('events.list_attendees');
 
 Route::get('/search', [EventController::class, 'search'])->name('events.search');
