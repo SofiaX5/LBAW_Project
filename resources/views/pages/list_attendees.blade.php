@@ -16,7 +16,7 @@
                 <h1 class="fs-2 "> {{ $number }} attendees</h1>
             </div>
 
-            <div class="pagination-container fs-4 p-6 m-6">
+            <div class="pagination-container fs-4 pl-6 ml-6 pr-6 mr-6 mt-6 mb-6">
                 {{ $attendees->links('pagination::bootstrap-5') }}
             </div>
         

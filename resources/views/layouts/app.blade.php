@@ -50,7 +50,7 @@
 
                 <div class="profile-container">
                     @if (Auth::check())
-                    <a id="button-notification" href=""> 
+                    <a id="button-notification" href="{{ route('users.notifications', ['id' => Auth::user()->id]) }}""> 
                         <img id="notification-img" src="/icons/notification.png" alt="Notification Icon">
                     </a>
 
