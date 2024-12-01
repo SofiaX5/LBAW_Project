@@ -3,6 +3,7 @@
 namespace App\Traits;
 
 use App\Models\Event;
+use App\Models\Tag;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 
@@ -23,8 +24,9 @@ trait EventTrait
         
     public function EditEvent(int $id){
         $event = Event::find($id);
-
-        return view('pages.edit_event', ['event' => $event]);
+        $tags = Tag::all();
+        $selectedTags = $event->tags->pluck('id')->toArray();
+        return view('pages.edit_event', compact('event', 'tags', 'selectedTags'));
     }
 
     public function UpdateEvent(Request $request, int $id){
@@ -50,21 +52,17 @@ trait EventTrait
 
         $event = Event::find($id);
 
-        // Updating the data
-        $event->name = $request->input('name');
-        $datetime = join(' ', explode('T', $request->input('date_time'))) . ":00";
-        $event->date_time = $datetime;
-        $event->location = $request->input('location');
-        $event->capacity = $request->input('capacity');
-        $event->description = $request->input('description');
+        $event->update([
+            'name' => $request->input('name'),
+            'description' => $request->input('description'),
+            'date_time' => $request->input('date_time'),
+            'location' => $request->input('location'),
+            'capacity' => $request->input('capacity') ?: null,
+        ]);
 
-        $event->save();
+        $event->tags()->sync($request->input('tags', []));
 
         return redirect()->route('events.show', ['id' => $event->id])->with('success', 'Event updated successfully!');
     }
 
-    //public function searchEvents(Request $request){
-        
-    //    return $events;
-    //}
 }

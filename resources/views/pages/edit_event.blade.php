@@ -54,6 +54,17 @@
                     <input type="number" name="capacity" id="capacity" value="{{ $event->capacity }}" min="1" title="This field should be blank if you want your event to have an unlimited capacity">
                 </div>
 
+                <div class="form-group">
+                    <label for="tags">Tags:</label><br>
+                    @foreach ($tags as $tag)
+                        <label>
+                            <input type="checkbox" name="tags[]" value="{{ $tag->id }}" 
+                                {{ in_array($tag->id, old('tags', $selectedTags)) ? 'checked' : '' }}>
+                            {{ $tag->name }}
+                        </label><br>
+                    @endforeach
+                </div>
+                
                 <div class="d-flex justify-content-center mt-6">
                     <button class="button" type="submit">Save Changes</button>
                 </div>
