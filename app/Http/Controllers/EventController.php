@@ -140,10 +140,12 @@ class EventController extends Controller
      */
     public function showAttendeesList($id) {
         $event = Event::find($id);
-        $attendees = $event->attendees;
+        $attendees = $event->attendees()->paginate(20);
+        $number = count($event->attendees);
         return view('pages.list_attendees', [
             'event' => $event,
             'attendees' => $attendees,
+            'number' => $number,
         ]);
     }
 

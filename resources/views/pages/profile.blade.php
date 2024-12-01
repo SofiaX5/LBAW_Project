@@ -35,7 +35,9 @@
             <div id="profile-info">
                 <h1>{{ $user->name }}</h1>
                 <p> <span class="title"> Username: </span> {{ $user->username }}</p>
-                <p> <span class="title"> Email:</span>  {{ $user->email }}</p>
+                @if (Auth::check() && (Auth::user()->id == $user->id) || Auth::guard('admin')->check())
+                    <p> <span class="title"> Email:</span>  {{ $user->email }}</p>
+                @endif
             </div>
 
             <div id="profile-buttons" class="d-flex flex-column">
