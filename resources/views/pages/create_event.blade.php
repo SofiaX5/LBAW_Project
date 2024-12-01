@@ -81,6 +81,17 @@
                     @endif
                 </div>
 
+                <div class="form-group">
+                    <label for="tags">Tags:</label><br>
+                    @foreach ($tags as $tag)
+                        <label>
+                            <input type="checkbox" name="tags[]" value="{{ $tag->id }}" 
+                                {{ in_array($tag->id, old('tags', [])) ? 'checked' : '' }}>
+                            {{ $tag->name }}
+                        </label><br>
+                    @endforeach
+                </div>
+
                 <div class="d-flex justify-content-center mt-1">
                     <button type="submit" class="button "> Create Event </button>
                 </div>

@@ -26,7 +26,8 @@ class EventController extends Controller
     public function create()
     {
         $this->authorize('create', Event::class);
-        return view('pages.create_event');
+        $tags = Tag::all();
+        return view('pages.create_event', compact('tags'));
     }
 
     /**
@@ -67,6 +68,8 @@ class EventController extends Controller
             'private' => $request->private, 
         ]);
 
+        $event->tags()->sync($request->input('tags', []));
+        
         return redirect()->route('events.show', ['id' => $event->id]);
     }
 
