@@ -67,17 +67,17 @@
                         
                         <a class="button" href="#" onclick="document.getElementById('report-modal').style.display='block'; return false;">Report Event</a>
 
-<div id="report-modal" style="display: none;">
-    <div class="modal-content">
-        <h2>Report Event</h2>
-        <form action="{{ route('events.report', $event->id) }}" method="POST">
-            @csrf
-            <textarea name="message" placeholder="Describe the issue..." required></textarea>
-            <button type="submit">Submit Report</button>
-            <button type="button" onclick="document.getElementById('report-modal').style.display='none';">Cancel</button>
-        </form>
-    </div>
-</div>
+                        <div id="report-modal" style="display: none;">
+                            <div class="modal-content">
+                                <h2>Report Event</h2>
+                                <form action="{{ route('events.report', $event->id) }}" method="POST">
+                                    @csrf
+                                    <textarea name="message" placeholder="Describe the issue..." required></textarea>
+                                    <button type="submit">Submit Report</button>
+                                    <button type="button" onclick="document.getElementById('report-modal').style.display='none';">Cancel</button>
+                                </form>
+                            </div>
+                        </div>
 
                     @else
                         <a class="button" href="{{ route('login.form') }}"> Join Event </a>
@@ -85,6 +85,8 @@
                 @endif
                 @if ($event->host_id == $user_id && !(Auth::guard('admin')->check()))
                     <a id="b" class="button" href="{{ route('events.manage_attendees', ['id' => $event->id]) }}"> Manage Attendees </a>
+                @elseif ($is_attendee)
+                    <a id="b" class="button" href="{{ route('events.list_attendees', ['id' => $event->id]) }}"> See Attendees List </a>
                 @endif
             </div>
         </div>

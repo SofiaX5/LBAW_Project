@@ -29,13 +29,15 @@
             @if (empty($user->image->url))
                 <img class="w-[150px] h-[150px]" src="/icons/profile.png" alt="Profile Image">
             @else
-                <img class="w-[150px] h-[150px]" src="{{ asset('images/' . $user->image->url) }}" alt="Profile Image">
+                <img class="w-[150px] h-[150px]" src="{{ asset('profile_images/' . $user->image->url) }}" alt="Profile Image">
             @endif
 
             <div id="profile-info">
                 <h1>{{ $user->name }}</h1>
                 <p> <span class="title"> Username: </span> {{ $user->username }}</p>
-                <p> <span class="title"> Email:</span>  {{ $user->email }}</p>
+                @if (Auth::check() && (Auth::user()->id == $user->id) || Auth::guard('admin')->check())
+                    <p> <span class="title"> Email:</span>  {{ $user->email }}</p>
+                @endif
             </div>
 
             <div id="profile-buttons" class="d-flex flex-column">

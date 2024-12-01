@@ -15,14 +15,13 @@ $team = [
         ['name' => 'Alexandre Costa', 'image' => 'a'],
         ['name' => 'Max Ribeiro', 'image' => 'a'],
         ['name' => 'Mateus Lima', 'image' => 'a'],
-        ['name' => 'Sofia Gonçalves', 'image' => 'sofia_profile.jpg'],
+        ['name' => 'Sofia Gonçalves', 'image' => '/images/sofia_profile.jpg'],
         ];
 @endphp
 
 <section id="about-us">
     <div class="container-content text-center">
         
-
         <p class="fs-3 p-3 mb-3"> It is our ambition to create a community where everyone can meet friends, old and new, through various events especially catered toward them. </p>
 
         <div class="d-flex flex-column align-items-center">
