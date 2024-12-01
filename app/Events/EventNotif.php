@@ -18,7 +18,7 @@ class EventNotif implements ShouldBroadcast
 
     // Creates the message to be sent when the event is triggered.
     public function __construct($data) {
-        $this->message = 'Event: ' . $data;
+        $this->message = $data;
     }
 
     // Name of the channel created in Pusher.

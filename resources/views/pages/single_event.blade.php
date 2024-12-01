@@ -125,7 +125,7 @@
                         @method('DELETE')
                         <button type="submit" id="delete-button" class="button d-flex align-items-center h-[35px] fs-6 mt-6 ml-6"> Cancel Event </button>
                     </form>
-                    {{-- MELHORAR ISTO DEPOIS !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! --}}
+                    {{-- ATUALIZAR --}}
                     @if(session('error'))
                         <div class="alert alert-danger">
                             {{ session('error') }}
@@ -204,9 +204,6 @@
     <article class="post" id="post1">
         <button class="not-clicked" onclick="notification(1, 'teste')">Like!</button>
     </article>
-
-
-    @include('partials.notification')
 
 @endif
 

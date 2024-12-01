@@ -81,6 +81,8 @@
             <section id="content">
                 @yield('content')
             </section>
+
+            @include('partials.notification')
         </main>
 
         <footer class="footer fixed-bottom">
