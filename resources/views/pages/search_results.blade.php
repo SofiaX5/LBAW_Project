@@ -69,12 +69,6 @@
 
 @push('scripts')
 <script>
-    /* Está a dar problemas
-    document.getElementById("capacity-range").oninput = function() {
-        document.getElementById("capacity-range-value").textContent = this.value;
-    };
-    */
-
     document.addEventListener('DOMContentLoaded', () => {
         const tags = document.querySelectorAll('.tag');
 
