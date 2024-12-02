@@ -31,17 +31,16 @@
                 @endif
             </div>
 
-       
+            <div class="check-group">
                 <div id="remember-container">
                     <label for="remember" class="remember-btn">
-                        <input type="checkbox" name="remember" id="remember" class="hidden-checkbox" {{ old('remember') ? 'checked' : '' }}>
-                        <span class="custom-checkbox"></span>
+                        <input type="checkbox" name="remember" id="remember" {{ old('remember') ? 'checked' : '' }}>
                         <span> Remember Me </span>
                     </label>
                 </div>
                 
                 <a href="{{ route('email.send.form') }}" class="link pt-5 pb-5"> Forgot password? </a>
-            
+            </div>
 
             <button class="button auth-button" type="submit" > Login </button>
             

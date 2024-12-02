@@ -44,7 +44,7 @@
 .event-card:hover h1, .event-card:hover p, .event-card:hover path {
     color: #ffffff; 
 }
-.event-card:hover h1{
+.event-card:hover h1 {
     font-weight: 550;
 }
 
@@ -96,22 +96,16 @@
 
 
 /* Create and Edit Event */
-input[type="text"], input[type="datetime-local"], input[type="number"], input[type="checkbox"] {
-    margin-top: 5px; 
-    margin-bottom: 10px;
-}
-#event-image {
-    object-fit: cover;
-}
-
 @media (min-width: 770px) {
     #event-image-forms {
-        width: 50%;
+        width: auto;
         height: 500px;
+        object-fit: cover;
     }
     #event-forms {
         width: 50%;
         margin: 10px;
+        object-fit: cover;
     }
 }
 @media (max-width: 770px) {

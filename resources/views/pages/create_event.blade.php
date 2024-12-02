@@ -12,10 +12,13 @@
 
 <section id="create-event">
     <div id="create-event-container" class="container-content">
-        <h1 class="fs-1 fw-bold mb-4">Create Event</h1>
+        
 
-        <div class="d-flex justify-content-around flex-md-row flex-sm-column flex-column gap-6">
-            <img id="event-image-forms" src="/images/default_event_banner.png" alt="Event Banner Image">
+        <div class="d-flex justify-content-evenly flex-md-row flex-sm-column flex-column gap-6">
+            <div class="d-flex flex-column">
+                <h1 class="fs-1 fw-bold mb-4">Create Event</h1>
+                <img id="event-image-forms" src="/images/default_event_banner.png" alt="Event Banner Image">
+            </div>
 
             <form method="POST" id="event-forms" action="{{ route('events.store') }}">
                 {{ csrf_field() }}
@@ -70,7 +73,7 @@
                     @endif
                 </div>
 
-                <div class="form-group">
+                <div class="form-group mt-2 mb-2">
                     <label for="private"> Private </label>
                     <input type="hidden" name="private" value="0">
                     <input class="ml-3" type="checkbox" name="private" id="private" value="1">
@@ -81,18 +84,20 @@
                     @endif
                 </div>
 
-                <div class="form-group">
-                    <label for="tags">Tags:</label><br>
-                    @foreach ($tags as $tag)
-                        <label>
-                            <input type="checkbox" name="tags[]" value="{{ $tag->id }}" 
-                                {{ in_array($tag->id, old('tags', [])) ? 'checked' : '' }}>
-                            {{ $tag->name }}
-                        </label><br>
-                    @endforeach
+                <div class="form-group d-flex align-items-center">
+                    <label class="pr-4">Tags: </label>
+                    <div class="d-flex flex-wrap gap-3">
+                        @foreach ($tags as $tag)
+                            <div class="tag">
+                                <input type="checkbox" name="tags[]" value="{{ $tag->id }}" 
+                                    {{ in_array($tag->id, old('tags', [])) ? 'checked' : '' }}>
+                                <p class="fs-5 fw-bold"> {{ $tag->name }} </p>
+                            </div>
+                        @endforeach
+                    </div>
                 </div>
 
-                <div class="d-flex justify-content-center mt-1">
+                <div class="d-flex justify-content-center mt-6">
                     <button type="submit" class="button "> Create Event </button>
                 </div>
             </form>

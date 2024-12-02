@@ -67,30 +67,4 @@
         @endif
 @endsection
 
-@push('scripts')
-<script>
-    /* Está a dar problemas
-    document.getElementById("capacity-range").oninput = function() {
-        document.getElementById("capacity-range-value").textContent = this.value;
-    };
-    */
 
-    document.addEventListener('DOMContentLoaded', () => {
-        const tags = document.querySelectorAll('.tag');
-
-        tags.forEach(tag => {
-            const checkbox = tag.querySelector('input[type="checkbox"]');
-            
-            if (checkbox.checked) {
-                tag.classList.add('selected');
-            }
-
-            tag.addEventListener('click', () => {
-                checkbox.checked = !checkbox.checked;
-                tag.classList.toggle('selected', checkbox.checked);
-            });
-        });
-    });
-
-</script>
-@endpush
