@@ -1,14 +1,17 @@
 @extends('layouts.auth')
+
 @section('content')
     <div class="form-container">
-        <h1> Login </h1>
+        <h2> Forgot password </h2>
 
         <form class = "form-box" method="POST" action="{{ route('email.send.action') }}">
-                @csrf
-            <label for="email">Your email</label>
-            <input id="email" type="email" name="email" placeholder="Email" required>
-            <button class="button auth-button" type="submit" >SEND EMAIL</button>
-
+            @csrf
+            <div class="form-group">
+                <label for="email">Your email</label>
+                <input id="email" type="email" name="email" placeholder="Email" required>
+            </div>
+            
+            <button class="button mt-6" type="submit" >SEND EMAIL</button>
         </form>
     </div>
 @endsection

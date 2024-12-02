@@ -51,10 +51,16 @@ body {
   padding: 20px;
   border-radius: 0 15px 15px 0;
 }
-
 .form-container h1 {
   font-weight: bold; 
   font-size: 5rem; 
+  color: #4CA7BB;
+  padding-bottom: 2.5rem;
+  margin-top: 2rem;
+}
+.form-container h2 {
+  font-weight: bold; 
+  font-size: 3.5rem; 
   color: #4CA7BB;
   padding-bottom: 2.5rem;
   margin-top: 2rem;
@@ -89,15 +95,6 @@ body {
   transform: translateY(-50%);
   width: 25px; 
   height: 25px;
-}
-
-#remember-container{
-  margin-bottom: 2rem;
-}
-
-#remember-container input{
-  margin-top: 2rem;
-  margin-right: 5px;
 }
 
 .auth-button {
@@ -148,6 +145,9 @@ body {
 }
 .custom-checkbox:hover {
   background-color: #ddd; 
+}
+.link:hover {
+  color: #8E64B0;
 }
 
 
