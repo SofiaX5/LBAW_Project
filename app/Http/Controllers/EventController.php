@@ -163,17 +163,15 @@ class EventController extends Controller
     public function search(Request $request){
         $query = $request->input('query');
         $tagsChecked = $request->input('tags', []);  
-        $minCapacityChecked = $request->input('min_capacity', null);  
-        $maxCapacityChecked = $request->input('max_capacity', null);  
-        $unlimitedCapacityChecked = $request->input('unlimited_capacity', false);
-
+        $timing = $request->input('timing', null);
+        $capacity = $request->input('capacity', null);
+        $day = $request->input('day');
+        $month = $request->input('month');
+        $year = $request->input('year');
         $tags = Tag::all();
-        $minCapacity = Event::min('capacity');
-        $maxCapacity = Event::max('capacity');
 
         $eventsQuery = Event::select('id', 'name', 'description', 'location', 'date_time')
             ->withCount('attendees')
-            ->where('date_time', '>=', now())
             ->where('private', false);
 
         if ($query) {
@@ -190,26 +188,51 @@ class EventController extends Controller
             });
         }
 
-        // Filtro de capacidade
-        if ($unlimitedCapacityChecked) {
-            $eventsQuery->whereNull('capacity'); 
-        } elseif ($minCapacityChecked && $maxCapacityChecked) {
-            $eventsQuery->whereBetween('capacity', [$minCapacityChecked, $maxCapacityChecked]);
-        } elseif ($minCapacityChecked) {
-            $eventsQuery->where('capacity', '>=', $minCapacityChecked);
-        } elseif ($maxCapacityChecked) {
-            $eventsQuery->where('capacity', '<=', $maxCapacityChecked);
+        if ($timing === 'coming') {
+            $eventsQuery->where('date_time', '>=', now());
+        } elseif ($timing === 'past') {
+            $eventsQuery->where('date_time', '<', now());
+        }
+        
+        if ($capacity === 'unlimited') {
+            $eventsQuery->whereNull('capacity');
+        } elseif ($capacity === 'limited') {
+            $eventsQuery->whereNotNull('capacity');
+        }
+
+        if ($day) {
+            $eventsQuery->whereDay('date_time', $day);
+        }
+
+        if ($month) {
+            $eventsQuery->whereMonth('date_time', $month);
+        }
+    
+        if ($year) {
+            $eventsQuery->whereYear('date_time', $year);
         }
 
         $events = $eventsQuery->paginate(6)->appends([
             'query' => $query,
             'tags' => $tagsChecked,
-            'min_capacity' => $minCapacityChecked,
-            'max_capacity' => $maxCapacityChecked,
-            'unlimited_capacity' => $unlimitedCapacityChecked,
+            'timing' => $timing,
+            'capacity' => $capacity,
+            'month' => $month,
+            'year' => $year,
+            'day' => $day,
         ]);
-
-        return view('pages.search_results', compact('events', 'query', 'tags', 'tagsChecked', 'minCapacity', 'maxCapacity', 'minCapacityChecked', 'maxCapacityChecked', 'unlimitedCapacityChecked'));
+        
+        return view('pages.search_results', compact(
+            'events', 
+            'query', 
+            'tags', 
+            'tagsChecked', 
+            'timing', 
+            'capacity',
+            'month',
+            'year',
+            'day',
+        ));        
     }
 
     public function report(Request $request, $id){
