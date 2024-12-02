@@ -6,10 +6,14 @@
 
 @section('content')
 <section class="container-content p-5">
-    <h1 class="fs-1 fw-bold mb-6">Reports</h1>
+    <h1 class="fs-1 fw-bold pb-2 mb-6">Reports</h1>
     @if($reports->isEmpty())
         <p>No reports found.</p>
     @else
+        <div class="pagination-container fs-4 mt-3 mb-3">
+            {{ $reports->links() }}
+        </div>
+
         <table class="table table-striped">
             <thead>
                 <tr>
@@ -34,9 +38,6 @@
                 @endforeach
             </tbody>
         </table>
-        <div class="pagination">
-            {{ $reports->links() }}
-        </div>
     @endif
 </section>
 @endsection
