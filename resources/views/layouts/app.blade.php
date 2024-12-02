@@ -43,13 +43,14 @@
                 </nav>
 
                 <div class="search-container">
-                    <form action="{{ route('events.search') }}" method="GET">
-                            <a id="button-search" href=""> 
-                                <img id="icon-search" class="w-[20px] h-[20px]" src="/icons/search.png" alt="Search Icon">
-                            </a>
-                            <input type="text" name="query" placeholder="Search..." class="search-bar">
+                    <form id="search-form" action="{{ route('events.search') }}" method="GET">
+                        <a id="button-search" href="#" onclick="document.getElementById('search-form').submit(); return false;"> 
+                            <img id="icon-search" class="w-[20px] h-[20px]" src="/icons/search.png" alt="Search Icon">
+                        </a>
+                        <input type="text" name="query" placeholder="Search..." class="search-bar">
                     </form>
                 </div>
+
 
                 <div class="profile-container">
                     @if (Auth::check())

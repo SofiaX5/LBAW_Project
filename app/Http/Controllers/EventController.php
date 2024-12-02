@@ -171,10 +171,6 @@ class EventController extends Controller
         $minCapacity = Event::min('capacity');
         $maxCapacity = Event::max('capacity');
 
-        if (!$query && !$tagsChecked && !$minCapacityChecked && !$maxCapacityChecked && !$unlimitedCapacityChecked) {
-            return redirect()->route('home');
-        }
-
         $eventsQuery = Event::select('id', 'name', 'description', 'location', 'date_time')
             ->withCount('attendees')
             ->where('date_time', '>=', now())
