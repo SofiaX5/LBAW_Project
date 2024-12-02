@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Models\Admin;
+use App\Models\Tag;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 
@@ -38,10 +39,11 @@ class AdminController extends Controller
     public function show(string $id)
     {
         $admin = Admin::find($id);
+        $tags = Tag::all();
         if ($admin) {
-            return view('pages.admin_profile', ['admin' => $admin]);    
+            return view('pages.admin_profile', compact('admin', 'tags'));
         } else {
-            // TRATAR ERRO
+            return redirect()->route('login.form');
         }
     }
 

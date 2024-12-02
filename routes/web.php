@@ -6,11 +6,11 @@ use App\Http\Controllers\Admin\AdminUserController;
 use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Admin\AdminEventController;
 use App\Http\Controllers\Admin\AdminReportController;
+use App\Http\Controllers\Admin\AdminTagController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\InviteController;
 use App\Http\Controllers\MailController;
-
 use App\Http\Controllers\EventController;
 use App\Http\Controllers\AjaxController;
 use App\Http\Controllers\HomeController;
@@ -65,6 +65,13 @@ Route::get('/search', [EventController::class, 'search'])->name('events.search')
 
 // Admin
 Route::middleware('auth:admin')->group(function () {
+
+    Route::prefix('/admin/tags')->group(function () {
+        Route::get('/', [AdminTagController::class, 'index'])->name('admin.tags.index');
+        Route::post('/', [AdminTagController::class, 'store'])->name('admin.tags.create');
+        Route::delete('/{id}', [AdminTagController::class, 'destroy'])->name('admin.tags.delete');
+    });
+    
     Route::prefix('/admin/users')->group(function () {
         Route::get('/', [AdminUserController::class, 'index'])->name('admin.users.index');
         Route::get('/create', [AdminUserController::class, 'create'])->name('admin.users.create');    
