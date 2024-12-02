@@ -125,7 +125,7 @@
                     <form  action="{{ route('events.destroy', ['id' => $event->id]) }}" method="POST" onsubmit="return confirm('Are you sure you want to cancel the event?')">
                         @csrf
                         @method('DELETE')
-                        <button type="submit" id="delete-button" class="button d-flex align-items-center h-[35px] fs-6 mt-6 ml-6"> Cancel Event </button>
+                        <button type="submit" class="button delete-button d-flex align-items-center h-[35px] fs-6 mt-6 ml-6"> Cancel Event </button>
                     </form>
                     {{-- MELHORAR ISTO DEPOIS !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! --}}
                     @if(session('error'))

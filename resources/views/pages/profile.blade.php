@@ -51,7 +51,7 @@
                         <form action="{{ route('users.destroy', ['id' => $user->id]) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete your account?')">
                             @csrf
                             @method('DELETE')
-                            <button id="delete-button" class="button ml-2 mr-2" type="submit"> Delete account </button>
+                            <button class="button delete-button ml-2 mr-2" type="submit"> Delete account </button>
                         </form>
                     </div>
                 @endif

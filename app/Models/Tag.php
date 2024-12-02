@@ -11,6 +11,10 @@ class Tag extends Model
 
     protected $table = 'tag';
 
+    protected $fillable = ['name'];
+
+    public $timestamps = false;
+
     public function events(){
         return $this->belongsToMany(Event::class, 'tagged_event', 'tag_id', 'event_id');
     }

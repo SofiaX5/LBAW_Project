@@ -123,9 +123,9 @@ CREATE TABLE admin (
 
 CREATE TABLE report (
     id SERIAL PRIMARY KEY,
-    reporter_id INT NOT NULL REFERENCES users(id) ON UPDATE CASCADE ON DELETE CASCADE,
-    event_id INT REFERENCES event(id) ON UPDATE CASCADE ON DELETE CASCADE,
-    admin_id INT REFERENCES admin(id) ON UPDATE CASCADE,
+    reporter_id INT NOT NULL REFERENCES users(id) ON UPDATE CASCADE ON DELETE SET NULL,
+    event_id INT REFERENCES event(id) ON UPDATE CASCADE ON DELETE SET NULL,
+    admin_id INT REFERENCES admin(id) ON UPDATE CASCADE ON DELETE SET NULL,
     message TEXT NOT NULL,
     date_time TIMESTAMP NOT NULL DEFAULT NOW(), 
     type TEXT NOT NULL CHECK (type IN ('Verified Host','Event')),
@@ -327,7 +327,7 @@ INSERT INTO users (name, username, email, password, verified_host) VALUES
 
 INSERT INTO event (name, host_id, description, date_time, location, capacity, private) VALUES 
 ('Music Festival first night', 2, 'Annual music festival, day 1.', '2024-12-10 19:00:00', 'Central Park', 500, FALSE),
-('Music Festival second night', 2, 'Annual music festival, day 2.', '2024-12-12 19:00:00', 'Central Park', 500, FALSE),
+('Music Festival second night', 2, 'Annual music festival, day 2.', '2024-12-11 19:00:00', 'Central Park', 500, FALSE),
 ('Music Festival third night', 2, 'Annual music festival, day 3.', '2024-12-12 19:00:00', 'Central Park', 500, FALSE),
 ('Art Expo', 1, 'Modern art exposition.', '2024-12-15 14:00:00', 'Art Gallery', NULL, TRUE),
 ('Tech Conference', 3, 'Conference for tech enthusiasts.', '2024-12-17 09:00:00', 'Convention Center', 1000, FALSE),

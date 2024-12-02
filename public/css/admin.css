@@ -1,0 +1,22 @@
+
+.custom-tag {
+    display: inline-block;
+    width: auto;
+    padding:2px 5px;
+    border-radius: 10px;
+}
+
+/* Report */
+#report-Pending {
+    color: #ffffff;
+    background-color: rgb(223, 68, 68);
+}
+#report-Resolved {
+    color: #ffffff;
+    background-color: #79c36a;
+}
+
+#solved, #solved strong {
+    color: #ffffff;
+    background-color: #79c36a;
+}

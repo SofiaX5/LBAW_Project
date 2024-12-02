@@ -11,6 +11,12 @@ h1, h2, h3, label {
 p{
   font-family: 'Nunito', sans-serif; 
 }
+td {
+  font-family: 'Montserrat', sans-serif;
+}
+td {
+  font-family: 'Nunito', sans-serif;
+}
 
 input[type="text"], input[type="email"], input[type="password"], input[type="file"], 
 input[type="datetime-local"], input[type="number"], input[type="checkbox"], textarea {
@@ -54,11 +60,11 @@ input[type="text"]:focus, input[type="email"]:focus, input[type="password"]:focu
   transform: scale(1.1);
 }
 
-#delete-button {
+.delete-button {
   background-color: #d91d1d;
   border-color: #d91d1d;
 }
-#delete-button:hover {
+.delete-button:hover {
   background-color: #c91414;
   border-color: #c91414;
 }
