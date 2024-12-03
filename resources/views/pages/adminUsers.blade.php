@@ -6,9 +6,9 @@
 
 <section>
     <div class="container-content p-5">
-        <div class="d-flex align-items-center justify-content-between gap-6">
-            <h1 class="fs-1 fw-bold mb-6"> Users </h1>
-            <a id="createUserButton" class="button" href="{{ route('admin.users.create') }}"> Create New User </a>
+        <div class="d-flex align-items-start justify-content-between gap-6">
+            <h1 class="fs-1 fw-bold"> Users </h1>
+            <a id="createUserButton" class="button d-flex align-items-center h-[40px]" href="{{ route('admin.users.create') }}"> Create New User </a>
         </div>
 
         <div class="search-container ml-2 mr-2">

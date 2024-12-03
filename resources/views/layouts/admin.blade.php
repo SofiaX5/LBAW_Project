@@ -15,6 +15,7 @@
         <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;550;700&family=Nunito:wght@400;550;700&display=swap" rel="stylesheet">
         <link href="{{ url('css/milligram.min.css') }}" rel="stylesheet">
         <link href="{{ url('css/app.css') }}" rel="stylesheet">
+        <link href="{{ url('css/admin.css') }}" rel="stylesheet">
 
 
         <script src="https://cdn.tailwindcss.com"></script>
@@ -30,7 +31,7 @@
     </head>
     <body>
         <main>
-            <header>
+            <header class="p-3">
                 <h1><span class="gather">Gather</span><span class="go">Go</span></h1>
 
                 <nav class="navbar">
@@ -40,21 +41,18 @@
                     <h2><a href="{{route('admin.tags.index')}}"> Tags </a></h2>
                 </nav>
                 
-                <h1 id="admin "class="fs-1">Admin</h1> 
-                @if (Auth::guard('admin')->check())
-                <a id="button-profile" href="{{ route('admin.profile.show', ['id' => Auth::guard('admin')->user()->id]) }}"> 
-                    @if (empty(Auth::guard('admin')->user()->image->url))
-                        <img id="profile-img" src="/icons/profile.png" alt="Profile Image">
-                    @else
-                        <img id="profile-img" src="{{ asset('images/' . Auth::guard('admin')->user()->image->url) }}" alt="Profile Image">
-                    @endif
-                    <p>{{ Auth::guard('admin')->user()->name }}</p>
-                </a>
-                @else 
-                    <a id="button-login" href="{{ route('login.form') }}"> 
-                        Sign in
+                <h1 id="admin" class="d-flex justify-content-center">Admin</h1> 
+
+                <div class="profile-container">
+                    <a id="button-profile" href="{{ route('admin.profile.show', ['id' => Auth::guard('admin')->user()->id]) }}"> 
+                        @if (empty(Auth::guard('admin')->user()->image->url))
+                            <img id="profile-img" src="/icons/profile.png" alt="Profile Image">
+                        @else
+                            <img id="profile-img" src="{{ asset('images/' . Auth::guard('admin')->user()->image->url) }}" alt="Profile Image">
+                        @endif
+                        <p>{{ Auth::guard('admin')->user()->name }}</p>
                     </a>
-                @endif
+                </div>
             </header>
             <section id="content">
                 @yield('content')

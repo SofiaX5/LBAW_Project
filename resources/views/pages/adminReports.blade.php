@@ -1,9 +1,5 @@
 @extends('layouts.admin')
 
-<head>
-    <link href="{{ url('css/admin.css') }}" rel="stylesheet">
-</head>
-
 @section('content')
 <section class="container-content p-5">
     <h1 class="fs-1 fw-bold pb-2 mb-6">Reports</h1>
@@ -17,6 +13,7 @@
         <table class="table table-striped">
             <thead>
                 <tr>
+                    <th class="fs-3 p-3">Nº</th>
                     <th class="fs-3 p-3">Type</th>
                     <th class="fs-3 p-3">Status</th>
                     <th class="fs-3 p-3">Reporter</th>
@@ -26,7 +23,8 @@
             </thead>
             <tbody>
                 @foreach ($reports as $report)
-                    <tr">
+                    <tr>
+                        <td class="fs-4 p-3">{{ $report->id }}</td>
                         <td class="fs-4 p-3">{{ $report->type }}</td>
                         <td class="fs-4 p-3"> <p id="report-{{ $report->status }}" class="custom-tag"> {{ $report->status }} </p> </td>
                         <td class="fs-4 p-3">{{ $report->reporter ? $report->reporter->name : 'Unknown' }}</td>

@@ -1,9 +1,5 @@
 @extends('layouts.admin')
 
-<head>
-    <link href="{{ url('css/admin.css') }}" rel="stylesheet">
-</head>
-
 @section('content')
 <section class="container-content p-5">
     <h1 class="fs-1 fw-bold mb-6">Report nº {{ $report->id }}</h1>

@@ -12,8 +12,6 @@
 
 <section id="create-event">
     <div id="create-event-container" class="container-content">
-        
-
         <div class="d-flex justify-content-evenly flex-md-row flex-sm-column flex-column gap-6">
             <div class="d-flex flex-column">
                 <h1 class="fs-1 fw-bold mb-4">Create Event</h1>
