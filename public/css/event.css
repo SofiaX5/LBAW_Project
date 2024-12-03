@@ -122,6 +122,8 @@
 .filter-group {
     margin-top: 15px;
 }
+
+/* Tags */
 .tag {
     display: inline-flex;
     align-items: center;

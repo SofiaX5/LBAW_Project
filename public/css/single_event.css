@@ -52,3 +52,10 @@
     align-items: center;
     padding-right: 1rem;
 }
+#tag-event {
+    cursor:default;
+}
+#tag-event:hover {
+    background-color: transparent;
+    border-color: #ccc;
+}

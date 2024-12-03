@@ -82,8 +82,8 @@
                     @endif
                 </div>
 
-                <div class="form-group d-flex align-items-center">
-                    <label class="pr-4">Tags: </label>
+                <div class="form-group d-flex align-items-start">
+                    <label class="pr-4 mt-1">Tags: </label>
                     <div class="d-flex flex-wrap gap-3">
                         @foreach ($tags as $tag)
                             <div class="tag">

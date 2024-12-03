@@ -56,13 +56,15 @@
 
                 <div class="form-group">
                     <label for="tags">Tags:</label><br>
-                    @foreach ($tags as $tag)
-                        <label>
-                            <input type="checkbox" name="tags[]" value="{{ $tag->id }}" 
-                                {{ in_array($tag->id, old('tags', $selectedTags)) ? 'checked' : '' }}>
-                            {{ $tag->name }}
-                        </label><br>
-                    @endforeach
+                    <div class="d-flex flex-wrap gap-3">
+                        @foreach ($tags as $tag)
+                            <div class="tag">
+                                <input type="checkbox" name="tags[]" value="{{ $tag->id }}" 
+                                    {{ in_array($tag->id, old('tags', $selectedTags)) ? 'checked' : '' }}>
+                                <p class="fs-5 fw-bold"> {{ $tag->name }} </p>
+                            </div>
+                        @endforeach
+                    </div>
                 </div>
                 
                 <div class="d-flex justify-content-center mt-6">

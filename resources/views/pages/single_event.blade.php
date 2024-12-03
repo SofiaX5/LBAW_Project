@@ -8,6 +8,7 @@
 
 <head>
     <link href="{{ url('css/single_event.css') }}" rel="stylesheet">
+    <link href="{{ url('css/event.css') }}" rel="stylesheet">
 </head>
 
 @section('title', 'GatherGo')
@@ -197,11 +198,12 @@
                 </div>
             </div>
 
-            <p><strong>Tags:</strong> 
+            <div class="d-flex align-items-center gap-3 mt-6 pt-6">
+                <h2 class="fw-bold fs-2">Tags:</h2> 
                 @foreach ($event->tags as $tag)
-                    <span class="">{{ $tag->name }}</span>
+                    <p id="tag-event" class="tag fs-4 fw-bold"> {{ $tag->name }} </p>
                 @endforeach
-            </p>
+            </div>
 
             <div class="mt-4" id="inviteSection"></div>
         </div>
