@@ -24,11 +24,13 @@
     </div>
     
     @if ($report->status == 'Pending')
-    <form action="{{ route('admin.reports.updateDel', ['id' => $report->event->id]) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this event?')">
+        @if ($report->event != NULL)
+    <form action="{{ route('admin.reports.updateDel', ['id' => $report->id]) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this event?')">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" class="button">Delete</button>
                                 </form>
+                                @endif
         <form action="{{ route('admin.reports.updateKeep', ['id' => $report->id]) }}" method="POST">
             @csrf
             @method('PUT')

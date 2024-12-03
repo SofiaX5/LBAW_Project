@@ -10,27 +10,27 @@ use Illuminate\Support\Facades\Auth;
 
 class EventPolicy
 {
-
-    public function create(User $auth_user)
-    {
-      return (Auth::check());
+    public function view(User $user, Event $event){
+      if ($event->is_public) {
+          return true;
+      }
+      return $user->id == $event->host_id;
+    }
+    
+    public function create(User $auth_user){
+      return Auth::check();
     }
 
-    public function delete(User $auth_user, Event $event)
-    {
-      return $auth_user->id == $event->host_id;
+    public function delete(User $user, Event $event){
+      return $user->id == $event->host_id; 
     }
 
-
-    public function edit(User $auth_user, Event $event)
-    {
-      return $auth_user->id == $event->host_id;
+    public function edit(User $user, Event $event){
+      return $user->id == $event->host_id; 
     }
 
-    public function update(User $auth_user, Event $event)
-    {
-      return ($auth_user->id == $event->host_id);
-      // return ($auth_user->id == $event->host_id) || Auth::guard('admin')->check(); -> PORQUE NÃO FUNCIONA?
+    public function update(User $user, Event $event){
+      return ($user->id == $event->host_id);
     }
 
     /* 
