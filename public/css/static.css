@@ -4,3 +4,45 @@
 .go {
     color: #8E64B0;
 }
+.underline {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+}
+
+/* Feature Car */
+.bold {
+    font-weight: 550;
+}
+.feature-card {
+    background-color: #ffffff;
+    border: 1px solid #8E64B0;
+    border-radius: 15px;
+    transition: all 0.3s ease;
+}
+.feature-card:hover {
+    transform: scale(1.02);
+    box-shadow: 0px 5px 8px 5px rgba(0, 0, 0, 0.2);
+}
+.card #feature-header #feature-image, .card #feature-header #feature-title {
+    transition: transform 0.3s ease-in-out;
+}
+.card:hover #feature-header #feature-image, .card:hover #feature-header #feature-title {
+    transform: scale(1.08);
+}
+#feature-header {
+    margin-top: 20px;
+	transition: 0.5s;
+}
+.card:hover #feature-header {
+	transform: translateY(-20px);
+}
+.card #feature-content{
+	transform: translateY(20px);
+	transition: 0.5s;
+	opacity: 0;
+}
+.card:hover #feature-content{
+	transform: translateY(-20px);
+	opacity: 1;
+}

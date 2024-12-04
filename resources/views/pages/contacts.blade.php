@@ -18,12 +18,12 @@
 
                 <div class="d-flex align-items-center gap-2 ml-3 mb-3">
                     <img class="w-[25px]" src="/icons/mail.png" alt="Email Icon">
-                    <p class="fs-4 pl-3"> gather_go_team@help.com </p>
+                    <p class="underline fs-4 pl-3"> gather_go_team@help.com </p>
                 </div>
 
                 <div class="d-flex align-items-center gap-2 ml-3 mb-3">
                     <img class="w-[25px]" src="/icons/phone.png" alt="Phone Icon">
-                    <p class="fs-4 pl-3"> +567 023 024 2424 </p>
+                    <p class="underline fs-4 pl-3"> +567 023 024 2424 </p>
                 </div>
             </div>
 
