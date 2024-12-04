@@ -8,6 +8,7 @@
 
 <head>
     <link href="{{ url('css/single_event.css') }}" rel="stylesheet">
+    <link href="{{ url('css/event.css') }}" rel="stylesheet">
 </head>
 
 @section('title', 'GatherGo')
@@ -125,7 +126,7 @@
                     <form  action="{{ route('events.destroy', ['id' => $event->id]) }}" method="POST" onsubmit="return confirm('Are you sure you want to cancel the event?')">
                         @csrf
                         @method('DELETE')
-                        <button type="submit" id="delete-button" class="button d-flex align-items-center h-[35px] fs-6 mt-6 ml-6"> Cancel Event </button>
+                        <button type="submit" class="button delete-button d-flex align-items-center h-[35px] fs-6 mt-6 ml-6"> Cancel Event </button>
                     </form>
                     {{-- MELHORAR ISTO DEPOIS !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! --}}
                     @if(session('error'))
@@ -197,11 +198,12 @@
                 </div>
             </div>
 
-            <p><strong>Tags:</strong> 
+            <div class="d-flex align-items-center gap-3 mt-6 pt-6">
+                <h2 class="fw-bold fs-2">Tags:</h2> 
                 @foreach ($event->tags as $tag)
-                    <span class="">{{ $tag->name }}</span>
+                    <p id="tag-event" class="tag fs-4 fw-bold"> {{ $tag->name }} </p>
                 @endforeach
-            </p>
+            </div>
 
             <div class="mt-4" id="inviteSection"></div>
         </div>

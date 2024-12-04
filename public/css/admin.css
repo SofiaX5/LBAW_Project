@@ -1,0 +1,53 @@
+
+.custom-tag {
+    display: inline-block;
+    width: auto;
+    padding:2px 5px;
+    border-radius: 10px;
+}
+
+/* Navbar */
+#admin {
+    font-size: 3rem;
+    color: #8E64B0;
+}
+@media (max-width: 860px) {
+    main > header .navbar{
+        gap: 45px;
+    } 
+}
+@media (min-width: 860px) and (max-width: 1250px)  {
+    main > header {
+      grid-template-columns: 1fr 4fr 1fr; 
+      grid-template-rows: auto auto; 
+    }
+    main > header .profile-container {
+        grid-row: 2 / 3;
+        grid-column: 1 / -1;
+        margin: 0 1rem 1rem 1rem;
+        display: flex;
+        justify-content: center;
+    }
+}
+
+/* Report */
+#report-Pending {
+    color: #ffffff;
+    background-color: rgb(223, 68, 68);
+}
+#report-Resolved {
+    color: #ffffff;
+    background-color: #79c36a;
+}
+
+#solved, #solved strong {
+    color: #ffffff;
+    background-color: #79c36a;
+}
+
+/* Tags */
+@media (max-width: 770px) {
+    #tag-table, #tag-new  {
+        width: 100%;
+    }
+}

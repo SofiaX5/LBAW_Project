@@ -15,11 +15,11 @@
         <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;550;700&family=Nunito:wght@400;550;700&display=swap" rel="stylesheet">
         <link href="{{ url('css/milligram.min.css') }}" rel="stylesheet">
         <link href="{{ url('css/app.css') }}" rel="stylesheet">
+        <link href="{{ url('css/admin.css') }}" rel="stylesheet">
 
 
         <script src="https://cdn.tailwindcss.com"></script>
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
         <script type="text/javascript">
             // Fix for Firefox autofocus CSS bug
             // See: http://stackoverflow.com/questions/18943276/html-5-autofocus-messes-up-css-loading/18945951#18945951
@@ -31,7 +31,7 @@
     </head>
     <body>
         <main>
-            <header>
+            <header class="p-3">
                 <h1><span class="gather">Gather</span><span class="go">Go</span></h1>
 
                 <nav class="navbar">
@@ -41,21 +41,18 @@
                     <h2><a href="{{route('admin.tags.index')}}"> Tags </a></h2>
                 </nav>
                 
-                <h1 id="admin "class="fs-1">Admin</h1> 
-                @if (Auth::guard('admin')->check())
-                <a id="button-profile" href="{{ route('admin.profile.show', ['id' => Auth::guard('admin')->user()->id]) }}"> 
-                    @if (empty(Auth::guard('admin')->user()->image->url))
-                        <img id="profile-img" src="/icons/profile.png" alt="Profile Image">
-                    @else
-                        <img id="profile-img" src="{{ asset('images/' . Auth::guard('admin')->user()->image->url) }}" alt="Profile Image">
-                    @endif
-                    <p>{{ Auth::guard('admin')->user()->name }}</p>
-                </a>
-                @else 
-                    <a id="button-login" href="{{ route('login.form') }}"> 
-                        Sign in
+                <h1 id="admin" class="d-flex justify-content-center">Admin</h1> 
+
+                <div class="profile-container">
+                    <a id="button-profile" href="{{ route('admin.profile.show', ['id' => Auth::guard('admin')->user()->id]) }}"> 
+                        @if (empty(Auth::guard('admin')->user()->image->url))
+                            <img id="profile-img" src="/icons/profile.png" alt="Profile Image">
+                        @else
+                            <img id="profile-img" src="{{ asset('images/' . Auth::guard('admin')->user()->image->url) }}" alt="Profile Image">
+                        @endif
+                        <p>{{ Auth::guard('admin')->user()->name }}</p>
                     </a>
-                @endif
+                </div>
             </header>
             <section id="content">
                 @yield('content')

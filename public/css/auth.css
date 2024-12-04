@@ -51,7 +51,6 @@ body {
   padding: 20px;
   border-radius: 0 15px 15px 0;
 }
-
 .form-container h1 {
   font-weight: bold; 
   font-size: 5rem; 
@@ -59,17 +58,37 @@ body {
   padding-bottom: 2.5rem;
   margin-top: 2rem;
 }
+.form-container h2 {
+  font-weight: bold; 
+  font-size: 3.5rem; 
+  color: #4CA7BB;
+  padding-bottom: 2.5rem;
+  margin-top: 2rem;
+}
 
+#login, #password {
+  margin-top: 0; 
+  margin-bottom: 0;
+}
 
 .form-box {
   display: flex;
   flex-direction: column;
   align-items: center;
 }
-
 .form-group {
   margin-bottom: 1.5rem;
   width: 40rem;
+}
+.check-group {
+  display: flex;
+  justify-content:space-around;
+  align-items: center;
+  width: 400px;
+}
+.remember-btn {
+  align-items: center;
+  padding-top: 10px;
 }
 
 .form-input {
@@ -91,14 +110,6 @@ body {
   height: 25px;
 }
 
-#remember-container{
-  margin-bottom: 2rem;
-}
-
-#remember-container input{
-  margin-top: 2rem;
-  margin-right: 5px;
-}
 
 .auth-button {
   font-size: 2rem;
@@ -106,7 +117,6 @@ body {
   height: 60px;
   margin-top: 0.5rem;
 }
-
 .change-button {
   font-size: 2rem; 
   color: #4CA7BB; 
@@ -115,39 +125,8 @@ body {
 .change-button:hover {
   text-decoration: underline; 
 }
-
-
-.hidden-checkbox {
-  opacity: 0;
-  position: absolute;
-}
-.custom-checkbox {
-  display: inline-block;
-  width: 20px;
-  height: 20px;
-  background-color: #ccc;
-  border-radius: 4px; 
-  border: 2px solid #aaa;
-  cursor: pointer;
-  position: relative;
-  top:3px;
-  margin-right: 10px;
-}
-.hidden-checkbox:checked + .custom-checkbox {
-  background-color: #4CA7BB;
-  border-color: #4CA7BB;
-}
-.hidden-checkbox:checked + .custom-checkbox::after {
-  content: '✔';
-  color: #ffffff; 
-  font-size: 14px;
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-}
-.custom-checkbox:hover {
-  background-color: #ddd; 
+.link:hover {
+  color: #8E64B0;
 }
 
 

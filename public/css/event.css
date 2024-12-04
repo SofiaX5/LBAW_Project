@@ -37,14 +37,14 @@
     display: inline-block;
 }
 .event-card:hover {
-    background-color: #50afc4;
+    background-color: #68b3c4;
     transform: scale(1.05);
     box-shadow: 0px 5px 15px 5px rgba(0, 0, 0, 0.4);
 }
 .event-card:hover h1, .event-card:hover p, .event-card:hover path {
     color: #ffffff; 
 }
-.event-card:hover h1{
+.event-card:hover h1 {
     font-weight: 550;
 }
 
@@ -95,39 +95,12 @@
 }
 
 
-/* Create and Edit Event */
-input[type="text"], input[type="datetime-local"], input[type="number"], input[type="checkbox"] {
-    margin-top: 5px; 
-    margin-bottom: 10px;
-}
-#event-image {
-    object-fit: cover;
-}
-
-@media (min-width: 770px) {
-    #event-image-forms {
-        width: 50%;
-        height: 500px;
-    }
-    #event-forms {
-        width: 50%;
-        margin: 10px;
-    }
-}
-@media (max-width: 770px) {
-    #event-image-forms  {
-        width: 100%;
-    }
-    #event-forms {
-        width: 100%;
-    }
-}
-
-
 /* Search */
 .filter-group {
     margin-top: 15px;
 }
+
+/* Tags */
 .tag {
     display: inline-flex;
     align-items: center;
