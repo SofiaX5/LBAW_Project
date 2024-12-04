@@ -95,29 +95,6 @@
 }
 
 
-/* Create and Edit Event */
-@media (min-width: 770px) {
-    #event-image-forms {
-        width: auto;
-        height: 500px;
-        object-fit: cover;
-    }
-    #event-forms {
-        width: 50%;
-        margin: 10px;
-        object-fit: cover;
-    }
-}
-@media (max-width: 770px) {
-    #event-image-forms  {
-        width: 100%;
-    }
-    #event-forms {
-        width: 100%;
-    }
-}
-
-
 /* Search */
 .filter-group {
     margin-top: 15px;

@@ -43,57 +43,8 @@
 
 
 /* Edit Profile */
-#profile-edit-container {
-    display: grid;
-    grid-template-columns: 1fr 2fr;
-    gap: 20px;
-    padding: 40px 40px 10px 40px;
-    align-items: start;
-    border-radius: 10px;
-    background-color: #F0F0F0;
-}
-#profile-edit-container h1 {
-    grid-column: 1 / 2;
-}
-#profile-edit-container img {
-    grid-column: 1 / 2;
-    max-width: 50vh;
-    border-radius: 50vh;
-    border-radius: 50%;
-    object-fit: cover;
-}
-#profile-edit-container form {
-    grid-column: 2 / 3;
-    display: flex;
-    flex-direction: column;
-    gap: 25px;
-}
-#profile-edit-container form label {
-    font-size: 2rem;
-}
-#profile-edit-container .button {
-    margin-top: 10px;
-}
-
-@media (min-width: 770px) {
-    #event-image-forms {
-        width: auto;
-        height: 500px;
-        object-fit: cover;
-    }
-    #event-forms {
-        width: 50%;
-        margin: 10px;
-        object-fit: cover;
-    }
-}
-@media (max-width: 770px) {
-    #event-image-forms  {
-        width: 100%;
-    }
-    #event-forms {
-        width: 100%;
-    }
+#title-profile{
+    font-size: 3rem;
 }
 
 

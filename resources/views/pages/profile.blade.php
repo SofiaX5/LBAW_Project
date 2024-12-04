@@ -27,7 +27,7 @@
     <section id="profile" class="d-flex justify-content-center gap-6">
         <div id="profile-container" class="container-content d-flex flex-lg-row flex-md-column flex-sm-column flex-column align-items-start justify-content-around gap-6">
             @if (empty($user->image->url))
-                <img class="w-[150px] h-[150px]" src="/images/sofia_profile.jpg" alt="Profile Image">
+                <img class="w-[150px] h-[150px]" src="/icons/profile.png" alt="Profile Image">
             @else
                 <img class="w-[150px] h-[150px]" src="{{ asset('profile_images/' . $user->image->url) }}" alt="Profile Image">
             @endif
