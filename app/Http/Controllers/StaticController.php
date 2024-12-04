@@ -10,5 +10,9 @@ class StaticController extends Controller
     {
         return view('pages.about_us');
     }
-    
+
+    public function contacts()
+    {
+        return view('pages.contacts');
+    }
 }
