@@ -36,7 +36,10 @@ Route::get('/password/edit/{email}/{code}', [MailController::class, 'editPasswor
 Route::post('/password/update', [MailController::class, 'updatePassword'])->name('password.update');
 
 Route::get('/home', [HomeController::class, 'index'])->name('home');
+
+// Static Pages
 Route::get('/about_us', [StaticController::class, 'about_us'])->name('about_us');
+Route::get('/contacts', [StaticController::class, 'contacts'])->name('contacts');
 
 // User
 Route::get('/users/{id}', [UserController::class, 'show'])->name('users.profile');
