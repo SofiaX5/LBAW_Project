@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Comment;
 use Illuminate\Http\Request;
+use App\Models\Event;
 
 class CommentController extends Controller
 {
@@ -28,7 +29,23 @@ class CommentController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $request->validate([
+            'author_id' => 'required|integer',
+            'event_id' => 'required|integer',
+            'comment' => 'required|string|max:500'
+        ]);
+
+        $event = Event::find($request->event_id);
+        $this->authorize('create', $event);
+
+        Comment::create([
+            'author_id' => $request->author_id,
+            'event_id' => $request->event_id,
+            'content' => $request->comment,
+            'date_time' => new \DateTime(),
+        ]);
+
+        return redirect()->route('events.show', ['id' => $request->event_id]);
     }
 
     /**

@@ -24,7 +24,7 @@ class EventPolicy
 
     public function create(UserInterface $auth_user)
     {
-        return (Auth::check());
+        return Auth::check();
     }
 
     public function delete(UserInterface $auth_user, Event $event)
@@ -39,12 +39,16 @@ class EventPolicy
 
     public function update(UserInterface $auth_user, Event $event)
     {
-        return ($auth_user->id == $event->host_id);
+        return $auth_user->id == $event->host_id;
         // return ($auth_user->id == $event->host_id) || Auth::guard('admin')->check(); -> PORQUE NÃO FUNCIONA?
     }
 
     public function isAttendee(UserInterface $auth_user, Event $event) {
-        return $event->attendees()->where('attendee_id', '=', $auth_user->id)->first() != NULL;
+        return $event->attendees()->where('attendee_id', '=', $auth_user->id)->first() != NULL  && !$auth_user->isAdmin();
+    }
+
+    public function isHost(UserInterface $auth_user, Event $event) {
+        return $auth_user->id == $event->host_id && !$auth_user->isAdmin();
     }
 
     public function notHost(?UserInterface $auth_user, Event $event) {

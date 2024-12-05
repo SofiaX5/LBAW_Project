@@ -1,0 +1,19 @@
+.comment-info {
+    display: flex;
+    align-items: center;
+    max-width: fit-content;
+}
+
+.comment-content {
+    font-size: large;
+}
+
+.comment {
+    background-color: #F0F0F0;
+    width: 100%;
+}
+
+#comment {
+    font-size: large;
+    height: 50%;
+}
