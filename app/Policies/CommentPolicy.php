@@ -1,0 +1,68 @@
+<?php
+
+namespace App\Policies;
+
+use App\Models\Comment;
+use App\Models\User;
+use Illuminate\Auth\Access\Response;
+
+use App\Interfaces\UserInterface;
+
+class CommentPolicy
+{
+    public function before(?UserInterface $user, string $ability): bool|null
+    {
+        if ($user?->isAdmin()) {
+            return true;
+        }
+
+        return null;
+    }
+
+    /**
+     * Determine whether the user can view any models.
+     */
+    public function viewAny(UserInterface $user): bool
+    {
+        //
+    }
+
+    /**
+     * Determine whether the user can view the model.
+     */
+    public function view(UserInterface $user, Comment $comment): bool
+    {
+        //
+    }
+
+    /**
+     * Determine whether the user can create models.
+     */
+    public function create(UserInterface $user, Event $event): bool
+    {
+        if ($user->isAdmin()) return false;
+
+        $is_attendee = $event->attendees()->where('attendee_id', '=', $user->id)->first() != NULL;
+        $is_host = $event->host_id == $user->id;
+        return $is_attendee || $is_host;
+    }
+
+    /**
+     * Determine whether the user can update the model.
+     */
+    public function update(UserInterface $user, Comment $comment): bool
+    {
+        $is_author = $user->id == $comment->author_id;
+        return $is_author;
+    }
+
+    /**
+     * Determine whether the user can delete the model.
+     */
+    public function delete(UserInterface $user, Comment $comment): bool
+    {
+        $is_author = $user->id == $comment->author_id;
+        $is_host = $event->host_id == $user->id;
+        return $is_author || $is_host;
+    }
+}
