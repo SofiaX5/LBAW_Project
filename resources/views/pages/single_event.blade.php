@@ -210,24 +210,28 @@
 
         @canany(['isAttendee', 'isHost'], $event)
             <div id="comments-container" class="row">
-                <div class="col-12 col-lg">
-                    <h3>Add a comment</h3>
-                    <form action="{{ route('comments.store') }}" method="post">
-                        {{ csrf_field() }}
-                        <input type="hidden" name="author_id" id="author_id" value="{{ Auth::user()->id }}">
-                        <input type="hidden" name="event_id" id="event_id" value="{{ $event->id }}">
-                        <textarea name="comment" id="comment" cols="30" rows="10" placeholder="Your Comment" required></textarea>
-                        <button class="button" type="submit">Post Comment</button>
-                    </form>
+                <div class="col-12 col-lg mt-6">
+                    <h3 class="display-3">Add a comment</h3>
+                    <div class="m-3">
+                        <form action="{{ route('comments.store') }}" method="post">
+                            {{ csrf_field() }}
+                            <input type="hidden" name="author_id" id="author_id" value="{{ Auth::user()->id }}">
+                            <input type="hidden" name="event_id" id="event_id" value="{{ $event->id }}">
+                            <textarea class="p-2" name="comment" id="comment" cols="30" rows="10" placeholder="Your Comment" required></textarea>
+                            <button class="button mt-3" type="submit">Post Comment</button>
+                        </form>
+                    </div>  
                 </div>
 
-                <div class="col-12 col-lg">
-                    <h3>Comments</h3>
-                    @forelse ($event->comments as $comment)
-                        @include('partials.comment', $comment)
-                    @empty
-                        <h4>No Comments</h4>
-                    @endforelse
+                <div class="col-12 col-lg mr-6 mt-6 pr-6">
+                    <h3 class="display-3">Comments</h3>
+                    <div class="pr-2">
+                        @forelse ($event->comments as $comment)
+                            @include('partials.comment', $comment)
+                        @empty
+                            <h3 class="display-4">No Comments</h3>
+                        @endforelse
+                    </div>
                 </div>
             </div>
         @endcanany
