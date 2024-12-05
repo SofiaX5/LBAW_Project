@@ -2,7 +2,7 @@
     <link href="{{ url('css/comment.css') }}" rel="stylesheet">
 </head>
 
-<div class="flex-column row comment m-3 py-3 rounded ml-3">
+<div class="flex-column row comment m-3 py-3 rounded ml">
     <div class="col row">
         <div class="comment-info col">
             @if (empty($comment->author->image->url))

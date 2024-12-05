@@ -10,10 +10,15 @@
 
 .comment {
     background-color: #F0F0F0;
-    width: 100%;
+    width: 99%;
 }
 
 #comment {
     font-size: large;
     height: 50%;
+}
+
+#comments {
+    height: 50%;
+    overflow: auto;
 }

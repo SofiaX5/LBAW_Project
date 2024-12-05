@@ -225,8 +225,8 @@
 
                 <div class="col-12 col-lg mr-6 mt-6 pr-6">
                     <h3 class="display-3">Comments</h3>
-                    <div class="pr-2">
-                        @forelse ($event->comments as $comment)
+                    <div class="pr-2" id="comments">
+                        @forelse ($event->comments()->orderBy('date_time', 'desc')->get() as $comment)
                             @include('partials.comment', $comment)
                         @empty
                             <h3 class="display-4">No Comments</h3>
