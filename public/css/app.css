@@ -18,6 +18,10 @@ td {
   font-family: 'Nunito', sans-serif;
 }
 
+.medium {
+  font-weight: 550;
+}
+
 input[type="text"], input[type="email"], input[type="password"], input[type="file"], 
 input[type="datetime-local"], input[type="number"], input[type="checkbox"], textarea {
   font-size: 1.5rem;
@@ -233,7 +237,7 @@ main > header a#button-login {
 
 /* Forms */
 .title-forms {
-  font-size: 2.7rem;
+  font-size: 2.8rem;
 }
 @media (min-width: 770px) {
   #image-profile {

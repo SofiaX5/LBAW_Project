@@ -16,11 +16,25 @@
 
 <section id="edit_event">
     <div id="edit_event_form" class="container-content">
-        <h1 class="title-forms fw-bold mb-3"> Edit Event </h1>
+        <div class="d-flex justify-content-between align-items-center mt-2 h-[45px]">
+            <h1 class="title-forms fw-bold mb-4"> Edit Event </h1>
+
+            <form action="{{ route('events.destroy', ['id' => $event->id]) }}" method="POST" onsubmit="return confirm('Are you sure you want to cancel the event?')">
+                @csrf
+                @method('DELETE')
+                <button type="submit" class="button delete-button d-flex align-items-center h-[35px] fs-6 mt-6 mr-6"> Cancel Event </button>
+            </form>
+            {{-- MELHORAR ISTO DEPOIS !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! --}}
+            @if(session('error'))
+                <div class="alert alert-danger">
+                    {{ session('error') }}
+                </div>
+            @endif
+        </div>
 
         <div class="d-flex justify-content-around flex-md-row flex-sm-column flex-column gap-6">
             <div class="d-flex flex-column">
-                <img class="image-forms" src="/images/default_event_banner.png" alt="Event Banner Image">
+                <img class="image-forms" src="/images/default_event.png" alt="Event Banner Image">
             </div>
 
             @if (Auth::guard('admin')->check())

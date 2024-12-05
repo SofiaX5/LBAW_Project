@@ -15,7 +15,7 @@
         <h1 class="title-forms fw-bold mb-3">Create Event</h1>
         <div class="d-flex justify-content-evenly flex-md-row flex-sm-column flex-column gap-6">
             <div class="d-flex flex-column">
-                <img class="image-forms" src="/images/default_event_banner.png" alt="Event Banner Image">
+                <img class="image-forms" src="/images/default_event.png" alt="Event Banner Image">
             </div>
 
             <form method="POST" class="content-forms" action="{{ route('events.store') }}">

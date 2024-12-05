@@ -60,7 +60,6 @@
                                     @else
                                         Leave Event
                                     @endif
-
                                 </button>
                                 <p id="success-message" class="position absolute"> </p>   
                             </form>
@@ -86,14 +85,28 @@
                     @can('edit', $event)
                         <a id="b" class="button" href="{{ route('events.manage_attendees', ['id' => $event->id]) }}"> Manage Attendees </a>
                     @elsecan('isAttendee', $event)
-                        <a id="b" class="button" href="{{ route('events.list_attendees', ['id' => $event->id]) }}"> See Attendees List </a>
+                        <div id="list-attendees-container"> </div>
                     @endcan
+                </div>
+
+                <div id="report-modal" style="display: none;">
+                    <div class="modal-content">
+                        <h2 class="fs-3 mb-2 medium">Report Event</h2>
+                        <form action="{{ route('events.report', $event->id) }}" method="POST">
+                            @csrf
+                            <textarea class="fs-4 mt-1 mb-3 p-2" name="message" placeholder="Describe the issue..." required> </textarea>
+                            <div class="d-flex justify-content-center gap-6 mt-3">
+                                <button class="button fs-5 d-flex align-items-center h-[40px]" type="button" onclick="document.getElementById('report-modal').style.display='none';">Cancel</button>
+                                <button class="button fs-5 d-flex align-items-center h-[40px]" type="submit">Submit Report</button>
+                            </div>
+                        </form>
+                    </div>
                 </div>
             </div>
 
             <div id="event-content" class="d-flex flex-column justify-content-start">
-                <div class="d-flex justify-content-start align-items-center gap-6">
-                    <div class="d-flex align-items-center gap-3">
+                <div class="d-flex justify-content-between align-items-center gap-6">
+                    <div class="d-flex align-items-center gap-4">
                         <h1 id="event-name" class="fw-bold mb-2"> {{ $event->name }} </h1>
                         {{-- Add context clue --}}
 
@@ -121,18 +134,6 @@
                                 <div class="contextual-help"><p>Edit event information</p></div>
                             </a>
                         </span>
-
-                        <form  action="{{ route('events.destroy', ['id' => $event->id]) }}" method="POST" onsubmit="return confirm('Are you sure you want to cancel the event?')">
-                            @csrf
-                            @method('DELETE')
-                            <button type="submit" class="button delete-button d-flex align-items-center h-[35px] fs-6 mt-6 ml-6"> Cancel Event </button>
-                        </form>
-                        {{-- MELHORAR ISTO DEPOIS !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! --}}
-                        @if (session('error'))
-                            <div class="alert alert-danger">
-                                {{ session('error') }}
-                            </div>
-                        @endif
                     @endcan
                 </div>
 
@@ -315,6 +316,13 @@
             inviteSection.innerHTML = buf; 
         }
 
+        // See attendees list
+        const list_attendees_container = document.getElementById("list-attendees-container");
+        const list_attendees_button = `<a id="list-attendees-button" class="button" href="{{ route('events.list_attendees', ['id' => $event->id]) }}"> See Attendees List </a>`;
+        if (isAuthenticated && !@json(Auth::guard('admin')->check()) && {{ ($is_attendee && $event->host_id != $user_id) ? 'true' : 'false'}}) {
+            list_attendees_container.innerHTML = list_attendees_button; 
+        }
+
         // Joining and leaving events javascript
         const button = document.getElementById("join-leave-event");
         if (button) {
@@ -334,8 +342,10 @@
                             const sendInviteButton = document.getElementById('sendInviteButton');
                             sendInviteButton.addEventListener('click', handleInvite)
                         }
+                        list_attendees_container.innerHTML = list_attendees_button;
                         buttonSwitch("Leave Event", "You have successfully joined this event.");
                     } else {
+                        list_attendees_container.innerHTML = ``;
                         inviteSection.innerHTML = ``;
                         buttonSwitch("Join Event", "You have successfully left this event.");
                     }
