@@ -6,7 +6,10 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 
-class Admin extends Authenticatable
+use App\Interfaces\UserInterface;
+
+
+class Admin extends Authenticatable implements UserInterface
 {
     use HasFactory;
 
@@ -51,4 +54,8 @@ class Admin extends Authenticatable
     {
         return $this->hasMany(Event::class);
     }*/
+
+    public function isAdmin() : bool {
+        return true;
+    }
 }

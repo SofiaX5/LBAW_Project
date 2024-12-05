@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
 
 use App\Models\User;
+use App\Models\Comment;
 
 
 class Event extends Model
@@ -33,6 +34,7 @@ class Event extends Model
         'capacity',
         'private',
     ];
+
     protected $casts = [
         'date_time' => 'datetime',
     ];
@@ -67,5 +69,7 @@ class Event extends Model
         return $this->belongsToMany(Tag::class, 'tagged_event', 'event_id', 'tag_id');
     }
 
-
+    public function comments() {
+        return $this->hasMany(Comment::class);
+    }
 }   

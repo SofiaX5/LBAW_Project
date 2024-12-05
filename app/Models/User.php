@@ -11,7 +11,9 @@ use Laravel\Sanctum\HasApiTokens;
 // Added to define Eloquent relationships.
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-class User extends Authenticatable
+use App\Interfaces\UserInterface;
+
+class User extends Authenticatable implements UserInterface
 {
     use HasApiTokens, HasFactory, Notifiable;
 
@@ -71,5 +73,9 @@ class User extends Authenticatable
 
     public function image() {
         return $this->hasOne(Image::class, 'user_id');
+    }
+
+    public function isAdmin() : bool {
+        return false;
     }
 }

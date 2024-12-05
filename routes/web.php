@@ -15,6 +15,7 @@ use App\Http\Controllers\EventController;
 use App\Http\Controllers\AjaxController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\StaticController;
+use App\Http\Controllers\CommentController;
 
 
 Route::redirect('/', '/home');
@@ -96,7 +97,7 @@ Route::middleware('auth:admin')->group(function () {
     Route::prefix('/admin/reports')->group(function () {
         Route::get('/', [AdminReportController::class, 'index'])->name('admin.reports.index');        
         Route::get('/{id}', [AdminReportController::class, 'show'])->name('admin.reports.show');   
-        Route::delete('/{id}/oi', [AdminReportController::class, 'updateDel'])->name('admin.reports.updateDel');
+        Route::delete('/{id}/delete', [AdminReportController::class, 'updateDel'])->name('admin.reports.updateDel');
         Route::put('/{id}/keep', [AdminReportController::class, 'updateKeep'])->name('admin.reports.updateKeep');
 
     });
@@ -113,3 +114,7 @@ Route::middleware('auth:admin')->group(function () {
 Route::get('/invites', [InviteController::class, 'getPending'])->name('invites.get_pending')->middleware('auth');
 Route::post('/invites', [InviteController::class, 'create'])->name('invites.send')->middleware('auth');
 Route::put('/invites/respond', [InviteController::class, 'respond'])->name('invites.respond')->middleware('auth');
+
+
+// Comments
+Route::post('/comments', [CommentController::class, 'store'])->name('comments.store');
