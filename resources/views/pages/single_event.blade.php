@@ -73,23 +73,21 @@
                 @endif
                 @if ($event->host_id == $user_id && !(Auth::guard('admin')->check()))
                     <a id="b" class="button" href="{{ route('events.manage_attendees', ['id' => $event->id]) }}"> Manage Attendees </a>
-                @elseif ($is_attendee)
-                    <a id="b" class="button" href="{{ route('events.list_attendees', ['id' => $event->id]) }}"> See Attendees List </a>
                 @endif
+                <div id="list-attendees-container"> </div>
             </div>
-            <div id="event-buttons-forms">
-                <div id="report-modal" style="display: none;">
-                    <div class="modal-content">
-                        <h2 class="fs-3 mb-2 medium">Report Event</h2>
-                        <form action="{{ route('events.report', $event->id) }}" method="POST">
-                            @csrf
-                            <textarea class="fs-4 mt-1 mb-3 p-2" name="message" placeholder="Describe the issue..." required> </textarea>
-                            <div class="d-flex justify-content-center gap-6 mt-3">
-                                <button class="button fs-5 d-flex align-items-center h-[40px]" type="button" onclick="document.getElementById('report-modal').style.display='none';">Cancel</button>
-                                <button class="button fs-5 d-flex align-items-center h-[40px]" type="submit">Submit Report</button>
-                            </div>
-                        </form>
-                    </div>
+          
+            <div id="report-modal" style="display: none;">
+                <div class="modal-content">
+                    <h2 class="fs-3 mb-2 medium">Report Event</h2>
+                    <form action="{{ route('events.report', $event->id) }}" method="POST">
+                        @csrf
+                        <textarea class="fs-4 mt-1 mb-3 p-2" name="message" placeholder="Describe the issue..." required> </textarea>
+                        <div class="d-flex justify-content-center gap-6 mt-3">
+                            <button class="button fs-5 d-flex align-items-center h-[40px]" type="button" onclick="document.getElementById('report-modal').style.display='none';">Cancel</button>
+                            <button class="button fs-5 d-flex align-items-center h-[40px]" type="submit">Submit Report</button>
+                        </div>
+                    </form>
                 </div>
             </div>
         </div>
@@ -198,9 +196,8 @@
             <div class="mt-4" id="inviteSection"></div>
         </div>
 
-        @endif
     </div>
-
+        @endif
 @endif
 
 @endsection
@@ -280,6 +277,13 @@
             inviteSection.innerHTML = buf; 
         }
 
+        // See attendees list
+        const list_attendees_container = document.getElementById("list-attendees-container");
+        const list_attendees_button = `<a id="list-attendees-button" class="button" href="{{ route('events.list_attendees', ['id' => $event->id]) }}"> See Attendees List </a>`;
+        if (isAuthenticated && !@json(Auth::guard('admin')->check()) && {{ ($is_attendee && $event->host_id != $user_id) ? 'true' : 'false'}}) {
+            list_attendees_container.innerHTML = list_attendees_button; 
+        }
+
         // Joining and leaving events javascript
         const button = document.getElementById("join-leave-event");
         if (button) {
@@ -299,8 +303,10 @@
                             const sendInviteButton = document.getElementById('sendInviteButton');
                             sendInviteButton.addEventListener('click', handleInvite)
                         }
+                        list_attendees_container.innerHTML = list_attendees_button;
                         buttonSwitch("Leave Event", "You have successfully joined this event.");
                     } else {
+                        list_attendees_container.innerHTML = ``;
                         inviteSection.innerHTML = ``;
                         buttonSwitch("Join Event", "You have successfully left this event.");
                     }
