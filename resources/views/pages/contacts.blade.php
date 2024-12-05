@@ -23,7 +23,7 @@
 
                 <div class="d-flex align-items-center gap-2 ml-3 mb-3">
                     <img class="w-[25px]" src="/icons/phone.png" alt="Phone Icon">
-                    <p class="underline fs-4 pl-3"> +567 023 024 2424 </p>
+                    <p class="underline fs-4 pl-3"> +323 024 025 2424 </p>
                 </div>
             </div>
 

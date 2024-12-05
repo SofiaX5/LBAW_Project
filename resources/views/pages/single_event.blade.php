@@ -46,7 +46,7 @@
         {{-- Might become an image slider if there are multiple images --}}
         <div id="event-left" class="d-flex flex-column gap-6">
             <div id="images-container">
-                <img id="image" src="/images/{{ $event->images?->url ?? 'default_event_banner.png'}}" alt="Event Image">
+                <img id="image" src="/images/{{ $event->images?->url ?? 'default_event.png'}}" alt="Event Image">
             </div>
             <div class="d-flex justify-content-around">
                 @if ($event->host_id != $user_id && !(Auth::guard('admin')->check())) 
@@ -67,19 +67,6 @@
                         </form>
                         
                         <a class="button" href="#" onclick="document.getElementById('report-modal').style.display='block'; return false;">Report Event</a>
-
-                        <div id="report-modal" style="display: none;">
-                            <div class="modal-content">
-                                <h2>Report Event</h2>
-                                <form action="{{ route('events.report', $event->id) }}" method="POST">
-                                    @csrf
-                                    <textarea name="message" placeholder="Describe the issue..." required></textarea>
-                                    <button type="submit">Submit Report</button>
-                                    <button type="button" onclick="document.getElementById('report-modal').style.display='none';">Cancel</button>
-                                </form>
-                            </div>
-                        </div>
-
                     @else
                         <a class="button" href="{{ route('login.form') }}"> Join Event </a>
                     @endif
@@ -90,13 +77,27 @@
                     <a id="b" class="button" href="{{ route('events.list_attendees', ['id' => $event->id]) }}"> See Attendees List </a>
                 @endif
             </div>
+            <div id="event-buttons-forms">
+                <div id="report-modal" style="display: none;">
+                    <div class="modal-content">
+                        <h2 class="fs-3 mb-2 medium">Report Event</h2>
+                        <form action="{{ route('events.report', $event->id) }}" method="POST">
+                            @csrf
+                            <textarea class="fs-4 mt-1 mb-3 p-2" name="message" placeholder="Describe the issue..." required> </textarea>
+                            <div class="d-flex justify-content-center gap-6 mt-3">
+                                <button class="button fs-5 d-flex align-items-center h-[40px]" type="button" onclick="document.getElementById('report-modal').style.display='none';">Cancel</button>
+                                <button class="button fs-5 d-flex align-items-center h-[40px]" type="submit">Submit Report</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
         </div>
 
         <div id="event-content" class="d-flex flex-column justify-content-start">
-            <div class="d-flex justify-content-start align-items-center gap-6">
-                <div class="d-flex align-items-center gap-3">
+            <div class="d-flex justify-content-between align-items-center gap-6">
+                <div class="d-flex align-items-center gap-4">
                     <h1 id="event-name" class="fw-bold mb-2"> {{ $event->name }} </h1>
-                    {{-- Add context clue --}}
 
                     <span id="event-privacy" class="mb-6">
                         @if ($event->private)
@@ -114,7 +115,7 @@
                 </div>  
 
                 @if ($event->host_id == $user_id && !(Auth::guard('admin')->check()))
-                    <span id="event_edit" class="mb-6 ml-6">
+                    <span id="event_edit" class="mb-3 ml-6">
                         <a href="{{ route('events.edit', ['id' => $event->id]) }} ">
                             <svg class="w-[48px] h-[48px] text-gray-800 dark:text-black contextual-help-subject" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
                                 <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4" d="m14.304 4.844 2.852 2.852M7 7H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1v-4.5m2.409-9.91a2.017 2.017 0 0 1 0 2.853l-6.844 6.844L8 14l.713-3.565 6.844-6.844a2.015 2.015 0 0 1 2.852 0Z"/>
@@ -123,17 +124,6 @@
                         </a>
                     </span>
 
-                    <form  action="{{ route('events.destroy', ['id' => $event->id]) }}" method="POST" onsubmit="return confirm('Are you sure you want to cancel the event?')">
-                        @csrf
-                        @method('DELETE')
-                        <button type="submit" class="button delete-button d-flex align-items-center h-[35px] fs-6 mt-6 ml-6"> Cancel Event </button>
-                    </form>
-                    {{-- MELHORAR ISTO DEPOIS !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! --}}
-                    @if(session('error'))
-                        <div class="alert alert-danger">
-                            {{ session('error') }}
-                        </div>
-                    @endif
                 @endif 
             </div>
 

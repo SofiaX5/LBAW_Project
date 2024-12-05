@@ -122,7 +122,7 @@ class EventController extends Controller
                                 ->with('error', 'An error occurred while deleting the event.');
             }
         } else {
-            return redirect()->route('events.show', ['id' => $event->id])
+            return redirect()->route('events.edit', ['id' => $event->id])
                             ->with('error', 'You cannot cancel an event within 24 hours of its start time.');
         }
     }
