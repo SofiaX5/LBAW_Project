@@ -13,22 +13,16 @@ use App\Models\User;
 
 class RegisterController extends Controller
 {
-    /**
-     * Display a login form.
-     */
     public function showRegistrationForm(): View
     {
         return view('auth.register');
     }
 
-    /**
-     * Register a new user.
-     */
     public function processRegistration(Request $request)
     {
         $request->validate([
             'name' => 'required|string|max:250',
-            'username' => 'required|max:250|unique:users',
+            'username' => 'required|max:20|unique:users',
             'email' => 'required|email|max:250|unique:users',
             'password' => 'required|min:8|confirmed'
         ]);

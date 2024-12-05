@@ -20,6 +20,10 @@ class EventPolicy
     public function create(User $auth_user){
       return Auth::check();
     }
+    
+    public function store(User $auth_user){
+      return Auth::check();
+    }
 
     public function delete(User $user, Event $event){
       return $user->id == $event->host_id; 
@@ -31,6 +35,10 @@ class EventPolicy
 
     public function update(User $user, Event $event){
       return ($user->id == $event->host_id);
+    }
+
+    public function report(User $user, Event $event){
+      return Auth::check();
     }
 
     /* 
