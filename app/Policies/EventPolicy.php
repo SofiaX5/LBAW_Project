@@ -4,41 +4,60 @@ namespace App\Policies;
 
 use App\Models\User;
 use App\Models\Event;
+use App\Models\Admin;
 
 use Illuminate\Auth\Access\HandlesAuthorization;
 use Illuminate\Support\Facades\Auth;
 
+use App\Interfaces\UserInterface;
+
 class EventPolicy
 {
-    public function view(User $user, Event $event){
-      if ($event->is_public) {
-          return true;
-      }
-      return $user->id == $event->host_id;
-    }
-    
-    public function create(User $auth_user){
-      return Auth::check();
-    }
-    
-    public function store(User $auth_user){
-      return Auth::check();
+    public function before(?UserInterface $user, string $ability): bool|null
+    {
+        if ($user?->isAdmin()) {
+            return true;
+        }
+
+        return null;
     }
 
-    public function delete(User $user, Event $event){
-      return $user->id == $event->host_id; 
+    public function create(UserInterface $auth_user)
+    {
+        return Auth::check();
     }
 
-    public function edit(User $user, Event $event){
-      return $user->id == $event->host_id; 
+    public function delete(UserInterface $auth_user, Event $event)
+    {
+        return $auth_user->id == $event->host_id;
     }
 
-    public function update(User $user, Event $event){
-      return ($user->id == $event->host_id);
+    public function edit(UserInterface $auth_user, Event $event)
+    {
+        return $auth_user->id == $event->host_id;
     }
 
-    public function report(User $user, Event $event){
-      return Auth::check();
+    public function update(UserInterface $auth_user, Event $event)
+    {
+        return $auth_user->id == $event->host_id;
+        // return ($auth_user->id == $event->host_id) || Auth::guard('admin')->check(); -> PORQUE NÃO FUNCIONA?
+    }
+
+    public function isAttendee(UserInterface $auth_user, Event $event) {
+        return $event->attendees()->where('attendee_id', '=', $auth_user->id)->first() != NULL  && !$auth_user->isAdmin();
+    }
+
+    public function isHost(UserInterface $auth_user, Event $event) {
+        return $auth_user->id == $event->host_id && !$auth_user->isAdmin();
+    }
+
+    public function notHost(?UserInterface $auth_user, Event $event) {
+        return !$auth_user?->isAdmin() && $auth_user?->id != $event->host_id;
+    }
+
+    public function view(?UserInterface $auth_user, Event $event) {
+        $is_attendee = $event->attendees()->where('attendee_id', '=', $auth_user?->id)->first() != NULL;
+        return $event->private && !$is_attendee && $event->host_id != $auth_user?->id && !$auth_user?->isAdmin();
     }
 
     /* 
@@ -46,7 +65,7 @@ class EventPolicy
 
     public function search(User $user, Event $event)
     {
-      return ($user->id == Auth::user()->id && $user->id == $event->host_id);
+    return ($user->id == Auth::user()->id && $user->id == $event->host_id);
     }
     */
 

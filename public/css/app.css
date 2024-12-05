@@ -11,13 +11,25 @@ h1, h2, h3, label {
 p{
   font-family: 'Nunito', sans-serif; 
 }
+td {
+  font-family: 'Montserrat', sans-serif;
+}
+td {
+  font-family: 'Nunito', sans-serif;
+}
 
-input[type="text"], input[type="email"], input[type="password"], input[type="file"], input[type="datetime-local"], textarea {
+input[type="text"], input[type="email"], input[type="password"], input[type="file"], 
+input[type="datetime-local"], input[type="number"], input[type="checkbox"], textarea {
   font-size: 1.5rem;
+  margin-top: 5px; 
+  margin-bottom: 10px;
 }
 input[type="text"]:focus, input[type="email"]:focus, input[type="password"]:focus, input[type="file"]:focus {
   border: 1.5px solid #8E64B0;  
   outline: none;
+}
+.form-group {
+  margin-bottom: 1.5rem;
 }
 
 .container-content {
@@ -51,15 +63,14 @@ input[type="text"]:focus, input[type="email"]:focus, input[type="password"]:focu
   transform: scale(1.1);
 }
 
-#delete-button {
+.delete-button {
   background-color: #d91d1d;
   border-color: #d91d1d;
 }
-#delete-button:hover {
+.delete-button:hover {
   background-color: #c91414;
   border-color: #c91414;
 }
-
 
 /* Navigation bar */
 main > header {
@@ -220,6 +231,43 @@ main > header a#button-login {
   margin-bottom: 3em;      
 }
 
+/* Forms */
+.title-forms {
+  font-size: 2.7rem;
+}
+@media (min-width: 770px) {
+  #image-profile {
+    object-fit: cover;
+    width: 275px;
+    height: 275px;
+  }
+  .image-forms {
+      width: auto;
+      height: 500px;
+      object-fit: cover;
+      padding-top: 10px;
+  }
+  .content-forms {
+      width: 50%;
+      margin: 10px;
+      object-fit: cover;
+  }
+}
+@media (max-width: 770px) {
+  #image-profile {
+    object-fit: cover;
+    width: 235px;
+    height: 235px;
+  }
+  .image-forms {
+      width: 100%;
+  }
+  .content-forms {
+      width: 100%;
+  }
+}
+
+
 /* Contextual help */
 .contextual-help-subject {
   position: relative;
@@ -289,3 +337,40 @@ div.contextual-help {
   border: 3px solid transparent; 
   background-clip: padding-box; 
 }
+
+
+/* Checkbox 
+.hidden-checkbox {
+  opacity: 0;
+  position: absolute;
+}
+.custom-checkbox {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  background-color: #ccc;
+  border-radius: 4px; 
+  border: 2px solid #aaa;
+  cursor: pointer;
+  position: relative;
+  top:3px;
+  margin-right: 10px;
+  margin-left: 10px;
+}
+.hidden-checkbox:checked + .custom-checkbox {
+  background-color: #4CA7BB;
+  border-color: #4CA7BB;
+}
+.hidden-checkbox:checked + .custom-checkbox::after {
+  content: '✔';
+  color: #ffffff; 
+  font-size: 14px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+.custom-checkbox:hover {
+  background-color: #ddd; 
+}
+*/

@@ -15,6 +15,7 @@ use App\Http\Controllers\EventController;
 use App\Http\Controllers\AjaxController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\StaticController;
+use App\Http\Controllers\CommentController;
 
 
 Route::redirect('/', '/home');
@@ -36,7 +37,10 @@ Route::get('/password/edit/{email}/{code}', [MailController::class, 'editPasswor
 Route::post('/password/update', [MailController::class, 'updatePassword'])->name('password.update');
 
 Route::get('/home', [HomeController::class, 'index'])->name('home');
+
+// Static Pages
 Route::get('/about_us', [StaticController::class, 'about_us'])->name('about_us');
+Route::get('/contacts', [StaticController::class, 'contacts'])->name('contacts');
 
 // User
 Route::get('/users/{id}', [UserController::class, 'show'])->name('users.profile');
@@ -110,3 +114,7 @@ Route::middleware('auth:admin')->group(function () {
 Route::get('/invites', [InviteController::class, 'getPending'])->name('invites.get_pending')->middleware('auth');
 Route::post('/invites', [InviteController::class, 'create'])->name('invites.send')->middleware('auth');
 Route::put('/invites/respond', [InviteController::class, 'respond'])->name('invites.respond')->middleware('auth');
+
+
+// Comments
+Route::post('/comments', [CommentController::class, 'store'])->name('comments.store');

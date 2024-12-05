@@ -16,15 +16,17 @@
 
 <section id="edit_event">
     <div id="edit_event_form" class="container-content">
-        <h1 class="fs-1 fw-bold mb-4"> Edit Event </h1>
+        <h1 class="title-forms fw-bold mb-3"> Edit Event </h1>
 
         <div class="d-flex justify-content-around flex-md-row flex-sm-column flex-column gap-6">
-            <img id="event-image-forms" src="/images/default_event_banner.png" alt="Event Banner Image">
+            <div class="d-flex flex-column">
+                <img class="image-forms" src="/images/default_event_banner.png" alt="Event Banner Image">
+            </div>
 
             @if (Auth::guard('admin')->check())
-            <form method="POST" action="{{ route('admin.events.update', ['id' => $event->id]) }}">
+            <form method="POST" class="content-forms"action="{{ route('admin.events.update', ['id' => $event->id]) }}">
             @else
-            <form method="POST" action="{{ route('events.update', ['id' => $event->id]) }}">
+            <form method="POST" class="content-forms" action="{{ route('events.update', ['id' => $event->id]) }}">
             @endif
                 {{ csrf_field() }}
                 <input type="hidden" name="_method" value="PUT">
@@ -56,13 +58,15 @@
 
                 <div class="form-group">
                     <label for="tags">Tags:</label><br>
-                    @foreach ($tags as $tag)
-                        <label>
-                            <input type="checkbox" name="tags[]" value="{{ $tag->id }}" 
-                                {{ in_array($tag->id, old('tags', $selectedTags)) ? 'checked' : '' }}>
-                            {{ $tag->name }}
-                        </label><br>
-                    @endforeach
+                    <div class="d-flex flex-wrap gap-3">
+                        @foreach ($tags as $tag)
+                            <div class="tag">
+                                <input type="checkbox" name="tags[]" value="{{ $tag->id }}" 
+                                    {{ in_array($tag->id, old('tags', $selectedTags)) ? 'checked' : '' }}>
+                                <p class="fs-5 fw-bold"> {{ $tag->name }} </p>
+                            </div>
+                        @endforeach
+                    </div>
                 </div>
                 
                 <div class="d-flex justify-content-center mt-6">

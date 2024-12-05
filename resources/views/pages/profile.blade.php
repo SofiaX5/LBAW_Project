@@ -24,7 +24,7 @@
     </div>
 
 @else
-    <section id="profile" class="d-grid place-items-center gap-6">
+    <section id="profile" class="d-flex justify-content-center gap-6">
         <div id="profile-container" class="container-content d-flex flex-lg-row flex-md-column flex-sm-column flex-column align-items-start justify-content-around gap-6">
             @if (empty($user->image->url))
                 <img class="w-[150px] h-[150px]" src="/icons/profile.png" alt="Profile Image">
@@ -51,7 +51,7 @@
                         <form action="{{ route('users.destroy', ['id' => $user->id]) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete your account?')">
                             @csrf
                             @method('DELETE')
-                            <button id="delete-button" class="button ml-2 mr-2" type="submit"> Delete account </button>
+                            <button class="button delete-button ml-2 mr-2" type="submit"> Delete account </button>
                         </form>
                     </div>
                 @endif

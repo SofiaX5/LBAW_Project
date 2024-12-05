@@ -3,8 +3,7 @@
     <link href="{{ url('css/user.css') }}" rel="stylesheet">
 </head>
 
-
-<div class="col">
+<div class="d-flex flex-column align-items-center">
     @if (isset($id))
     <a href="{{ route('users.profile', $id) }}">
     @endif
@@ -14,12 +13,10 @@
             <img id="user-image" class="w-[100px] h-[100px]" src="{{ asset($image) }}" alt="User image">
         </div>
 
-        <h1 class="fs-3 text-align-center"> {{$name}} </h1>
+        <h1 class="fs-3"> {{$name}} </h1>
     </div>
 
     @if (isset($id))
     </a>
     @endif
 </div>
-    
-

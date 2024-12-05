@@ -52,7 +52,7 @@ class EventController extends Controller
             'date_time' => $request->date_time,
             'location' => $request->location,
             'capacity' => $request->capacity,
-            'private' => $request->private, 
+            'private' => $request->private,
         ]);
 
         // Get tags of the event
