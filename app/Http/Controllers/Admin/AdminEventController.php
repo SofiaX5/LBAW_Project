@@ -10,13 +10,11 @@ use App\Models\Event;
 class AdminEventController extends Controller
 {
     use EventTrait;
-    /**
-     * Display a listing of the resource.
-     */
+
     public function index(Request $request){
         $query = $request->input('query'); 
 
-        if (!empty($query)) {
+        if (!empty($query)) { // FTS 
             $modifiedQuery = implode(' | ', array_map(function ($term) {
                 return $term . ':*';
             }, explode(' ', $query)));
@@ -28,7 +26,8 @@ class AdminEventController extends Controller
                 ->orderByRaw("ts_rank(tsvectors, to_tsquery('simple', ?)) DESC", [$modifiedQuery])
                 ->paginate(10)
                 ->appends(['query' => $query]);
-        } else {
+
+        } else { // In case we have an empty search query, we just take all events
             $events = Event::select('id', 'name', 'description', 'location', 'date_time', 'host_id')
                 ->with(['host']) 
                 ->withCount('attendees')
@@ -38,54 +37,27 @@ class AdminEventController extends Controller
         return view('pages.adminEvents', compact('events', 'query'));
     }
 
-
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
-    }
-
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
-    {
-        //
-    }
-
-    /**
-     * Display the specified resource.
-     */
     public function show(string $id)
     {
-        return $this->ShowEvent($id);
+        return $this->ShowEvent($id); // Use of the event trait
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
     public function edit(string $id)
     {
-        return $this->EditEvent($id);
+        return $this->EditEvent($id); // Use of the event trait
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
     public function update(Request $request, string $id)
     {
-        $this->UpdateEvent($request, $id);
-        return redirect()->route('admin.events.show', ['id' => $id])->with('success', 'Event updated successfully!');
+        return $this->UpdateEvent($request, $id); // Use of the event trait
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
     public function destroy(string $id)
     {
         $event = Event::find($id);
+        if (!$event) return redirect()->route('admin.events.index')->with('error', 'Event not found.');
+
+        // Delete event
         try {
             $event->delete();
             return redirect()->route('admin.events.index')

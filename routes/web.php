@@ -97,7 +97,7 @@ Route::middleware('auth:admin')->group(function () {
     Route::prefix('/admin/reports')->group(function () {
         Route::get('/', [AdminReportController::class, 'index'])->name('admin.reports.index');        
         Route::get('/{id}', [AdminReportController::class, 'show'])->name('admin.reports.show');   
-        Route::delete('/{id}/oi', [AdminReportController::class, 'updateDel'])->name('admin.reports.updateDel');
+        Route::delete('/{id}/delete', [AdminReportController::class, 'updateDel'])->name('admin.reports.updateDel');
         Route::put('/{id}/keep', [AdminReportController::class, 'updateKeep'])->name('admin.reports.updateKeep');
 
     });

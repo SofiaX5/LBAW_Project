@@ -12,29 +12,16 @@ use Illuminate\Support\Facades\Auth;
 class EventController extends Controller
 {
     use EventTrait;
-    /**
-     * Display a listing of the resource.
-     */
-    public function index()
-    {
-        //
-    }
-
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
+    
+    public function create(){
         $this->authorize('create', Event::class);
         $tags = Tag::all();
         return view('pages.create_event', compact('tags'));
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
-    {
+    public function store(Request $request){
+        $this->authorize('store', Event::class);
+
         $request->validate([
             'name' => 'required|string|max:250',
             'description' => 'required|string|max:500',
@@ -68,50 +55,42 @@ class EventController extends Controller
             'private' => $request->private,
         ]);
 
+        // Get tags of the event
         $event->tags()->sync($request->input('tags', []));
-        
         return redirect()->route('events.show', ['id' => $event->id]);
     }
 
-    /**
-     * Display the specified resource.
-     */
     public function show(int $id)
     {
-        return $this->ShowEvent($id);
+        // Policy para private ?
+        return $this->ShowEvent($id); // Use of event trait
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(int $id)
-    {
+    public function edit(int $id){
         $event = Event::find($id);
+        if (!$event) return redirect()->route('events.show', ['id' => $event->id])->with('error', 'Event not found.');
+
         $this->authorize('edit', $event);
         return $this->EditEvent($id);
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, int $id)
-    {
+    public function update(Request $request, int $id){
         $event = Event::find($id);
+        if (!$event) return redirect()->route('events.show', ['id' => $event->id])->with('error', 'Event not found.');
+
         $this->authorize('update', $event);
         return $this->UpdateEvent($request, $id);
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
     public function destroy(int $id)
     {
         $event = Event::find($id);
+        if (!$event) return redirect()->route('users.events', ['id' => Auth::user()->id])->with('error', 'Event not found.');
         
         $now = new \DateTime();
         $nowPlus24Hours = $now->add(new \DateInterval('PT24H'));
     
-        if ($event->date_time > $nowPlus24Hours) {
+        if ($event->date_time > $nowPlus24Hours) { // Delete if event is not in the next 24 hours
             $this->authorize('delete', $event);
             try {
                 $event->delete();
@@ -127,11 +106,11 @@ class EventController extends Controller
         }
     }
 
-    /**
-     * Show the manage attendees page
-     */
+    // For host
     public function showAttendees($id) {
         $event = Event::find($id);
+        if (!$event) return redirect()->route('users.events', ['id' => Auth::user()->id])->with('error', 'Event not found.');
+
         $attendees = $event->attendees;
         return view('pages.manage_attendees', [
             'event' => $event,
@@ -139,11 +118,11 @@ class EventController extends Controller
         ]);
     }
 
-    /**
-     * Show the manage attendees list page
-     */
+    // For other attendees
     public function showAttendeesList($id) {
         $event = Event::find($id);
+        if (!$event) return redirect()->route('users.events', ['id' => Auth::user()->id])->with('error', 'Event not found.');
+
         $attendees = $event->attendees()->paginate(20);
         $number = count($event->attendees);
         return view('pages.list_attendees', [
@@ -155,12 +134,19 @@ class EventController extends Controller
 
     public function removeAttendee($id, $attendee_id) {
         $event = Event::find($id);
+        if (!$event) return redirect()->route('users.events', ['id' => Auth::user()->id])->with('error', 'Event not found.');
+
         $event->removeAttendee($attendee_id);
         return redirect()->route('events.manage_attendees', ['id' => $event->id]);
     }
 
 
     public function search(Request $request){
+
+        $request->validate([
+            'query' => 'nullable|string|max:255',
+        ]);
+
         $query = $request->input('query');
         $tagsChecked = $request->input('tags', []);  
         $timing = $request->input('timing', null);
@@ -170,11 +156,13 @@ class EventController extends Controller
         $year = $request->input('year');
         $tags = Tag::all();
 
+        // Select all public events
         $eventsQuery = Event::select('id', 'name', 'description', 'location', 'date_time')
             ->withCount('attendees')
             ->where('private', false);
 
-        if ($query) {
+        
+        if ($query) { // If we have a query, FTS
             $modifiedQuery = implode(' | ', array_map(function ($term) {
                 return $term . ':*';
             }, explode(' ', $query)));
@@ -182,6 +170,7 @@ class EventController extends Controller
             $eventsQuery->whereRaw("tsvectors @@ to_tsquery('simple', ?)", [$modifiedQuery]);
         }
 
+        // Filters
         if (!empty($tagsChecked)) {
             $eventsQuery->whereHas('tags', function ($query) use ($tagsChecked) {
                 $query->whereIn('tag.id', $tagsChecked);
@@ -236,6 +225,8 @@ class EventController extends Controller
     }
 
     public function report(Request $request, $id){
+        $this->authorize('report', $event);
+
         $validatedData = $request->validate([
             'message' => 'required|string',
         ]);

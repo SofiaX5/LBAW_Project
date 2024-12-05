@@ -18,15 +18,15 @@ class UserPolicy
 
     public function edit(User $auth_user, User $user)
     {
-      return $auth_user->id == $user->id;
+      return $auth_user->id == $user->id && Auth::check();
     }
 
     public function update(User $auth_user, User $user) {
-      return $auth_user->id == $user->id;
+      return $auth_user->id == $user->id && Auth::check();
     }
 
     public function delete(User $auth_user, User $user) {
-      return $auth_user->id == $user->id;
+      return $auth_user->id == $user->id && Auth::check();
     }
 
 }

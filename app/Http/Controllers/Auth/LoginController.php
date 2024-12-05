@@ -12,10 +12,6 @@ use Illuminate\View\View;
 
 class LoginController extends Controller
 {
-
-    /**
-     * Display a login form.
-     */
     public function showLoginForm()
     {
         if (Auth::check()) {
@@ -25,15 +21,13 @@ class LoginController extends Controller
         }
     }   
 
-    /**
-     * Handle an authentication attempt.
-     */
     public function authenticate(Request $request): RedirectResponse
     {
         $credentials = $request->validate([
             'login' => 'required|string', 
             'password' => 'required|string',
         ]);
+
 
         $login = $credentials['login'];
         $password = $credentials['password'];
@@ -60,9 +54,7 @@ class LoginController extends Controller
         ])->onlyInput('login');
     
     }
-    /**
-     * Log out the user from application.
-     */
+
     public function logout(Request $request)
     {
         Auth::logout();

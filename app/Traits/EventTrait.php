@@ -11,19 +11,18 @@ trait EventTrait
 {
     public function ShowEvent(int $id){
         $event = Event::find($id);
-
         if ($event) {
             return view('pages.single_event', ['event' => $event, 'error' => false]);
         }
         else {
-            return view('pages.single_event', ['event' => $event, 'error' => true]);
+            return redirect()->route('home')->with('error', 'Event not found.');
         }
-        
-        return $event->name;
     }
         
     public function EditEvent(int $id){
         $event = Event::find($id);
+        if (!$event) return redirect()->route('home')->with('error', 'Event not found.');
+
         $tags = Tag::all();
         $selectedTags = $event->tags->pluck('id')->toArray();
         return view('pages.edit_event', compact('event', 'tags', 'selectedTags'));
