@@ -134,19 +134,6 @@
                                 <div class="contextual-help"><p>Edit event information</p></div>
                             </a>
                         </span>
-
-                        <form  action="{{ route('events.destroy', ['id' => $event->id]) }}" method="POST" onsubmit="return confirm('Are you sure you want to cancel the event?')">
-                            @csrf
-                            @method('DELETE')
-                            <button type="submit" class="button delete-button d-flex align-items-center h-[35px] fs-6 mt-6 ml-6"> Cancel Event </button>
-                        </form>
-                        {{-- MELHORAR ISTO DEPOIS !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! --}}
-                        @if (session('error'))
-                            <div class="alert alert-danger">
-                                {{ session('error') }}
-                            </div>
-                        @endif
-
                     @endcan
                 </div>
 
@@ -224,7 +211,7 @@
 
         @canany(['isAttendee', 'isHost'], $event)
             <div id="comments-container" class="row">
-                <div class="col-12 col-lg mt-6">
+                <div class="col-12 col-xl mt-6">
                     <h3 class="display-3">Add a comment</h3>
                     <div class="m-3">
                         <form action="{{ route('comments.store') }}" method="post">
@@ -237,7 +224,7 @@
                     </div>  
                 </div>
 
-                <div class="col-12 col-lg mr-6 mt-6 pr-6">
+                <div class="col-12 col-xl mr-6 mt-6 pr-6">
                     <h3 class="display-3">Comments</h3>
                     <div class="pr-2" id="comments">
                         @forelse ($event->comments()->orderBy('date_time', 'desc')->get() as $comment)

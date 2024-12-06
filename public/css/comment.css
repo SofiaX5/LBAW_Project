@@ -14,7 +14,7 @@
 
 .comment {
     background-color: #F0F0F0;
-    width: 99%;
+    width: 98%;
 }
 
 #comment {
@@ -34,4 +34,13 @@
 
 .edit-comment-button:hover, .edit-comment-button:focus {
     background-color: transparent;
+}
+
+.comment-info-container {
+    position: relative;
+}
+
+.edit {
+    position: absolute;
+    right: 10px;
 }
