@@ -107,7 +107,6 @@ Route::middleware('auth:admin')->group(function () {
         Route::get('/{id}/edit', [AdminController::class, 'edit'])->name('admin.profile.edit');
         Route::put('/{id}', [AdminController::class, 'update'])->name('admin.profile.update');
     });
-    
 });
 
 // Invites

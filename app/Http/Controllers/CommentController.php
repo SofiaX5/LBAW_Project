@@ -74,7 +74,7 @@ class CommentController extends Controller
         ]);
 
         $comment = Comment::find($id);
-
+        
         $this->authorize('update', $comment);
 
         $comment->update([
@@ -84,13 +84,12 @@ class CommentController extends Controller
         $comment->save();
 
         return redirect()->route('events.show', ['id' => $comment->event_id]);
-
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(int $id)
+    public function destroy(Request $request, int $id)
     {
         $comment = Comment::find($id);
         $this->authorize('delete', $comment);
@@ -98,5 +97,9 @@ class CommentController extends Controller
         $comment->delete();
         
         return redirect()->route('events.show', ['id' => $comment->event_id]);   
+    }
+
+    public function vote(Request $request) {
+        
     }
 }
