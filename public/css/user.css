@@ -99,3 +99,8 @@
 .invite:hover {
     transform: scale(1.02);
 }
+#invite-name:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 7px;
+}

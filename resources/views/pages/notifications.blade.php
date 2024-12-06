@@ -55,7 +55,10 @@
                         listItem.setAttribute('data-id', invite.invite_id);
                         listItem.className = "invite d-flex justify-content-between align-items-center pt-2 pb-2 pl-5 pr-5";
                         listItem.innerHTML = `
-                            <span class="fs-4 medium"> ${invite.event_name} </span>
+                            <a href="/events/${invite.event_id}">
+                                <span id="invite-name" class="fs-4 p-4 medium"> ${invite.event_name} </span>
+                            </a>
+                                
                             <div class="d-flex gap-6 pt-3">
                                 <button class="button reject-btn" title="Reject"> Reject ❌</button>
                                 <button class="button accept-btn mr-2" title="Accept">Accept ✔</button>

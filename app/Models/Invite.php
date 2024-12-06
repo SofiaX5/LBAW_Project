@@ -15,7 +15,12 @@ class Invite extends Model
     // Don't add create and update timestamps in database.
     public $timestamps  = false;
 
-    protected $fillable = ['inviter_id', 'invited_id', 'event_id', 'status'];
+    protected $fillable = [
+        'inviter_id', 
+        'invited_id', 
+        'event_id', 
+        'status'
+    ];
 
     public function inviter()
     {

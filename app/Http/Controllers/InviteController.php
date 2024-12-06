@@ -13,7 +13,7 @@ class InviteController extends Controller
     public function getPending()
     {
         $invites = Invite::join('event', 'invite.event_id', '=', 'event.id')
-        ->select('invite.id as invite_id', 'event.name as event_name', 'invite.invited_id as invited_id', 'invite.status as status')
+        ->select('invite.id as invite_id', 'event.id as event_id', 'event.name as event_name', 'invite.invited_id as invited_id', 'invite.status as status')
         ->where('invited_id', Auth::user()->id)
         ->where('status', 'Pending')
         ->get();
