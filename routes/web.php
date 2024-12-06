@@ -43,9 +43,9 @@ Route::get('/about_us', [StaticController::class, 'about_us'])->name('about_us')
 Route::get('/contacts', [StaticController::class, 'contacts'])->name('contacts');
 
 // User
-Route::get('/users/{id}', [UserController::class, 'show'])->name('users.profile');
-Route::get('/users/{id}/edit', [UserController::class, 'edit'])->name('users.profile.edit');
-Route::put('/users/{id}', [UserController::class, 'update'])->name('users.profile.update');
+Route::get('/users/{id}', [UserController::class, 'show'])->name('users.show');
+Route::get('/users/{id}/edit', [UserController::class, 'edit'])->name('users.edit');
+Route::put('/users/{id}', [UserController::class, 'update'])->name('users.update');
 Route::delete('/users/{id}', [UserController::class, 'destroy'])->name('users.destroy');
 Route::get('/users/{id}/myEvents', [UserController::class, 'myEvents'])->name('users.events');
 Route::get('/events/{id}/notifications', [UserController::class, 'notifications'])->name('users.notifications');

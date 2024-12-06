@@ -33,7 +33,7 @@
                             <td>{{ $attendee->email }}</td>
                             <td>
                                 <div class="d-flex gap-6">
-                                    <a href="{{ route('users.profile', $attendee->id) }}" class="button"> View profile </a>
+                                    <a href="{{ route('users.show', $attendee->id) }}" class="button"> View profile </a>
                                     <form action="{{ route('events.manage_attendees.remove', ['id' => $event->id, 'attendee_id' => $attendee->id]) }}" method="GET" onsubmit="return confirm('Are you sure you want to remove this attendee?')">
                                         {{ csrf_field() }}
                                         <button type="submit" class="button d-flex">

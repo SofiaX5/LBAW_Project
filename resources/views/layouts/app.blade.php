@@ -58,7 +58,7 @@
                         <img id="notification-img" src="/icons/notification.png" alt="Notification Icon">
                     </a>
 
-                    <a id="button-profile" href="{{ route('users.profile', ['id' => Auth::user()->id]) }}"> 
+                    <a id="button-profile" href="{{ route('users.show', ['id' => Auth::user()->id]) }}"> 
                         @if (empty(Auth::user()->image->url))
                             <img id="profile-img" src="/icons/profile.png" alt="Profile Image">
                         @else

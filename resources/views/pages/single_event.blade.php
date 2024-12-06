@@ -26,11 +26,16 @@
         @php
             $user_id = Auth::user()->id;
             $is_attendee = $event->attendees()->where('attendee_id', '=', $user_id)->first() != NULL;
+            $prefix = '';
+            if (Auth::user()->isAdmin()) {
+                $prefix = 'admin.';
+            }
         @endphp
     @else
         @php
             $user_id = -1;
             $is_attendee = false;
+            $prefix = '';
         @endphp
     @endif
 
@@ -77,7 +82,7 @@
                         @endif
                     @endcan
                     @can('edit', $event)
-                        <a id="b" class="button" href="{{ route('events.manage_attendees', ['id' => $event->id]) }}"> Manage Attendees </a>
+                        <a id="b" class="button" href="{{ route('events.manage_attendees', ['id' => $event->id]) }}"> Manage Attendees </a> {{-- DO something --}}
                     @elsecan('isAttendee', $event)
                         <div id="list-attendees-container"> </div>
                     @endcan
@@ -121,7 +126,7 @@
 
                     @can('edit', $event)
                         <span id="event_edit" class="mb-6 ml-6">
-                            <a href="{{ route('events.edit', ['id' => $event->id]) }} ">
+                            <a href="{{ route($prefix . 'events.edit', ['id' => $event->id]) }} ">
                                 <svg class="w-[48px] h-[48px] text-gray-800 dark:text-black contextual-help-subject" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
                                     <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4" d="m14.304 4.844 2.852 2.852M7 7H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1v-4.5m2.409-9.91a2.017 2.017 0 0 1 0 2.853l-6.844 6.844L8 14l.713-3.565 6.844-6.844a2.015 2.015 0 0 1 2.852 0Z"/>
                                 </svg>
@@ -131,7 +136,10 @@
                     @endcan
                 </div>
 
-                <a id="event-host" class="mb-2" href="{{ route('users.profile', ['id' => $event->host_id]) }}">
+                @php
+
+                @endphp
+                <a id="event-host" class="mb-2" href="{{ route($prefix . 'users.show', ['id' => $event->host_id]) }}">
                     <h2> <span class="fw-bold"> By: </span> {{ $event->findHost($event->host_id)->username }} </h2>
                 </a>
 

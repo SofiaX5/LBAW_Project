@@ -6,6 +6,8 @@ use App\Models\Event;
 use App\Models\Tag;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Auth;
+
 
 trait EventTrait
 {
@@ -22,6 +24,8 @@ trait EventTrait
     public function EditEvent(int $id){
         $event = Event::find($id);
         if (!$event) return redirect()->route('home')->with('error', 'Event not found.');
+        
+        $this->authorize('edit', $event);
 
         $tags = Tag::all();
         $selectedTags = $event->tags->pluck('id')->toArray();
@@ -61,6 +65,9 @@ trait EventTrait
 
         $event->tags()->sync($request->input('tags', []));
 
+        if (Auth::user()->isAdmin()) {
+            return redirect()->route('admin.events.show', ['id' => $event->id])->with('success', 'Event updated successfully!');
+        }
         return redirect()->route('events.show', ['id' => $event->id])->with('success', 'Event updated successfully!');
     }
 
