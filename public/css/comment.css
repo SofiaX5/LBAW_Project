@@ -4,16 +4,34 @@
     max-width: fit-content;
 }
 
-.comment-content {
+.comment-content, .update-comment {
     font-size: large;
+}
+
+.update-comment, .comment-button {
+    display: none;
 }
 
 .comment {
     background-color: #F0F0F0;
-    width: 100%;
+    width: 99%;
 }
 
 #comment {
     font-size: large;
     height: 50%;
+}
+
+#comments {
+    height: 50%;
+    overflow: auto;
+}
+
+.edit-comment-button {
+    border: none;
+    background-color: transparent;
+}
+
+.edit-comment-button:hover, .edit-comment-button:focus {
+    background-color: transparent;
 }

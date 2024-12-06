@@ -226,8 +226,8 @@
 
                 <div class="col-12 col-lg mr-6 mt-6 pr-6">
                     <h3 class="display-3">Comments</h3>
-                    <div class="pr-2">
-                        @forelse ($event->comments as $comment)
+                    <div class="pr-2" id="comments">
+                        @forelse ($event->comments()->orderBy('date_time', 'desc')->get() as $comment)
                             @include('partials.comment', $comment)
                         @empty
                             <h3 class="display-4">No Comments</h3>
@@ -367,5 +367,35 @@
         }
     }
     </script>
+    @endpush
+
+    @push('scripts')
+        <script defer>
+            function editPress(id) {
+                id = id.split("-");
+                id = id[1];
+
+                var edit_form = document.getElementById(('update-').concat(id));
+                edit_form.style.display = "flex";
+
+                var content = document.getElementById(('comment-').concat(id));
+                content.style.display = "none";
+                // var button = document.getElementById(('button-').concat(id));
+
+                // button.addEventListener('click', () => {
+
+                // });
+            }
+
+            window.onload = function() {
+                var edits = document.querySelectorAll('.edit-comment-button');
+                edits.forEach((edit) => {
+                    edit.addEventListener('click', () => {
+                        console.log(edit.id);
+                        editPress(edit.id);
+                    });
+                });
+            }
+        </script>
     @endpush
 @endif

@@ -8,7 +8,8 @@ use App\Models\Event;
 
 class AjaxController extends Controller
 {
-    public function changeAttendance(Request $request, $id, $user_id){
+    public function changeAttendance(Request $request, $id, $user_id)
+    {
         $event = Event::find($id);
         if (!$event) return response()->json([
             "error" => "This event does not exist.",
