@@ -20,7 +20,7 @@ class EventController extends Controller
     }
 
     public function store(Request $request){
-        $this->authorize('store', Event::class);
+        $this->authorize('create', Event::class);
 
         $request->validate([
             'name' => 'required|string|max:250',

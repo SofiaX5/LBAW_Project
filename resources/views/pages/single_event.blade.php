@@ -134,6 +134,19 @@
                                 <div class="contextual-help"><p>Edit event information</p></div>
                             </a>
                         </span>
+
+                        <form  action="{{ route('events.destroy', ['id' => $event->id]) }}" method="POST" onsubmit="return confirm('Are you sure you want to cancel the event?')">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" class="button delete-button d-flex align-items-center h-[35px] fs-6 mt-6 ml-6"> Cancel Event </button>
+                        </form>
+                        {{-- MELHORAR ISTO DEPOIS !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! --}}
+                        @if (session('error'))
+                            <div class="alert alert-danger">
+                                {{ session('error') }}
+                            </div>
+                        @endif
+
                     @endcan
                 </div>
 
