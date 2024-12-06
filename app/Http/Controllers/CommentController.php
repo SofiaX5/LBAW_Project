@@ -90,8 +90,13 @@ class CommentController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Comment $comment)
+    public function destroy(int $id)
     {
-        //
+        $comment = Comment::find($id);
+        $this->authorize('delete', $comment);
+    
+        $comment->delete();
+        
+        return redirect()->route('events.show', ['id' => $comment->event_id]);   
     }
 }

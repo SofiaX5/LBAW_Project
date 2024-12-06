@@ -380,18 +380,13 @@
 
                 var content = document.getElementById(('comment-').concat(id));
                 content.style.display = "none";
-                // var button = document.getElementById(('button-').concat(id));
-
-                // button.addEventListener('click', () => {
-
-                // });
+                var button = document.getElementById(('button-').concat(id));
             }
 
             window.onload = function() {
                 var edits = document.querySelectorAll('.edit-comment-button');
                 edits.forEach((edit) => {
                     edit.addEventListener('click', () => {
-                        console.log(edit.id);
                         editPress(edit.id);
                     });
                 });

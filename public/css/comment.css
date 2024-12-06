@@ -27,12 +27,12 @@
     overflow: auto;
 }
 
-.edit-comment-button {
+.edit-comment-button, .delete-comment-button {
     border: none;
     background-color: transparent;
 }
 
-.edit-comment-button:hover, .edit-comment-button:focus {
+.edit-comment-button:hover, .edit-comment-button:focus, .delete-comment-button:hover, .delete-comment-button:focus {
     background-color: transparent;
 }
 
@@ -42,5 +42,24 @@
 
 .edit {
     position: absolute;
-    right: 10px;
+    right: 45px;
+}
+
+.delete {
+    position: absolute;
+    right: 5px;
+
+    form {
+        margin: 0;
+    }
+}
+
+.delete * {
+    color: red;
+}
+
+.delete-comment-button {
+    width: 38px;
+    display: flex;
+    align-items: center;
 }

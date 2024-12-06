@@ -119,3 +119,4 @@ Route::put('/invites/respond', [InviteController::class, 'respond'])->name('invi
 // Comments
 Route::post('/comments', [CommentController::class, 'store'])->name('comments.store');
 Route::put('/comments/{id}', [CommentController::class, 'update'])->name('comments.update');
+Route::delete('comments/{id}', [CommentController::class, 'destroy'])->name('comments.destroy');
