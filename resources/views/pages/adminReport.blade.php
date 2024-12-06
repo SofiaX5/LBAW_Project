@@ -31,10 +31,10 @@
             <form action="{{ route('admin.reports.updateKeep', ['id' => $report->id]) }}" method="POST">
                 @csrf
                 @method('PUT')
-                <button type="submit" class="button solve-button w-[100px]"> Solved </button>
+                <button type="submit" class="button solve-button w-[100px]"> Solve </button>
             </form> 
 
-            <form action="{{ route('admin.reports.updateDel', ['id' => $report->event->id]) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this event?')">
+            <form action="{{ route('admin.reports.updateDel', ['id' => $report->id]) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this event?')">
                 @csrf
                 @method('DELETE')
                 <button type="submit" class="button delete-button w-[140px]">Delete event </button>

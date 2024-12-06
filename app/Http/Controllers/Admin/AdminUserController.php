@@ -12,11 +12,8 @@ class AdminUserController extends Controller
 {
     use UserTrait;
 
-    /**
-     * Display a listing of the resource.
-     */
-    public function index(Request $request)
-    {
+
+    public function index(Request $request){
         $query = $request->input('query');
 
         $users = User::when($query, function ($queryBuilder) use ($query) {
@@ -28,22 +25,14 @@ class AdminUserController extends Controller
         return view('pages.adminUsers', compact('users'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
+    public function create(){
         return view('pages.adminCreateUser');
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
-    {
+    public function store(Request $request){
         $request->validate([
             'name' => 'required|string|max:250',
-            'username' => 'required|max:250|unique:users',
+            'username' => 'required|max:20|unique:users',
             'email' => 'required|email|max:250|unique:users',
             'password' => 'required|min:8|confirmed'
         ]);
@@ -60,43 +49,35 @@ class AdminUserController extends Controller
         return redirect()->route('admin.users.show', ['id' => $userId]);
     }
 
-    /**
-     * Display the specified resource.
-     */
     public function show(int $id)
     {
-        return $this->ShowUserAccount($id);
+        return $this->ShowUserAccount($id); // Use of user trait
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
     public function edit(int $id)
     {
-        return $this->EditUserAccount($id);
+        return $this->EditUserAccount($id); // Use of user trait
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
     public function update(Request $request, int $id)
     {
-      $this->UpdateUserAccount($request, $id);
+      $this->UpdateUserAccount($request, $id); // Use of user trait
       return redirect()->route('admin.users.show', ['id' => $id])
                         ->with('success', 'Profile updated successfully!');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
     public function destroy(int $id)
     {
         $user = User::find($id);
+        if (!$user) return redirect()->route('admin.users.index')->with('error', 'User not found.');
+
+        // Delete user
         try {
             $user->delete();
             return redirect()->route('admin.users.index')
                              ->with('success', 'User deleted successfully.');
         } catch (\Exception $e) {
+            dd($e);
             return redirect()->route('admin.users.index')
                              ->with('error', 'An error occurred while deleting the user.');
         }
