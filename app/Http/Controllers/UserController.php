@@ -7,6 +7,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Models\User;
+use App\Models\Report;
 use Illuminate\Support\Facades\Gate;
 
 class UserController extends Controller
@@ -84,7 +85,6 @@ class UserController extends Controller
             return redirect()->route('login.form')
                              ->with('success', 'Account deleted with sucess.');
         } catch (\Exception $e) {
-            dd($e);
             return redirect()->route('users.profile')
                              ->with('error', 'An error occurred while deleting your account.');
         }
@@ -108,4 +108,38 @@ class UserController extends Controller
         
         return view('pages.notifications');
     }
+
+    public function report(Request $request, $id){
+        //$this->authorize('report', $user);
+
+        $validatedData = $request->validate([
+            'message' => 'required|string',
+        ]);
+        Report::create([
+            'reporter_id' => auth()->id(),
+            'reported_id' => $id,
+            'message' => $validatedData['message'],
+            'type' => 'User',
+            'status' => 'Pending',
+        ]);
+
+        return redirect()->back()->with('success', 'Report submitted successfully!');
+    }
+
+    public function submitAppeal(Request $request){
+
+        $validated = $request->validate([
+            'message' => 'required|string|min:10|max:1000',
+        ]);
+
+        Report::create([
+            'reporter_id' => auth()->id(),
+            'message' => $validated['message'],
+            'type' => 'Appeal Unblock',
+            'status' => 'Pending',
+        ]);
+
+        return redirect()->route('blocked')->with('success', 'Your appeal has been submitted and is under review.');
+    }
+    
 }

@@ -13,6 +13,7 @@ class Report extends Model
 
     protected $fillable = [
         'reporter_id',
+        'reported_id',
         'event_id',
         'admin_id',
         'message',
@@ -29,6 +30,11 @@ class Report extends Model
     public function reporter()
     {
         return $this->belongsTo(User::class, 'reporter_id');
+    }
+
+    public function reported()
+    {
+        return $this->belongsTo(User::class, 'reported_id');
     }
 
     public function event()

@@ -41,6 +41,21 @@
             </div>
 
             <div id="profile-buttons" class="d-flex flex-column">
+                    @if (Auth::user()->id != $user->id)
+                        <a class="button" href="#" onclick="document.getElementById('report-modal').style.display='block'; return false;">Report user</a>
+
+                        <div id="report-modal" style="display: none;">
+                            <div class="modal-content">
+                                <h2>Report Event</h2>
+                                <form action="{{ route('users.report', $user->id) }}" method="POST">
+                                    @csrf
+                                    <textarea name="message" placeholder="Describe the issue..." required></textarea>
+                                    <button type="submit">Submit Report</button>
+                                    <button type="button" onclick="document.getElementById('report-modal').style.display='none';">Cancel</button>
+                                </form>
+                            </div>
+                        </div>
+                    @endif
                 @if (Auth::check() && (Auth::user()->id == $user->id) && !Auth::guard('admin')->check())
                     <div class="d-flex">
                         <a class="button ml-2 mr-2" href="{{ route('users.profile.edit', ['id' => $user->id]) }}"> Edit profile </a> 
