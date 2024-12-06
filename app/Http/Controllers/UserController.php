@@ -67,7 +67,7 @@ class UserController extends Controller
         $user = User::find($id);
         $this->authorize('update', $user);
         $this->UpdateUserAccount($request, $id);
-        return redirect()->route('users.profile', ['id' => $id])
+        return redirect()->route('users.show', ['id' => $id])
                 ->with('success', 'Profile updated successfully!');
     }
 
@@ -85,7 +85,8 @@ class UserController extends Controller
             return redirect()->route('login.form')
                              ->with('success', 'Account deleted with sucess.');
         } catch (\Exception $e) {
-            return redirect()->route('users.profile')
+
+            return redirect()->route('users.show')
                              ->with('error', 'An error occurred while deleting your account.');
         }
     }

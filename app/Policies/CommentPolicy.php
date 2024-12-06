@@ -11,12 +11,11 @@ use App\Interfaces\UserInterface;
 
 class CommentPolicy
 {
-    public function before(?UserInterface $user, string $ability): bool|null
+    public function before(UserInterface $user, string $ability): bool|null
     {
-        if ($user?->isAdmin()) {
+        if ($user->isAdmin()) {
             return true;
         }
-
         return null;
     }
 
@@ -53,8 +52,11 @@ class CommentPolicy
      */
     public function update(UserInterface $user, Comment $comment): bool
     {
-        $is_author = $user->id == $comment->author_id;
-        return $is_author;
+        if ($user->isAdmin()) {
+            return false;
+        }
+
+        return $user->id == $comment->author_id;
     }
 
     /**
@@ -66,5 +68,10 @@ class CommentPolicy
         $is_author = $user->id == $comment->author_id;
         $is_host = $event->host_id == $user->id;
         return $is_author || $is_host;
+    }
+
+    public function vote(UserInterface $user, Comment $comment) : bool {
+        $event = Event::find($comment->event_id);
+        $is_attendee = $event->attendees()->where('attendee_id', '=', $user->id)->first() != NULL;
     }
 }

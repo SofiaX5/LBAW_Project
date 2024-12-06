@@ -15,7 +15,7 @@ class LoginController extends Controller
     public function showLoginForm()
     {
         if (Auth::check()) {
-            return redirect(route('users.profile', ['id' => Auth::user()->id]));
+            return redirect(route('users.show', ['id' => Auth::user()->id]));
         } else {
             return view('auth.login');
         }
@@ -50,9 +50,8 @@ class LoginController extends Controller
             if (Auth::user()->blocked){
                 return redirect()->route('blocked');
             }else{
-                return redirect()->route('users.profile', ['id' => Auth::user()->id]);
-            }
-            
+                return redirect()->route('users.show', ['id' => Auth::user()->id]);
+            }            
         }
     
         return back()->withErrors([

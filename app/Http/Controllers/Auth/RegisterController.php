@@ -39,6 +39,6 @@ class RegisterController extends Controller
         Auth::attempt($credentials);
         $request->session()->regenerate();
         $userId = Auth::user()->id;
-        return redirect()->route('users.profile', ['id' => $userId]);
+        return redirect()->route('users.show', ['id' => $userId]);
     }
 }
