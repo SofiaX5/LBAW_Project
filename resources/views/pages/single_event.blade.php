@@ -358,4 +358,34 @@
     }
     </script>
     @endpush
+
+    @push('scripts')
+        <script defer>
+            function editPress(id) {
+                id = id.split("-");
+                id = id[1];
+
+                var edit_form = document.getElementById(('update-').concat(id));
+                edit_form.style.display = "flex";
+
+                var content = document.getElementById(('comment-').concat(id));
+                content.style.display = "none";
+                // var button = document.getElementById(('button-').concat(id));
+
+                // button.addEventListener('click', () => {
+
+                // });
+            }
+
+            window.onload = function() {
+                var edits = document.querySelectorAll('.edit-comment-button');
+                edits.forEach((edit) => {
+                    edit.addEventListener('click', () => {
+                        console.log(edit.id);
+                        editPress(edit.id);
+                    });
+                });
+            }
+        </script>
+    @endpush
 @endif

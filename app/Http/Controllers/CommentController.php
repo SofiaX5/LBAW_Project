@@ -32,7 +32,7 @@ class CommentController extends Controller
         $request->validate([
             'author_id' => 'required|integer',
             'event_id' => 'required|integer',
-            'comment' => 'required|string|max:500'
+            'comment' => 'required|string|max:1000'
         ]);
 
         $event = Event::find($request->event_id);
@@ -67,9 +67,24 @@ class CommentController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Comment $comment)
+    public function update(Request $request, int $id)
     {
-        //
+        $request->validate([
+            'update_comment' => 'required|string|max:1000'
+        ]);
+
+        $comment = Comment::find($id);
+
+        $this->authorize('update', $comment);
+
+        $comment->update([
+            'content' => $request->update_comment,
+        ]);
+
+        $comment->save();
+
+        return redirect()->route('events.show', ['id' => $comment->event_id]);
+
     }
 
     /**

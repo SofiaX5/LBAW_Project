@@ -10,10 +10,6 @@ class AjaxController extends Controller
 {
     public function changeAttendance(Request $request, $id, $user_id)
     {
-        /** 
-         * Missing validation
-        */
-
         $event = Event::find($id);
         $attendee = $event->attendees()->where('attendee_id', '=', (int)$user_id)->first() == NULL;
 
