@@ -225,7 +225,7 @@ class EventController extends Controller
     }
 
     public function report(Request $request, $id){
-        $this->authorize('report', $event);
+        //$this->authorize('report', $event);
 
         $validatedData = $request->validate([
             'message' => 'required|string',

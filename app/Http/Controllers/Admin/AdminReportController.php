@@ -7,9 +7,11 @@ use Illuminate\Http\Request;
 use App\Models\Report;
 use App\Models\Event;
 use Illuminate\Support\Facades\Auth;
+use App\Traits\AdminTrait;
 
 class AdminReportController extends Controller
 {
+    use AdminTrait;
 
     public function index(){
         $reports = Report::with(['reporter', 'event', 'admin'])
@@ -28,11 +30,11 @@ class AdminReportController extends Controller
         }
         
     }
-
+    
     // Here we resolve the report while deleting the event also
-    public function updateDel(string $id){
+    public function updateDelEvent(string $id){
         $report = Report::find($id);
-        if (!$report) return redirect()->route('admin.reports.index')->with('error', 'Report not found.');      
+        if (!$report) return redirect()->route('admin.reports.index')->with('error', 'Report not found.');
 
         $event = $report->event;
         if (!$event) return redirect()->route('admin.reports.show', $id)
@@ -46,30 +48,65 @@ class AdminReportController extends Controller
                              ->with('error', 'An error occurred while deleting the event.');
         }
 
-        
-        
-        // Update report
-        $report->status = 'Resolved';
-        $report->admin_id = Auth::guard('admin')->id();
-        $report->save();
-
-        return redirect()->route('admin.reports.show', $id)
-                         ->with('success', 'The report has been marked as resolved.');
+        return $this->solveReport($id);
     }
 
     // Here we resolve the report but we keep the event
-    public function updateKeep(string $id){
+    public function updateKeepEvent(string $id){
+        return $this->solveReport($id);
+    }
+
+    // Here we resolve the report while deleting the user also
+    public function updateDelUser(string $id){
+        $report = Report::find($id);
+        if (!$report) return redirect()->route('admin.reports.index')->with('error', 'Report not found.');
+
+        $user = $report->reported;
+        if (!$user) return redirect()->route('admin.reports.show', $id)
+                                        ->with('error', 'User already deleted.');       
+
+        // Delete user
+        try {
+            $user->delete();
+        } catch (\Exception $e) {
+            return redirect()->route('admin.reports.show', $id)
+                             ->with('error', 'An error occurred while deleting the user.');
+        }
+
+        return $this->solveReport($id);        
+    }
+
+    // Here we resolve the report but we keep the user
+    public function updateKeepUser(string $id){
+        return $this->solveReport($id);
+    }
+
+    public function updateBlockUser(string $id){
         $report = Report::find($id);
         if (!$report) return redirect()->route('admin.reports.index')->with('error', 'Report not found.');      
 
-        // Update report
-        $report->status = 'Resolved';
-        $report->admin_id = Auth::guard('admin')->id();
-        $report->save();
+        $user = $report->reported;
+        if ($user->blocked) return redirect()->route('admin.reports.show', $id)
+                                        ->with('error', 'User already blocked.');
 
-        return redirect()
-            ->route('admin.reports.show', $id)
-            ->with('success', 'The report has been marked as resolved.');
+        $user->blocked = true;
+        $user->save();
+
+        return $this->solveReport($id);
+    }
+
+    public function updateUnblockUser(string $id){
+        $report = Report::find($id);
+        if (!$report) return redirect()->route('admin.reports.index')->with('error', 'Report not found.');      
+
+        $user = $report->reporter;
+        if (!$user->blocked) return redirect()->route('admin.reports.show', $id)
+                                        ->with('error', 'User already unblocked.');
+
+        $user->blocked = false;
+        $user->save();
+
+        return $this->solveReport($id);
     }
 
 }

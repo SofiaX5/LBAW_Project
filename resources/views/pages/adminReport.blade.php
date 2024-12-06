@@ -3,11 +3,7 @@
 @section('content')
 <section class="container-content p-5">
     <h1 class="fs-1 fw-bold mb-6">Report nº {{ $report->id }}</h1>
-    @if ($report->type == 'Event')
-        <h2 class="fs-2 mb-4"><strong>Type of report:</strong> Event </h2>
-    @else
-        <h2 class="fs-2 mb-4"><strong>Type of report:</strong> Request to be verified host </h2>
-    @endif
+    <h2 class="fs-2 mb-4"><strong>Type of report:</strong> {{ $report->type }} </h2>    
     <div class="card">
         <div class="card-body">
             @if ($report->status == 'Resolved')
@@ -15,6 +11,9 @@
             @endif
 
             <p class="card-text fs-3"><strong>Reporter:</strong> {{ $report->reporter ? $report->reporter->name : 'Unknown' }}</p>
+            @if ($report->type == 'User')
+                <p class="card-text fs-3"><strong>Reported:</strong> {{ $report->reported ? $report->reported->name : 'Unknown' }}</p>
+            @endif
             <div class="d-flex gap-6 mb-2">
                 <p class="card-text fs-3"><strong>Date:</strong> {{ $report->date_time->format('d/m/Y') }}</p>
                 <p class="card-text fs-3"><strong>Time:</strong> {{ $report->date_time->format('H:i') }}</p>
@@ -26,20 +25,59 @@
         </div>
     </div>
     
-    @if ($report->status == 'Pending')
+    @if ($report->status == 'Pending' && $report->type == 'Event')
         <div class="d-flex p-6 gap-6 justify-content-center">
-            <form action="{{ route('admin.reports.updateKeep', ['id' => $report->id]) }}" method="POST">
+            <form action="{{ route('admin.reports.updateKeepEvent', ['id' => $report->id]) }}" method="POST">
                 @csrf
                 @method('PUT')
                 <button type="submit" class="button solve-button w-[100px]"> Solve </button>
             </form> 
 
-            <form action="{{ route('admin.reports.updateDel', ['id' => $report->id]) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this event?')">
+            <form action="{{ route('admin.reports.updateDelEvent', ['id' => $report->id]) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this event?')">
                 @csrf
                 @method('DELETE')
                 <button type="submit" class="button delete-button w-[140px]">Delete event </button>
             </form>
         </div>   
     @endif
+
+    @if ($report->status == 'Pending' && $report->type == 'User')
+        <div class="d-flex p-6 gap-6 justify-content-center">
+            <form action="{{ route('admin.reports.updateKeepUser', ['id' => $report->id]) }}" method="POST">
+                @csrf
+                @method('PUT')
+                <button type="submit" class="button solve-button w-[100px]"> Solve </button>
+            </form> 
+
+            <form action="{{ route('admin.reports.updateDelUser', ['id' => $report->id]) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this event?')">
+                @csrf
+                @method('DELETE')
+                <button type="submit" class="button delete-button w-[140px]">Delete user </button>
+            </form>
+
+            <form action="{{ route('admin.reports.updateBlockUser', ['id' => $report->id]) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this event?')">
+                @csrf
+                @method('PUT')
+                <button type="submit" class="button delete-button w-[140px]">Block user </button>
+            </form>
+        </div>   
+    @endif
+
+    @if ($report->status == 'Pending' && $report->type == 'Appeal Unblock')
+        <div class="d-flex p-6 gap-6 justify-content-center">
+            <form action="{{ route('admin.reports.updateUnblockUser', ['id' => $report->id]) }}" method="POST">
+                @csrf
+                @method('PUT')
+                <button type="submit" class="button solve-button w-[100px]"> Unblock </button>
+            </form> 
+
+            <form action="{{ route('admin.reports.updateKeepUser', ['id' => $report->id]) }}" method="POST">
+                @csrf
+                @method('PUT')
+                <button type="submit" class="button delete-button w-[140px]">Reject </button>
+            </form>
+        </div>   
+    @endif
+
 </section>
 @endsection
