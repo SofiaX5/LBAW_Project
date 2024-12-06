@@ -46,6 +46,14 @@ class EventPolicy
         return $auth_user->id == $event->host_id;
     }
 
+    public function manageAttendees(UserInterface $auth_user, Event $event)
+    {
+        if ($auth_user->isAdmin()) {
+            return false;
+        }
+        return $auth_user->id == $event->host_id;
+    }
+
     public function update(UserInterface $auth_user, Event $event)
     {
         if ($auth_user->isAdmin()) {
@@ -84,13 +92,8 @@ class EventPolicy
         return !$event->private || $is_attendee || $event->host_id == $auth_user?->id;
     }
 
-    /* 
-    $this->authorize('search', Event::class);
-
-    public function search(User $user, Event $event)
-    {
-    return ($user->id == Auth::user()->id && $user->id == $event->host_id);
+    public function admin(UserInterface $auth_user, Event $event) : bool {
+        return $auth_user->isAdmin();
     }
-    */
 
 }

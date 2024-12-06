@@ -25,6 +25,7 @@
             <table class="table table-striped">
                 <thead>
                     <tr>
+                        <th class="fs-3 p-3"></th>
                         <th class="fs-3 p-3">Name</th>
                         <th class="fs-3 p-3">Username</th>
                         <th class="fs-3 p-3">Email</th>
@@ -34,6 +35,13 @@
                 <tbody>
                     @foreach ($users as $user)
                         <tr>
+                            <td class="fs-4 p-3">
+                                @if (empty($user->image->url))
+                                    <img id="profile-img" width="70" height="70" src="/icons/profile.png" alt="Profile Image">
+                                @else
+                                    <img id="profile-img" width="70" height="70" src="{{ asset('images/' . $user->image->url) }}" alt="Profile Image">
+                                @endif
+                            </td>
                             <td class="fs-4 p-3">{{ $user->name }}</td>
                             <td class="fs-4 p-3">{{ $user->username }}</td>
                             <td class="fs-4 p-3">{{ $user->email }}</td>

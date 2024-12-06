@@ -81,8 +81,8 @@
                             <a class="button" href="{{ route('login.form') }}"> Join Event </a>
                         @endif
                     @endcan
-                    @can('edit', $event)
-                        <a id="b" class="button" href="{{ route('events.manage_attendees', ['id' => $event->id]) }}"> Manage Attendees </a> {{-- DO something --}}
+                    @can('manageAttendees', $event)
+                        <a id="b" class="button" href="{{ route('events.manage_attendees', ['id' => $event->id]) }}"> Manage Attendees </a>
                     @elsecan('isAttendee', $event)
                         <div id="list-attendees-container"> </div>
                     @endcan
@@ -211,21 +211,23 @@
             </div>
         </div>
 
-        @canany(['isAttendee', 'isHost'], $event)
-            <div id="comments-container" class="row">
-                <div class="col-12 col-xl mt-6">
-                    <h3 class="display-3">Add a comment</h3>
-                    <div class="m-3">
-                        <form action="{{ route('comments.store') }}" method="post">
-                            {{ csrf_field() }}
-                            <input type="hidden" name="author_id" id="author_id" value="{{ Auth::user()->id }}">
-                            <input type="hidden" name="event_id" id="event_id" value="{{ $event->id }}">
-                            <textarea class="p-2" name="comment" id="comment" cols="30" rows="10" placeholder="Your Comment" required></textarea>
-                            <button class="button mt-3" type="submit">Post Comment</button>
-                        </form>
-                    </div>  
-                </div>
-
+        <div id="comments-container" class="row">
+            @canany(['isAttendee', 'isHost'], $event)
+                    <div class="col-12 col-xl mt-6">
+                        <h3 class="display-3">Add a comment</h3>
+                        <div class="m-3">
+                            <form action="{{ route('comments.store') }}" method="post">
+                                {{ csrf_field() }}
+                                <input type="hidden" name="author_id" id="author_id" value="{{ Auth::user()->id }}">
+                                <input type="hidden" name="event_id" id="event_id" value="{{ $event->id }}">
+                                <textarea class="p-2" name="comment" id="comment" cols="30" rows="10" placeholder="Your Comment" required></textarea>
+                                <button class="button mt-3" type="submit">Post Comment</button>
+                            </form>
+                        </div>  
+                    </div>
+            @endcanany
+            
+            @canany(['isAttendee', 'isHost', 'admin'], $event)
                 <div class="col-12 col-xl mr-6 mt-6 pr-6">
                     <h3 class="display-3">Comments</h3>
                     <div class="pr-2" id="comments">
@@ -236,8 +238,9 @@
                         @endforelse
                     </div>
                 </div>
-            </div>
-        @endcanany
+            @endcanany
+        </div>
+
     @else
         <div class="container-content d-flex h-75 text-center align-items-center justify-content-center">
             <div class="m-auto">

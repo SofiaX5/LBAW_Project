@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Comment;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use App\Models\Event;
 
 class CommentController extends Controller
@@ -82,7 +83,10 @@ class CommentController extends Controller
         ]);
 
         $comment->save();
-
+        
+        if (Auth::guard('admin')->check()) {
+            return redirect()->route('admin.events.show', ['id' => $comment->event_id]);
+        }
         return redirect()->route('events.show', ['id' => $comment->event_id]);
     }
 
@@ -96,6 +100,9 @@ class CommentController extends Controller
     
         $comment->delete();
         
+        if (Auth::guard('admin')->check()) {
+            return redirect()->route('admin.events.show', ['id' => $comment->event_id]);
+        }
         return redirect()->route('events.show', ['id' => $comment->event_id]);   
     }
 

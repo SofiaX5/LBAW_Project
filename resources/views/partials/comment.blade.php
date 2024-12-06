@@ -32,7 +32,11 @@
             @endcan
             @can('delete', $comment)
                 <div class="comment-info col delete">
+                    @if (Auth::guard('admin')->check())
+                    <form method="POST" action="{{ route('admin.comments.destroy', ['id' => $comment->id]) }}" onsubmit="confirm('Are you sure you want to delete this comment?')">
+                    @else
                     <form method="POST" action="{{ route('comments.destroy', ['id' => $comment->id]) }}" onsubmit="confirm('Are you sure you want to delete this comment?')">
+                    @endif
                         {{ csrf_field() }}
                         @method('DELETE')
                         <button type="submit" class="delete-comment-button" id="delete-{{ $comment->id }}">
@@ -49,7 +53,11 @@
         <p class="comment-content lead ml-5">{{ $comment->content }}</p>
     </div>
     <div class="col update-comment" id="update-{{ $comment->id }}">
+        @if (Auth::guard('admin')->check())
+        <form method="POST" action="{{ route('admin.comments.update', ['id' => $comment->id]) }}" class="mb-0">
+        @else
         <form method="POST" action="{{ route('comments.update', ['id' => $comment->id]) }}" class="mb-0">
+        @endif
             {{ csrf_field() }}
             @method('PUT')
             <textarea name="update_comment" class="m-3" cols="30" rows="10">{{ $comment->content }}</textarea>

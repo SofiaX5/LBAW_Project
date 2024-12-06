@@ -92,6 +92,8 @@ Route::middleware('auth:admin')->group(function () {
         Route::get('/{id}/edit', [AdminEventController::class, 'edit'])->name('admin.events.edit');
         Route::put('/{id}', [AdminEventController::class, 'update'])->name('admin.events.update');
         Route::delete('/{id}', [AdminEventController::class, 'destroy'])->name('admin.events.destroy');
+        Route::put('/comments/{id}', [CommentController::class, 'update'])->name('admin.comments.update');
+        Route::delete('comments/{id}', [CommentController::class, 'destroy'])->name('admin.comments.destroy');
     });
 
     Route::prefix('/admin/reports')->group(function () {
@@ -99,7 +101,6 @@ Route::middleware('auth:admin')->group(function () {
         Route::get('/{id}', [AdminReportController::class, 'show'])->name('admin.reports.show');   
         Route::delete('/{id}/delete', [AdminReportController::class, 'updateDel'])->name('admin.reports.updateDel');
         Route::put('/{id}/keep', [AdminReportController::class, 'updateKeep'])->name('admin.reports.updateKeep');
-
     });
 
     Route::prefix('/admin')->group(function () {

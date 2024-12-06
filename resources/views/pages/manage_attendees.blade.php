@@ -16,7 +16,6 @@
             <table class="table table-striped">
                 <thead>
                     <tr>
-                        {{-- Missing profile picture --}}
                         <th></th>
                         <th>Name</th>
                         <th>Username</th>
@@ -27,7 +26,13 @@
                 <tbody>
                     @foreach ($attendees as $attendee)
                         <tr>
-                            <td> <img class="profile-picture" src="/images/{{ $attendee->image?->url }}" alt="Profile Picture" width="70" height="70"> </td>
+                            <td class="fs-4 p-3">
+                                @if (empty($attendee->image->url))
+                                    <img id="profile-img" width="70" height="70" src="/icons/profile.png" alt="Profile Image">
+                                @else
+                                    <img id="profile-img" width="70" height="70" src="{{ asset('images/' . $attendee->image->url) }}" alt="Profile Image">
+                                @endif
+                            </td>
                             <td>{{ $attendee->name }}</td>
                             <td>{{ $attendee->username }}</td>
                             <td>{{ $attendee->email }}</td>
