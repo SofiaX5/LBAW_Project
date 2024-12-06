@@ -12,7 +12,7 @@ class NotificationController extends Controller
     {
         $notifications = Notification::where('receiver_id', Auth::user()->id)
                                      ->get();
-        return response()->json($notifications);
+        return view('pages.notifications', ['notifications' => $notifications]);
     }
 
     /**

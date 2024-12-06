@@ -48,7 +48,9 @@ Route::get('/users/{id}/edit', [UserController::class, 'edit'])->name('users.pro
 Route::put('/users/{id}', [UserController::class, 'update'])->name('users.profile.update');
 Route::delete('/users/{id}', [UserController::class, 'destroy'])->name('users.destroy');
 Route::get('/users/{id}/myEvents', [UserController::class, 'myEvents'])->name('users.events');
-Route::get('/events/{id}/notifications', [UserController::class, 'notifications'])->name('users.notifications');
+
+Route::get('/user/notifications', [NotificationController::class, 'showUserNotifications'])->name('users.notifications');
+
 
 // Events
 Route::post('/events/{id}/report', [EventController::class, 'report'])->name('events.report');
@@ -114,9 +116,6 @@ Route::middleware('auth:admin')->group(function () {
 Route::get('/invites', [InviteController::class, 'getPending'])->name('invites.get_pending')->middleware('auth');
 Route::post('/invites', [InviteController::class, 'create'])->name('invites.send')->middleware('auth');
 Route::put('/invites/respond', [InviteController::class, 'respond'])->name('invites.respond')->middleware('auth');
-
-// Notifications
-Route::get('/user/notifications', [NotificationController::class, 'showUserNotifications'])->name('user.notifications');
 
 // Comments
 Route::post('/comments', [CommentController::class, 'store'])->name('comments.store');

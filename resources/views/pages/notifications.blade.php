@@ -13,12 +13,16 @@
     <div class="d-flex gap-6">
         <div class="container-content w-50 pr-6 mr-6 pl-6 ml-6">
             <h1 class="fs-2 fw-bold mb-4"> Your Event Notifications </h1>
-            <div id="notifications-container" class="d-flex flex-column gap-6"> </div>
+            <div id="notifications-container" class="d-flex flex-column gap-6 m-2">
+                @foreach ($notifications as $notification)
+                    @include('partials.notification', ['notification' => $notification])
+                @endforeach
+            </div>
         </div>
 
         <div id="invite-container" class="container-content w-50 pr-6 mr-6 pl-6 ml-6">
             <h1 class="fs-2 fw-bold mb-4"> Your Pending Invites </h1>
-            <ul id="pending-invites"></ul>
+            <div id="pending-invites" class="d-flex flex-column gap-6 m-2"> </div>
         </div>
     </div>
 </section>
@@ -27,41 +31,6 @@
 
 @push('scripts')
     <script defer>
-        /* Notifications */
-        document.addEventListener("DOMContentLoaded", function () {
-            fetch("{{ route('user.notifications') }}", {
-                method: "GET",
-                headers: {
-                    "X-CSRF-TOKEN": document.querySelector('meta[name="csrf-token"]').getAttribute("content"),
-                }
-            })
-            .then(response => response.json())
-            .then(data => {
-                const notificationContainer = document.getElementById("notifications-container");
-                notificationContainer.innerHTML = "";
-
-                data.forEach(notification => {
-                    const dateTime = new Date(notification.date_time).toLocaleString().trim(); 
-                    const [date, time] = dateTime.split(',');
-                    const [hours, minutes] = time.split(':');
-                    const time2 = `${hours}h${minutes}`;
-
-                    const notificationElement = `
-                        <div id="notification" class="d-flex justify-content-between align-items-center m-1 p-4 rounded">
-                            <p class="fs-4"> ${notification.content}</p>
-
-                            <div class="d-flex flex-column justify-content-center align-items-center">
-                                <p class="fs-5"> ${date}</p>
-                                <p class="fs-5"> ${time2}</p>
-                            </div>
-                        </div>
-                    `;
-                    notificationContainer.innerHTML += notificationElement;
-                });
-            })
-            .catch(error => console.error("Error showing user notifications: ", error));
-        });
-
         /* Invites */
         window.onload = function () {
             const inviteList = document.getElementById('pending-invites');
@@ -77,17 +46,20 @@
 
                     inviteList.innerHTML = ''; // Clear the list
                     if (invites.length === 0) {
-                        inviteList.innerHTML = '<li class="fs-4">No pending invites</li>';
+                        inviteList.innerHTML = '<p class="fs-4"> No pending invites </p>';
                         return;
                     }
 
                     invites.forEach(invite => {
-                        const listItem = document.createElement('li');
+                        const listItem = document.createElement('div');
                         listItem.setAttribute('data-id', invite.invite_id);
+                        listItem.className = "invite d-flex justify-content-between align-items-center pt-2 pb-2 pl-5 pr-5";
                         listItem.innerHTML = `
-                            <span class="fs-4 m-6"> ${invite.event_name} </span>
-                            <button class="button accept-btn mr-2" title="Accept">Accept ✔</button>
-                            <button class="button reject-btn" title="Reject"> Reject ❌</button>
+                            <span class="fs-4 medium"> ${invite.event_name} </span>
+                            <div class="d-flex gap-6 pt-3">
+                                <button class="button reject-btn" title="Reject"> Reject ❌</button>
+                                <button class="button accept-btn mr-2" title="Accept">Accept ✔</button>
+                            </div>
                         `;
                         inviteList.appendChild(listItem);
                     });

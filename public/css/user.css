@@ -77,5 +77,25 @@
 
 /* Notification */
 #notification {
-    background-color: #ffffff;
+    background: #e7e0ed;
+    border: solid 1px #ffffff;
+    border-radius: 5px;
+    transition: all 0.4s ease;
+}
+#notification:hover {
+    transform: scale(1.04);
+    background: linear-gradient(to right, #ffffff 0%, #D7C8E3 60%, rgb(142, 100, 176, 0.9) 90%);
+}
+#notification:hover .date-time {
+    color: #ffffff;
+}
+
+/* Invite */
+.invite {
+    background: #e7e0ed;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+}
+.invite:hover {
+    transform: scale(1.02);
 }
