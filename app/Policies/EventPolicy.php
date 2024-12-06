@@ -57,7 +57,7 @@ class EventPolicy
 
     public function view(?UserInterface $auth_user, Event $event) {
         $is_attendee = $event->attendees()->where('attendee_id', '=', $auth_user?->id)->first() != NULL;
-        return $event->private && !$is_attendee && $event->host_id != $auth_user?->id && !$auth_user?->isAdmin();
+        return !$event->private || $is_attendee || $event->host_id == $auth_user?->id;
     }
 
     /* 
