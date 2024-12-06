@@ -16,7 +16,7 @@ use App\Http\Controllers\AjaxController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\StaticController;
 use App\Http\Controllers\CommentController;
-
+use App\Http\Controllers\NotificationController;
 
 Route::redirect('/', '/home');
 
@@ -48,7 +48,16 @@ Route::get('/users/{id}/edit', [UserController::class, 'edit'])->name('users.edi
 Route::put('/users/{id}', [UserController::class, 'update'])->name('users.update');
 Route::delete('/users/{id}', [UserController::class, 'destroy'])->name('users.destroy');
 Route::get('/users/{id}/myEvents', [UserController::class, 'myEvents'])->name('users.events');
-Route::get('/events/{id}/notifications', [UserController::class, 'notifications'])->name('users.notifications');
+
+Route::post('/users/{id}/report', [UserController::class, 'report'])->name('users.report');
+Route::get('/users/{id}/myEvents', [UserController::class, 'myEvents'])->name('users.events');
+
+Route::get('/blocked', [HomeController::class, 'blocked'])->name('blocked');
+Route::post('/blocked/appeal', [UserController::class, 'submitAppeal'])->name('user.appeal');
+
+Route::get('/user/notifications', [NotificationController::class, 'showUserNotifications'])->name('users.notifications');
+
+
 
 // Events
 Route::post('/events/{id}/report', [EventController::class, 'report'])->name('events.report');
@@ -83,6 +92,7 @@ Route::middleware('auth:admin')->group(function () {
         Route::get('/{id}', [AdminUserController::class, 'show'])->name('admin.users.show');
         Route::get('/{id}/edit', [AdminUserController::class, 'edit'])->name('admin.users.edit');
         Route::put('/{id}', [AdminUserController::class, 'update'])->name('admin.users.update');
+        Route::put('/{id}/block', [AdminUserController::class, 'block'])->name('admin.users.block');
         Route::delete('/{id}', [AdminUserController::class, 'destroy'])->name('admin.users.destroy');
     });
     
@@ -99,8 +109,13 @@ Route::middleware('auth:admin')->group(function () {
     Route::prefix('/admin/reports')->group(function () {
         Route::get('/', [AdminReportController::class, 'index'])->name('admin.reports.index');        
         Route::get('/{id}', [AdminReportController::class, 'show'])->name('admin.reports.show');   
-        Route::delete('/{id}/delete', [AdminReportController::class, 'updateDel'])->name('admin.reports.updateDel');
-        Route::put('/{id}/keep', [AdminReportController::class, 'updateKeep'])->name('admin.reports.updateKeep');
+        Route::delete('/{id}/deleteEvent', [AdminReportController::class, 'updateDelEvent'])->name('admin.reports.updateDelEvent');
+        Route::put('/{id}/keepEvent', [AdminReportController::class, 'updateKeepEvent'])->name('admin.reports.updateKeepEvent');
+        Route::delete('/{id}/deleteUser', [AdminReportController::class, 'updateDelUser'])->name('admin.reports.updateDelUser');
+        Route::put('/{id}/keepUser', [AdminReportController::class, 'updateKeepUser'])->name('admin.reports.updateKeepUser');
+        Route::put('/{id}/blockUser', [AdminReportController::class, 'updateBlockUser'])->name('admin.reports.updateBlockUser');
+        Route::put('/{id}/unblockUser', [AdminReportController::class, 'updateUnblockUser'])->name('admin.reports.updateUnblockUser');
+
     });
 
     Route::prefix('/admin')->group(function () {
@@ -114,7 +129,6 @@ Route::middleware('auth:admin')->group(function () {
 Route::get('/invites', [InviteController::class, 'getPending'])->name('invites.get_pending')->middleware('auth');
 Route::post('/invites', [InviteController::class, 'create'])->name('invites.send')->middleware('auth');
 Route::put('/invites/respond', [InviteController::class, 'respond'])->name('invites.respond')->middleware('auth');
-
 
 // Comments
 Route::post('/comments', [CommentController::class, 'store'])->name('comments.store');

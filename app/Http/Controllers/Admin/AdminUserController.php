@@ -29,7 +29,7 @@ class AdminUserController extends Controller
         return view('pages.adminCreateUser');
     }
 
-    public function store(Request $request){
+    public function store(StoreUserAd $request){
         $request->validate([
             'name' => 'required|string|max:250',
             'username' => 'required|max:20|unique:users',
@@ -81,5 +81,16 @@ class AdminUserController extends Controller
             return redirect()->route('admin.users.index')
                              ->with('error', 'An error occurred while deleting the user.');
         }
+    }
+
+    public function block(int $id){
+        $user = User::find($id);
+        if (!$user) return redirect()->route('admin.users.index')->with('error', 'Report not found.');      
+
+        $user->blocked = true;
+        $user->save();
+
+        return redirect()->route('admin.users.index')
+                    ->with('success', 'User blocked with success.');
     }
 }

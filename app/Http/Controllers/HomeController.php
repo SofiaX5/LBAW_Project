@@ -28,5 +28,9 @@ class HomeController extends Controller
             'trendingEvents' => $trendingEvents,
         ]);
     }
+
+    public function blocked(){
+        return view('pages.blocked');
+    }
     
 }

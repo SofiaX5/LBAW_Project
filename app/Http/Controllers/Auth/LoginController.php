@@ -46,7 +46,12 @@ class LoginController extends Controller
             [$identifier => $login,  'password' => $password], $request->has('remember')
         )) {
             $request->session()->regenerate();
-            return redirect()->route('users.show', ['id' => Auth::user()->id]);
+
+            if (Auth::user()->blocked){
+                return redirect()->route('blocked');
+            }else{
+                return redirect()->route('users.show', ['id' => Auth::user()->id]);
+            }            
         }
     
         return back()->withErrors([
