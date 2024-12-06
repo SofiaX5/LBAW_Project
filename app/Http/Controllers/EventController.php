@@ -20,7 +20,7 @@ class EventController extends Controller
     }
 
     public function store(Request $request){
-        $this->authorize('store', Event::class);
+        $this->authorize('create', Event::class);
 
         $request->validate([
             'name' => 'required|string|max:250',
@@ -101,7 +101,7 @@ class EventController extends Controller
                                 ->with('error', 'An error occurred while deleting the event.');
             }
         } else {
-            return redirect()->route('events.show', ['id' => $event->id])
+            return redirect()->route('events.edit', ['id' => $event->id])
                             ->with('error', 'You cannot cancel an event within 24 hours of its start time.');
         }
     }

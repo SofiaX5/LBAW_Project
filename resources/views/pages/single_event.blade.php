@@ -35,12 +35,6 @@
     @endif
 
     @can('view', $event)
-        <div class="container-content d-flex h-75 text-center align-items-center justify-content-center">
-            <div class="m-auto">
-                <h2 class="display-5"> You are not allowed to view this event. </h2>
-            </div>
-        </div>
-    @else
         <div id="event-container" class="d-flex flex-md-row flex-sm-column flex-column justify-content-around gap-6">
             {{-- Might become an image slider if there are multiple images --}}
             <div id="event-left" class="d-flex flex-column gap-6">
@@ -60,7 +54,6 @@
                                     @else
                                         Leave Event
                                     @endif
-
                                 </button>
                                 <p id="success-message" class="position absolute"> </p>   
                             </form>
@@ -85,15 +78,28 @@
                     @endcan
                     @can('edit', $event)
                         <a id="b" class="button" href="{{ route('events.manage_attendees', ['id' => $event->id]) }}"> Manage Attendees </a>
-                    @elsecan('isAttendee', $event)
-                        <a id="b" class="button" href="{{ route('events.list_attendees', ['id' => $event->id]) }}"> See Attendees List </a>
                     @endcan
+                    <div id="list-attendees-container"> </div>
+                </div>
+
+                <div id="report-modal" style="display: none;">
+                    <div class="modal-content">
+                        <h2 class="fs-3 mb-2 medium">Report Event</h2>
+                        <form action="{{ route('events.report', $event->id) }}" method="POST">
+                            @csrf
+                            <textarea class="fs-4 mt-1 mb-3 p-2" name="message" placeholder="Describe the issue..." required> </textarea>
+                            <div class="d-flex justify-content-center gap-6 mt-3">
+                                <button class="button fs-5 d-flex align-items-center h-[40px]" type="button" onclick="document.getElementById('report-modal').style.display='none';">Cancel</button>
+                                <button class="button fs-5 d-flex align-items-center h-[40px]" type="submit">Submit Report</button>
+                            </div>
+                        </form>
+                    </div>
                 </div>
             </div>
 
             <div id="event-content" class="d-flex flex-column justify-content-start">
-                <div class="d-flex justify-content-start align-items-center gap-6">
-                    <div class="d-flex align-items-center gap-3">
+                <div class="d-flex justify-content-between align-items-center gap-6">
+                    <div class="d-flex align-items-center gap-4">
                         <h1 id="event-name" class="fw-bold mb-2"> {{ $event->name }} </h1>
                         {{-- Add context clue --}}
 
@@ -121,18 +127,6 @@
                                 <div class="contextual-help"><p>Edit event information</p></div>
                             </a>
                         </span>
-
-                        <form  action="{{ route('events.destroy', ['id' => $event->id]) }}" method="POST" onsubmit="return confirm('Are you sure you want to cancel the event?')">
-                            @csrf
-                            @method('DELETE')
-                            <button type="submit" class="button delete-button d-flex align-items-center h-[35px] fs-6 mt-6 ml-6"> Cancel Event </button>
-                        </form>
-                        {{-- MELHORAR ISTO DEPOIS !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! --}}
-                        @if (session('error'))
-                            <div class="alert alert-danger">
-                                {{ session('error') }}
-                            </div>
-                        @endif
                     @endcan
                 </div>
 
@@ -210,7 +204,7 @@
 
         @canany(['isAttendee', 'isHost'], $event)
             <div id="comments-container" class="row">
-                <div class="col-12 col-lg mt-6">
+                <div class="col-12 col-xl mt-6">
                     <h3 class="display-3">Add a comment</h3>
                     <div class="m-3">
                         <form action="{{ route('comments.store') }}" method="post">
@@ -223,10 +217,10 @@
                     </div>  
                 </div>
 
-                <div class="col-12 col-lg mr-6 mt-6 pr-6">
+                <div class="col-12 col-xl mr-6 mt-6 pr-6">
                     <h3 class="display-3">Comments</h3>
-                    <div class="pr-2">
-                        @forelse ($event->comments as $comment)
+                    <div class="pr-2" id="comments">
+                        @forelse ($event->comments()->orderBy('date_time', 'desc')->get() as $comment)
                             @include('partials.comment', $comment)
                         @empty
                             <h3 class="display-4">No Comments</h3>
@@ -235,6 +229,12 @@
                 </div>
             </div>
         @endcanany
+    @else
+        <div class="container-content d-flex h-75 text-center align-items-center justify-content-center">
+            <div class="m-auto">
+                <h2 class="display-5"> You are not allowed to view this event. </h2>
+            </div>
+        </div>
     @endcan
 @endif
 
@@ -315,6 +315,13 @@
             inviteSection.innerHTML = buf; 
         }
 
+        // See attendees list
+        const list_attendees_container = document.getElementById("list-attendees-container");
+        const list_attendees_button = `<a id="list-attendees-button" class="button" href="{{ route('events.list_attendees', ['id' => $event->id]) }}"> See Attendees List </a>`;
+        if (isAuthenticated && !@json(Auth::guard('admin')->check()) && {{ ($is_attendee && $event->host_id != $user_id) ? 'true' : 'false'}}) {
+            list_attendees_container.innerHTML = list_attendees_button; 
+        }
+
         // Joining and leaving events javascript
         const button = document.getElementById("join-leave-event");
         if (button) {
@@ -334,8 +341,10 @@
                             const sendInviteButton = document.getElementById('sendInviteButton');
                             sendInviteButton.addEventListener('click', handleInvite)
                         }
+                        list_attendees_container.innerHTML = list_attendees_button;
                         buttonSwitch("Leave Event", "You have successfully joined this event.");
                     } else {
+                        list_attendees_container.innerHTML = ``;
                         inviteSection.innerHTML = ``;
                         buttonSwitch("Join Event", "You have successfully left this event.");
                     }
@@ -357,5 +366,30 @@
         }
     }
     </script>
+    @endpush
+
+    @push('scripts')
+        <script defer>
+            function editPress(id) {
+                id = id.split("-");
+                id = id[1];
+
+                var edit_form = document.getElementById(('update-').concat(id));
+                edit_form.style.display = "flex";
+
+                var content = document.getElementById(('comment-').concat(id));
+                content.style.display = "none";
+                var button = document.getElementById(('button-').concat(id));
+            }
+
+            window.onload = function() {
+                var edits = document.querySelectorAll('.edit-comment-button');
+                edits.forEach((edit) => {
+                    edit.addEventListener('click', () => {
+                        editPress(edit.id);
+                    });
+                });
+            }
+        </script>
     @endpush
 @endif

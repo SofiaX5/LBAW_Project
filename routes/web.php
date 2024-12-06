@@ -16,7 +16,7 @@ use App\Http\Controllers\AjaxController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\StaticController;
 use App\Http\Controllers\CommentController;
-
+use App\Http\Controllers\NotificationController;
 
 Route::redirect('/', '/home');
 
@@ -48,13 +48,15 @@ Route::get('/users/{id}/edit', [UserController::class, 'edit'])->name('users.pro
 Route::put('/users/{id}', [UserController::class, 'update'])->name('users.profile.update');
 Route::delete('/users/{id}', [UserController::class, 'destroy'])->name('users.destroy');
 Route::get('/users/{id}/myEvents', [UserController::class, 'myEvents'])->name('users.events');
+
 Route::post('/users/{id}/report', [UserController::class, 'report'])->name('users.report');
 Route::get('/users/{id}/myEvents', [UserController::class, 'myEvents'])->name('users.events');
 
 Route::get('/blocked', [HomeController::class, 'blocked'])->name('blocked');
 Route::post('/blocked/appeal', [UserController::class, 'submitAppeal'])->name('user.appeal');
 
-Route::get('/events/{id}/notifications', [UserController::class, 'notifications'])->name('users.notifications');
+Route::get('/user/notifications', [NotificationController::class, 'showUserNotifications'])->name('users.notifications');
+
 
 
 // Events
@@ -127,6 +129,7 @@ Route::get('/invites', [InviteController::class, 'getPending'])->name('invites.g
 Route::post('/invites', [InviteController::class, 'create'])->name('invites.send')->middleware('auth');
 Route::put('/invites/respond', [InviteController::class, 'respond'])->name('invites.respond')->middleware('auth');
 
-
 // Comments
 Route::post('/comments', [CommentController::class, 'store'])->name('comments.store');
+Route::put('/comments/{id}', [CommentController::class, 'update'])->name('comments.update');
+Route::delete('comments/{id}', [CommentController::class, 'destroy'])->name('comments.destroy');

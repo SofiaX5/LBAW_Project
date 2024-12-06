@@ -4,6 +4,7 @@ namespace App\Policies;
 
 use App\Models\Comment;
 use App\Models\User;
+use App\Models\Event;
 use Illuminate\Auth\Access\Response;
 
 use App\Interfaces\UserInterface;
@@ -60,7 +61,8 @@ class CommentPolicy
      * Determine whether the user can delete the model.
      */
     public function delete(UserInterface $user, Comment $comment): bool
-    {
+    {   
+        $event = Event::find($comment->event_id);
         $is_author = $user->id == $comment->author_id;
         $is_host = $event->host_id == $user->id;
         return $is_author || $is_host;
