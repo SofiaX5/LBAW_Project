@@ -16,7 +16,7 @@ use App\Http\Controllers\AjaxController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\StaticController;
 use App\Http\Controllers\CommentController;
-
+use App\Http\Controllers\NotificationController;
 
 Route::redirect('/', '/home');
 
@@ -115,6 +115,8 @@ Route::get('/invites', [InviteController::class, 'getPending'])->name('invites.g
 Route::post('/invites', [InviteController::class, 'create'])->name('invites.send')->middleware('auth');
 Route::put('/invites/respond', [InviteController::class, 'respond'])->name('invites.respond')->middleware('auth');
 
+// Notifications
+Route::get('/user/notifications', [NotificationController::class, 'showUserNotifications'])->name('user.notifications');
 
 // Comments
 Route::post('/comments', [CommentController::class, 'store'])->name('comments.store');

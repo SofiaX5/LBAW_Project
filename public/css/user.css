@@ -73,3 +73,9 @@
 .user-card:hover .image-container img {
     transform: scale(1.1);
 }
+
+
+/* Notification */
+#notification {
+    background-color: #ffffff;
+}
