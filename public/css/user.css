@@ -89,6 +89,12 @@
 #notification:hover .date-time {
     color: #ffffff;
 }
+.notif-hover:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+    text-decoration-color: #6c7983;
+}
 
 /* Invite */
 .invite {

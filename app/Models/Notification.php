@@ -21,11 +21,19 @@ class Notification extends Model
     protected $fillable = [
         'type',
         'content',
-        'receiver_id',
         'invite_id',
+        'event_id',
+        'receiver_id',
     ];
 
     protected $casts = [
         'date_time' => 'datetime',
     ];
+
+    public function invite() {
+        return $this->belongsTo(Invite::class, 'invite_id');
+    }
+    public function event() {
+        return $this->belongsTo(Event::class, 'event_id');
+    }
 }
