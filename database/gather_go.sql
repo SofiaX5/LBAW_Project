@@ -100,6 +100,7 @@ CREATE TABLE notification (
     date_time TIMESTAMP NOT NULL DEFAULT NOW(),
     type TEXT NOT NULL CHECK (type IN ('Invite','Event')),
     invite_id INT REFERENCES invite(id) ON UPDATE CASCADE ON DELETE CASCADE,
+    event_id INT REFERENCES event(id) ON UPDATE CASCADE ON DELETE CASCADE,
     receiver_id INT REFERENCES users(id) ON UPDATE CASCADE ON DELETE CASCADE
 );
 
@@ -389,7 +390,8 @@ INSERT INTO invite (inviter_id, invited_id, event_id, status) VALUES
 (1, 5, 4, 'Declined'),    
 (4, 2, 6, 'Declined'),       
 (4, 3, 6, 'Pending'),   
-(4, 1, 6, 'Pending');    
+(4, 1, 6, 'Pending'),
+(1, 5, 7, 'Pending');   
 
 
 INSERT INTO notification (content, type, invite_id, receiver_id) VALUES 
@@ -399,7 +401,12 @@ INSERT INTO notification (content, type, invite_id, receiver_id) VALUES
 ('You have been invited to Food Fair', 'Invite', 4, 2),
 ('You have been invited to Music Festival first night', 'Invite', 5, 3),
 ('You have been invited to Food Fair', 'Invite', 6, 1),
-('Your book club event is comming soon', 'Event', NULL, 5);
+('You have been invited!!!!!!!!!!!!!!!!!!!!!', 'Invite', 7, 5);
+
+
+INSERT INTO notification (content, type, event_id, receiver_id) VALUES 
+('Your book club event is comming soon', 'Event', 3, 5);
+
 
 
 INSERT INTO ticket (buyer_id, event_id, price, status) VALUES 

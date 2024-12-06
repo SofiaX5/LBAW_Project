@@ -78,9 +78,8 @@
                     @endcan
                     @can('edit', $event)
                         <a id="b" class="button" href="{{ route('events.manage_attendees', ['id' => $event->id]) }}"> Manage Attendees </a>
-                    @elsecan('isAttendee', $event)
-                        <div id="list-attendees-container"> </div>
                     @endcan
+                    <div id="list-attendees-container"> </div>
                 </div>
 
                 <div id="report-modal" style="display: none;">
