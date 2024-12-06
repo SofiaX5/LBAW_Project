@@ -35,12 +35,6 @@
     @endif
 
     @can('view', $event)
-        <div class="container-content d-flex h-75 text-center align-items-center justify-content-center">
-            <div class="m-auto">
-                <h2 class="display-5"> You are not allowed to view this event. </h2>
-            </div>
-        </div>
-    @else
         <div id="event-container" class="d-flex flex-md-row flex-sm-column flex-column justify-content-around gap-6">
             {{-- Might become an image slider if there are multiple images --}}
             <div id="event-left" class="d-flex flex-column gap-6">
@@ -236,6 +230,12 @@
                 </div>
             </div>
         @endcanany
+    @else
+        <div class="container-content d-flex h-75 text-center align-items-center justify-content-center">
+            <div class="m-auto">
+                <h2 class="display-5"> You are not allowed to view this event. </h2>
+            </div>
+        </div>
     @endcan
 @endif
 
