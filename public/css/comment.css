@@ -31,7 +31,7 @@
 }
 
 #comments {
-    height: 50%;
+    height: 50vh;
     overflow: auto;
 }
 

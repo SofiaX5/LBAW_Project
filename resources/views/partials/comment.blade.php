@@ -38,6 +38,11 @@
             <div class="comment-info col">
                 <h4 class="h3">{{ $comment->date_time }}</h4>
             </div>
+            @if($comment->author_id == $comment->event->host_id)
+            <div class="comment-info col">
+                <h4 class="h3 text-danger">HOST</h4>
+            </div>
+            @endif
             @can('vote', $comment)
             <div class="comment-info comment-button-containers vote-{{ $comment->id }}">
                 <form method="get">
