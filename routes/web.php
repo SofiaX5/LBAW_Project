@@ -71,7 +71,7 @@ Route::delete('/events/{id}', [EventController::class, 'destroy'])->name('events
 
 Route::get('/events/{id}/manage_attendees', [EventController::class, 'showAttendees'])->name('events.manage_attendees')->middleware('event.host');
 Route::get('/events/{id}/manage_attendees/{attendee_id}', [EventController::class, 'removeAttendee'])->name('events.manage_attendees.remove');
-Route::get('/events/{id}/attend/{user_id}', [AjaxController::class, 'changeAttendance'])->name('events.attend.update')->middleware('auth');
+Route::get('/events/{id}/attend/{user_id}', [EventController::class, 'changeAttendance'])->name('events.attend.update')->middleware('auth');
 Route::get('/events/{id}/list_attendees', [EventController::class, 'showAttendeesList'])->name('events.list_attendees');
 
 Route::get('/search', [EventController::class, 'search'])->name('events.search');
@@ -134,3 +134,4 @@ Route::put('/invites/respond', [InviteController::class, 'respond'])->name('invi
 Route::post('/comments', [CommentController::class, 'store'])->name('comments.store');
 Route::put('/comments/{id}', [CommentController::class, 'update'])->name('comments.update');
 Route::delete('comments/{id}', [CommentController::class, 'destroy'])->name('comments.destroy');
+Route::get('/comments/{id}/vote', [CommentController::class, 'vote'])->name('comments.vote');

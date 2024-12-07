@@ -27,8 +27,15 @@
             $user_id = Auth::user()->id;
             $is_attendee = $event->attendees()->where('attendee_id', '=', $user_id)->first() != NULL;
             $prefix = '';
+            $new_comment = "none";
+            $comments = "none";
+            if ($is_attendee || $user_id == $event->id) {
+                $new_comment = "block";
+                $comments = "block";
+            }
             if (Auth::user()->isAdmin()) {
                 $prefix = 'admin.';
+                $comments = "block";
             }
         @endphp
     @else
@@ -36,6 +43,8 @@
             $user_id = -1;
             $is_attendee = false;
             $prefix = '';
+            $new_comment = "none";
+            $comments = "none";
         @endphp
     @endif
 
@@ -60,7 +69,7 @@
                                         Leave Event
                                     @endif
                                 </button>
-                                <p id="success-message" class="position absolute"> </p>   
+                                <p id="success-message" class="position absolute h3 text-success"> </p>   
                             </form>
                             
                             <a class="button" href="#" onclick="document.getElementById('report-modal').style.display='block'; return false;">Report Event</a>
@@ -211,33 +220,29 @@
         </div>
 
         <div id="comments-container" class="row">
-            @canany(['isAttendee', 'isHost'], $event)
-                    <div class="col-12 col-xl mt-6">
-                        <h3 class="display-3">Add a comment</h3>
-                        <div class="m-3">
-                            <form action="{{ route('comments.store') }}" method="post">
-                                {{ csrf_field() }}
-                                <input type="hidden" name="author_id" id="author_id" value="{{ Auth::user()->id }}">
-                                <input type="hidden" name="event_id" id="event_id" value="{{ $event->id }}">
-                                <textarea class="p-2" name="comment" id="comment" cols="30" rows="10" placeholder="Your Comment" required></textarea>
-                                <button class="button mt-3" type="submit">Post Comment</button>
-                            </form>
-                        </div>  
-                    </div>
-            @endcanany
-            
-            @canany(['isAttendee', 'isHost', 'admin'], $event)
-                <div class="col-12 col-xl mr-6 mt-6 pr-6">
-                    <h3 class="display-3">Comments</h3>
-                    <div class="pr-2" id="comments">
-                        @forelse ($event->comments()->orderBy('date_time', 'desc')->get() as $comment)
-                            @include('partials.comment', $comment)
-                        @empty
-                            <h3 class="display-4">No Comments</h3>
-                        @endforelse
-                    </div>
+            <div class="col-12 col-xl mt-6" id="new-comment-container" style="display: {{$new_comment}}">
+                <h3 class="display-3">Add a comment</h3>
+                <div class="m-3">
+                    <form action="{{ route('comments.store') }}" method="post">
+                        {{ csrf_field() }}
+                        <input type="hidden" name="author_id" id="author_id" value="{{ Auth::user()->id }}">
+                        <input type="hidden" name="event_id" id="event_id" value="{{ $event->id }}">
+                        <textarea class="p-2" name="comment" id="comment" cols="30" rows="10" placeholder="Your Comment" required></textarea>
+                        <button class="button mt-3" type="submit">Post Comment</button>
+                    </form>
+                </div>  
+            </div>
+        
+            <div class="col-12 col-xl mr-6 mt-6 pr-6" id="comment-container" style="display: {{$comments}}">
+                <h3 class="display-3">Comments</h3>
+                <div class="pr-2" id="comments">
+                    @forelse ($event->comments()->orderBy('date_time', 'desc')->get() as $comment)
+                        @include('partials.comment', $comment)
+                    @empty
+                        <h3 class="display-4">No Comments</h3>
+                    @endforelse
                 </div>
-            @endcanany
+            </div>
         </div>
 
     @else
@@ -310,6 +315,19 @@
         }
     }
 
+    function editPress(id) {
+        id = id.split("-");
+        id = id[1];
+
+        var edit_form = document.getElementById(('update-').concat(id));
+        if (edit_form.style.display != "flex") edit_form.style.display = "flex";
+        else edit_form.style.display = "none";
+
+        var content = document.getElementById(('comment-').concat(id));
+        if (content.style.display != "none") content.style.display = "none";
+        else content.style.display = "block";
+    }
+
     window.onload = function() {
         var inviteSection = document.getElementById("inviteSection");
         const isAuthenticated = @json(Auth::check());
@@ -336,6 +354,7 @@
         // Joining and leaving events javascript
         const button = document.getElementById("join-leave-event");
         if (button) {
+            
             button.addEventListener("click", async function(e) {
                 e.preventDefault();
 
@@ -343,6 +362,9 @@
                     method: "GET",
                     headers: {},
                 });
+
+                const new_comment = document.querySelector("#new-comment-container");
+                const comments = document.querySelector("#comment-container");
 
                 response = await response.json();
                 if (response["error"] == undefined) {
@@ -354,10 +376,14 @@
                         }
                         list_attendees_container.innerHTML = list_attendees_button;
                         buttonSwitch("Leave Event", "You have successfully joined this event.");
+                        new_comment.style.display = "block";
+                        comments.style.display = "block";
                     } else {
                         list_attendees_container.innerHTML = ``;
                         inviteSection.innerHTML = ``;
                         buttonSwitch("Join Event", "You have successfully left this event.");
+                        new_comment.style.display = "none";
+                        comments.style.display = "none";
                     }
                 } else {
                     alert(response["error"]);
@@ -375,33 +401,15 @@
         if (sendInviteButton) {
             sendInviteButton.addEventListener('click', handleInvite);
         }
+
+        var edits = document.querySelectorAll('.edit-comment-button');
+        edits.forEach((edit) => {
+            edit.addEventListener('click', () => {
+                editPress(edit.id);
+            });
+        });
     }
     </script>
     @endpush
 
-    @push('scripts')
-        <script defer>
-            function editPress(id) {
-                id = id.split("-");
-                id = id[1];
-
-                var edit_form = document.getElementById(('update-').concat(id));
-                if (edit_form.style.display != "flex") edit_form.style.display = "flex";
-                else edit_form.style.display = "none";
-
-                var content = document.getElementById(('comment-').concat(id));
-                if (content.style.display != "none") content.style.display = "none";
-                else content.style.display = "block";
-            }
-
-            window.onload = function() {
-                var edits = document.querySelectorAll('.edit-comment-button');
-                edits.forEach((edit) => {
-                    edit.addEventListener('click', () => {
-                        editPress(edit.id);
-                    });
-                });
-            }
-        </script>
-    @endpush
 @endif
