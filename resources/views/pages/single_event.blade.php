@@ -29,7 +29,7 @@
             $prefix = '';
             $new_comment = "none";
             $comments = "none";
-            if ($is_attendee || $user_id == $event->id) {
+            if ($is_attendee || $user_id == $event->host_id) {
                 $new_comment = "block";
                 $comments = "block";
             }

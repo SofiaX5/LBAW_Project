@@ -14,6 +14,7 @@
 
 .comment-content, .update-comment {
     font-size: large;
+    width: 90%;
 }
 
 .update-comment {
@@ -23,6 +24,7 @@
 .comment {
     background-color: #F0F0F0;
     width: 98%;
+    position: relative;
 }
 
 #comment {
@@ -31,7 +33,7 @@
 }
 
 #comments {
-    height: 50%;
+    height: 50vh;
     overflow: auto;
 }
 
@@ -39,22 +41,28 @@
     border: none;
     background-color: transparent;
     margin-bottom: 7px;
+    height: 30px;
+    width: 30px;
 }
 
 .comment-info-container {
     position: relative;
-    display: flex;
-    align-items: center;
+    margin: 0px;
+    width: 100%;
 }
 
 .edit {
     position: absolute;
-    right: 45px;
+    right: 35px;
+    bottom: 3px;
+    padding: 0;
 }
 
 .delete {
     position: absolute;
-    right: 5px;
+    right: 3px;
+    bottom: 3px;
+    padding: 0;
 
     form {
         margin: 0;
@@ -66,7 +74,6 @@
 }
 
 .delete-comment-button {
-    width: 38px;
     display: flex;
     align-items: center;
 }
