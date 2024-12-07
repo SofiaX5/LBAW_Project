@@ -18,8 +18,12 @@
     <div id="edit_event_form" class="container-content">
         <div class="d-flex justify-content-between align-items-center mt-2 h-[45px]">
             <h1 class="title-forms fw-bold mb-4"> Edit Event </h1>
-
+            
+            @if (Auth::guard('admin')->check())
+            <form action="{{ route('admin.events.destroy', ['id' => $event->id]) }}" method="POST" onsubmit="return confirm('Are you sure you want to cancel the event?')">
+            @else
             <form action="{{ route('events.destroy', ['id' => $event->id]) }}" method="POST" onsubmit="return confirm('Are you sure you want to cancel the event?')">
+            @endif
                 @csrf
                 @method('DELETE')
                 <button type="submit" class="button delete-button d-flex align-items-center h-[35px] fs-6 mt-6 mr-6"> Cancel Event </button>

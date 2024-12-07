@@ -70,7 +70,7 @@ class EventController extends Controller
         $event = Event::find($id);
         if (!$event) return redirect()->route('events.show', ['id' => $event->id])->with('error', 'Event not found.');
 
-        $this->authorize('edit', $event);
+        // $this->authorize('edit', $event);
         return $this->EditEvent($id);
     }
 

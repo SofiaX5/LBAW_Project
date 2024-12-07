@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Comment;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use App\Models\Event;
 
 class CommentController extends Controller
@@ -74,7 +75,7 @@ class CommentController extends Controller
         ]);
 
         $comment = Comment::find($id);
-
+        
         $this->authorize('update', $comment);
 
         $comment->update([
@@ -82,21 +83,30 @@ class CommentController extends Controller
         ]);
 
         $comment->save();
-
+        
+        if (Auth::guard('admin')->check()) {
+            return redirect()->route('admin.events.show', ['id' => $comment->event_id]);
+        }
         return redirect()->route('events.show', ['id' => $comment->event_id]);
-
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(int $id)
+    public function destroy(Request $request, int $id)
     {
         $comment = Comment::find($id);
         $this->authorize('delete', $comment);
     
         $comment->delete();
         
+        if (Auth::guard('admin')->check()) {
+            return redirect()->route('admin.events.show', ['id' => $comment->event_id]);
+        }
         return redirect()->route('events.show', ['id' => $comment->event_id]);   
+    }
+
+    public function vote(Request $request) {
+        
     }
 }

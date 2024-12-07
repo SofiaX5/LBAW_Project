@@ -29,7 +29,7 @@
             @if (Auth::guard('admin')->check())
             <form method="POST" class="content-forms"  action="{{ route('admin.users.update', ['id' => $user->id]) }}">
             @else
-            <form method="POST" class="content-forms" action="{{ route('users.profile.update', ['id' => $user->id]) }}" enctype="multipart/form-data">
+            <form method="POST" class="content-forms" action="{{ route('users.update', ['id' => $user->id]) }}" enctype="multipart/form-data">
             @endif
                 {{ csrf_field() }}
                 <input type="hidden" name="_method" value="PUT">

@@ -43,9 +43,9 @@ Route::get('/about_us', [StaticController::class, 'about_us'])->name('about_us')
 Route::get('/contacts', [StaticController::class, 'contacts'])->name('contacts');
 
 // User
-Route::get('/users/{id}', [UserController::class, 'show'])->name('users.profile');
-Route::get('/users/{id}/edit', [UserController::class, 'edit'])->name('users.profile.edit');
-Route::put('/users/{id}', [UserController::class, 'update'])->name('users.profile.update');
+Route::get('/users/{id}', [UserController::class, 'show'])->name('users.show');
+Route::get('/users/{id}/edit', [UserController::class, 'edit'])->name('users.edit');
+Route::put('/users/{id}', [UserController::class, 'update'])->name('users.update');
 Route::delete('/users/{id}', [UserController::class, 'destroy'])->name('users.destroy');
 Route::get('/users/{id}/myEvents', [UserController::class, 'myEvents'])->name('users.events');
 
@@ -102,6 +102,8 @@ Route::middleware('auth:admin')->group(function () {
         Route::get('/{id}/edit', [AdminEventController::class, 'edit'])->name('admin.events.edit');
         Route::put('/{id}', [AdminEventController::class, 'update'])->name('admin.events.update');
         Route::delete('/{id}', [AdminEventController::class, 'destroy'])->name('admin.events.destroy');
+        Route::put('/comments/{id}', [CommentController::class, 'update'])->name('admin.comments.update');
+        Route::delete('comments/{id}', [CommentController::class, 'destroy'])->name('admin.comments.destroy');
     });
 
     Route::prefix('/admin/reports')->group(function () {
@@ -121,7 +123,6 @@ Route::middleware('auth:admin')->group(function () {
         Route::get('/{id}/edit', [AdminController::class, 'edit'])->name('admin.profile.edit');
         Route::put('/{id}', [AdminController::class, 'update'])->name('admin.profile.update');
     });
-    
 });
 
 // Invites

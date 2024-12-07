@@ -5,7 +5,7 @@
 
 <div class="d-flex flex-column align-items-center">
     @if (isset($id))
-    <a href="{{ route('users.profile', $id) }}">
+    <a href="{{ route('users.show', $id) }}">
     @endif
 
     <div class="card user-card d-flex flex-column align-items-center w-[200px] gap-6 p-6">

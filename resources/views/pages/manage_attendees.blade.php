@@ -16,7 +16,6 @@
             <table class="table table-striped">
                 <thead>
                     <tr>
-                        {{-- Missing profile picture --}}
                         <th></th>
                         <th>Name</th>
                         <th>Username</th>
@@ -27,13 +26,19 @@
                 <tbody>
                     @foreach ($attendees as $attendee)
                         <tr>
-                            <td> <img class="profile-picture" src="/images/{{ $attendee->image?->url }}" alt="Profile Picture" width="70" height="70"> </td>
+                            <td class="fs-4 p-3">
+                                @if (empty($attendee->image->url))
+                                    <img id="profile-img" width="70" height="70" src="/icons/profile.png" alt="Profile Image">
+                                @else
+                                    <img id="profile-img" width="70" height="70" src="{{ asset('images/' . $attendee->image->url) }}" alt="Profile Image">
+                                @endif
+                            </td>
                             <td>{{ $attendee->name }}</td>
                             <td>{{ $attendee->username }}</td>
                             <td>{{ $attendee->email }}</td>
                             <td>
                                 <div class="d-flex gap-6">
-                                    <a href="{{ route('users.profile', $attendee->id) }}" class="button"> View profile </a>
+                                    <a href="{{ route('users.show', $attendee->id) }}" class="button"> View profile </a>
                                     <form action="{{ route('events.manage_attendees.remove', ['id' => $event->id, 'attendee_id' => $attendee->id]) }}" method="GET" onsubmit="return confirm('Are you sure you want to remove this attendee?')">
                                         {{ csrf_field() }}
                                         <button type="submit" class="button d-flex">

@@ -26,11 +26,16 @@
         @php
             $user_id = Auth::user()->id;
             $is_attendee = $event->attendees()->where('attendee_id', '=', $user_id)->first() != NULL;
+            $prefix = '';
+            if (Auth::user()->isAdmin()) {
+                $prefix = 'admin.';
+            }
         @endphp
     @else
         @php
             $user_id = -1;
             $is_attendee = false;
+            $prefix = '';
         @endphp
     @endif
 
@@ -63,7 +68,7 @@
                             <a class="button" href="{{ route('login.form') }}"> Join Event </a>
                         @endif
                     @endcan
-                    @can('edit', $event)
+                    @can('manageAttendees', $event)
                         <a id="b" class="button" href="{{ route('events.manage_attendees', ['id' => $event->id]) }}"> Manage Attendees </a>
                     @endcan
                     <div id="list-attendees-container"> </div>
@@ -107,7 +112,7 @@
 
                     @can('edit', $event)
                         <span id="event_edit" class="mb-6 ml-6">
-                            <a href="{{ route('events.edit', ['id' => $event->id]) }} ">
+                            <a href="{{ route($prefix . 'events.edit', ['id' => $event->id]) }} ">
                                 <svg class="w-[48px] h-[48px] text-gray-800 dark:text-black contextual-help-subject" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
                                     <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4" d="m14.304 4.844 2.852 2.852M7 7H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1v-4.5m2.409-9.91a2.017 2.017 0 0 1 0 2.853l-6.844 6.844L8 14l.713-3.565 6.844-6.844a2.015 2.015 0 0 1 2.852 0Z"/>
                                 </svg>
@@ -193,21 +198,23 @@
             </div>
         </div>
 
-        @canany(['isAttendee', 'isHost'], $event)
-            <div id="comments-container" class="row">
-                <div class="col-12 col-xl mt-6">
-                    <h3 class="display-3">Add a comment</h3>
-                    <div class="m-3">
-                        <form action="{{ route('comments.store') }}" method="post">
-                            {{ csrf_field() }}
-                            <input type="hidden" name="author_id" id="author_id" value="{{ Auth::user()->id }}">
-                            <input type="hidden" name="event_id" id="event_id" value="{{ $event->id }}">
-                            <textarea class="p-2" name="comment" id="comment" cols="30" rows="10" placeholder="Your Comment" required></textarea>
-                            <button class="button mt-3" type="submit">Post Comment</button>
-                        </form>
-                    </div>  
-                </div>
-
+        <div id="comments-container" class="row">
+            @canany(['isAttendee', 'isHost'], $event)
+                    <div class="col-12 col-xl mt-6">
+                        <h3 class="display-3">Add a comment</h3>
+                        <div class="m-3">
+                            <form action="{{ route('comments.store') }}" method="post">
+                                {{ csrf_field() }}
+                                <input type="hidden" name="author_id" id="author_id" value="{{ Auth::user()->id }}">
+                                <input type="hidden" name="event_id" id="event_id" value="{{ $event->id }}">
+                                <textarea class="p-2" name="comment" id="comment" cols="30" rows="10" placeholder="Your Comment" required></textarea>
+                                <button class="button mt-3" type="submit">Post Comment</button>
+                            </form>
+                        </div>  
+                    </div>
+            @endcanany
+            
+            @canany(['isAttendee', 'isHost', 'admin'], $event)
                 <div class="col-12 col-xl mr-6 mt-6 pr-6">
                     <h3 class="display-3">Comments</h3>
                     <div class="pr-2" id="comments">
@@ -218,8 +225,9 @@
                         @endforelse
                     </div>
                 </div>
-            </div>
-        @endcanany
+            @endcanany
+        </div>
+
     @else
         <div class="container-content d-flex h-75 text-center align-items-center justify-content-center">
             <div class="m-auto">
