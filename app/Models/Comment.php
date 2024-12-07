@@ -46,4 +46,12 @@ class Comment extends Model
     public function votes() {
         return $this->belongsToMany(User::class, 'vote', 'comment_id', 'voter_id');
     }
+
+    public function vote($user_id) {
+        $this->votes()->attach($user_id);
+    }
+
+    public function unvote($user_id) {
+        $this->votes()->detach($user_id);
+    }
 }

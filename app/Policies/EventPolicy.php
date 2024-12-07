@@ -70,13 +70,6 @@ class EventPolicy
         return $event->attendees()->where('attendee_id', '=', $auth_user->id)->first() != NULL;
     }
 
-    public function isHost(UserInterface $auth_user, Event $event) {
-        if ($auth_user->isAdmin()) {
-            return false;
-        }
-        return $auth_user->id == $event->host_id;
-    }
-
     public function notHost(UserInterface $auth_user, Event $event) {
         if ($auth_user->isAdmin()) {
             return false;
@@ -90,10 +83,6 @@ class EventPolicy
         }
         $is_attendee = $event->attendees()->where('attendee_id', '=', $auth_user?->id)->first() != NULL;
         return !$event->private || $is_attendee || $event->host_id == $auth_user?->id;
-    }
-
-    public function admin(UserInterface $auth_user, Event $event) : bool {
-        return $auth_user->isAdmin();
     }
 
 }
