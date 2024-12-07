@@ -7,7 +7,7 @@
         <p>No reports found.</p>
     @else
         <div class="pagination-container fs-4 mt-3 mb-3">
-            {{ $reports->links() }}
+            {{ $reports->links('pagination::bootstrap-5') }}
         </div>
 
         <table class="table table-striped">

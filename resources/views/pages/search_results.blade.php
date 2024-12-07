@@ -148,7 +148,11 @@
         @if ($events->isEmpty())
             <h1 class="fs-2 fw-bold"> No events found matching your search criteria. </h1>
         @else
-            <h1 class="fs-2 fw-bold"> Search Results for "{{ $query }}" </h1>
+            @if (empty($query))
+                <h1 class="fs-2 fw-bold"> Search Results </h1>
+            @else
+                <h1 class="fs-2 fw-bold"> Search Results for "{{ $query }}" </h1>
+            @endif
             <div class="pagination-container fs-4 mt-3 mb-3">
                 {{ $events->links('pagination::bootstrap-5') }}
             </div>
