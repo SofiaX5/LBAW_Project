@@ -342,6 +342,28 @@ div.contextual-help {
   background-clip: padding-box; 
 }
 
+/* Report */
+#report-modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#modal-content {
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+  width: 500px; /* Largura do modal */
+  max-width: 90%; /* Não ultrapassar 90% da largura da tela */
+}
+
+
 
 /* Checkbox 
 .hidden-checkbox {

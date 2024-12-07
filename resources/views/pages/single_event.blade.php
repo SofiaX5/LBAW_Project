@@ -63,20 +63,7 @@
                                 <p id="success-message" class="position absolute"> </p>   
                             </form>
                             
-                            <a class="button" href="#" onclick="document.getElementById('report-modal').style.display='block'; return false;">Report Event</a>
-
-                            <div id="report-modal" style="display: none;">
-                                <div class="modal-content">
-                                    <h2>Report Event</h2>
-                                    <form action="{{ route('events.report', $event->id) }}" method="POST">
-                                        @csrf
-                                        <textarea name="message" placeholder="Describe the issue..." required></textarea>
-                                        <button type="submit">Submit Report</button>
-                                        <button type="button" onclick="document.getElementById('report-modal').style.display='none';">Cancel</button>
-                                    </form>
-                                </div>
-                            </div>
-
+                            <a class="button" href="#" onclick="document.getElementById('report-modal').style.display='flex'; return false;">Report Event</a>
                         @else
                             <a class="button" href="{{ route('login.form') }}"> Join Event </a>
                         @endif
@@ -88,8 +75,8 @@
                 </div>
 
                 <div id="report-modal" style="display: none;">
-                    <div class="modal-content">
-                        <h2 class="fs-3 mb-2 medium">Report Event</h2>
+                    <div id="modal-content" class="container-content">
+                        <h2 class="fs-2 mb-3 medium">Report Event</h2>
                         <form action="{{ route('events.report', $event->id) }}" method="POST">
                             @csrf
                             <textarea class="fs-4 mt-1 mb-3 p-2" name="message" placeholder="Describe the issue..." required> </textarea>
@@ -135,12 +122,13 @@
                     @endcan
                 </div>
 
-                @php
-
-                @endphp
-                <a id="event-host" class="mb-2" href="{{ route($prefix . 'users.show', ['id' => $event->host_id]) }}">
-                    <h2> <span class="fw-bold"> By: </span> {{ $event->findHost($event->host_id)->username }} </h2>
-                </a>
+                @if (Auth::guard('admin')->check())
+                    <a id="event-host" class="mb-2" href="{{ route('admin.users.show', ['id' => $event->host_id]) }}">
+                @else
+                    <a id="event-host" class="mb-2" href="{{ route('users.profile', ['id' => $event->host_id]) }}">
+                @endif
+                        <h2> <span class="fw-bold"> By: </span> {{ $event->findHost($event->host_id)->username }} </h2>
+                    </a>
 
                 <p id="event-description"> {{ $event->description }}</p>
                 
