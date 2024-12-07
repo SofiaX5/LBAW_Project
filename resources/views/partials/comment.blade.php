@@ -68,9 +68,9 @@
             @can('delete', $comment)
                 <div class="comment-info col delete comment-button-containers">
                     @if (Auth::guard('admin')->check())
-                    <form method="POST" action="{{ route('admin.comments.destroy', ['id' => $comment->id]) }}" onsubmit="confirm('Are you sure you want to delete this comment?')">
+                    <form method="POST" action="{{ route('admin.comments.destroy', ['id' => $comment->id]) }}" onsubmit="if(!confirm('Are you sure you want to delete this comment?')) {event.preventDefault(); }">
                     @else
-                    <form method="POST" action="{{ route('comments.destroy', ['id' => $comment->id]) }}" onsubmit="confirm('Are you sure you want to delete this comment?')">
+                    <form method="POST" action="{{ route('comments.destroy', ['id' => $comment->id]) }}" onsubmit="if(!confirm('Are you sure you want to delete this comment?')) {event.preventDefault(); }">
                     @endif
                         {{ csrf_field() }}
                         @method('DELETE')
