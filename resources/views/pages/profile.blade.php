@@ -42,16 +42,18 @@
 
             <div id="profile-buttons" class="d-flex flex-column">
                     @if (Auth::user()->id != $user->id)
-                        <a class="button" href="#" onclick="document.getElementById('report-modal').style.display='block'; return false;">Report user</a>
+                        <a class="button" href="#" onclick="document.getElementById('report-modal').style.display='flex'; return false;">Report user</a>
 
                         <div id="report-modal" style="display: none;">
-                            <div class="modal-content">
-                                <h2>Report Event</h2>
+                            <div id="modal-content" class="container-content">
+                                <h2 class="fs-2 mb-3 medium">Report User</h2>
                                 <form action="{{ route('users.report', $user->id) }}" method="POST">
                                     @csrf
-                                    <textarea name="message" placeholder="Describe the issue..." required></textarea>
-                                    <button type="submit">Submit Report</button>
-                                    <button type="button" onclick="document.getElementById('report-modal').style.display='none';">Cancel</button>
+                                    <textarea class="fs-4 mt-1 mb-3 p-2" name="message" placeholder="Describe the issue..." required></textarea>
+                                    <div class="d-flex justify-content-center gap-6 mt-3">
+                                        <button class="button fs-5 d-flex align-items-center h-[40px]" type="button" onclick="document.getElementById('report-modal').style.display='none';">Cancel</button>
+                                        <button class="button fs-5 d-flex align-items-center h-[40px]" type="submit">Submit Report</button>
+                                    </div>
                                 </form>
                             </div>
                         </div>

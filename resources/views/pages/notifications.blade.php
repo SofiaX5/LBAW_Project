@@ -12,12 +12,16 @@
 <section id="notifications">
     <div class="d-flex gap-6">
         <div class="container-content w-50 pr-6 mr-6 pl-6 ml-6">
-            <h1 class="fs-2 fw-bold mb-4"> Your Event Notifications </h1>
-            <div id="notifications-container" class="d-flex flex-column gap-6 m-2">
-                @foreach ($notifications as $notification)
-                    @include('partials.notification', ['notification' => $notification])
-                @endforeach
-            </div>
+            <h1 class="fs-2 fw-bold mb-4"> Your Notifications </h1>
+            @if ($notifications->isEmpty())
+                <p class="fs-4 ml-3"> No notifications </p>
+            @else
+                <div id="notifications-container" class="d-flex flex-column gap-6 m-2">
+                    @foreach ($notifications as $notification)
+                        @include('partials.notification', ['notification' => $notification])
+                    @endforeach
+                </div>
+            @endif
         </div>
 
         <div id="invite-container" class="container-content w-50 pr-6 mr-6 pl-6 ml-6">
