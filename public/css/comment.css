@@ -6,6 +6,10 @@
     form {
         margin: 0;
     }
+
+    h4 {
+        margin: 0;
+    }
 }
 
 .comment-content, .update-comment {
@@ -34,10 +38,13 @@
 .comment-button, .comment-button:hover, .comment-button:focus {
     border: none;
     background-color: transparent;
+    margin-bottom: 7px;
 }
 
 .comment-info-container {
     position: relative;
+    display: flex;
+    align-items: center;
 }
 
 .edit {
@@ -62,4 +69,10 @@
     width: 38px;
     display: flex;
     align-items: center;
+}
+
+.comment-button-container {
+    width: 30px;
+    height: 30px;
+    padding: 0;
 }

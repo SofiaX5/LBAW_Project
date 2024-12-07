@@ -106,7 +106,21 @@ class CommentController extends Controller
         return redirect()->route('events.show', ['id' => $comment->event_id]);   
     }
 
-    public function vote(Request $request) {
+    public function vote(Request $request, int $id) {
         
+        $comment = Comment::find($id);
+        $this->authorize('vote', $comment);
+
+        $user = Auth::user();
+
+        $already_voted = $comment->votes()->where('voter_id', '=', $user->id)->first() != NULL;
+
+        if ($already_voted) $comment->unvote($user->id);
+        else $comment->vote($user->id);
+
+        return response()->json([
+            'success' => true,
+            'count' => count($comment->votes),
+        ]);
     }
 }

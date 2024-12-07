@@ -11,14 +11,6 @@ use App\Interfaces\UserInterface;
 
 class CommentPolicy
 {
-    public function before(UserInterface $user, string $ability): bool|null
-    {
-        if ($user->isAdmin()) {
-            return true;
-        }
-        return null;
-    }
-
     /**
      * Determine whether the user can view any models.
      */
@@ -52,9 +44,7 @@ class CommentPolicy
      */
     public function update(UserInterface $user, Comment $comment): bool
     {
-        if ($user->isAdmin()) {
-            return false;
-        }
+        if ($user->isAdmin()) return true;
 
         return $user->id == $comment->author_id;
     }
@@ -64,6 +54,8 @@ class CommentPolicy
      */
     public function delete(UserInterface $user, Comment $comment): bool
     {   
+        if ($user->isAdmin()) return true;
+        
         $event = Event::find($comment->event_id);
         $is_author = $user->id == $comment->author_id;
         $is_host = $event->host_id == $user->id;
@@ -71,7 +63,12 @@ class CommentPolicy
     }
 
     public function vote(UserInterface $user, Comment $comment) : bool {
+        
+        if ($user->isAdmin()) return false;
+        
         $event = Event::find($comment->event_id);
         $is_attendee = $event->attendees()->where('attendee_id', '=', $user->id)->first() != NULL;
+        $is_host = $event->host_id == $user->id;
+        return $is_attendee || $is_host;
     }
 }

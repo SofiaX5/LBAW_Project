@@ -408,6 +408,64 @@
                 editPress(edit.id);
             });
         });
+
+        var upvote_buttons = document.querySelectorAll('.upvote-button');
+        upvote_buttons.forEach((upvote) => {
+            upvote.addEventListener('click', async function(e) {
+                e.preventDefault();
+                var id = upvote.id;
+                id = id.split("-");
+                id = id[2];
+
+                route = document.querySelector(('#route-').concat(id));
+                route = route.value;
+
+                var response = await fetch(route, {
+                    method: "GET",
+                    headers: {},
+                });
+
+                response = await response.json();
+                if (response['success']) {
+                    up = document.querySelector(('#upvote-button-').concat(id));
+                    down = document.querySelector(('#downvote-button-').concat(id));
+                    count = document.querySelector(('#vote-count-').concat(id));
+
+                    up.style.display = "none";
+                    down.style.display = "block";
+                    count.textContent = response['count'];
+                }
+            });
+        });
+
+        var downvote_buttons = document.querySelectorAll('.downvote-button');
+        downvote_buttons.forEach((downvote) => {
+            downvote.addEventListener('click', async function(e) {
+                e.preventDefault();
+                var id = downvote.id;
+                id = id.split("-");
+                id = id[2];
+
+                route = document.querySelector(('#route-').concat(id));
+                route = route.value;
+
+                var response = await fetch(route, {
+                    method: "GET",
+                    headers: {},
+                });
+
+                response = await response.json();
+                if (response['success']) {
+                    up = document.querySelector(('#upvote-button-').concat(id));
+                    down = document.querySelector(('#downvote-button-').concat(id));
+                    count = document.querySelector(('#vote-count-').concat(id));
+
+                    up.style.display = "block";
+                    down.style.display = "none";
+                    count.textContent = response['count'];
+                }
+            });
+        });
     }
     </script>
     @endpush
