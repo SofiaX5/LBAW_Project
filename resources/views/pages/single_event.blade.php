@@ -386,11 +386,12 @@
                 id = id[1];
 
                 var edit_form = document.getElementById(('update-').concat(id));
-                edit_form.style.display = "flex";
+                if (edit_form.style.display != "flex") edit_form.style.display = "flex";
+                else edit_form.style.display = "none";
 
                 var content = document.getElementById(('comment-').concat(id));
-                content.style.display = "none";
-                var button = document.getElementById(('button-').concat(id));
+                if (content.style.display != "none") content.style.display = "none";
+                else content.style.display = "block";
             }
 
             window.onload = function() {

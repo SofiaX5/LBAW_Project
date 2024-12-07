@@ -2,13 +2,17 @@
     display: flex;
     align-items: center;
     max-width: fit-content;
+
+    form {
+        margin: 0;
+    }
 }
 
 .comment-content, .update-comment {
     font-size: large;
 }
 
-.update-comment, .comment-button {
+.update-comment {
     display: none;
 }
 
@@ -27,12 +31,8 @@
     overflow: auto;
 }
 
-.edit-comment-button, .delete-comment-button {
+.comment-button, .comment-button:hover, .comment-button:focus {
     border: none;
-    background-color: transparent;
-}
-
-.edit-comment-button:hover, .edit-comment-button:focus, .delete-comment-button:hover, .delete-comment-button:focus {
     background-color: transparent;
 }
 
