@@ -18,9 +18,12 @@
         @php if ($notification->type == "Event") { @endphp
             <img class="w-[40px] h-[40px]" src="/icons/event-calendar.png" alt="User Image">
             <div class="d-flex flex-column gap-1">
-                <a href="{{ route('events.show', ['id' => $notification->event->id]) }}">
-                    <p class="notif-hover fs-4 medium"> <span class="fw-bold">EVENT:</span> {{$notification->event->name}}</p>
-                </a>
+                <div class="d-flex">
+                    <p class="fs-4 fw-bold mr-2">EVENT:</p>
+                    <a href="{{ route('events.show', ['id' => $notification->event->id]) }}">
+                        <p class="notif-hover fs-4 medium"> {{$notification->event->name}}</p>
+                    </a>
+                </div>
                 <p class="fs-4 medium"> {{$notification->content}}</p>
             </div>
         @php } else if ($notification->type == "Invite") { @endphp
@@ -28,7 +31,7 @@
             <div class="d-flex flex-column gap-1">
                 <div class="d-flex">
                     <p class="fs-4 fw-bold mr-2">INVITE BY:</p> 
-                    <a href="{{ route('users.profile', ['id' => $notification->invite->inviter->id]) }}">
+                    <a href="{{ route('users.show', ['id' => $notification->invite->inviter->id]) }}">
                         <p class="notif-hover fs-4 medium">{{$notification->invite->inviter->username}}</p>
                     </a>
                 </div>
