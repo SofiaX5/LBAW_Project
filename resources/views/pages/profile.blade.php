@@ -41,7 +41,7 @@
             </div>
 
             <div id="profile-buttons" class="d-flex flex-column">
-                    @if (Auth::user()->id != $user->id)
+                    @if (Auth::user()->id != $user->id && !Auth::guard('admin')->check())
                         <a class="button" href="#" onclick="document.getElementById('report-modal').style.display='flex'; return false;">Report user</a>
 
                         <div id="report-modal" style="display: none;">

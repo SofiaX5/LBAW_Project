@@ -117,9 +117,13 @@
                     @endcan
                 </div>
 
-                <a id="event-host" class="mb-2" href="{{ route('users.profile', ['id' => $event->host_id]) }}">
-                    <h2> <span class="fw-bold"> By: </span> {{ $event->findHost($event->host_id)->username }} </h2>
-                </a>
+                @if (Auth::guard('admin')->check())
+                    <a id="event-host" class="mb-2" href="{{ route('admin.users.show', ['id' => $event->host_id]) }}">
+                @else
+                    <a id="event-host" class="mb-2" href="{{ route('users.profile', ['id' => $event->host_id]) }}">
+                @endif
+                        <h2> <span class="fw-bold"> By: </span> {{ $event->findHost($event->host_id)->username }} </h2>
+                    </a>
 
                 <p id="event-description"> {{ $event->description }}</p>
                 
