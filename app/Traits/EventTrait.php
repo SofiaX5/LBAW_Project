@@ -54,6 +54,7 @@ trait EventTrait
         ]);
 
         $event = Event::find($id);
+        $privacy = $request->has('private');
 
         $event->update([
             'name' => $request->input('name'),
@@ -61,6 +62,7 @@ trait EventTrait
             'date_time' => $request->input('date_time'),
             'location' => $request->input('location'),
             'capacity' => $request->input('capacity') ?: null,
+            'private' => $privacy,
         ]);
 
         $event->tags()->sync($request->input('tags', []));

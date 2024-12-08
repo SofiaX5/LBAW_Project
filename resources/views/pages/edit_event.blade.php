@@ -75,6 +75,15 @@
                 </div>
 
                 <div class="form-group">
+                    @if($event->private)
+                    <input type="checkbox" name="private" id="private" checked>
+                    @else
+                    <input type="checkbox" name="private" id="private">
+                    @endif
+                    <label for="private">Private</label>
+                </div>
+
+                <div class="form-group">
                     <label for="tags">Tags:</label><br>
                     <div class="d-flex flex-wrap gap-3">
                         @foreach ($tags as $tag)
