@@ -79,4 +79,14 @@ class User extends Authenticatable implements UserInterface
     public function isAdmin() : bool {
         return false;
     }
+
+    public function hasEventWithMoreThan1000Attendees(){
+        return $this->hostEvents()
+            ->whereHas('attendees', function ($query) {
+                $query->select('event_id')
+                    ->groupBy('event_id')
+                    ->havingRaw('COUNT(attendee_id) > ?', [1000]);
+            })
+            ->exists();
+    }
 }
