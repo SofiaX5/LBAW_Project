@@ -27,7 +27,7 @@
     
     @if ($report->status == 'Pending' && $report->type == 'Event')
         <div class="d-flex p-6 gap-6 justify-content-center">
-            <form action="{{ route('admin.reports.updateKeepEvent', ['id' => $report->id]) }}" method="POST">
+            <form action="{{ route('admin.reports.updateSolveReport', ['id' => $report->id]) }}" method="POST">
                 @csrf
                 @method('PUT')
                 <button type="submit" class="button solve-button w-[100px]"> Solve </button>
@@ -43,7 +43,7 @@
 
     @if ($report->status == 'Pending' && $report->type == 'User')
         <div class="d-flex p-6 gap-6 justify-content-center">
-            <form action="{{ route('admin.reports.updateKeepUser', ['id' => $report->id]) }}" method="POST">
+            <form action="{{ route('admin.reports.updateSolveReport', ['id' => $report->id]) }}" method="POST">
                 @csrf
                 @method('PUT')
                 <button type="submit" class="button solve-button w-[100px]"> Solve </button>
@@ -71,13 +71,29 @@
                 <button type="submit" class="button solve-button w-[100px]"> Unblock </button>
             </form> 
 
-            <form action="{{ route('admin.reports.updateKeepUser', ['id' => $report->id]) }}" method="POST">
+            <form action="{{ route('admin.reports.updateSolveReport', ['id' => $report->id]) }}" method="POST">
                 @csrf
                 @method('PUT')
                 <button type="submit" class="button delete-button w-[140px]">Reject </button>
             </form>
         </div>   
     @endif
+
+    @if ($report->status == 'Pending' && $report->type == 'Verified Host')
+        <div class="d-flex p-6 gap-6 justify-content-center">
+            <form action="{{ route('admin.reports.updateVerifyUser', ['id' => $report->id]) }}" method="POST">
+                @csrf
+                @method('PUT')
+                <button type="submit" class="button solve-button w-[100px]"> Accept </button>
+            </form> 
+
+            <form action="{{ route('admin.reports.updateSolveReport', ['id' => $report->id]) }}" method="POST">
+                @csrf
+                @method('PUT')
+                <button type="submit" class="button delete-button w-[140px]"> Deny </button>
+            </form>
+        </div> 
+    @endif 
 
 </section>
 @endsection

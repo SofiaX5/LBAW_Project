@@ -38,6 +38,9 @@
                 @if (Auth::check() && (Auth::user()->id == $user->id) || Auth::guard('admin')->check())
                     <p> <span class="title"> Email:</span>  {{ $user->email }}</p>
                 @endif
+                @if (Auth::user()->hasEventWithMoreThan1000Attendees())
+                <p> <span class="title"> Verified !! </span></p>
+                @endif
             </div>
 
             <div id="profile-buttons" class="d-flex flex-column">
@@ -62,6 +65,24 @@
                     <div class="d-flex">
                         <a class="button ml-2 mr-2" href="{{ route('users.edit', ['id' => $user->id]) }}"> Edit profile </a> 
                         <a class="button ml-2 mr-2" href="{{ url('/logout') }}"> Logout </a> 
+                       
+                        @if (!Auth::user()->verified_host && Auth::user()->hasEventWithMoreThan1000Attendees())
+                        <a class="button" href="#" onclick="document.getElementById('report-verified').style.display='flex'; return false;">Ask to be verified</a>
+
+                        <div id="report-verified" style="display: none;">
+                            <div id="modal-content" class="container-content">
+                                <h2 class="fs-2 mb-3 medium">I want to be verified</h2>
+                                <form action="{{ route('users.reportVerified', $user->id) }}" method="POST">
+                                    @csrf
+                                    <textarea class="fs-4 mt-1 mb-3 p-2" name="message" placeholder="Describe the issue..." required></textarea>
+                                    <div class="d-flex justify-content-center gap-6 mt-3">
+                                        <button class="button fs-5 d-flex align-items-center h-[40px]" type="button" onclick="document.getElementById('report-verified').style.display='none';">Cancel</button>
+                                        <button class="button fs-5 d-flex align-items-center h-[40px]" type="submit">Submit Report</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                        @endif
                     </div>
                     
                     <div class="d-flex justify-content-center mt-1">

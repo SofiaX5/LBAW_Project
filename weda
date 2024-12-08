@@ -1,15 +1,16 @@
-  Admin[m
-  Authentication[m
-  adminSearch[m
-  alex[m
-  copiamain[m
-  correctingBugs[m
-  correctingMergeMistake[m
-  home[m
-* [32mmain[m
-  pessoal[m
-  recoverPassword[m
-  reports[m
-  roulette[m
-  tag[m
-  tagAndFilters[m
+SELECT 
+    e.id AS event_id,
+    e.name AS event_name,
+    u.name AS host_name,
+    COUNT(a.attendee_id) AS total_attendees
+FROM 
+    event e
+JOIN 
+    users u ON e.host_id = u.id
+LEFT JOIN 
+    attendee a ON e.id = a.event_id
+GROUP BY 
+    e.id, e.name, u.name
+ORDER BY 
+    total_attendees DESC;
+

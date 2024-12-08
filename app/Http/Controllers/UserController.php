@@ -127,6 +127,22 @@ class UserController extends Controller
         return redirect()->back()->with('success', 'Report submitted successfully!');
     }
 
+    public function reportVerified(Request $request){
+        //$this->authorize('report', $user);
+
+        $validatedData = $request->validate([
+            'message' => 'required|string',
+        ]);
+        Report::create([
+            'reporter_id' => auth()->id(),
+            'message' => $validatedData['message'],
+            'type' => 'Verified Host',
+            'status' => 'Pending',
+        ]);
+
+        return redirect()->back()->with('success', 'Report submitted successfully!');
+    }
+
     public function submitAppeal(Request $request){
 
         $validated = $request->validate([

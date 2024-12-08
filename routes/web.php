@@ -50,6 +50,7 @@ Route::put('/users/{id}', [UserController::class, 'update'])->name('users.update
 Route::delete('/users/{id}', [UserController::class, 'destroy'])->name('users.destroy');
 Route::get('/users/{id}/myEvents', [UserController::class, 'myEvents'])->name('users.events');
 
+Route::post('/users/reportVerified', [UserController::class, 'reportVerified'])->name('users.reportVerified');
 Route::post('/users/{id}/report', [UserController::class, 'report'])->name('users.report');
 Route::get('/users/{id}/myEvents', [UserController::class, 'myEvents'])->name('users.events');
 
@@ -111,11 +112,11 @@ Route::middleware('auth:admin')->group(function () {
         Route::get('/', [AdminReportController::class, 'index'])->name('admin.reports.index');        
         Route::get('/{id}', [AdminReportController::class, 'show'])->name('admin.reports.show');   
         Route::delete('/{id}/deleteEvent', [AdminReportController::class, 'updateDelEvent'])->name('admin.reports.updateDelEvent');
-        Route::put('/{id}/keepEvent', [AdminReportController::class, 'updateKeepEvent'])->name('admin.reports.updateKeepEvent');
         Route::delete('/{id}/deleteUser', [AdminReportController::class, 'updateDelUser'])->name('admin.reports.updateDelUser');
-        Route::put('/{id}/keepUser', [AdminReportController::class, 'updateKeepUser'])->name('admin.reports.updateKeepUser');
         Route::put('/{id}/blockUser', [AdminReportController::class, 'updateBlockUser'])->name('admin.reports.updateBlockUser');
         Route::put('/{id}/unblockUser', [AdminReportController::class, 'updateUnblockUser'])->name('admin.reports.updateUnblockUser');
+        Route::put('/{id}/VerifyUser', [AdminReportController::class, 'updateVerifyUser'])->name('admin.reports.updateVerifyUser');
+        Route::put('/{id}/solveReport', [AdminReportController::class, 'updateSolveReport'])->name('admin.reports.updateSolveReport');
 
     });
 

@@ -51,11 +51,6 @@ class AdminReportController extends Controller
         return $this->solveReport($id);
     }
 
-    // Here we resolve the report but we keep the event
-    public function updateKeepEvent(string $id){
-        return $this->solveReport($id);
-    }
-
     // Here we resolve the report while deleting the user also
     public function updateDelUser(string $id){
         $report = Report::find($id);
@@ -74,11 +69,6 @@ class AdminReportController extends Controller
         }
 
         return $this->solveReport($id);        
-    }
-
-    // Here we resolve the report but we keep the user
-    public function updateKeepUser(string $id){
-        return $this->solveReport($id);
     }
 
     public function updateBlockUser(string $id){
@@ -106,6 +96,24 @@ class AdminReportController extends Controller
         $user->blocked = false;
         $user->save();
 
+        return $this->solveReport($id);
+    }
+
+    public function updateVerifyUser(string $id){
+        $report = Report::find($id);
+        if (!$report) return redirect()->back()->with('error', 'Report not found.');  
+        
+        $user = $report->reporter;
+        if ($user->verified_host) return redirect()->back()
+                                        ->with('error', 'User already verified.');
+        
+        $user->verified_host = true;
+        $user->save();
+
+        return $this->solveReport($id);
+    }
+
+    public function updateSolveReport(string $id){
         return $this->solveReport($id);
     }
 
