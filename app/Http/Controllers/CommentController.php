@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Comment;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Validator;
 use App\Models\Event;
 
 class CommentController extends Controller
@@ -70,8 +71,9 @@ class CommentController extends Controller
      */
     public function update(Request $request, int $id)
     {
+
         $request->validate([
-            'update_comment' => 'required|string|max:1000'
+            'new_comment' => 'required|string|max:1000'
         ]);
 
         $comment = Comment::find($id);
@@ -79,10 +81,14 @@ class CommentController extends Controller
         $this->authorize('update', $comment);
 
         $comment->update([
-            'content' => $request->update_comment,
+            'content' => $request->new_comment,
         ]);
 
         $comment->save();
+
+        return response()->json([
+            'success' => true,
+        ]);
         
         if (Auth::guard('admin')->check()) {
             return redirect()->route('admin.events.show', ['id' => $comment->event_id]);
