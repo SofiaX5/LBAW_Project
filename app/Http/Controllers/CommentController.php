@@ -123,4 +123,27 @@ class CommentController extends Controller
             'count' => count($comment->votes),
         ]);
     }
+
+    public function reply(Request $request, int $id)
+    {
+        $request->validate([
+            'author_id' => 'required|integer',
+            'event_id' => 'required|integer',
+            'comment' => 'required|string|max:1000'
+        ]);
+
+        $comment = Comment::find($id);
+        $this->authorize('reply', $comment);
+
+        $reply = Comment::create([
+            'author_id' => $request->author_id,
+            'event_id' => $request->event_id,
+            'content' => $request->comment,
+            'date_time' => new \DateTime(),
+        ]);
+
+        $comment->addReply($reply->id);
+
+        return redirect()->route('events.show', ['id' => $request->event_id]);
+    }
 }

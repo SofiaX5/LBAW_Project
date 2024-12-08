@@ -142,3 +142,6 @@ Route::controller(GoogleController::class)->group(function () {
     Route::get('auth/google', 'redirect')->name('google-auth');
     Route::get('auth/google/call-back', 'callbackGoogle')->name('google-call-back');
 });
+
+Route::post('/comments/{id}/reply', [CommentController::class, 'reply'])->name('comments.reply');
+
