@@ -55,6 +55,9 @@
             <button class="button auth-button" type="submit"> Register </button>
 
             <a class="change-button" href="{{ route('login.form') }}"> Login </a>
+
+            <a href="{{ route('google-auth') }}">Continue with Google</a>
+
         </form>
     </div>
 @endsection

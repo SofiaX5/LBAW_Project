@@ -46,6 +46,9 @@
             
         
             <a class="change-button" href="{{ route('register.form') }}"> Register</a>
+
+            <a href="{{ route('google-auth') }}">Continue with Google</a>
+            
             @if (session('success'))
                 <p class="success">
                     {{ session('success') }}
