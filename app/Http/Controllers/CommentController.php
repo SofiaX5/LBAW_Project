@@ -89,11 +89,6 @@ class CommentController extends Controller
         return response()->json([
             'success' => true,
         ]);
-        
-        if (Auth::guard('admin')->check()) {
-            return redirect()->route('admin.events.show', ['id' => $comment->event_id]);
-        }
-        return redirect()->route('events.show', ['id' => $comment->event_id]);
     }
 
     /**
