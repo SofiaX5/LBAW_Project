@@ -29,11 +29,12 @@ DROP TABLE IF EXISTS image CASCADE;
 CREATE TABLE users (
     id SERIAL PRIMARY KEY ,
     name TEXT NOT NULL,
-    username VARCHAR(20) UNIQUE NOT NULL,
+    username VARCHAR(20) UNIQUE,
     email TEXT UNIQUE NOT NULL,
-    password TEXT NOT NULL,
+    password TEXT,
     verified_host BOOLEAN NOT NULL DEFAULT false,
     blocked BOOLEAN NOT NULL DEFAULT false,
+    google_id VARCHAR(50),
     remember_token TEXT
 );
 
@@ -335,7 +336,7 @@ INSERT INTO event (name, host_id, description, date_time, location, capacity, pr
 ('Art Expo', 1, 'Modern art exposition.', '2024-12-15 14:00:00', 'Art Gallery', NULL, TRUE),
 ('Tech Conference', 3, 'Conference for tech enthusiasts.', '2024-12-17 09:00:00', 'Convention Center', 1000, FALSE),
 ('Food Fair', 4, 'Fair with various food trucks.', '2024-12-14 12:00:00', 'Downtown', 400, TRUE),
-('Book Club', 5, 'Monthly book club meeting.', '2024-12-09 18:00:00', 'Library Room 101', NULL, FALSE);
+('Book Club', 5, 'Monthly book club meeting.', '2024-12-10 18:00:00', 'Library Room 101', NULL, FALSE);
 
 
 INSERT INTO attendee (attendee_id, event_id) VALUES 

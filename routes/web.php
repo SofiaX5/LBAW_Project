@@ -17,6 +17,7 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\StaticController;
 use App\Http\Controllers\CommentController;
 use App\Http\Controllers\NotificationController;
+use App\Http\Controllers\GoogleController;
 
 Route::redirect('/', '/home');
 
@@ -135,3 +136,9 @@ Route::post('/comments', [CommentController::class, 'store'])->name('comments.st
 Route::put('/comments/{id}', [CommentController::class, 'update'])->name('comments.update');
 Route::delete('comments/{id}', [CommentController::class, 'destroy'])->name('comments.destroy');
 Route::get('/comments/{id}/vote', [CommentController::class, 'vote'])->name('comments.vote');
+
+
+Route::controller(GoogleController::class)->group(function () {
+    Route::get('auth/google', 'redirect')->name('google-auth');
+    Route::get('auth/google/call-back', 'callbackGoogle')->name('google-call-back');
+});
