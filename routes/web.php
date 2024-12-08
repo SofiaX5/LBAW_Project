@@ -135,3 +135,4 @@ Route::post('/comments', [CommentController::class, 'store'])->name('comments.st
 Route::put('/comments/{id}', [CommentController::class, 'update'])->name('comments.update');
 Route::delete('comments/{id}', [CommentController::class, 'destroy'])->name('comments.destroy');
 Route::get('/comments/{id}/vote', [CommentController::class, 'vote'])->name('comments.vote');
+Route::post('/comments/{id}/reply', [CommentController::class, 'reply'])->name('comments.reply');
