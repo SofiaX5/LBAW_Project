@@ -46,8 +46,7 @@
                 @endif
                 @can('vote', $comment)
                 <div class="comment-info comment-button-container vote-{{ $comment->id }}">
-                    <form method="get">
-                        <input type="hidden" name="route" id="route-{{ $comment->id }}" value="{{ route('comments.vote', ['id' => $comment->id]) }}">
+                    <form method="get" action="{{ route('comments.vote', ['id' => $comment->id]) }}" id="route-{{ $comment->id }}">
                         <button style="display: {{$downvote_display}}" class="comment-button downvote-button" id="downvote-button-{{ $comment->id }}">
                             <svg class="w-[30px] h-[30px] text-gray-800 dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
                                 <path fill-rule="evenodd" d="M15.03 9.684h3.965c.322 0 .64.08.925.232.286.153.532.374.717.645a2.109 2.109 0 0 1 .242 1.883l-2.36 7.201c-.288.814-.48 1.355-1.884 1.355-2.072 0-4.276-.677-6.157-1.256-.472-.145-.924-.284-1.348-.404h-.115V9.478a25.485 25.485 0 0 0 4.238-5.514 1.8 1.8 0 0 1 .901-.83 1.74 1.74 0 0 1 1.21-.048c.396.13.736.397.96.757.225.36.32.788.269 1.211l-1.562 4.63ZM4.177 10H7v8a2 2 0 1 1-4 0v-6.823C3 10.527 3.527 10 4.176 10Z" clip-rule="evenodd"/>
@@ -64,20 +63,20 @@
                 @endcan
             </div>
         </div>
-        <div class="col" id="comment-{{ $comment->id }}">
+        <div class="col" id="comment-content-{{ $comment->id }}">
             <p class="comment-content lead ml-5">{{ $comment->content }}</p>
         </div>
         <div class="col update-comment" id="update-{{ $comment->id }}">
-            @if (Auth::guard('admin')->check())
-            <form method="POST" action="{{ route('admin.comments.update', ['id' => $comment->id]) }}" class="mb-0">
-            @else
-            <form method="POST" action="{{ route('comments.update', ['id' => $comment->id]) }}" class="mb-0">
-            @endif
-                {{ csrf_field() }}
-                @method('PUT')
-                <textarea name="update_comment" class="m-3" cols="30" rows="10">{{ $comment->content }}</textarea>
-                <button type="submit" class="button mb-0 ml-3" id="button-{{ $comment->id }}">Done</button>
-            </form>
+            <div>
+                @if (Auth::guard('admin')->check())
+                <input type="hidden" name="" id="update-route-{{ $comment->id }}" value="{{ route('admin.comments.update', ['id' => $comment->id]) }}">
+                @else
+                <input type="hidden" name="" id="update-route-{{ $comment->id }}" value="{{ route('comments.update', ['id' => $comment->id]) }}">
+                @endif
+                <input type="hidden" name="" id="update-route-{{ $comment->id }}">
+                <textarea name="update_comment" class="m-3 new-comment-content" id="new-comment-content-{{ $comment->id }}" cols="30" rows="10">{{ $comment->content }}</textarea>
+                <button type="submit" class="button mb-0 ml-3 update-comment-button" id="update-button-{{ $comment->id }}">Done</button>
+            </div>
         </div>
         @can('update', $comment)
             <div class="comment-info col edit comment-button-container">
@@ -117,7 +116,6 @@
         @endcan
     </div>
     <div class="ml-6">
-        {{-- {{ print($comment->replies()->get()) }} --}}
         @each('partials.comment', $comment->replies()->orderBy('date_time', 'desc')->get(), 'comment')
     </div>
 </div>

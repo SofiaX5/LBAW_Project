@@ -311,9 +311,12 @@
         if (edit_form.style.display != "flex") edit_form.style.display = "flex";
         else edit_form.style.display = "none";
 
-        var content = document.getElementById(('comment-').concat(id));
+        var content = document.getElementById(('comment-content-').concat(id));
+        
         if (content.style.display != "none") content.style.display = "none";
         else content.style.display = "block";
+
+        edit_form.querySelector('textarea').focus();
     }
 
     window.onload = function() {
@@ -397,6 +400,39 @@
             });
         });
 
+        var updates = document.querySelectorAll('.update-comment-button');
+        updates.forEach((update) => {
+            update.addEventListener('click', async function(e) {
+                e.preventDefault();
+                var id = update.id;
+                id = id.split("-");
+                id = id[2];
+
+                var route = document.querySelector(('#update-route-').concat(id)).value;
+                var new_comment = document.querySelector(('#new-comment-content-').concat(id)).value;
+                // var token = form.querySelector('input').value;
+                var data = new URLSearchParams({ new_comment: new_comment,});
+                var response = await fetch(route, {
+                    method: "PUT",
+                    headers: {
+                        'X-CSRF-TOKEN': '{{ csrf_token() }}',
+                        'Content-Type':'application/x-www-form-urlencoded',
+                    },
+                    body: data,
+                });
+               
+                response = await response.json();
+                if (response['success']) {
+                    var edit_form = document.getElementById(('update-').concat(id));
+                    edit_form.style.display = "none";
+
+                    var content = document.getElementById(('comment-content-').concat(id));
+                    content.innerHTML = '<p class="comment-content lead ml-5">' + new_comment + '</p>';
+                    content.style.display = "block";
+                }
+            });
+        });
+
         var upvote_buttons = document.querySelectorAll('.upvote-button');
         upvote_buttons.forEach((upvote) => {
             upvote.addEventListener('click', async function(e) {
@@ -405,8 +441,7 @@
                 id = id.split("-");
                 id = id[2];
 
-                route = document.querySelector(('#route-').concat(id));
-                route = route.value;
+                route = document.querySelector(('#route-').concat(id)).action;
 
                 var response = await fetch(route, {
                     method: "GET",
@@ -434,8 +469,7 @@
                 id = id.split("-");
                 id = id[2];
 
-                route = document.querySelector(('#route-').concat(id));
-                route = route.value;
+                route = document.querySelector(('#route-').concat(id)).action;
 
                 var response = await fetch(route, {
                     method: "GET",
@@ -474,7 +508,6 @@
                 document.querySelector('#comment').focus();
             })
         })
-
     }
     </script>
     @endpush
