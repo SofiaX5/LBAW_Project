@@ -54,4 +54,16 @@ class Comment extends Model
     public function unvote($user_id) {
         $this->votes()->detach($user_id);
     }
+
+    public function replies() {
+        return $this->belongsToMany(Comment::class, 'reply', 'comment_id', 'reply_id');
+    }
+
+    public function parent() {
+        return $this->belongsToMany(Comment::class, 'reply', 'reply_id', 'comment_id');
+    }
+
+    public function addReply($reply_id) {
+        $this->replies()->attach($reply_id);
+    }
 }

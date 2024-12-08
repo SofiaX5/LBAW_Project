@@ -209,22 +209,22 @@
 
         <div id="comments-container" class="row">
             <div class="col-12 col-xl mt-6" id="new-comment-container" style="display: {{$new_comment}}">
-                <h3 class="display-3">Add a comment</h3>
+                <h3 class="display-3" id="new-comment-title">Add a comment</h3>
                 <div class="m-3">
-                    <form action="{{ route('comments.store') }}" method="post">
+                    <form action="{{ route('comments.store') }}" method="post" id="new-comment-form">
                         {{ csrf_field() }}
-                        <input type="hidden" name="author_id" id="author_id" value="{{ Auth::user()->id }}">
+                        <input type="hidden" name="author_id" id="author_id" value="{{ Auth::user()?->id }}">
                         <input type="hidden" name="event_id" id="event_id" value="{{ $event->id }}">
                         <textarea class="p-2" name="comment" id="comment" cols="30" rows="10" placeholder="Your Comment" required></textarea>
                         <button class="button mt-3" type="submit">Post Comment</button>
                     </form>
                 </div>  
             </div>
-        
+            {{-- select * from comment where event_id = 'id' and --}}
             <div class="col-12 col-xl mr-6 mt-6 pr-6" id="comment-container" style="display: {{$comments}}">
                 <h3 class="display-3">Comments</h3>
                 <div class="pr-2" id="comments">
-                    @forelse ($event->comments()->orderBy('date_time', 'desc')->get() as $comment)
+                    @forelse ($event->comments()->whereNotIn('id', DB::table('reply')->select('reply_id'))->orderBy('date_time', 'desc')->get() as $comment)
                         @include('partials.comment', $comment)
                     @empty
                         <h3 class="display-4">No Comments</h3>
@@ -454,6 +454,27 @@
                 }
             });
         });
+
+        var reply_buttons = document.querySelectorAll('.reply-comment-button');
+        reply_buttons.forEach((reply_button) => {
+            reply_button.addEventListener('click', () => {
+                var id = reply_button.id;
+                id = id.split("-");
+                id = id[1];
+
+                var route = document.querySelector(('#reply-route-').concat(id)).value;
+                var form = document.querySelector('#new-comment-form');
+                form.action = route;
+
+                var comment = document.querySelector(('#comment-').concat(id));
+                var username = comment.querySelector('.username');
+                console.log(comment);
+                document.querySelector('#new-comment-title').textContent = ("Replying to ").concat(username.textContent);
+
+                document.querySelector('#comment').focus();
+            })
+        })
+
     }
     </script>
     @endpush

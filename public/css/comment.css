@@ -40,7 +40,6 @@
 .comment-button, .comment-button:hover, .comment-button:focus {
     border: none;
     background-color: transparent;
-    margin-bottom: 7px;
     height: 30px;
     width: 30px;
 }
@@ -53,20 +52,26 @@
 
 .edit {
     position: absolute;
-    right: 35px;
-    bottom: 3px;
+    right: 75px;
+    bottom: 5px;
     padding: 0;
 }
 
 .delete {
     position: absolute;
-    right: 3px;
-    bottom: 3px;
+    right: 40px;
+    bottom: 5px;
     padding: 0;
 
     form {
         margin: 0;
     }
+}
+
+.reply {
+    position: absolute;
+    right: 5px;
+    bottom: 5px;
 }
 
 .delete * {
