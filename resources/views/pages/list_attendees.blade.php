@@ -25,7 +25,7 @@
                     @php
                         $attendee_image = '/icons/profile.png';
                         if (!empty($attendee->image->url)) 
-                            $attendee_image = $attendee->image->url; 
+                            $attendee_image = 'storage/' . $attendee->image->url; 
                     @endphp
 
                     @include('partials.userCard', ['name' => $attendee->name, 'image' => $attendee_image, 'id' => $attendee->id])

@@ -29,7 +29,7 @@
             @if (empty($user->image->url))
                 <img class="w-[150px] h-[150px]" src="/icons/profile.png" alt="Profile Image">
             @else
-                <img class="w-[150px] h-[150px]" src="{{ asset('profile_images/' . $user->image->url) }}" alt="Profile Image">
+                <img class="w-[150px] h-[150px]" src="{{ asset('storage/' . $user->image->url) }}" alt="Profile Image">
             @endif
 
             <div id="profile-info">
