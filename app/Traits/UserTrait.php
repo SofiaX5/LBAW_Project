@@ -3,9 +3,9 @@
 namespace App\Traits;
 
 use App\Models\User;
+use App\Traits\ImageTrait;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\Storage;
 
 
 trait UserTrait
@@ -46,6 +46,16 @@ trait UserTrait
         // Falta validation da password
         if (!empty($request->input('new-password'))) {
             $user->password = Hash::make($request->input('new-password'));
+        }
+
+        if ($request->hasFile('profile_image')) { 
+            if ($user->image) {
+                $url = ImageTrait::updateImage($request, 'profile_image', $user->image->url);
+                $user->image()->update(['url' => $url]);
+            } else {
+                $url = ImageTrait::createImage($request, 'profile_image');
+                $user->image()->create(['url' => $url]);
+            }
         }
 
         $user->save();
