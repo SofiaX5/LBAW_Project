@@ -83,8 +83,8 @@
                     <div id="list-attendees-container"> </div>
                 </div>
 
-                <div id="report-modal" style="display: none;">
-                    <div id="modal-content" class="container-content">
+                <div id="report-modal" class="report" style="display: none;">
+                    <div id="modal-content" class="report-content container-content">
                         <h2 class="fs-2 mb-3 medium">Report Event</h2>
                         <form action="{{ route('events.report', $event->id) }}" method="POST">
                             @csrf

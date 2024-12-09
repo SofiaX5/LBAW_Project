@@ -24,22 +24,24 @@
     </div>
 
 @else
-    <section id="profile" class="d-flex justify-content-center gap-6">
+    <section id="profile" class="d-flex justify-content-center flex-lg-row flex-md-column flex-sm-column flex-column gap-6">
         <div id="profile-container" class="container-content d-flex flex-lg-row flex-md-column flex-sm-column flex-column align-items-start justify-content-around gap-6">
             @if (empty($user->image->url))
-                <img class="w-[150px] h-[150px]" src="/icons/profile.png" alt="Profile Image">
+                <img class="profile-image w-[150px] h-[150px]" src="/icons/profile.png" alt="Profile Image">
             @else
-                <img class="w-[150px] h-[150px]" src="{{ asset('storage/' . $user->image->url) }}" alt="Profile Image">
+                <img class="profile-image w-[150px] h-[150px]" src="{{ asset('storage/' . $user->image->url) }}" alt="Profile Image">
             @endif
 
             <div id="profile-info">
-                <h1>{{ $user->name }}</h1>
+                <div class="d-flex gap-6 align-items-center">
+                    <h1>{{ $user->name }}</h1> 
+                    @if (Auth::user()->hasEventWithMoreThan1000Attendees())
+                    <img class="h-[25px] mb-3" src="/icons/crown.png" alt="Verified Host Icon">
+                    @endif
+                </div>
                 <p> <span class="title"> Username: </span> {{ $user->username }}</p>
                 @if (Auth::check() && (Auth::user()->id == $user->id) || Auth::guard('admin')->check())
                     <p> <span class="title"> Email:</span>  {{ $user->email }}</p>
-                @endif
-                @if (Auth::user()->hasEventWithMoreThan1000Attendees())
-                <p> <span class="title"> Verified !! </span></p>
                 @endif
             </div>
 
@@ -47,8 +49,8 @@
                     @if (Auth::user()->id != $user->id && !Auth::guard('admin')->check())
                         <a class="button" href="#" onclick="document.getElementById('report-modal').style.display='flex'; return false;">Report user</a>
 
-                        <div id="report-modal" style="display: none;">
-                            <div id="modal-content" class="container-content">
+                        <div id="report-modal" class="report" style="display: none;">
+                            <div id="modal-content" class="report-content container-content">
                                 <h2 class="fs-2 mb-3 medium">Report User</h2>
                                 <form action="{{ route('users.report', $user->id) }}" method="POST">
                                     @csrf
@@ -65,24 +67,6 @@
                     <div class="d-flex">
                         <a class="button ml-2 mr-2" href="{{ route('users.edit', ['id' => $user->id]) }}"> Edit profile </a> 
                         <a class="button ml-2 mr-2" href="{{ url('/logout') }}"> Logout </a> 
-                       
-                        @if (!Auth::user()->verified_host && Auth::user()->hasEventWithMoreThan1000Attendees())
-                        <a class="button" href="#" onclick="document.getElementById('report-verified').style.display='flex'; return false;">Ask to be verified</a>
-
-                        <div id="report-verified" style="display: none;">
-                            <div id="modal-content" class="container-content">
-                                <h2 class="fs-2 mb-3 medium">I want to be verified</h2>
-                                <form action="{{ route('users.reportVerified', $user->id) }}" method="POST">
-                                    @csrf
-                                    <textarea class="fs-4 mt-1 mb-3 p-2" name="message" placeholder="Describe the issue..." required></textarea>
-                                    <div class="d-flex justify-content-center gap-6 mt-3">
-                                        <button class="button fs-5 d-flex align-items-center h-[40px]" type="button" onclick="document.getElementById('report-verified').style.display='none';">Cancel</button>
-                                        <button class="button fs-5 d-flex align-items-center h-[40px]" type="submit">Submit Report</button>
-                                    </div>
-                                </form>
-                            </div>
-                        </div>
-                        @endif
                     </div>
                     
                     <div class="d-flex justify-content-center mt-1">
@@ -95,6 +79,29 @@
                 @endif
             </div>
         </div>
+
+        @if (!Auth::user()->verified_host && Auth::user()->hasEventWithMoreThan1000Attendees())
+            <div class="container-content d-flex justify-content-center align-items-center">
+                <div class="d-flex flex-column gap-3">
+                    <h2 class="fs-2 mb-3 medium text-center">Request to be a Verified Host</h2>
+                    <a class="button" href="#" onclick="document.getElementById('report-verified').style.display='flex'; return false;">Ask to be verified</a>
+                </div>
+
+                <div id="report-verified" class="report" style="display: none;">
+                    <div id="modal-content" class="report-content container-content">
+                        <h2 class="fs-2 mb-3 medium">Request to be a Verified Host</h2>
+                        <form action="{{ route('users.reportVerified', $user->id) }}" method="POST">
+                            @csrf
+                            <textarea class="fs-4 mt-1 mb-3 p-2" name="message" placeholder="Justify your request..." required></textarea>
+                            <div class="d-flex justify-content-center gap-6 mt-3">
+                                <button class="button fs-5 d-flex align-items-center h-[40px]" type="button" onclick="document.getElementById('report-verified').style.display='none';">Cancel</button>
+                                <button class="button fs-5 d-flex align-items-center h-[40px]" type="submit">Submit Request</button>
+                            </div>
+                        </form>
+                    </div>
+                </div> 
+            </div>
+        @endif
     </section>
 @endif
 

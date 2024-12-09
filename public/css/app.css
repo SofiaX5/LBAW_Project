@@ -343,7 +343,7 @@ div.contextual-help {
 }
 
 /* Report */
-#report-modal {
+.report {
   display: none;
   position: fixed;
   top: 0;
@@ -357,7 +357,7 @@ div.contextual-help {
   justify-content: center;
 }
 
-#modal-content {
+.report-content {
   box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
   width: 500px; /* Largura do modal */
   max-width: 90%; /* Não ultrapassar 90% da largura da tela */
