@@ -5,19 +5,19 @@
 </head>
 <style>
     #roulette-list {
-    display: flex; /* Garante alinhamento em linha */
-    overflow-x: hidden; /* Oculta itens fora da área visível */
-    gap: 0; /* Sem espaço entre itens */
-    width: 100%; /* Garante que o contêiner preencha a tela */
-    justify-content: flex-start; /* Alinha itens à esquerda */
+    display: flex; 
+    overflow-x: hidden; 
+    gap: 0; 
+    width: 100%; 
+    justify-content: flex-start; 
 }
 
 .events-container:first-of-type {
-    -ms-overflow-style: none;  /* Internet Explorer 10+ */
-    scrollbar-width: none;  /* Firefox */
+    -ms-overflow-style: none;  
+    scrollbar-width: none;  
 }
 .events-container:first-of-type::-webkit-scrollbar { 
-    display: none;  /* Safari and Chrome */
+    display: none;  
 }
 
 .caixa {
@@ -25,21 +25,31 @@
     margin: 0;
     padding: 10px;
     border: 1.5px solid #4CA7BB;
-    width: 345px; /* Largura consistente para todos os itens */
-    height: 150px; /* Altura consistente para todos os itens */
-    box-sizing: border-box; /* Inclui padding e borda no tamanho total */
-    flex-shrink: 0; /* Impede que o tamanho seja reduzido em layouts flex */
-    overflow: hidden; /* Oculta conteúdo excedente */
-    text-align: center; /* Centraliza texto */
+    width: 345px; 
+    height: 150px; 
+    box-sizing: border-box; 
+    flex-shrink: 0;
+    overflow: hidden; 
+    text-align: center; 
 }
 
 .caixa h1 {
-    font-size: 16px; /* Ajusta o tamanho do texto */
-    margin: 0; /* Remove margens */
-    white-space: nowrap; /* Evita quebras de linha */
-    overflow: hidden; /* Oculta texto excedente */
-    text-overflow: ellipsis; /* Adiciona "..." ao final de texto cortado */
+    font-size: 16px; 
+    margin: 0; 
+    white-space: nowrap; 
+    overflow: hidden; 
+    text-overflow: ellipsis; 
 }
+.highlighted {
+    background-color: red; 
+    color: white; 
+    border: 2px solid darkred; /* Destaca a borda */
+    transition: background-color 0.3s ease, transform 0.3s ease; 
+    transform: scale(1.1); 
+    z-index: 1; 
+}
+
+
 </style>
 @section('title', 'home')
 
@@ -97,12 +107,30 @@
 document.addEventListener('DOMContentLoaded', function () {
     const spinButton = document.getElementById('spin-button');
     const roulette = document.getElementById('roulette-list');
+    const selectorIndicator = document.getElementById('selector-indicator'); 
 
     if (!spinButton || !roulette) {
         console.error("Spin button or roulette list not found.");
         return;
     }
 
+    let currentIndex = 0;
+
+    const alignToStart = () => {
+        const items = roulette.children;
+        if (items.length === 0) {
+            console.error("No items in roulette.");
+            return;
+        }
+
+        const itemWidth = items[0].getBoundingClientRect().width; 
+        const containerWidth = roulette.parentElement.getBoundingClientRect().width; 
+        const offset = (containerWidth / 2) - (itemWidth / 2); 
+        roulette.style.transition = 'none'; 
+        roulette.style.transform = `translateX(${offset}px)`; 
+    };
+
+    alignToStart();
     spinButton.addEventListener('click', function () {
         spinButton.disabled = true;
 
@@ -114,25 +142,25 @@ document.addEventListener('DOMContentLoaded', function () {
             spinButton.disabled = false;
             return;
         }
-
-        const randomIndex = Math.floor(Math.random() * totalItems);
+        Array.from(items).forEach(item => item.classList.remove('highlighted'));
+        const randomIndex = Math.floor(Math.random() * totalItems);;
         //alert(`Selected index: ${randomIndex}`);
 
         const itemWidth = document.getElementById('ev').getBoundingClientRect().width;
         //alert(`Largura: ${document.getElementById('ev').offsetWidth}`);
 
-        const totalWidth = itemWidth * totalItems;
-
+        const totalWidth = itemWidth * totalItems; 
         const containerWidth = roulette.parentElement.getBoundingClientRect().width;
-        const position = (randomIndex-4) * itemWidth;
-        //alert(`Selected Event: ${position}`);
-        // Aplica a transformação com animação
+        const position = randomIndex * itemWidth;
+        const offset = (containerWidth / 2) - (itemWidth / 2); 
+        //alert(`Selected Event: ${-position - currentIndex + offset}`);
+        
         roulette.style.transition = 'transform 3s ease-out';
-        roulette.style.transform = `translateX(${-position}px)`;
+        roulette.style.transform = `translateX(${-position - currentIndex + offset}px)`;
 
-        // Após a animação, informa o evento selecionado
         setTimeout(() => {
-            const selectedEvent = items[randomIndex];
+            currentIndex = randomIndex;
+            items[currentIndex].classList.add('highlighted');
             spinButton.disabled = false;
         }, 3000);
     });
