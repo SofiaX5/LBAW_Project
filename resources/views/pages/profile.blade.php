@@ -35,7 +35,7 @@
             <div id="profile-info">
                 <div class="d-flex gap-6 align-items-center">
                     <h1>{{ $user->name }}</h1> 
-                    @if (Auth::user()->hasEventWithMoreThan1000Attendees())
+                    @if (Auth::user()->verified_host)
                     <img class="h-[25px] mb-3" src="/icons/crown.png" alt="Verified Host Icon">
                     @endif
                 </div>
