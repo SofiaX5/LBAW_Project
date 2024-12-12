@@ -74,6 +74,7 @@
     border-radius: 10px;
     overflow-x: auto; 
     white-space: nowrap; 
+    margin: 10px;
 }
 .events-container .row {
     display: flex; 

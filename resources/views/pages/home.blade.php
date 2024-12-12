@@ -12,6 +12,14 @@
     justify-content: flex-start; /* Alinha itens à esquerda */
 }
 
+.events-container:first-of-type {
+    -ms-overflow-style: none;  /* Internet Explorer 10+ */
+    scrollbar-width: none;  /* Firefox */
+}
+.events-container:first-of-type::-webkit-scrollbar { 
+    display: none;  /* Safari and Chrome */
+}
+
 .caixa {
     background-color: orange;
     margin: 0;
@@ -85,6 +93,7 @@
 
     @push('scripts')
     <script>
+
 document.addEventListener('DOMContentLoaded', function () {
     const spinButton = document.getElementById('spin-button');
     const roulette = document.getElementById('roulette-list');
@@ -107,15 +116,15 @@ document.addEventListener('DOMContentLoaded', function () {
         }
 
         const randomIndex = Math.floor(Math.random() * totalItems);
-        alert(`Selected index: ${randomIndex}`);
+        //alert(`Selected index: ${randomIndex}`);
 
         const itemWidth = document.getElementById('ev').getBoundingClientRect().width;
-        //alert(`Largura: ${itemWidth}`);
+        //alert(`Largura: ${document.getElementById('ev').offsetWidth}`);
 
         const totalWidth = itemWidth * totalItems;
 
         const containerWidth = roulette.parentElement.getBoundingClientRect().width;
-        const position = (randomIndex-8) * itemWidth;
+        const position = (randomIndex-4) * itemWidth;
         //alert(`Selected Event: ${position}`);
         // Aplica a transformação com animação
         roulette.style.transition = 'transform 3s ease-out';
@@ -124,7 +133,6 @@ document.addEventListener('DOMContentLoaded', function () {
         // Após a animação, informa o evento selecionado
         setTimeout(() => {
             const selectedEvent = items[randomIndex];
-            alert(`Selected Event: ${selectedEvent.querySelector('.card-title').textContent}`);
             spinButton.disabled = false;
         }, 3000);
     });
