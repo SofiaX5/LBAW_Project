@@ -75,7 +75,7 @@
             @endforeach
         </div>
     </div>
-    <button id="spin-button">Spin</button>
+    <button class="button" id="spin-button">Spin</button>
 </div>
 
 
