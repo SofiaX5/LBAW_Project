@@ -71,7 +71,7 @@ trait EventTrait
                 $url = ImageTrait::updateImage($request, 'event_image', $event->images->url);
                 $event->images()->update(['url' => $url]);
             } else {
-                $url = ImageTrait::createImage($request, 'profile_image');
+                $url = ImageTrait::createImage($request, 'event_image');
                 $event->images()->create(['url' => $url]);
             }
         }
