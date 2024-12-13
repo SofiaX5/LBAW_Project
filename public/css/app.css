@@ -279,7 +279,6 @@ main > header a#button-login {
   }
 }
 
-
 /* Contextual help */
 .contextual-help-parent {
   position: relative;
@@ -375,8 +374,35 @@ main > header a#button-login {
   max-width: 90%; /* Não ultrapassar 90% da largura da tela */
 }
 
+.profile-img {
+  height: 40px;
+  width: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+}
 
+.profile-img-big {
+  height: 70px;
+  width: 70px;
+  border-radius: 50%;
+  object-fit: cover;
+}
 
+.custom-img {
+  height: 40px;
+  width: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid #ffffff;
+}
+
+.custom-img-big {
+  height: 70px;
+  width: 70px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid #ffffff;
+}
 /* Checkbox 
 .hidden-checkbox {
   opacity: 0;

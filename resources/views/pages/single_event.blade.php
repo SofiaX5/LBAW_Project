@@ -47,7 +47,9 @@
             $comments = "none";
         @endphp
     @endif
-
+    @php
+        $is_old = (new \DateTime()) > $event->date_time;
+    @endphp
     @can('view', $event)
         <div id="event-container" class="d-flex flex-md-row flex-sm-column flex-column justify-content-around gap-6">
             {{-- Might become an image slider if there are multiple images --}}
@@ -59,32 +61,38 @@
                     <img id="image" src="{{ asset('storage/' . $event->images->url) }}" alt="Event Image">
                 @endif
                 </div>
-                <div class="d-flex justify-content-around">
+                <div class="d-flex justify-content-evenly">
                     @can('notHost', $event)
                         @if (Auth::check())
-                            <form method="get">
-                                {{ csrf_field() }}
-                                <input type="hidden" name="event_id" id="event_id" value="{{ $event->id }}">
-                                <input type="hidden" name="user_id" id="user_id" value="{{ $user_id }}">
-                                <button id="join-leave-event" class="button">
-                                    @cannot('isAttendee', $event)
-                                        Join Event 
-                                    @else
-                                        Leave Event
-                                    @endif
-                                </button>
-                                <p id="success-message" class="position absolute h3 text-success"> </p>   
-                            </form>
-                            
-                            <a class="button" href="#" onclick="document.getElementById('report-modal').style.display='flex'; return false;">Report Event</a>
+                            @if(!$is_old)
+                                <div>
+                                    <form method="get">
+                                        {{ csrf_field() }}
+                                        <input type="hidden" name="event_id" id="event_id" value="{{ $event->id }}">
+                                        <input type="hidden" name="user_id" id="user_id" value="{{ $user_id }}">
+                                        <button id="join-leave-event" class="button">
+                                            @cannot('isAttendee', $event)
+                                                Join Event
+                                            @else
+                                                Leave Event
+                                            @endif
+                                        </button>
+                                        <p id="success-message" class="position absolute h3 text-success"> </p>
+                                    </form>
+                                </div>
+                            @endif
+
+                            <div><a class="button" href="#" onclick="document.getElementById('report-modal').style.display='flex'; return false;">Report Event</a></div>
                         @else
-                            <a class="button" href="{{ route('login.form') }}"> Join Event </a>
+                            @if(!$is_old)
+                                <div><a class="button" href="{{ route('login.form') }}"> Join Event </a></div>
+                            @endif
                         @endif
                     @endcan
                     @can('manageAttendees', $event)
-                        <a id="b" class="button" href="{{ route('events.manage_attendees', ['id' => $event->id]) }}"> Manage Attendees </a>
+                        <div><a id="b" class="button" href="{{ route('events.manage_attendees', ['id' => $event->id]) }}"> Manage Attendees </a></div>
                     @endcan
-                    <div id="list-attendees-container"> </div>
+                    <div id="list-attendees-container"></div>
                 </div>
 
                 <div id="report-modal" class="report" style="display: none;">
@@ -123,16 +131,25 @@
                         </span>
                     </div>  
 
-                    @can('edit', $event)
+                    @if($user_id == $event->host_id)
                         <span id="event_edit" class="mb-6 ml-6">
-                            <a href="{{ route($prefix . 'events.edit', ['id' => $event->id]) }}" class="contextual-help-parent">
-                                <svg class="w-[48px] h-[48px] text-gray-800 dark:text-black contextual-help-subject" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
-                                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4" d="m14.304 4.844 2.852 2.852M7 7H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1v-4.5m2.409-9.91a2.017 2.017 0 0 1 0 2.853l-6.844 6.844L8 14l.713-3.565 6.844-6.844a2.015 2.015 0 0 1 2.852 0Z"/>
-                                </svg>
-                                <div class="contextual-help"><p>Edit event information</p></div>
-                            </a>
+                            @if($is_old)
+                                <a href="#" class="contextual-help-parent">
+                                    <svg class="w-[48px] h-[48px] text-gray-800 dark:text-black contextual-help-subject" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4" d="m14.304 4.844 2.852 2.852M7 7H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1v-4.5m2.409-9.91a2.017 2.017 0 0 1 0 2.853l-6.844 6.844L8 14l.713-3.565 6.844-6.844a2.015 2.015 0 0 1 2.852 0Z"/>
+                                    </svg>
+                                    <div class="contextual-help"><p>This event has already ended.</p><p>It is no longer editable</p></div>
+                                </a>
+                            @else
+                                <a href="{{ route($prefix . 'events.edit', ['id' => $event->id]) }}" class="contextual-help-parent">
+                                    <svg class="w-[48px] h-[48px] text-gray-800 dark:text-black contextual-help-subject" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4" d="m14.304 4.844 2.852 2.852M7 7H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1v-4.5m2.409-9.91a2.017 2.017 0 0 1 0 2.853l-6.844 6.844L8 14l.713-3.565 6.844-6.844a2.015 2.015 0 0 1 2.852 0Z"/>
+                                    </svg>
+                                    <div class="contextual-help"><p>Edit event information</p></div>
+                                </a>
+                            @endif
                         </span>
-                    @endcan
+                    @endif
                 </div>
 
                 @if (Auth::guard('admin')->check())
@@ -207,7 +224,9 @@
                     @endforeach
                 </div>
 
-                <div class="mt-4" id="inviteSection"></div>
+                @if(!$is_old)
+                    <div class="mt-4" id="inviteSection"></div>
+                @endif
             </div>
         </div>
 

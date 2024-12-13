@@ -88,21 +88,3 @@
     height: 30px;
     padding: 0;
 }
-
-.comment {
-    
-    .profile-img {
-        height: 40px;
-        width: 40px;
-        border-radius: 50%;
-        object-fit: cover;
-    }
-
-    .custom-img {
-        height: 40px;
-        width: 40px;
-        border-radius: 50%;
-        object-fit: cover;
-        border: 1.5px solid #ffffff;
-    }
-}

@@ -77,7 +77,6 @@ class EventController extends Controller
         $event = Event::find($id);
         if (!$event) return redirect()->route('events.show', ['id' => $event->id])->with('error', 'Event not found.');
 
-        // $this->authorize('edit', $event);
         return $this->EditEvent($id);
     }
 
@@ -143,6 +142,8 @@ class EventController extends Controller
         $event = Event::find($id);
         if (!$event) return redirect()->route('users.events', ['id' => Auth::user()->id])->with('error', 'Event not found.');
 
+        $this->authorize('changeAttendance', $event);
+        
         $event->removeAttendee($attendee_id);
         return redirect()->route('events.manage_attendees', ['id' => $event->id]);
     }
@@ -256,6 +257,8 @@ class EventController extends Controller
             "error" => "This event does not exist.",
         ]);
 
+        $this->authorize('changeAttendance', $event);
+        
         $attendee = $event->attendees()->where('attendee_id', '=', (int)$user_id)->first() == NULL;
         $joined = false;
 

@@ -56,6 +56,8 @@ trait EventTrait
 
         $event = Event::find($id);
         $privacy = $request->has('private');
+        
+        $this->authorize('edit', $event);
 
         $event->update([
             'name' => $request->input('name'),
