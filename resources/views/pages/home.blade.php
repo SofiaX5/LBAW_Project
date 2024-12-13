@@ -17,7 +17,7 @@
 
 <section class="d-flex flex-column gap-5">
 
-    <div class="events-container">
+    <div class="events-container" id="event-container2">
         <h1 class="fs-2 fw-bold">Roulette</h1>
         <span id="selector-indicator" style="position:relative ;top: 0; left: 50%; transform: translateX(-50%); font-size: 24px; color: red;">▼</span>
         <div class="row row-cols-1 row-cols-sm-1 row-cols-md-3 row-cols-lg-4 g-5 p-5">

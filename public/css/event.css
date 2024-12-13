@@ -138,11 +138,11 @@
     justify-content: flex-start; 
 }
 
-.events-container:first-of-type {
+#event-container2:first-of-type {
     -ms-overflow-style: none;  
     scrollbar-width: none;  
 }
-.events-container:first-of-type::-webkit-scrollbar { 
+#event-container2:first-of-type::-webkit-scrollbar { 
     display: none;  
 }
 
