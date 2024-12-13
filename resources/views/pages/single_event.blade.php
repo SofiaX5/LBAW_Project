@@ -108,7 +108,7 @@
                         <h1 id="event-name" class="fw-bold mb-2"> {{ $event->name }} </h1>
                         {{-- Add context clue --}}
 
-                        <span id="event-privacy" class="mb-6">
+                        <span id="event-privacy" class="mb-6 contextual-help-parent">
                             @if ($event->private)
                                 <svg class="w-[48px] h-[48px] text-gray-800 dark:text-black contextual-help-subject" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
                                     <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4" d="M12 14v3m-3-6V7a3 3 0 1 1 6 0v4m-8 0h10a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1Z"/>
@@ -125,7 +125,7 @@
 
                     @can('edit', $event)
                         <span id="event_edit" class="mb-6 ml-6">
-                            <a href="{{ route($prefix . 'events.edit', ['id' => $event->id]) }} ">
+                            <a href="{{ route($prefix . 'events.edit', ['id' => $event->id]) }}" class="contextual-help-parent">
                                 <svg class="w-[48px] h-[48px] text-gray-800 dark:text-black contextual-help-subject" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
                                     <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4" d="m14.304 4.844 2.852 2.852M7 7H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1v-4.5m2.409-9.91a2.017 2.017 0 0 1 0 2.853l-6.844 6.844L8 14l.713-3.565 6.844-6.844a2.015 2.015 0 0 1 2.852 0Z"/>
                                 </svg>
