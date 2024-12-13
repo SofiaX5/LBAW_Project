@@ -130,14 +130,15 @@
     border-color: #ccc;
 }
 
+
+/* Roulette */
 #roulette-list {
     display: flex; 
     overflow-x: hidden; 
+    justify-content: flex-start; 
     gap: 0; 
     width: 100%; 
-    justify-content: flex-start; 
 }
-
 #event-container2:first-of-type {
     -ms-overflow-style: none;  
     scrollbar-width: none;  
@@ -145,26 +146,23 @@
 #event-container2:first-of-type::-webkit-scrollbar { 
     display: none;  
 }
-
-.caixa {
-    background-color: orange;
+.roulette-card {
     margin: 0;
     padding: 10px;
+    color: #4CA7BB;
+    opacity: 85%; 
+    background-color: #8E64B0;
     border: 1.5px solid #4CA7BB;
     width: 345px; 
     height: 150px; 
     box-sizing: border-box; 
-    flex-shrink: 0;
-    overflow: hidden; 
-    text-align: center; 
+    flex-shrink: 0; 
 }
-
-.caixa h1 {
-    font-size: 16px; 
-    margin: 0; 
-    white-space: nowrap; 
-    overflow: hidden; 
-    text-overflow: ellipsis; 
+#selector-indicator {
+    position:relative; 
+    top: 0; 
+    left: 51.8%;
+    color: #4CA7BB;
 }
 .highlighted {
     background-color: red; 
