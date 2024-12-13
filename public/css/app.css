@@ -168,12 +168,18 @@ main > header a#button-profile p{
   font-size: 1.5rem;
   font-weight: 550;
 }
-main > header #button-profile #profile-img {
+main > header #button-profile .profile-img {
   height: 40px;
   width: 40px;
   border-radius: 50%;
   object-fit: cover;
-  
+}
+main > header #button-profile #custom-img {
+  height: 40px;
+  width: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid #ffffff;
 }
 main > header #button-profile p {
   padding: 1rem;
@@ -242,6 +248,7 @@ main > header a#button-login {
 @media (min-width: 770px) {
   #image-profile {
     object-fit: cover;
+    border-radius: 50%;
     width: 275px;
     height: 275px;
   }
@@ -260,6 +267,7 @@ main > header a#button-login {
 @media (max-width: 770px) {
   #image-profile {
     object-fit: cover;
+    border-radius: 50%;
     width: 235px;
     height: 235px;
   }

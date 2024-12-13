@@ -14,6 +14,8 @@ trait ImageTrait
     public static function createImage(Request $request, string $type){
         if ($type == 'profile_image') {
             $url = $request->file('profile_image')->store('profile_images', 'public');
+        } else if ($type == 'event_image') {
+            $url = $request->file('event_image')->store('event_images', 'public');
         }
         return $url;
     }

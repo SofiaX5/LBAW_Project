@@ -8,6 +8,7 @@
 
 <head>
     <link href="{{ url('css/event.css') }}" rel="stylesheet">
+    <link href="{{ url('css/single_event.css') }}" rel="stylesheet">
 </head>
 
 @section('title', '{{ $event->name }}')
@@ -36,71 +37,82 @@
             @endif
         </div>
 
-        <div class="d-flex justify-content-around flex-md-row flex-sm-column flex-column gap-6">
-            <div class="d-flex flex-column">
-                <img class="image-forms" src="/images/default_event.png" alt="Event Banner Image">
-            </div>
+        @if (Auth::guard('admin')->check())
+        <form method="POST" action="{{ route('admin.events.update', ['id' => $event->id]) }}" enctype="multipart/form-data">
+        @else
+        <form method="POST" action="{{ route('events.update', ['id' => $event->id]) }}" enctype="multipart/form-data">
+        @endif
+        {{ csrf_field() }}
+        <input type="hidden" name="_method" value="PUT">
 
-            @if (Auth::guard('admin')->check())
-            <form method="POST" class="content-forms"action="{{ route('admin.events.update', ['id' => $event->id]) }}">
-            @else
-            <form method="POST" class="content-forms" action="{{ route('events.update', ['id' => $event->id]) }}">
-            @endif
-                {{ csrf_field() }}
-                <input type="hidden" name="_method" value="PUT">
-                
-                <div class="form-group">
-                    <label for="name">Event Name: </label>
-                    <input type="text" name="name" id="name" value="{{ $event->name }}">
-                </div>
-
-                <div class="form-group">
-                    <label for="description">Description:</label>
-                    <textarea name="description" id="description" class="fs-4 mt-1 mb-3 p-2" cols="100" rows="40">{{ $event->description }}</textarea>
-                </div>
-
-                <div class="form-group">
-                    <label for="date_time">Date & Time: </label>
-                    <input type="datetime-local" name="date_time" id="date_time" value="{{ $event->date_time }}" min="{{ now()->format('Y-m-d\TH:i') }}" title="You can't create an event in the past">
-                </div>
-
-                <div class="form-group">
-                    <label for="location">Location: </label>
-                    <input type="text" name="location" id="location" value="{{ $event->location }}">
-                </div>
-
-                <div class="form-group">
-                    <label for="capacity">Capacity:</label>
-                    <input type="number" name="capacity" id="capacity" value="{{ $event->capacity }}" min="1" title="This field should be blank if you want your event to have an unlimited capacity">
-                </div>
-
-                <div class="form-group">
-                    @if($event->private)
-                    <input type="checkbox" name="private" id="private" checked>
+            <div class="d-flex justify-content-around flex-md-row flex-sm-column flex-column gap-6">
+                <div class="d-flex flex-column">
+                    @if (empty($event->images->url))
+                        <img id="image" src="/icons/event.png" alt="Event Image">
                     @else
-                    <input type="checkbox" name="private" id="private">
+                        <img id="image" src="{{ asset('storage/' . $event->images->url) }}" alt="Event Image">
                     @endif
-                    <label for="private">Private</label>
-                </div>
 
-                <div class="form-group">
-                    <label for="tags">Tags:</label><br>
-                    <div class="d-flex flex-wrap gap-3">
-                        @foreach ($tags as $tag)
-                            <div class="tag">
-                                <input type="checkbox" name="tags[]" value="{{ $tag->id }}" 
-                                    {{ in_array($tag->id, old('tags', $selectedTags)) ? 'checked' : '' }}>
-                                <p class="fs-5 fw-bold"> {{ $tag->name }} </p>
-                            </div>
-                        @endforeach
+                    <div class="form-group mt-6 d-flex flex-column">
+                        <label for="event_image" class="form-label"> Event Image </label>
+                        <input type="file" name="event_image" id="event_image" class="form-control">
                     </div>
                 </div>
-                
-                <div class="d-flex justify-content-center mt-6">
-                    <button class="button" type="submit">Save Changes</button>
+
+                <div class="content-forms">
+                    <div class="form-group">
+                        <label for="name">Event Name: </label>
+                        <input type="text" name="name" id="name" value="{{ $event->name }}">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description">Description:</label>
+                        <textarea name="description" id="description" class="fs-4 mt-1 mb-3 p-2" cols="100" rows="40">{{ $event->description }}</textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="date_time">Date & Time: </label>
+                        <input type="datetime-local" name="date_time" id="date_time" value="{{ $event->date_time }}" min="{{ now()->format('Y-m-d\TH:i') }}" title="You can't create an event in the past">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="location">Location: </label>
+                        <input type="text" name="location" id="location" value="{{ $event->location }}">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="capacity">Capacity:</label>
+                        <input type="number" name="capacity" id="capacity" value="{{ $event->capacity }}" min="1" title="This field should be blank if you want your event to have an unlimited capacity">
+                    </div>
+
+                    <div class="form-group">
+                        @if($event->private)
+                        <input type="checkbox" name="private" id="private" checked>
+                        @else
+                        <input type="checkbox" name="private" id="private">
+                        @endif
+                        <label for="private">Private</label>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="tags">Tags:</label><br>
+                        <div class="d-flex flex-wrap gap-3">
+                            @foreach ($tags as $tag)
+                                <div class="tag">
+                                    <input type="checkbox" name="tags[]" value="{{ $tag->id }}" 
+                                        {{ in_array($tag->id, old('tags', $selectedTags)) ? 'checked' : '' }}>
+                                    <p class="fs-5 fw-bold"> {{ $tag->name }} </p>
+                                </div>
+                            @endforeach
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-center mt-6">
+                        <button class="button" type="submit">Save Changes</button>
+                    </div>
                 </div>
-            </form>
-        </div>
+            </div>
+        </form>
     </div>
 </section>
 @endsection

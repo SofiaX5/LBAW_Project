@@ -53,7 +53,11 @@
             {{-- Might become an image slider if there are multiple images --}}
             <div id="event-left" class="d-flex flex-column gap-6">
                 <div id="images-container">
-                    <img id="image" src="/images/{{ $event->images?->url ?? 'default_event_banner.png'}}" alt="Event Image">
+                @if (empty($event->images->url))
+                    <img id="image" src="/icons/event.png" alt="Event Image">
+                @else
+                    <img id="image" src="{{ asset('storage/' . $event->images->url) }}" alt="Event Image">
+                @endif
                 </div>
                 <div class="d-flex justify-content-around">
                     @can('notHost', $event)
