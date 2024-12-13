@@ -18,16 +18,21 @@
     <div id="profile-edit-container" class="container-content w-75">
         <h1 id="title-profile" class="fw-bold mb-4"> Edit Profile</h1>
         <div class="d-flex justify-content-evenly flex-md-row flex-sm-column flex-column gap-6">
-            <div class="d-flex justify-content-center">
+            <div class="d-flex flex-column align-items-center gap-6">
                 @if (empty($user->image->url))
                     <img id="image-profile" src="/icons/profile.png" alt="Profile Image">
                 @else
                     <img id="image-profile" src="{{ asset('storage/' . $user->image->url) }}" alt="Profile Image">
                 @endif
+
+                <div class="form-group mt-6 d-flex flex-column">
+                    <label for="profile_image" class="form-label"> Update Profile Image </label>
+                    <input type="file" name="profile_image" id="profile_image" class="form-control">
+                </div>
             </div>
 
             @if (Auth::guard('admin')->check())
-            <form method="POST" class="content-forms"  action="{{ route('admin.users.update', ['id' => $user->id]) }}">
+            <form method="POST" class="content-forms"  action="{{ route('admin.users.update', ['id' => $user->id]) }}" enctype="multipart/form-data">
             @else
             <form method="POST" class="content-forms" action="{{ route('users.update', ['id' => $user->id]) }}" enctype="multipart/form-data">
             @endif
@@ -52,11 +57,6 @@
                 <div class="form-group">
                     <label for="new-password"> New Password </label>
                     <input type="password" name="new-password" id="new-password">
-                </div>
-
-                <div class="form-group">
-                    <label for="profile_image" class="form-label"> Update Profile Image </label>
-                    <input type="file" name="profile_image" id="profile_image" class="form-control">
                 </div>
 
                 <div class="d-flex justify-content-center mt-6">

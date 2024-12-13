@@ -8,6 +8,7 @@
 
 <head>
     <link href="{{ url('css/event.css') }}" rel="stylesheet">
+    <link href="{{ url('css/single_event.css') }}" rel="stylesheet">
 </head>
 
 @section('title', '{{ $event->name }}')
@@ -38,13 +39,17 @@
 
         <div class="d-flex justify-content-around flex-md-row flex-sm-column flex-column gap-6">
             <div class="d-flex flex-column">
-                <img class="image-forms" src="/images/default_event.png" alt="Event Banner Image">
+                @if (empty($event->images->url))
+                    <img id="image" src="/icons/event.png" alt="Event Image">
+                @else
+                    <img id="image" src="{{ asset('storage/' . $event->images->url) }}" alt="Event Image">
+                @endif
             </div>
 
             @if (Auth::guard('admin')->check())
-            <form method="POST" class="content-forms"action="{{ route('admin.events.update', ['id' => $event->id]) }}">
+            <form method="POST" class="content-forms"action="{{ route('admin.events.update', ['id' => $event->id]) }}" enctype="multipart/form-data">
             @else
-            <form method="POST" class="content-forms" action="{{ route('events.update', ['id' => $event->id]) }}">
+            <form method="POST" class="content-forms" action="{{ route('events.update', ['id' => $event->id]) }}" enctype="multipart/form-data">
             @endif
                 {{ csrf_field() }}
                 <input type="hidden" name="_method" value="PUT">
@@ -94,6 +99,11 @@
                             </div>
                         @endforeach
                     </div>
+                </div>
+
+                <div class="form-group mt-6 d-flex flex-column">
+                    <label for="event_image" class="form-label"> Event Image </label>
+                    <input type="file" name="event_image" id="event_image" class="form-control">
                 </div>
                 
                 <div class="d-flex justify-content-center mt-6">

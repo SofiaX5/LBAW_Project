@@ -18,7 +18,7 @@
                 <img class="image-forms" src="/images/default_event.png" alt="Event Banner Image">
             </div>
 
-            <form method="POST" class="content-forms" action="{{ route('events.store') }}">
+            <form method="POST" class="content-forms" action="{{ route('events.store') }}" enctype="multipart/form-data">
                 {{ csrf_field() }}
 
                 <div class="form-group">
@@ -93,6 +93,11 @@
                             </div>
                         @endforeach
                     </div>
+                </div>
+
+                <div class="form-group mt-6 d-flex flex-column">
+                    <label for="event_image" class="form-label"> Event Image </label>
+                    <input type="file" name="event_image" id="event_image" class="form-control">
                 </div>
 
                 <div class="d-flex justify-content-center mt-6">

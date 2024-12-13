@@ -12,7 +12,7 @@
 
 @php
 $team = [
-        ['name' => 'Alexandre Costa', 'image' => 'a'],
+        ['name' => 'Alexandre Costa', 'image' => '/images/alexandre_profile.jpeg'],
         ['name' => 'Max Ribeiro', 'image' => 'a'],
         ['name' => 'Mateus Lima', 'image' => 'a'],
         ['name' => 'Sofia Gonçalves', 'image' => '/images/sofia_profile.jpg'],

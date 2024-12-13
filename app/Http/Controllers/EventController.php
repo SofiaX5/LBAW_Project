@@ -6,6 +6,7 @@ use App\Models\Event;
 use App\Models\Report;
 use App\Models\Tag;
 use App\Traits\EventTrait;
+use App\Traits\ImageTrait;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -41,6 +42,7 @@ class EventController extends Controller
             'location' => 'required|string|max:250',
             'capacity' => 'nullable|integer|min:1',
             'private' => 'required|in:0,1',
+            'event_image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
         ]);
 
         $userId = $request->user()->id;
@@ -54,6 +56,11 @@ class EventController extends Controller
             'capacity' => $request->capacity,
             'private' => $request->private,
         ]);
+
+        if ($request->hasFile('event_image')) { 
+            $url = ImageTrait::createImage($request, 'event_image');
+            $event->images()->create(['url' => $url]);
+        }
 
         // Get tags of the event
         $event->tags()->sync($request->input('tags', []));

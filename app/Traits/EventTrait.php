@@ -51,6 +51,7 @@ trait EventTrait
             ],
             'location' => 'required|string|max:250',
             'capacity' => 'nullable|integer|min:1',
+            'event_image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
         ]);
 
         $event = Event::find($id);
@@ -64,6 +65,16 @@ trait EventTrait
             'capacity' => $request->input('capacity') ?: null,
             'private' => $privacy,
         ]);
+
+        if ($request->hasFile('event_image')) { 
+            if ($event->images) {
+                $url = ImageTrait::updateImage($request, 'event_image', $event->images->url);
+                $event->images()->update(['url' => $url]);
+            } else {
+                $url = ImageTrait::createImage($request, 'profile_image');
+                $event->images()->create(['url' => $url]);
+            }
+        }
 
         $event->tags()->sync($request->input('tags', []));
 
