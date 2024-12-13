@@ -26,7 +26,7 @@ class EventPolicy
         if ($auth_user->isAdmin()) {
             return true;
         }
-        return $auth_user->id == $event->host_id;
+        return $auth_user->id == $event->host_id && !((new \DateTime()) > $event->date_time);
     }
 
     public function edit(UserInterface $auth_user, Event $event)
