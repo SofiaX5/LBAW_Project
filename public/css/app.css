@@ -279,27 +279,30 @@ main > header a#button-login {
   }
 }
 
-
 /* Contextual help */
-.contextual-help-subject {
+.contextual-help-parent {
   position: relative;
-}
 
-div.contextual-help {
-  display: none;
-  position: absolute;
-  z-index: 9999;
-  padding: 0.5em 1em;
-  border: 2px solid black;
-  border-radius: 10px;
-  background-color: white;
-  opacity: 1;
-  white-space: nowrap;
-  font-size: 15px;
-  font-weight: 550;
-  margin: 0;
-}
+  .contextual-help-subject {
+    position: relative;
+  }
 
+  div.contextual-help {
+    display: none;
+    position: absolute;
+    z-index: 9999;
+    padding: 0.5em 1em;
+    border: 2px solid #4CA7BB;
+    border-radius: 10px;
+    background-color: white;
+    opacity: 1;
+    white-space: nowrap;
+    font-size: 15px;
+    font-weight: 550;
+    margin: 0;
+    right: 0px;
+  }
+}
 .contextual-help-subject:hover + div.contextual-help  {
   display: block;
 }
@@ -371,8 +374,35 @@ div.contextual-help {
   max-width: 90%; /* Não ultrapassar 90% da largura da tela */
 }
 
+.profile-img {
+  height: 40px;
+  width: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+}
 
+.profile-img-big {
+  height: 70px;
+  width: 70px;
+  border-radius: 50%;
+  object-fit: cover;
+}
 
+.custom-img {
+  height: 40px;
+  width: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid #ffffff;
+}
+
+.custom-img-big {
+  height: 70px;
+  width: 70px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid #ffffff;
+}
 /* Checkbox 
 .hidden-checkbox {
   opacity: 0;
