@@ -43,7 +43,7 @@ CREATE TABLE event (
     name TEXT NOT NULL,
     host_id INT NOT NULL REFERENCES users(id) ON UPDATE CASCADE ON DELETE CASCADE,
     description VARCHAR(500),   
-    date_time TIMESTAMP NOT NULL CHECK (date_time > NOW() + INTERVAL '24 hours'),
+    date_time TIMESTAMP NOT NULL,
     location TEXT NOT NULL,
     capacity INT CHECK (capacity > 0 OR capacity IS NULL),
     private BOOLEAN NOT NULL DEFAULT false
