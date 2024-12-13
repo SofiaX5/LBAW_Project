@@ -93,6 +93,8 @@ class EventController extends Controller
         $event = Event::find($id);
         if (!$event) return redirect()->route('users.events', ['id' => Auth::user()->id])->with('error', 'Event not found.');
         
+        $this->authorize('delete', $event);
+
         $now = new \DateTime();
         $nowPlus24Hours = $now->add(new \DateInterval('PT24H'));
     
@@ -143,7 +145,7 @@ class EventController extends Controller
         if (!$event) return redirect()->route('users.events', ['id' => Auth::user()->id])->with('error', 'Event not found.');
 
         $this->authorize('changeAttendance', $event);
-        
+
         $event->removeAttendee($attendee_id);
         return redirect()->route('events.manage_attendees', ['id' => $event->id]);
     }
