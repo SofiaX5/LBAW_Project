@@ -8,27 +8,29 @@
 
 @section('content')
 
-<div class="banner-container">
-    <div class="banner">
+<div class="banner-container d-flex flex-column gap-6">
+    <div class="banner pb-6">
         <p><span class="highlight">Gather</span> friends</p>
         <p><span class="highlight">Go</span> make memories</p>
     </div>
-</div>
 
-<div class="events-container d-flex flex-column" id="event-container2" style="overflow: hidden;">
-    <div class="d-flex justify-content-between m-6">
-        <h1 class="fs-1 fw-bold">Roulette</h1>
-        <button class="button w-[150px]" id="spin-button">Spin</button>
-    </div>
-    <span id="selector-indicator" class="fs-1">▼</span>
-    <div class="row row-cols-1 row-cols-sm-1 row-cols-md-3 row-cols-lg-4 g-5 p-5">
-        <div id="roulette-list" style="gap: 0; display: flex; overflow-x: visible;">
-            @foreach ($upcomingEvents as $event)
-                @include('partials.eventRouletteCard', ['event' => $event])
-            @endforeach
+    <div class="events-container d-flex flex-column justify-content-center" id="event-container2" style="overflow: hidden;">
+        <div class="d-flex justify-content-between mr-2 mt-2 ml-2 mb-3">
+            <h1 class="fs-1 fw-bold text-light">Roulette</h1>
+            <span id="selector-indicator" class="fs-1">▼</span>
+            <button class="button w-[150px]" id="spin-button">Spin</button>
+        </div>
+        <div class="row row-cols-1 row-cols-sm-1 row-cols-md-3 row-cols-lg-4 g-5">
+            <div id="roulette-list" style="gap: 0; display: flex; overflow-x: visible;">
+                @foreach ($upcomingEvents as $event)
+                    @include('partials.eventRouletteCard', ['event' => $event])
+                @endforeach
+            </div>
         </div>
     </div>
 </div>
+
+
 
 <section class="d-flex flex-column gap-5 mt-5">
     <div class="container-content p-5">
@@ -98,6 +100,9 @@ document.addEventListener('DOMContentLoaded', function () {
             return;
         }
         Array.from(items).forEach(item => item.classList.remove('highlighted'));
+        Array.from(items).forEach(item => item.querySelector('#card-name').style.display = "block");
+        Array.from(items).forEach(item => item.querySelector('#chosen').style.display = "none");
+
         const randomIndex = Math.floor(Math.random() * totalItems);;
         const itemWidth = document.getElementById('ev').getBoundingClientRect().width;
         const totalWidth = itemWidth * totalItems; 
@@ -110,6 +115,8 @@ document.addEventListener('DOMContentLoaded', function () {
         setTimeout(() => {
             currentIndex = randomIndex;
             items[currentIndex].classList.add('highlighted');
+            items[currentIndex].querySelector('#card-name').style.display = "none";
+            items[currentIndex].querySelector('#chosen').style.display = "block";
             spinButton.disabled = false;
         }, 3000);
     });
