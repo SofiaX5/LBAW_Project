@@ -388,6 +388,7 @@ main > header a#button-login {
   object-fit: cover;
 }
 
+
 .custom-img {
   height: 40px;
   width: 40px;
@@ -395,7 +396,6 @@ main > header a#button-login {
   object-fit: cover;
   border: 1.5px solid #ffffff;
 }
-
 .custom-img-big {
   height: 70px;
   width: 70px;
@@ -403,7 +403,8 @@ main > header a#button-login {
   object-fit: cover;
   border: 1.5px solid #ffffff;
 }
-/* Checkbox 
+
+/* Checkbox */
 .hidden-checkbox {
   opacity: 0;
   position: absolute;
@@ -418,8 +419,7 @@ main > header a#button-login {
   cursor: pointer;
   position: relative;
   top:3px;
-  margin-right: 10px;
-  margin-left: 10px;
+  margin-right: 5px;
 }
 .hidden-checkbox:checked + .custom-checkbox {
   background-color: #4CA7BB;
@@ -437,4 +437,3 @@ main > header a#button-login {
 .custom-checkbox:hover {
   background-color: #ddd; 
 }
-*/

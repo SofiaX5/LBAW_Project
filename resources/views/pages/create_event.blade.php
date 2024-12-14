@@ -76,10 +76,14 @@
                         @endif
                     </div>
 
-                    <div class="form-group mt-2 mb-2">
-                        <label for="private"> Private </label>
-                        <input type="hidden" name="private" value="0">
-                        <input class="ml-3" type="checkbox" name="private" id="private" value="1">
+                    <div class="form-group mt-2 mb-4">
+                        <label for="private">
+                            <input type="hidden" name="private" value="0">
+                            <input type="checkbox" name="private" id="private" class="ml-3 hidden-checkbox" value="1">
+                            <span class="custom-checkbox"></span>
+                            Private
+                        </label>
+
                         @if ($errors->has('private'))
                         <span class="error">
                             {{ $errors->first('private') }}
