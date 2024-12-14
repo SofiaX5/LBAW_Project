@@ -16,7 +16,7 @@ class AuthServiceProvider extends ServiceProvider
     protected $policies = [
         'App\Models\User' => 'App\Policies\UserPolicy',
         'App\Models\Event' => 'App\Policies\EventPolicy',
-        'App\Models\Admin' => 'App\Policies\AdminPolicy'
+        'App\Models\Admin' => 'App\Policies\AdminPolicy',
     ];
 
     /**

@@ -50,11 +50,6 @@ class Admin extends Authenticatable implements UserInterface
     ];
     
 
-    /*public function events(): HasMany
-    {
-        return $this->hasMany(Event::class);
-    }*/
-
     public function isAdmin() : bool {
         return true;
     }

@@ -17,7 +17,7 @@ class UserMiddleware
     public function handle(Request $request, Closure $next): Response
     {
         if (!Auth::check()) {
-            return redirect()->route('login')->with('error', 'You need to login to access this page.');
+            return redirect()->route('login.form')->with('error', 'You need to login to access this page.');
         }
 
         if (Auth::user()->blocked) {

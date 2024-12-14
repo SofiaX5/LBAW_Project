@@ -13,18 +13,15 @@ class AdminPolicy
     
     public function view(Admin $authAdmin, Admin $admin){
         dd($admin);
-        return $authAdmin->id === $admin->id 
-                && Auth::guard('admin')->check(); 
+        return $authAdmin->id === $admin->id ; 
     }
 
     public function edit(Admin $authAdmin, Admin $admin){
-        return $authAdmin->id === $admin->id 
-                && Auth::guard('admin')->check(); 
+        return $authAdmin->id === $admin->id ; 
     }
 
     public function update(Admin $authAdmin, Admin $admin){
-        return $authAdmin->id === $admin->id 
-                && Auth::guard('admin')->check(); 
+        return $authAdmin->id === $admin->id ; 
     }
 
 }

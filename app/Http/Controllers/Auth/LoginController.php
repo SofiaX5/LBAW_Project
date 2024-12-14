@@ -15,10 +15,14 @@ class LoginController extends Controller
     public function showLoginForm()
     {
         if (Auth::check()) {
-            return redirect(route('users.show', ['id' => Auth::user()->id]));
-        } else {
-            return view('auth.login');
+            return redirect()->back()->with('error', 'You need to logout first');
+        } 
+        if (Auth::guard('admin')->check()){
+            return redirect()->back()->with('error', 'You need to logout first');
         }
+            
+            
+        return view('auth.login');
     }   
 
     public function authenticate(Request $request): RedirectResponse

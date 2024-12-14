@@ -18,10 +18,10 @@ use App\Http\Controllers\StaticController;
 use App\Http\Controllers\CommentController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\GoogleController;
-use App\Http\Middleware\AdminAuth;
+use App\Http\Middleware\AdminMiddleware;
 use App\Http\Middleware\UserMiddleware;
 
-Route::redirect('/', '/home');
+Route::get('/', [HomeController::class, 'redirectBasedOnAuth']);
 
 // Authentication
 Route::controller(LoginController::class)->group(function () {
@@ -47,6 +47,7 @@ Route::get('/contacts', [StaticController::class, 'contacts'])->name('contacts')
 
 // User
 Route::middleware([UserMiddleware::class])->group(function () {
+
     Route::get('/users/{id}', [UserController::class, 'show'])->name('users.show');
     Route::get('/users/{id}/edit', [UserController::class, 'edit'])->name('users.edit');
     Route::put('/users/{id}', [UserController::class, 'update'])->name('users.update');
@@ -57,11 +58,24 @@ Route::middleware([UserMiddleware::class])->group(function () {
     Route::post('/users/{id}/report', [UserController::class, 'report'])->name('users.report');
     Route::get('/users/{id}/myEvents', [UserController::class, 'myEvents'])->name('users.events');
     Route::get('/user/notifications', [NotificationController::class, 'showUserNotifications'])->name('users.notifications');
+  
+        // Invites
+    Route::get('/invites', [InviteController::class, 'getPending'])->name('invites.get_pending')->middleware('auth');
+    Route::post('/invites', [InviteController::class, 'create'])->name('invites.send')->middleware('auth');
+    Route::put('/invites/respond', [InviteController::class, 'respond'])->name('invites.respond')->middleware('auth');
+
+    // Comments
+    Route::post('/comments', [CommentController::class, 'store'])->name('comments.store');
+    Route::put('/comments/{id}', [CommentController::class, 'update'])->name('comments.update');
+    Route::delete('comments/{id}', [CommentController::class, 'destroy'])->name('comments.destroy');
+    Route::get('/comments/{id}/vote', [CommentController::class, 'vote'])->name('comments.vote');
+    Route::post('/comments/{id}/reply', [CommentController::class, 'reply'])->name('comments.reply');
 
 });
-
-Route::get('/blocked', [HomeController::class, 'blocked'])->name('blocked');
+    
+Route::get('/blocked', [UserController::class, 'blocked'])->name('blocked');
 Route::post('/blocked/appeal', [UserController::class, 'submitAppeal'])->name('user.appeal');
+
 
 // Events
 Route::post('/events/{id}/report', [EventController::class, 'report'])->name('events.report');
@@ -81,7 +95,7 @@ Route::get('/events/{id}/list_attendees', [EventController::class, 'showAttendee
 Route::get('/search', [EventController::class, 'search'])->name('events.search');
 
 // Admin
-Route::middleware([AdminAuth::class])->group(function () {
+Route::middleware([AdminMiddleware::class])->group(function () {
 
     Route::prefix('/admin/tags')->group(function () {
         Route::get('/', [AdminTagController::class, 'index'])->name('admin.tags.index');
@@ -129,16 +143,6 @@ Route::middleware([AdminAuth::class])->group(function () {
     });
 });
 
-// Invites
-Route::get('/invites', [InviteController::class, 'getPending'])->name('invites.get_pending')->middleware('auth');
-Route::post('/invites', [InviteController::class, 'create'])->name('invites.send')->middleware('auth');
-Route::put('/invites/respond', [InviteController::class, 'respond'])->name('invites.respond')->middleware('auth');
-
-// Comments
-Route::post('/comments', [CommentController::class, 'store'])->name('comments.store');
-Route::put('/comments/{id}', [CommentController::class, 'update'])->name('comments.update');
-Route::delete('comments/{id}', [CommentController::class, 'destroy'])->name('comments.destroy');
-Route::get('/comments/{id}/vote', [CommentController::class, 'vote'])->name('comments.vote');
 
 
 Route::controller(GoogleController::class)->group(function () {
@@ -146,5 +150,4 @@ Route::controller(GoogleController::class)->group(function () {
     Route::get('auth/google/call-back', 'callbackGoogle')->name('google-call-back');
 });
 
-Route::post('/comments/{id}/reply', [CommentController::class, 'reply'])->name('comments.reply');
 

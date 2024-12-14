@@ -57,7 +57,7 @@ class UserController extends Controller
     public function myEvents(int $id)
     {
         $user = User::find($id);
-        
+        $this->authorize('myEvents', $user);
         $eventsHost = $user->hostEvents()->withCount('attendees')->get(); 
         $eventsAttend = $user->futureEvents()->withCount('attendees')->get();
         $eventsAttended = $user->pastEvents()->withCount('attendees')->get();
@@ -68,7 +68,7 @@ class UserController extends Controller
     public function notifications(int $id)
     {
         $user = User::find($id);
-        
+        $this->authorize('notifications', $user);
         return view('pages.notifications');
     }
 
@@ -107,6 +107,8 @@ class UserController extends Controller
 
     public function submitAppeal(Request $request){
 
+        $this->authorize('submitAppeal', Auth::user());
+
         $validated = $request->validate([
             'message' => 'required|string|min:10|max:1000',
         ]);
@@ -119,6 +121,10 @@ class UserController extends Controller
         ]);
 
         return redirect()->route('blocked')->with('success', 'Your appeal has been submitted and is under review.');
+    }
+
+    public function blocked(){
+        return view('pages.blocked');
     }
     
 }
