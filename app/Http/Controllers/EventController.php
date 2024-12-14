@@ -14,6 +14,28 @@ class EventController extends Controller
 {
     use EventTrait;
     
+
+    public function index()
+    {
+        $this->authorize('index', Event::class);
+
+        $upcomingEvents = Event::withCount('attendees')
+                                ->where('date_time', '>=', now())
+                                ->where('private', false)
+                                ->orderBy('date_time', 'asc')
+                                ->get();
+
+        $trendingEvents = Event::withCount('attendees')
+                                ->where('private', false)
+                                ->orderBy('attendees_count', 'desc')
+                                ->get();
+
+        return view('pages.home', [
+            'upcomingEvents' => $upcomingEvents,
+            'trendingEvents' => $trendingEvents,
+        ]);
+    }
+
     public function create(){
         $this->authorize('create', Event::class);
         $tags = Tag::all();
@@ -69,7 +91,6 @@ class EventController extends Controller
 
     public function show(int $id)
     {
-        // Policy para private ?
         return $this->ShowEvent($id); // Use of event trait
     }
 
@@ -77,7 +98,7 @@ class EventController extends Controller
         $event = Event::find($id);
         if (!$event) return redirect()->route('events.show', ['id' => $event->id])->with('error', 'Event not found.');
 
-        // $this->authorize('edit', $event);
+        $this->authorize('edit', $event);
         return $this->EditEvent($id);
     }
 
@@ -235,7 +256,7 @@ class EventController extends Controller
         //$this->authorize('report', $event);
 
         $validatedData = $request->validate([
-            'message' => 'required|string',
+            'message' => 'required|string|max:1000',
         ]);
 
         Report::create([
@@ -249,7 +270,7 @@ class EventController extends Controller
         return redirect()->back()->with('success', 'Report submitted successfully!');
     }
 
-    public function changeAttendance(Request $request, $id, $user_id)
+    public function changeAttendance($id, $user_id)
     {
         $event = Event::find($id);
         if (!$event) return response()->json([

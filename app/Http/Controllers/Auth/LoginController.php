@@ -39,7 +39,7 @@ class LoginController extends Controller
 
         // Admin
         if (Auth::guard('admin')->attempt(
-            [$identifier => $login,  'password' => $password], $request->has('remember')
+            [$identifier => $login,  'password' => $password], false
         )) {
             $request->session()->regenerate();
             return redirect()->route('admin.profile.show', ['id' => Auth::guard('admin')->id()]);
@@ -47,7 +47,7 @@ class LoginController extends Controller
     
         // User
         if (Auth::attempt(
-            [$identifier => $login,  'password' => $password], $request->has('remember')
+            [$identifier => $login,  'password' => $password], false
         )) {
             $request->session()->regenerate();
 

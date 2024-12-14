@@ -38,6 +38,7 @@ class AdminController extends Controller
     {
         $admin = Admin::find($id);        
         //$this->authorize('update', $admin);
+        
         $request->validate([
             'name' => 'required|string|max:255',
             'username' => 'required|string|max:255|unique:users,username,' . $id,

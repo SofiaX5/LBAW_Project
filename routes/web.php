@@ -39,7 +39,7 @@ Route::post('/send', [MailController::class, 'send'])->name('email.send.action')
 Route::get('/password/edit/{email}/{code}', [MailController::class, 'editPassword'])->name('password.edit');
 Route::post('/password/update', [MailController::class, 'updatePassword'])->name('password.update');
 
-Route::get('/home', [HomeController::class, 'index'])->name('home');
+Route::get('/home', [EventController::class, 'index'])->name('home');
 
 // Static Pages
 Route::get('/about_us', [StaticController::class, 'about_us'])->name('about_us');

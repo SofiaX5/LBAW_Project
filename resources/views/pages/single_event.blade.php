@@ -123,7 +123,7 @@
                         </span>
                     </div>  
 
-                    @can('edit', $event)
+                    if($user->id == $event->host_id || Auth::user()->isAdmin())
                         <span id="event_edit" class="mb-6 ml-6">
                             <a href="{{ route($prefix . 'events.edit', ['id' => $event->id]) }} ">
                                 <svg class="w-[48px] h-[48px] text-gray-800 dark:text-black contextual-help-subject" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
@@ -132,7 +132,7 @@
                                 <div class="contextual-help"><p>Edit event information</p></div>
                             </a>
                         </span>
-                    @endcan
+                    @endif
                 </div>
 
                 @if (Auth::guard('admin')->check())

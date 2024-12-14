@@ -39,7 +39,8 @@ class EventPolicy
     }
 
     public function edit(UserInterface $auth_user, Event $event)
-    {
+    { 
+        dd($auth_user);
         if ($auth_user->isAdmin()) {
             return true;
         }
@@ -60,7 +61,6 @@ class EventPolicy
             return true;
         }
         return $auth_user->id == $event->host_id;
-        // return ($auth_user->id == $event->host_id) || Auth::guard('admin')->check(); -> PORQUE NÃO FUNCIONA?
     }
 
     public function isAttendee(UserInterface $auth_user, Event $event) {
@@ -85,4 +85,13 @@ class EventPolicy
         return !$event->private || $is_attendee || $event->host_id == $auth_user?->id;
     }
 
+    public function index(?UserInterface $auth_user){
+        if (Auth::guard('admin')->check()) {
+            return false;
+        }
+        if (Auth::check() && Auth::user()->blocked){ 
+            return false;
+        }
+        return true;
+    }
 }

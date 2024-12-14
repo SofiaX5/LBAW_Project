@@ -25,8 +25,6 @@ trait EventTrait
         $event = Event::find($id);
         if (!$event) return redirect()->route('home')->with('error', 'Event not found.');
         
-        $this->authorize('edit', $event);
-
         $tags = Tag::all();
         $selectedTags = $event->tags->pluck('id')->toArray();
         return view('pages.edit_event', compact('event', 'tags', 'selectedTags'));

@@ -35,7 +35,7 @@
             <div id="profile-info">
                 <div class="d-flex gap-6 align-items-center">
                     <h1>{{ $user->name }}</h1> 
-                    @if (Auth::user()->verified_host)
+                    @if (Auth::check() && Auth::user()->verified_host && Auth::user()->id == $user->id)
                     <img class="h-[25px] mb-3" src="/icons/crown.png" alt="Verified Host Icon">
                     @endif
                 </div>
@@ -46,7 +46,7 @@
             </div>
 
             <div id="profile-buttons" class="d-flex flex-column">
-                    @if (Auth::user()->id != $user->id && !Auth::guard('admin')->check())
+                    @if (Auth::check() && Auth::user()->id != $user->id && !Auth::guard('admin')->check())
                         <a class="button" href="#" onclick="document.getElementById('report-modal').style.display='flex'; return false;">Report user</a>
 
                         <div id="report-modal" class="report" style="display: none;">
@@ -80,7 +80,7 @@
             </div>
         </div>
 
-        @if (!Auth::user()->verified_host && Auth::user()->hasEventWithMoreThan1000Attendees())
+        @if (Auth::check() && !Auth::user()->verified_host && Auth::user()->id == $user->id  && Auth::user()->hasEventWithMoreThan1000Attendees())
             <div class="container-content d-flex justify-content-center align-items-center">
                 <div class="d-flex flex-column gap-3">
                     <h2 class="fs-2 mb-3 medium text-center">Request to be a Verified Host</h2>
