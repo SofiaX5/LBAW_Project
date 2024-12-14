@@ -15,11 +15,4 @@ class NotificationController extends Controller
         return view('pages.notifications', ['notifications' => $notifications]);
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(Notification $notification)
-    {
-        //
-    }
 }

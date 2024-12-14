@@ -16,10 +16,7 @@ class UserController extends Controller
 
     public function show(int $id)
     {
-        if (Gate::allows('view',User::class)) { 
-            return $this->ShowUserAccount($id);
-        }
-        return redirect()->route('login.form')->with('error', 'Login to see user accounts.');
+        return $this->ShowUserAccount($id);
     }
 
     public function edit(int $id)
@@ -77,7 +74,6 @@ class UserController extends Controller
     }
 
     public function report(Request $request, $id){
-        //$this->authorize('report', $user);
 
         $validatedData = $request->validate([
             'message' => 'required|string',
@@ -94,7 +90,7 @@ class UserController extends Controller
     }
 
     public function reportVerified(Request $request){
-        //$this->authorize('report', $user);
+        $this->authorize('report', $user);
 
         $validatedData = $request->validate([
             'message' => 'required|string',

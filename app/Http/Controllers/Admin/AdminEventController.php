@@ -44,13 +44,13 @@ class AdminEventController extends Controller
 
     public function edit(string $id)
     {
-        $this->authorize('edit', Event::find($id));
+        //$this->authorize('edit', Event::find($id));
         return $this->EditEvent($id); // Use of the event trait
     }
 
     public function update(Request $request, string $id)
     {
-        $this->authorize('edit', $event);
+        //$this->authorize('edit', $event);
         return $this->UpdateEvent($request, $id); // Use of the event trait
     }
 

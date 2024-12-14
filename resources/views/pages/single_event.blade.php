@@ -131,7 +131,7 @@
                         </span>
                     </div>  
 
-                    @if($user_id == $event->host_id)
+                    @if((Auth::check() && $user_id == $event->host_id) || Auth::guard('admin')->check())
                         <span id="event_edit" class="mb-6 ml-6">
                             @if($is_old)
                                 <a href="#" class="contextual-help-parent">
