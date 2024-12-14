@@ -28,8 +28,8 @@ $features = [
 <section id="about-us">
     <div class="container-content p-6">
         <h1 class="fs-1 fw-bold pl-3 pt-3 pb-3"> About us </h1>
-        <p class="fs-4 pl-3 pr-3 pt-2"> Welcome to <span class="gather fw-bold">Gather</span><span class="go fw-bold">Go</span>, a platform for managing all <span class="fw-bold"> your social agenda</span> in <span class="fw-bold">one place</span>, with simplicity and efficiency. </p>
-        <p class="fs-4 pl-3 pr-3 pt-2"> Our ambition is to create a <span class="fw-bold">community</span> where everyone can <span class="fw-bold">meet friends</span>, old and new, through various <span class="fw-bold">events</span> especially catered toward them. Here, we make it easy for you to organize, discover and enjoy your <span class="fw-bold">social life</span>. </p>
+        <p class="fs-4 pl-3 pr-3 pt-2"> Welcome to <span class="gather fw-bold">Gather</span><span class="go fw-bold">Go</span>, a platform for managing all <span class="fw-bold"> your social agenda</span> in <span class="fw-bold">one place</span>, with simplicity and efficiency. Here, we make it easy for you to <span class="fw-bold"> organize </span> and <span class="fw-bold"> have fun</span>! </p>
+        <p class="fs-4 pl-3 pr-3 pt-2"> Our ambition is to create a <span class="fw-bold">community</span> where everyone can <span class="fw-bold">meet friends</span>, old and new, through various <span class="fw-bold">events</span> especially catered toward them. </p>
         <p class="fs-4 pl-3 pr-3 pt-2"> <span class="fw-bold">Host</span> private events for friends or open them to everyone — our website makes it easy to create memorable experiences. <span class="fw-bold">Attend</span> endless activities, all overseen by our dedicated admins. </p>
         <p class="fs-4 pl-3 pr-3 pt-2"> Explore the <span class="fw-bold">innovative features</span> we have to offer and meet the <span class="fw-bold">wonderful team</span> behind this project! </p>
 

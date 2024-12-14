@@ -11,6 +11,13 @@
 
         <title>{{ config('app.name', 'Laravel') }}</title>
 
+        <!-- Pusher -->
+        <script>
+            const pusherAppKey = "{{ env('PUSHER_APP_KEY') }}";
+            const pusherCluster = "{{ env('PUSHER_APP_CLUSTER') }}";
+        </script>
+        <script src="https://js.pusher.com/7.0/pusher.min.js" defer></script>
+
         <!-- Styles -->
         <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;550;700&family=Nunito:wght@400;550;700&display=swap" rel="stylesheet">
         <link href="{{ url('css/milligram.min.css') }}" rel="stylesheet">
@@ -78,6 +85,8 @@
             <section id="content">
                 @yield('content')
             </section>
+
+            @include('partials.notification2')
         </main>
 
         <footer class="footer fixed-bottom">

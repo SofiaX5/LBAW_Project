@@ -38,3 +38,46 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 });
+
+
+/* Notifications */
+function encodeForAjax(data) {
+    if (data == null) return null;
+    return Object.keys(data).map(function(k){
+      return encodeURIComponent(k) + '=' + encodeURIComponent(data[k])
+    }).join('&');
+}
+
+function sendAjaxRequest(method, url, data) {
+    let request = new XMLHttpRequest();
+    request.open(method, url, true);
+    request.setRequestHeader('X-CSRF-TOKEN', document.querySelector('meta[name="csrf-token"]').content);
+    request.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+    request.send(encodeForAjax(data));
+}
+function notification(id, data) {
+    const button = document.querySelector("#post" + id + " button");
+    if (button.className === "not-clicked") {
+        button.className = "clicked";
+        button.innerHTML = "Liked";
+        sendAjaxRequest('post', '../notification/event', {data: data});
+    }
+}
+const pusher = new Pusher(pusherAppKey, {
+    cluster: pusherCluster,
+    encrypted: true
+});
+const channel = pusher.subscribe('gather_go');
+channel.bind('notification-event', function(data) {
+    const notification = document.getElementById('notification');
+    const closeButton = document.getElementById('closeButton');
+    const notificationText = document.getElementById('notificationText');
+    notificationText.textContent = data.message;
+    notification.classList.add('show');
+    closeButton.addEventListener('click', function() {
+        notification.classList.remove('show');
+    });
+    setTimeout(function() {
+        notification.classList.remove('show');
+    }, 5000);
+});
