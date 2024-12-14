@@ -73,7 +73,7 @@ Route::middleware([UserMiddleware::class])->group(function () {
 
 });
 
-Route::get('/blocked', [HomeController::class, 'blocked'])->name('blocked');
+Route::get('/blocked', [UserController::class, 'blocked'])->name('blocked');
 Route::post('/blocked/appeal', [UserController::class, 'submitAppeal'])->name('user.appeal');
 
 

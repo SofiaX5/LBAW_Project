@@ -42,22 +42,22 @@
                 <div  class="content-forms">
                     <div class="form-group">
                         <label for="name"> Name </label>
-                        <input type="text" name="name" id="name" value="{{ old('name', $user->name) }}" required>
+                        <input type="text" name="name" id="name" value="{{ old('name', $user->name) }} " placeholder="name" required>
                     </div>
 
                     <div class="form-group">
                         <label for="username"> Username </label>
-                        <input type="text" name="username" id="username" value="{{ old('username', $user->username) }}" required>
+                        <input type="text" name="username" id="username" value="{{ old('username', $user->username) }}" placeholder="username" required>
                     </div>
 
                     <div class="form-group">
                         <label for="email"> Email </label>
-                        <input type="text" name="email" id="email" value="{{ old('email', $user->email) }}" required>
+                        <input type="text" name="email" id="email" value="{{ old('email', $user->email) }}" placeholder="email" required>
                     </div>
 
                     <div class="form-group">
                         <label for="new-password"> New Password </label>
-                        <input type="password" name="new-password" id="new-password">
+                        <input type="password" name="new-password" id="new-password" placeholder="new pass">
                     </div>
 
                     <div class="d-flex justify-content-center mt-6">

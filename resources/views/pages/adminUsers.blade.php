@@ -16,10 +16,19 @@
                 <input type="text" name="query" placeholder="Search..." class="search-bar" value="{{ request('query') }}">
             </form>
         </div>
-
+        @if (session('error'))
+            <div class="alert alert-danger">
+                {{ session('error') }}
+            </div>
+        @endif
+        @if (session('success'))
+            <div class="alert alert-success">
+                {{ session('success') }}
+            </div>
+        @endif
         @if (count($users) > 0)
             <div class="pagination-container fs-4 mt-3 mb-3">
-                {{ $users->links('pagination::bootstrap-5') }}
+            {{ $users->appends(request()->input())->links('pagination::bootstrap-5') }}
             </div>
 
             <table class="table table-striped">

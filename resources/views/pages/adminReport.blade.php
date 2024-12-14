@@ -25,6 +25,18 @@
         </div>
     </div>
     
+    @if (session('success'))
+        <div class="alert alert-success">
+            {{ session('success') }}
+        </div>
+    @endif
+
+    @if (session('error'))
+        <div class="alert alert-danger">
+            {{ session('error') }}
+        </div>
+    @endif
+
     @if ($report->status == 'Pending' && $report->type == 'Event')
         <div class="d-flex p-6 gap-6 justify-content-center">
             <form action="{{ route('admin.reports.updateSolveReport', ['id' => $report->id]) }}" method="POST">
@@ -49,13 +61,13 @@
                 <button type="submit" class="button solve-button w-[100px]"> Solve </button>
             </form> 
 
-            <form action="{{ route('admin.reports.updateDelUser', ['id' => $report->id]) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this event?')">
+            <form action="{{ route('admin.reports.updateDelUser', ['id' => $report->id]) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this user?')">
                 @csrf
                 @method('DELETE')
                 <button type="submit" class="button delete-button w-[140px]">Delete user </button>
             </form>
 
-            <form action="{{ route('admin.reports.updateBlockUser', ['id' => $report->id]) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this event?')">
+            <form action="{{ route('admin.reports.updateBlockUser', ['id' => $report->id]) }}" method="POST" onsubmit="return confirm('Are you sure you want to block this user?')">
                 @csrf
                 @method('PUT')
                 <button type="submit" class="button delete-button w-[140px]">Block user </button>

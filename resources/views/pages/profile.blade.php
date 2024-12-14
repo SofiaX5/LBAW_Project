@@ -14,6 +14,17 @@
 
 @section('content')
 
+@if (session('error'))
+    <div class="alert alert-danger">
+        {{ session('error') }}
+    </div>
+@endif
+@if (session('success'))
+    <div class="alert alert-success">
+        {{ session('success') }}   
+    </div>
+@endif
+
 @if ($error)
     <div class="d-grid place-items-center">
         <div class="container-content d-flex w-50 h-100 text-center align-items-center justify-content-center">
@@ -66,7 +77,7 @@
                 @if (Auth::check() && (Auth::user()->id == $user->id) && !Auth::guard('admin')->check())
                     <div class="d-flex">
                         <a class="button ml-2 mr-2" href="{{ route('users.edit', ['id' => $user->id]) }}"> Edit profile </a> 
-                        <a class="button ml-2 mr-2" href="{{ url('/logout') }}"> Logout </a> 
+                        <a class="button ml-2 mr-2" href="{{ route('logout') }}"> Logout </a> 
                     </div>
                     
                     <div class="d-flex justify-content-center mt-1">

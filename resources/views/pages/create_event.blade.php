@@ -28,7 +28,7 @@
                 <div class="content-forms">
                     <div class="form-group">
                         <label for="name"> Name * </label>
-                        <input type="text" name="name" id="name" value="{{ old('name') }}" required>
+                        <input type="text" name="name" id="name" value="{{ old('name') }}" placeholder="name" required>
                         @if ($errors->has('name'))
                         <span class="error">
                             {{ $errors->first('name') }}
@@ -38,8 +38,8 @@
 
                     <div class="form-group">
                         <label for="description"> Description * </label>
-                        <input type="text" name="description" id="description" value="{{ old('description') }}" required>
-                        @if ($errors->has('name'))
+                        <input type="text" name="description" id="description" value="{{ old('description') }}" placeholder="about what ..." required>
+                        @if ($errors->has('description'))
                         <span class="description">
                             {{ $errors->first('description') }}
                         </span>
@@ -58,7 +58,7 @@
 
                     <div class="form-group">
                         <label for="location"> Location * </label>
-                        <input type="text" name="location" id="location" value="{{ old('location') }}" required>
+                        <input type="text" name="location" id="location" value="{{ old('location') }}" placeholder="place of event" required>
                         @if ($errors->has('location'))
                         <span class="error">
                             {{ $errors->first('location') }}
@@ -68,7 +68,7 @@
 
                     <div class="form-group">
                         <label for="capacity"> Capacity </label>
-                        <input type="number" name="capacity" id="capacity" value="{{ old('capacity') }}" placeholder="---">
+                        <input type="number" name="capacity" id="capacity" value="{{ old('capacity') }}" placeholder="max allocation if wanted">
                         @if ($errors->has('capacity'))
                         <span class="error">
                             {{ $errors->first('capacity') }}
