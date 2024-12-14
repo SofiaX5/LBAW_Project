@@ -28,9 +28,9 @@
             <div class="row comment-info-container d-flex flex-row" id="comment-{{ $comment->id }}">
                 <div class="comment-info col">
                     @if (empty($comment->author->image->url))
-                        <img id="profile-img" width="40" height="40" src="/icons/profile.png" alt="Profile Image">
+                        <img class="profile-img" width="40" height="40" src="/icons/profile.png" alt="Profile Image">
                     @else
-                        <img id="profile-img" width="40" height="40" src="{{ asset('images/' . $comment->author->image->url) }}" alt="Profile Image">
+                        <img class="profile-img custom-img" width="40" height="40" src="{{ asset('storage/' . $comment->author->image->url) }}" alt="Profile Image">
                     @endif
                 </div>
                 <div class="comment-info col username">
