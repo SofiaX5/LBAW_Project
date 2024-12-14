@@ -13,7 +13,7 @@
     $time2 = substr($time, 0, 2) . 'h' . substr($time, 3, 2);   // Hour h Minute
 @endphp
 
-<div id="notification" class="d-flex justify-content-between align-items-center m-1 p-4">
+<div id="notification" class="notif d-flex justify-content-between align-items-center m-1 p-4">
     <div class="d-flex gap-6">
         @php if ($notification->type == "Event") { @endphp
             <img class="w-[40px] h-[40px]" src="/icons/event-calendar.png" alt="User Image">

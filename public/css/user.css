@@ -83,11 +83,13 @@
     transition: all 0.4s ease;
 }
 #notification:hover {
-    transform: scale(1.04);
     background: linear-gradient(to right, #ffffff 0%, #D7C8E3 60%, rgb(142, 100, 176, 0.9) 90%);
 }
 #notification:hover .date-time {
     color: #ffffff;
+}
+.notif:hover {
+    transform: scale(1.04);
 }
 .notif-hover:hover {
     text-decoration: underline;
@@ -95,6 +97,20 @@
     text-underline-offset: 4px;
     text-decoration-color: #6c7983;
 }
+
+#closeButton {
+    font-size: 1.1rem;
+    color:white;
+    background-color: #8E64B0;
+    border: 2px solid #8E64B0;
+    border-radius: 5px;
+    height: 40px;
+}
+#notification:hover #closeButton {
+    color:#8E64B0;
+    background-color: white;
+}
+
 
 /* Invite */
 .invite {

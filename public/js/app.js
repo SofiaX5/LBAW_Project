@@ -79,5 +79,5 @@ channel.bind('notification-event', function(data) {
     });
     setTimeout(function() {
         notification.classList.remove('show');
-    }, 5000);
+    }, 6000); 
 });

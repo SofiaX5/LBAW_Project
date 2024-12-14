@@ -27,9 +27,8 @@ class NotificationController extends Controller
         //
         $now = now();
         $nextHour = now()->addDay();
-        $oneMinute = $nextHour->copy()->addMinute(15);
         //$nextHour = now()->addHour();
-        //$oneMinute = $now->copy()->addMinute();
+        $oneMinute = $nextHour->copy()->addMinute();
 
         $events = Event::where('date_time', '>', $nextHour)
                     ->where('date_time', '<=', $oneMinute)
@@ -38,13 +37,13 @@ class NotificationController extends Controller
         foreach ($events as $event) {
             foreach($event->attendees as $attendee) {
                 $notif = Notification::create([
-                    'content' => "The event '{$event->name}' is starting in an hour!",
+                    'content' => "This event is starting in an hour!",
                     'date_time' => $now,
                     'type' => 'Event',
+                    'event_id' => $event->id,
                     'receiver_id' => $attendee->id,
                 ]);
                 
-                dump("oi");
                 event(new EventNotif($notif->content));
                 /* Isto não funciona aqui, não sei como resolver
                 if (Auth::check()) {
