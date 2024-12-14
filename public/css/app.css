@@ -373,7 +373,7 @@ div.contextual-help {
 
 
 
-/* Checkbox 
+/* Checkbox */
 .hidden-checkbox {
   opacity: 0;
   position: absolute;
@@ -388,8 +388,7 @@ div.contextual-help {
   cursor: pointer;
   position: relative;
   top:3px;
-  margin-right: 10px;
-  margin-left: 10px;
+  margin-right: 5px;
 }
 .hidden-checkbox:checked + .custom-checkbox {
   background-color: #4CA7BB;
@@ -407,4 +406,3 @@ div.contextual-help {
 .custom-checkbox:hover {
   background-color: #ddd; 
 }
-*/
