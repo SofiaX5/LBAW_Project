@@ -146,3 +146,7 @@ Route::controller(GoogleController::class)->group(function () {
 
 Route::post('/comments/{id}/reply', [CommentController::class, 'reply'])->name('comments.reply');
 
+// Polls
+Route::post('/polls', [PollController::class, 'store'])->name('polls.store')->middleware('auth');
+Route::post('/polls/{id}/options', [OptionController::class, 'store'])->name('options.store')->middleware('auth');
+

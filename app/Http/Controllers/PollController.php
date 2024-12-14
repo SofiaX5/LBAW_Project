@@ -28,7 +28,14 @@ class PollController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $validated = $request->validate([
+            'event_id' => 'required|exists:events,id',
+            'question' => 'required|string|max:255',
+        ]);
+
+        $poll = Poll::create($validated);
+
+        return response()->json(['poll' => $poll], 201);
     }
 
     /**

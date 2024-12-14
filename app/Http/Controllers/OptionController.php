@@ -26,9 +26,21 @@ class OptionController extends Controller
     /**
      * Store a newly created resource in storage.
      */
+    //SHOULD CHANGE THIS TO BE ONLY FOR A SINGLE OPTION MAYBE
     public function store(Request $request)
     {
-        //
+        $validated = $request->validate([
+            'poll_id' => 'required|exists:polls,id',
+            'options' => 'required|array',
+            'options.*' => 'required|string|max:255',
+        ]);
+
+        $options = [];
+        foreach ($validated['options'] as $optionName) {
+            $options[] = Option::create(['name' => $optionName, 'poll_id' => $validated['poll_id']]);
+        }
+
+        return response()->json(['options' => $options], 201);
     }
 
     /**

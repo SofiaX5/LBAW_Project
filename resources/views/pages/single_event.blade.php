@@ -233,6 +233,59 @@
             </div>
         </div>
 
+        <div id="poll-section" class="mt-5">
+            <h3 class="display-4">Polls</h3>
+            <div id="existing-polls" class="mb-4">
+                <h5>Event Polls:</h5>
+                <ul id="poll-list">
+                    @forelse($event->polls as $poll)
+                        <li>
+                            <strong>{{ $poll->question }}</strong>
+                            <ul>
+                                @foreach($poll->options as $option)
+                                    <li>{{ $option->name }}</li>
+                                @endforeach
+                            </ul>
+                        </li>
+                    @empty
+                        <p>No polls created for this event yet.</p>
+                    @endforelse
+                </ul>
+            </div>
+
+            <div id="create-poll">
+                <h5>Create a New Poll:</h5>
+                <form id="poll-form" method="POST" action="{{ route('polls.store') }}">
+                    {{ csrf_field() }}
+                    <input type="hidden" name="event_id" value="{{ $event->id }}">
+
+                    <div class="mb-3">
+                        <label for="question" class="form-label">Poll Question:</label>
+                        <input type="text" class="form-control @error('question') is-invalid @enderror" id="question" name="question" required>
+                        @error('question')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                        @enderror
+                    </div>
+
+                    <div id="options-section" class="mb-3">
+                        <label class="form-label">Options:</label>
+                        <div class="input-group mb-2">
+                            <input type="text" class="form-control @error('options.*') is-invalid @enderror" name="options[]" placeholder="Option 1" required>
+                        </div>
+                        <div class="input-group mb-2">
+                            <input type="text" class="form-control @error('options.*') is-invalid @enderror" name="options[]" placeholder="Option 2" required>
+                        </div>
+                        <button type="button" id="add-option" class="button">Add Option</button>
+                        @error('options.*')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                        @enderror
+                    </div>
+
+                    <button type="submit" class="button">Create Poll</button>
+                </form>
+            </div>
+        </div>
+
     @else
         <div class="container-content d-flex h-75 text-center align-items-center justify-content-center">
             <div class="m-auto">
@@ -508,6 +561,22 @@
                 document.querySelector('#comment').focus();
             })
         })
+
+        document.getElementById('add-option').addEventListener('click', function() {
+            const optionsSection = document.getElementById('options-section');
+            const inputGroup = document.createElement('div');
+            inputGroup.className = 'input-group mb-2';
+
+            const input = document.createElement('input');
+            input.type = 'text';
+            input.name = 'options[]';
+            input.placeholder = `Option ${optionsSection.children.length - 1}`;
+            input.className = 'form-control';
+            input.required = true;
+
+            inputGroup.appendChild(input);
+            optionsSection.insertBefore(inputGroup, document.getElementById('add-option'));
+        });
     }
     </script>
     @endpush
