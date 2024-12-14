@@ -13,10 +13,18 @@ use App\Models\User;
 
 class RegisterController extends Controller
 {
-    public function showRegistrationForm(): View
+    public function showRegistrationForm()
     {
+        if (Auth::check()) {
+            return redirect()->back()->with('error', 'You need to logout first');
+        } 
+        if (Auth::guard('admin')->check()){
+            return redirect()->back()->with('error', 'You need to logout first');
+        }
+            
         return view('auth.register');
     }
+
 
     public function processRegistration(Request $request)
     {

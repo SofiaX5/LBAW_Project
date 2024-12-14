@@ -17,13 +17,13 @@ trait EventTrait
             return view('pages.single_event', ['event' => $event, 'error' => false]);
         }
         else {
-            return redirect()->route('home')->with('error', 'Event not found.');
+            return redirect()->back()->with('error', 'Event not found.');
         }
     }
         
     public function EditEvent(int $id){
         $event = Event::find($id);
-        if (!$event) return redirect()->route('home')->with('error', 'Event not found.');
+        if (!$event) return redirect()->back()->with('error', 'Event not found.');
         
         $this->authorize('edit', $event);
 
@@ -57,7 +57,7 @@ trait EventTrait
         $event = Event::find($id);
         $privacy = $request->has('private');
         
-        $this->authorize('edit', $event);
+        
 
         $event->update([
             'name' => $request->input('name'),

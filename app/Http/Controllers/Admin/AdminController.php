@@ -13,7 +13,7 @@ class AdminController extends Controller
     public function show(string $id)
     {
         $admin = Admin::find($id);
-        $this->authorize('view', $admin);
+        //$this->authorize('view', $admin);
         
         if ($admin) {
             return view('pages.admin_profile', ['admin' => $admin]);
