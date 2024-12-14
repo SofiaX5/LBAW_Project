@@ -15,15 +15,22 @@ class EventNotif implements ShouldBroadcast
     use Dispatchable, InteractsWithSockets, SerializesModels;
 
     public $message;
+    public $user_id;
 
     // Creates the message to be sent when the event is triggered.
-    public function __construct($data) {
+    public function __construct($data, $user_id) {
         $this->message = $data;
+        $this->user_id = $user_id;
     }
 
     // Name of the channel created in Pusher.
     public function broadcastOn() {
-        return 'gather_go';
+        return new Channel('user.' . $this->user_id);
+    }
+
+    public function broadcastWith()
+    {
+        return ['message' => $this->message];
     }
 
     // Name of the generated notification.

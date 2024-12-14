@@ -67,7 +67,8 @@ const pusher = new Pusher(pusherAppKey, {
     cluster: pusherCluster,
     encrypted: true
 });
-const channel = pusher.subscribe('gather_go');
+
+const channel = pusher.subscribe('user.' + userId);
 channel.bind('notification-event', function(data) {
     const notification = document.getElementById('notification');
     const closeButton = document.getElementById('closeButton');
