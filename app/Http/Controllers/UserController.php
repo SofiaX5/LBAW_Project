@@ -14,44 +14,11 @@ class UserController extends Controller
 {
     use UserTrait;
 
-    /**
-     * Display a listing of the resource.
-     */
-    public function index()
-    {
-        //
-    }
-
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
-    }
-
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
-    {
-        //
-    }
-
-    /**
-     * Display the specified resource.
-     */
     public function show(int $id)
     {
-        if (Gate::allows('view',User::class)) {
-            return $this->ShowUserAccount($id);
-        }
-        return redirect()->route('login.form')->with('error', 'Login to see user accounts.');
+        return $this->ShowUserAccount($id);
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
     public function edit(int $id)
     {
         $user = User::find($id);
@@ -59,9 +26,7 @@ class UserController extends Controller
         return $this->EditUserAccount($id);
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
+
     public function update(Request $request, int $id)
     {
         $user = User::find($id);
@@ -71,9 +36,6 @@ class UserController extends Controller
                 ->with('success', 'Profile updated successfully!');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
     public function destroy(int $id)
     {
         $user = User::find($id);

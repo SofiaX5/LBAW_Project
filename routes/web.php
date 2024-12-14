@@ -18,6 +18,8 @@ use App\Http\Controllers\StaticController;
 use App\Http\Controllers\CommentController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\GoogleController;
+use App\Http\Middleware\AdminAuth;
+use App\Http\Middleware\UserMiddleware;
 
 Route::redirect('/', '/home');
 
@@ -44,22 +46,22 @@ Route::get('/about_us', [StaticController::class, 'about_us'])->name('about_us')
 Route::get('/contacts', [StaticController::class, 'contacts'])->name('contacts');
 
 // User
-Route::get('/users/{id}', [UserController::class, 'show'])->name('users.show');
-Route::get('/users/{id}/edit', [UserController::class, 'edit'])->name('users.edit');
-Route::put('/users/{id}', [UserController::class, 'update'])->name('users.update');
-Route::delete('/users/{id}', [UserController::class, 'destroy'])->name('users.destroy');
-Route::get('/users/{id}/myEvents', [UserController::class, 'myEvents'])->name('users.events');
+Route::middleware([UserMiddleware::class])->group(function () {
+    Route::get('/users/{id}', [UserController::class, 'show'])->name('users.show');
+    Route::get('/users/{id}/edit', [UserController::class, 'edit'])->name('users.edit');
+    Route::put('/users/{id}', [UserController::class, 'update'])->name('users.update');
+    Route::delete('/users/{id}', [UserController::class, 'destroy'])->name('users.destroy');
+    Route::get('/users/{id}/myEvents', [UserController::class, 'myEvents'])->name('users.events');
 
-Route::post('/users/reportVerified', [UserController::class, 'reportVerified'])->name('users.reportVerified');
-Route::post('/users/{id}/report', [UserController::class, 'report'])->name('users.report');
-Route::get('/users/{id}/myEvents', [UserController::class, 'myEvents'])->name('users.events');
+    Route::post('/users/reportVerified', [UserController::class, 'reportVerified'])->name('users.reportVerified');
+    Route::post('/users/{id}/report', [UserController::class, 'report'])->name('users.report');
+    Route::get('/users/{id}/myEvents', [UserController::class, 'myEvents'])->name('users.events');
+    Route::get('/user/notifications', [NotificationController::class, 'showUserNotifications'])->name('users.notifications');
+
+});
 
 Route::get('/blocked', [HomeController::class, 'blocked'])->name('blocked');
 Route::post('/blocked/appeal', [UserController::class, 'submitAppeal'])->name('user.appeal');
-
-Route::get('/user/notifications', [NotificationController::class, 'showUserNotifications'])->name('users.notifications');
-
-
 
 // Events
 Route::post('/events/{id}/report', [EventController::class, 'report'])->name('events.report');
@@ -79,7 +81,7 @@ Route::get('/events/{id}/list_attendees', [EventController::class, 'showAttendee
 Route::get('/search', [EventController::class, 'search'])->name('events.search');
 
 // Admin
-Route::middleware('auth:admin')->group(function () {
+Route::middleware([AdminAuth::class])->group(function () {
 
     Route::prefix('/admin/tags')->group(function () {
         Route::get('/', [AdminTagController::class, 'index'])->name('admin.tags.index');
