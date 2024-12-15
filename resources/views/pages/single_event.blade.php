@@ -52,14 +52,44 @@
     @endphp
     @can('view', $event)
         <div id="event-container" class="d-flex flex-md-row flex-sm-column flex-column justify-content-around gap-6">
-            {{-- Might become an image slider if there are multiple images --}}
             <div id="event-left" class="d-flex flex-column gap-6">
                 <div id="images-container">
-                @if (empty($event->images->url))
-                    <img id="image" src="/icons/event.png" alt="Event Image">
-                @else
-                    <img id="image" src="{{ asset('storage/' . $event->images->url) }}" alt="Event Image">
-                @endif
+                    @if (empty($event->images()->get()))
+                        <img clss="image" src="/icons/event.png" alt="Event Image">
+                    @elseif(count($event->images()->get()) == 1)
+                        <img class="image" src="{{ asset('storage/' . $event->images()->first()->url) }}" alt="Event Image">
+                    @else
+                        <div id="carouselExampleIndicators" class="carousel carousel-dark slide">
+                            <div class="carousel-indicators">
+                                @for ($i = 0; $i < count($event->images()->get()); $i++)
+                                    @if($i == 0)
+                                        <button type="button" class="active indicator-color" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="{{ $i }}" aria-current="true" aria-label="Slide {{ $i+1 }}"></button>
+                                    @else
+                                        <button type="button" class="indicator-color" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="{{ $i }}" aria-label="Slide {{ $i+1 }}"></button>
+                                    @endif
+                                @endfor
+                            </div>
+                            <div class="carousel-inner">
+                                @for ($i = 0; $i < count($event->images()->get()); $i++)
+                                    @if($i == 0)
+                                    <div class="carousel-item active">
+                                    @else
+                                    <div class="carousel-item">
+                                    @endif
+                                        <img src="{{ asset('storage/' . $event->images()->get()[$i]->url) }}" class="d-block w-100 image" alt="Event Image">
+                                    </div>
+                                @endfor
+                            </div>
+                            <button class="carousel-control-prev carousel-control m-3 button" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="prev">
+                                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                                <span class="visually-hidden">Previous</span>
+                            </button>
+                            <button class="carousel-control-next carousel-control m-3 button" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="next">
+                                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                                <span class="visually-hidden">Next</span>
+                            </button>
+                        </div>
+                    @endif
                 </div>
                 <div class="d-flex justify-content-evenly">
                     @can('notHost', $event)
@@ -255,9 +285,8 @@
                         {{ $errors->first('comment') }}
                     </span>
                     @endif
-        </div>  
+                </div>  
             </div>
-            {{-- select * from comment where event_id = 'id' and --}}
             <div class="col-12 col-xl mr-6 mt-6 pr-6" id="comment-container" style="display: {{$comments}}">
                 <h3 class="display-3">Comments</h3>
                 <div class="pr-2" id="comments">
