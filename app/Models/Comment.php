@@ -66,4 +66,8 @@ class Comment extends Model
     public function addReply($reply_id) {
         $this->replies()->attach($reply_id);
     }
+
+    public function deleteReply($reply_id) {
+        $this->replies()->detach($reply_id);
+    }
 }
