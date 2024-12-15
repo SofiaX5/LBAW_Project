@@ -276,7 +276,7 @@
                 </div>
 
                 {{-- select * from comment where event_id = 'id' and --}}
-                <div id="comment-container" class="ml-2 mr-2" style="display: {{$comments}}">
+                <div id="comment-container" class="ml-2 mr-2 p-1" style="display: {{$comments}}">
                     <div class="pr-2" id="comments">
                         @forelse ($event->comments()->whereNotIn('id', DB::table('reply')->select('reply_id'))->orderBy('date_time', 'desc')->get() as $comment)
                             @include('partials.comment', $comment)
@@ -486,7 +486,7 @@
                     edit_form.style.display = "none";
 
                     var content = document.getElementById(('comment-content-').concat(id));
-                    content.innerHTML = '<p class="comment-content lead ml-5">' + new_comment + '</p>';
+                    content.innerHTML = '<p class="comment-content lead ml-[50px]">' + new_comment + '</p>';
                     content.style.display = "block";
                 }
             });

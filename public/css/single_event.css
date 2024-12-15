@@ -65,16 +65,16 @@
 #second-container {
     margin-top: 3rem;
 }
-#comment {
+#comment, .new-comment-content {
     border: none;
 }
-#comment-box {
+#comment-box, #edit-box {
     background-color: #FBFBFB;
     border: 1px solid #ccc;
     border-radius: 10px;
 }
 #comment-container {
-    background-color: #4CA7BB;
+    background-color: #FBFBFB;
     border: 1px solid #ccc;
     border-radius: 10px;
 }
