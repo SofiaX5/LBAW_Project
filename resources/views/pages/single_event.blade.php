@@ -224,9 +224,7 @@
                     @endforeach
                 </div>
 
-                @if(!$is_old)
-                    <div class="mt-4" id="inviteSection"></div>
-                @endif
+                <div class="mt-4" id="inviteSection"></div>
             </div>
         </div>
 
@@ -374,7 +372,7 @@
                     <button id="sendInviteButton" class="button" class="mt-3"> Invite </button>
                 </div>
             </div>`;
-        if (isAuthenticated && !@json(Auth::guard('admin')->check()) && {{ (($is_attendee && !$event->private) || $event->host_id == $user_id) ? 'true' : 'false'}}) {
+        if (isAuthenticated && !@json(Auth::guard('admin')->check()) && {{ (($is_attendee && !$event->private) || $event->host_id == $user_id) ? 'true' : 'false' }} && {{ (!$is_old) ? 'true' : 'false' }}) {
             inviteSection.innerHTML = buf; 
         }
 
