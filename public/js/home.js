@@ -1,7 +1,8 @@
+
 document.addEventListener('DOMContentLoaded', function () {
     const spinButton = document.getElementById('spin-button');
     const roulette = document.getElementById('roulette-list');
-    const selectorIndicator = document.getElementById('selector-indicator'); 
+    spinButton.disabled = true;
 
     if (!spinButton || !roulette) {
         console.error("Spin button or roulette list not found.");
@@ -20,11 +21,15 @@ document.addEventListener('DOMContentLoaded', function () {
         const itemWidth = items[0].getBoundingClientRect().width; 
         const containerWidth = roulette.parentElement.getBoundingClientRect().width; 
         const offset = (containerWidth / 2) - (itemWidth / 2); 
-        roulette.style.transition = 'none'; 
+        roulette.style.transition = 'transform 3s ease-out';
         roulette.style.transform = `translateX(${offset}px)`; 
     };
 
     alignToStart();
+    setTimeout(() => {
+        spinButton.disabled = false;
+    }, 3000);
+
     spinButton.addEventListener('click', function () {
         spinButton.disabled = true;
 
@@ -37,9 +42,11 @@ document.addEventListener('DOMContentLoaded', function () {
             return;
         }
         Array.from(items).forEach(item => item.classList.remove('highlighted'));
+        Array.from(items).forEach(item => item.querySelector('#card-name').style.display = "block");
+        Array.from(items).forEach(item => item.querySelector('#chosen').style.display = "none");
+
         const randomIndex = Math.floor(Math.random() * totalItems);;
         const itemWidth = document.getElementById('ev').getBoundingClientRect().width;
-        const totalWidth = itemWidth * totalItems; 
         const containerWidth = roulette.parentElement.getBoundingClientRect().width;
         const position = randomIndex * itemWidth;
         const offset = (containerWidth / 2) - (itemWidth / 2);         
@@ -49,6 +56,8 @@ document.addEventListener('DOMContentLoaded', function () {
         setTimeout(() => {
             currentIndex = randomIndex;
             items[currentIndex].classList.add('highlighted');
+            items[currentIndex].querySelector('#card-name').style.display = "none";
+            items[currentIndex].querySelector('#chosen').style.display = "block";
             spinButton.disabled = false;
         }, 3000);
     });
