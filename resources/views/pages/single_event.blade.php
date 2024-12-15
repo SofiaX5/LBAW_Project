@@ -252,14 +252,14 @@
                 <div id="new-comment-container" style="display: {{$new_comment}}">
                     <h3 class="fs-2 medium" id="new-comment-title"> </h3>
                     <div class="m-3">
-                        <form action="{{ route('comments.store') }}" method="post" id="new-comment-form">
+                        <form action="{{ route('comments.store') }}" method="post" id="new-comment-form" enctype="multipart/form-data">
                             {{ csrf_field() }}
                             <input type="hidden" name="author_id" id="author_id" value="{{ Auth::user()?->id }}">
                             <input type="hidden" name="event_id" id="event_id" value="{{ $event->id }}">
                             <div id="comment-box" class="d-flex flex-column p-4">
                                 <textarea id="comment" class="" name="comment" cols="30" rows="10" placeholder="Add your comment..." style="height: 10px; resize: none;" required></textarea>
                                 <div class="d-flex justify-content-between align-items-center gap-6 mt-4">
-                                    <input id="profile_image" class="form-control w-50" type="file" name="profile_image">
+                                    <input id="comment_image" class="form-control w-50" type="file" name="comment_image">
                                     <button class="button fs-4 h-[35px] d-flex align-items-center justify-content-center gap-2" type="submit">
                                         Post 
                                         <img class="w-[15px] h-[15px] ml-1" src="/icons/send.png" alt="Send Icon">

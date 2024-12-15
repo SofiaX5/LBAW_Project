@@ -59,6 +59,9 @@
         </div>
         <div class="col" id="comment-content-{{ $comment->id }}">
             <p class="comment-content lead ml-[50px]">{{ $comment->content }}</p>
+            @if (!empty($comment->image->url))
+                <img class="comment-image mt-2 ml-[50px]" src="{{ asset('storage/' . $comment->image->url) }}" alt="Image In Comment">
+            @endif
         </div>
         <div class="col update-comment" id="update-{{ $comment->id }}">
             <div id="edit-box" class="mr-3 mt-3 mb-3 ml-[45px]">
