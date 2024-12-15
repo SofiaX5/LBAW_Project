@@ -46,9 +46,9 @@
                 <div class="profile-container">
                     <a id="button-profile" href="{{ route('admin.profile.show', ['id' => Auth::guard('admin')->user()->id]) }}"> 
                         @if (empty(Auth::guard('admin')->user()->image->url))
-                            <img id="profile-img" src="/icons/profile.png" alt="Profile Image">
+                            <img class="profile-img" src="/icons/profile.png" alt="Profile Image">
                         @else
-                            <img id="profile-img" src="{{ asset('images/' . Auth::guard('admin')->user()->image->url) }}" alt="Profile Image">
+                            <img class="profile-img" src="{{ asset('images/' . Auth::guard('admin')->user()->image->url) }}" alt="Profile Image">
                         @endif
                         <p>{{ Auth::guard('admin')->user()->name }}</p>
                     </a>
