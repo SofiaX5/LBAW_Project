@@ -88,7 +88,7 @@
 
                     <div class="form-group mt-6 d-flex flex-column">
                         <label for="event_image" class="form-label"> Event Image </label>
-                        <input type="file" name="event_image" id="event_image" class="form-control">
+                        <input type="file" name="event_image[]" id="event_image" class="form-control" multiple>
                     </div>
                 </div>
 

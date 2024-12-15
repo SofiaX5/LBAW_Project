@@ -53,7 +53,6 @@ class Event extends Model
 
     public function images() {
         return $this->hasMany(Image::class);
-    
     }
 
     public function addAttendee($user_id) {
