@@ -63,7 +63,11 @@ class CommentController extends Controller
 
         $this->authorize('delete', $comment);
 
-        if ($comment->parent != NULL) {
+        foreach ($comment->replies()->get() as $reply) {
+            $this->destroy($reply->id);
+        }
+
+        if ($comment->parent()->first() != NULL) {
             $comment->parent()->first()->deleteReply($id);
         }
     
