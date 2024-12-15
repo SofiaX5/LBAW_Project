@@ -35,6 +35,7 @@ trait UserTrait
             'username' => 'required|string|max:255|unique:users,username,' . $id,
             'email' => 'required|email|max:255|unique:users,email,' . $id,
             'profile_image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'new-password' => 'nullable|string|min:8',
         ]);
 
         $user = User::find($id);
@@ -43,7 +44,6 @@ trait UserTrait
         $user->username= $request->input('username'); 
         $user->email = $request->input('email');
 
-        // Falta validation da password
         if (!empty($request->input('new-password'))) {
             $user->password = Hash::make($request->input('new-password'));
         }

@@ -28,10 +28,6 @@ class UserPolicy
       return $auth_user->id == $user->id;
     }
 
-    public function reportVerified(User $auth_user, User $user) {
-      return $auth_user->id == $user->id;
-    }
-
     public function notifications(User $auth_user, User $user) {
       return $auth_user->id == $user->id;
     }

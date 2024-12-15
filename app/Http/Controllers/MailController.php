@@ -85,6 +85,9 @@ class MailController extends Controller
                 'code' => $request->code, ])->with('error', 'Your code is wrong.');
         }
 
+        $request->validate([
+            'password' => 'nullable|string|min:8',
+        ]);
         $user = User::where('email', $request->email)->first();
         $user->password = Hash::make($request->password);
         $user->save();    

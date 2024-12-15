@@ -84,6 +84,7 @@ class User extends Authenticatable implements UserInterface
         return $this->hostEvents()
             ->whereHas('attendees', function ($query) {
                 $query->select('event_id')
+                    ->where('date_time', '<', now())
                     ->groupBy('event_id')
                     ->havingRaw('COUNT(attendee_id) > ?', [1000]);
             })

@@ -55,9 +55,9 @@
             <div class="form-group">
                 <label for="new-password"> New Password </label>
                 <input type="password" name="new-password" placeholder="new pass" id="new-password">
-                @if ($errors->has('password'))
+                @if ($errors->has('new-password'))
                     <span class="error">
-                        {{ $errors->first('password') }}
+                        {{ $errors->first('new-password') }}
                     </span>
                 @endif
             </div>

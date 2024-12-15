@@ -29,7 +29,7 @@ class CommentController extends Controller
             'date_time' => new \DateTime(),
         ]);
 
-        return redirect()->route('events.show', ['id' => $request->event_id]);
+        return redirect()->back()->with('success', 'Comment posted');
     }
 
     public function update(Request $request, int $id)
@@ -67,7 +67,7 @@ class CommentController extends Controller
         if (Auth::guard('admin')->check()) {
             return redirect()->route('admin.events.show', ['id' => $comment->event_id]);
         }
-        return redirect()->route('events.show', ['id' => $comment->event_id]);   
+        return redirect()->back()->with('success', 'Comment deleted');
     }
 
     public function vote(int $id) {
@@ -112,6 +112,7 @@ class CommentController extends Controller
 
         $comment->addReply($reply->id);
 
-        return redirect()->route('events.show', ['id' => $request->event_id]);
+        return redirect()->back()->with('success', 'Comment replied');
+
     }
 }

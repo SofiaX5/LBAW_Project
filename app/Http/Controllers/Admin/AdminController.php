@@ -6,6 +6,8 @@ use App\Models\Admin;
 use App\Models\Tag;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
+
 
 class AdminController extends Controller
 {
@@ -40,9 +42,9 @@ class AdminController extends Controller
         //$this->authorize('update', $admin);
         $request->validate([
             'name' => 'required|string|max:255',
-            'username' => 'required|string|max:255|unique:users,username,' . $id,
-            'email' => 'required|email|max:255|unique:users,email,' . $id,
-            'password' => 'required|min:8|confirmed',
+            'username' => 'required|string|max:255|unique:admin,username,' . $id,
+            'email' => 'required|email|max:255|unique:admin,email,' . $id,
+            'new-password' => 'nullable|min:8|string',
         ]);
 
         // Update data
@@ -50,7 +52,6 @@ class AdminController extends Controller
         $admin->username= $request->input('username'); 
         $admin->email = $request->input('email');
 
-        // IN PROGRESS --------------------
         if (!empty($request->input('new-password'))) {
             $admin->password = Hash::make($request->input('new-password'));
         }

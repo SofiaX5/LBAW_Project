@@ -90,7 +90,9 @@ class UserController extends Controller
     }
 
     public function reportVerified(Request $request){
-        $this->authorize('report', $user);
+        if (!Auth::user()->hasEventWithMoreThan1000Attendees()){
+            return redirect()->back()->with('error', 'Need 1000 attendees yet');
+        }
 
         $validatedData = $request->validate([
             'message' => 'required|string',
