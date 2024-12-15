@@ -59,3 +59,22 @@
     background-color: transparent;
     border-color: #ccc;
 }
+
+
+/* Comments */
+#second-container {
+    margin-top: 3rem;
+}
+#comment {
+    border: none;
+}
+#comment-box {
+    background-color: #FBFBFB;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+}
+#comment-container {
+    background-color: #4CA7BB;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+}
