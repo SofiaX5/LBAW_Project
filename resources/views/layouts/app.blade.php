@@ -96,7 +96,3 @@
         </footer>
     </body>
 </html>
-
-<script>
-    var userId = @json(Auth::user()->id);
-</script>
