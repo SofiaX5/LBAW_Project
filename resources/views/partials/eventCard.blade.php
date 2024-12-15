@@ -19,7 +19,7 @@
     <a class="" href="{{ route('events.show', ['id' => $event->id]) }}">
         <div class="card event-card">
             <div class="image-container">
-                @if (empty($event->images()->get()))
+                @if (count($event->images()->get()) == 0)
                     <img id="image" src="/icons/event.png" alt="Event Image">
                 @else
                     <img id="image" src="{{ asset('storage/' . $event->images->first()?->url) }}" alt="Event Image">

@@ -54,7 +54,7 @@
         <div id="event-container" class="d-flex flex-md-row flex-sm-column flex-column justify-content-around gap-6">
             <div id="event-left" class="d-flex flex-column gap-6">
                 <div id="images-container">
-                    @if (empty($event->images()->get()))
+                    @if (count($event->images()->get()) == 0)
                         <img clss="image" src="/icons/event.png" alt="Event Image">
                     @elseif(count($event->images()->get()) == 1)
                         <img class="image" src="{{ asset('storage/' . $event->images()->first()->url) }}" alt="Event Image">
@@ -144,7 +144,6 @@
                 <div class="d-flex justify-content-between align-items-center gap-6">
                     <div class="d-flex align-items-center gap-4">
                         <h1 id="event-name" class="fw-bold mb-2"> {{ $event->name }} </h1>
-                        {{-- Add context clue --}}
 
                         <span id="event-privacy" class="mb-6 contextual-help-parent">
                             @if ($event->private)

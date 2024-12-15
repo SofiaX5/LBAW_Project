@@ -303,6 +303,7 @@ main > header a#button-login {
     right: 0px;
   }
 }
+
 .contextual-help-subject:hover + div.contextual-help  {
   display: block;
 }
@@ -467,9 +468,15 @@ main > header a#button-login {
 }
 
 /* Image slider */
-#images-container{
-  background-size: cover; 
-  background-position: center;
+#images-container {
+  display: flex;
+  justify-content: center;
+  max-height: 55vh;
+  max-width: 55vw; 
+  min-height: 55vh;
+  min-width: 55vw;
+  border: 3px solid #8E64B0;
+  border-radius: 10px;
   position: relative;
 }
 
@@ -479,6 +486,7 @@ main > header a#button-login {
   margin: 0 auto;
   object-fit: contain;
   object-position: center;
+  border-radius: 10px;
 }
 
 .carousel {
@@ -492,7 +500,6 @@ main > header a#button-login {
   max-width: 55vw; 
   min-height: 55vh;
   min-width: 55vw;
-  border: 3px solid #8E64B0;
   border-radius: 10px;
 }
 

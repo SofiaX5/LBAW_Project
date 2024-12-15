@@ -48,7 +48,7 @@
             <div class="d-flex justify-content-around flex-md-row flex-sm-column flex-column gap-6">
                 <div class="d-flex flex-column">
                     <div id="images-container">
-                        @if (empty($event->images()->get()))
+                        @if (count($event->images()->get()) == 0)
                             <img clss="image" src="/icons/event.png" alt="Event Image">
                         @elseif(count($event->images()->get()) == 1)
                             <img class="image" src="{{ asset('storage/' . $event->images()->first()->url) }}" alt="Event Image">
@@ -87,7 +87,10 @@
                     </div>
 
                     <div class="form-group mt-6 d-flex flex-column">
-                        <label for="event_image" class="form-label"> Event Image </label>
+                        <span class="contextual-help-parent">
+                            <label for="event_image" class="form-label contextual-help-subject"> Event Images </label>
+                            <div class="contextual-help"><p>For multiple images you must select them all in one go.</p><p>Hold the CTRL key and click on the images you want.</p></div>
+                        </span>
                         <input type="file" name="event_image[]" id="event_image" class="form-control" multiple>
                     </div>
                 </div>
