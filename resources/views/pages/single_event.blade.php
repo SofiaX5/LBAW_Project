@@ -131,7 +131,7 @@
                         </span>
                     </div>  
 
-                    @if($user_id == $event->host_id)
+                    @if((Auth::check() && $user_id == $event->host_id) || Auth::guard('admin')->check())
                         <span id="event_edit" class="mb-6 ml-6">
                             @if($is_old)
                                 <a href="#" class="contextual-help-parent">
@@ -230,6 +230,17 @@
             </div>
         </div>
 
+        @if (session('error'))
+        <div class="alert alert-danger">
+            {{ session('error') }}
+        </div>
+        @endif
+        @if (session('success'))
+            <div class="alert alert-success">
+                {{ session('success') }}   
+            </div>
+        @endif
+
         <div id="comments-container" class="row">
             <div class="col-12 col-xl mt-6" id="new-comment-container" style="display: {{$new_comment}}">
                 <h3 class="display-3" id="new-comment-title">Add a comment</h3>
@@ -241,7 +252,12 @@
                         <textarea class="p-2" name="comment" id="comment" cols="30" rows="10" placeholder="Your Comment" required></textarea>
                         <button class="button mt-3" type="submit">Post Comment</button>
                     </form>
-                </div>  
+                    @if ($errors->has('comment'))
+                    <span class="error">
+                        {{ $errors->first('comment') }}
+                    </span>
+                    @endif
+        </div>  
             </div>
             {{-- select * from comment where event_id = 'id' and --}}
             <div class="col-12 col-xl mr-6 mt-6 pr-6" id="comment-container" style="display: {{$comments}}">

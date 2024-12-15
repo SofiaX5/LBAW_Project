@@ -33,6 +33,16 @@
                     @endforeach
                 </tbody>
             </table>
+            @if (session('error'))
+                <div class="alert alert-danger">
+                    {{ session('error') }}
+                </div>
+            @endif
+            @if (session('success'))
+                <div class="alert alert-success">
+                    {{ session('success') }}
+                </div>
+            @endif
         </div>
 
         <div id="tag-new" class="create-tag ">
@@ -42,6 +52,11 @@
                 <div class="form-group mb-3">
                     <label for="tag_name" >Tag Name:</label>
                     <input type="text" name="name" id="tag_name" placeholder="Enter tag name" required>
+                @if ($errors->has('name'))
+                    <span class="error">
+                    {{ $errors->first('name') }}
+                    </span>
+                @endif
                 </div>
                 <div class="d-flex justify-content-center">
                     <button type="submit" class="button">Create Tag</button>

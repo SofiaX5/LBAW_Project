@@ -62,27 +62,52 @@
                 <div class="content-forms">
                     <div class="form-group">
                         <label for="name">Event Name: </label>
-                        <input type="text" name="name" id="name" value="{{ $event->name }}">
+                        <input type="text" name="name" placeholder="name" id="name" value="{{ $event->name }}">
+                        @if ($errors->has('name'))
+                        <span class="error">
+                            {{ $errors->first('name') }}
+                        </span>
+                        @endif
                     </div>
 
                     <div class="form-group">
                         <label for="description">Description:</label>
-                        <textarea name="description" id="description" class="fs-4 mt-1 mb-3 p-2" cols="100" rows="40">{{ $event->description }}</textarea>
+                        <textarea name="description" id="description" placeholder="about what ..." class="fs-4 mt-1 mb-3 p-2" cols="100" rows="40">{{ $event->description }}</textarea>
+                        @if ($errors->has('description'))
+                        <span class="description">
+                            {{ $errors->first('description') }}
+                        </span>
+                        @endif
                     </div>
 
                     <div class="form-group">
                         <label for="date_time">Date & Time: </label>
                         <input type="datetime-local" name="date_time" id="date_time" value="{{ $event->date_time }}" min="{{ now()->format('Y-m-d\TH:i') }}" title="You can't create an event in the past">
+                        @if ($errors->has('date_time'))
+                        <span class="error">
+                            {{ $errors->first('date_time') }}
+                        </span>
+                        @endif
                     </div>
 
                     <div class="form-group">
                         <label for="location">Location: </label>
-                        <input type="text" name="location" id="location" value="{{ $event->location }}">
+                        <input type="text" name="location" id="location" placeholder="place of event" value="{{ $event->location }}">
+                        @if ($errors->has('location'))
+                        <span class="error">
+                            {{ $errors->first('location') }}
+                        </span>
+                        @endif
                     </div>
 
                     <div class="form-group">
                         <label for="capacity">Capacity:</label>
-                        <input type="number" name="capacity" id="capacity" value="{{ $event->capacity }}" min="1" title="This field should be blank if you want your event to have an unlimited capacity">
+                        <input type="number" name="capacity" id="capacity" placeholder="max allocation if wanted" value="{{ $event->capacity }}" min="1" title="This field should be blank if you want your event to have an unlimited capacity">
+                        @if ($errors->has('capacity'))
+                        <span class="error">
+                            {{ $errors->first('capacity') }}
+                        </span>
+                        @endif
                     </div>
 
                     <div class="form-group">

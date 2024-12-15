@@ -10,25 +10,7 @@ use App\Models\Event;
 
 class CommentController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
-    public function index()
-    {
-        //
-    }
 
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
-    }
-
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(Request $request)
     {
         $request->validate([
@@ -47,28 +29,9 @@ class CommentController extends Controller
             'date_time' => new \DateTime(),
         ]);
 
-        return redirect()->route('events.show', ['id' => $request->event_id]);
+        return redirect()->back()->with('success', 'Comment posted');
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(Comment $comment)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(Comment $comment)
-    {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     */
     public function update(Request $request, int $id)
     {
 
@@ -77,7 +40,8 @@ class CommentController extends Controller
         ]);
 
         $comment = Comment::find($id);
-        
+        if (!$comment) return redirect()->back()->with('error', 'Comment not found.');
+
         $this->authorize('update', $comment);
 
         $comment->update([
@@ -91,12 +55,11 @@ class CommentController extends Controller
         ]);
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(Request $request, int $id)
+    public function destroy(int $id)
     {
         $comment = Comment::find($id);
+        if (!$comment) return redirect()->back()->with('error', 'Comment not found.');
+
         $this->authorize('delete', $comment);
     
         $comment->delete();
@@ -104,12 +67,14 @@ class CommentController extends Controller
         if (Auth::guard('admin')->check()) {
             return redirect()->route('admin.events.show', ['id' => $comment->event_id]);
         }
-        return redirect()->route('events.show', ['id' => $comment->event_id]);   
+        return redirect()->back()->with('success', 'Comment deleted');
     }
 
-    public function vote(Request $request, int $id) {
+    public function vote(int $id) {
         
         $comment = Comment::find($id);
+        if (!$comment) return redirect()->back()->with('error', 'Comment not found.');
+
         $this->authorize('vote', $comment);
 
         $user = Auth::user();
@@ -134,6 +99,8 @@ class CommentController extends Controller
         ]);
 
         $comment = Comment::find($id);
+        if (!$comment) return redirect()->back()->with('error', 'Comment not found.');
+        
         $this->authorize('reply', $comment);
 
         $reply = Comment::create([
@@ -145,6 +112,7 @@ class CommentController extends Controller
 
         $comment->addReply($reply->id);
 
-        return redirect()->route('events.show', ['id' => $request->event_id]);
+        return redirect()->back()->with('success', 'Comment replied');
+
     }
 }

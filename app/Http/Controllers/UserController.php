@@ -14,44 +14,11 @@ class UserController extends Controller
 {
     use UserTrait;
 
-    /**
-     * Display a listing of the resource.
-     */
-    public function index()
-    {
-        //
-    }
-
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
-    }
-
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
-    {
-        //
-    }
-
-    /**
-     * Display the specified resource.
-     */
     public function show(int $id)
     {
-        if (Gate::allows('view',User::class)) {
-            return $this->ShowUserAccount($id);
-        }
-        return redirect()->route('login.form')->with('error', 'Login to see user accounts.');
+        return $this->ShowUserAccount($id);
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
     public function edit(int $id)
     {
         $user = User::find($id);
@@ -59,9 +26,6 @@ class UserController extends Controller
         return $this->EditUserAccount($id);
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
     public function update(Request $request, int $id)
     {
         $user = User::find($id);
@@ -71,9 +35,6 @@ class UserController extends Controller
                 ->with('success', 'Profile updated successfully!');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
     public function destroy(int $id)
     {
         $user = User::find($id);
@@ -95,7 +56,8 @@ class UserController extends Controller
     public function myEvents(int $id)
     {
         $user = User::find($id);
-        
+        $this->authorize('myEvents', $user);
+
         $eventsHost = $user->hostEvents()->withCount('attendees')->get(); 
         $eventsAttend = $user->futureEvents()->withCount('attendees')->get();
         $eventsAttended = $user->pastEvents()->withCount('attendees')->get();
@@ -106,12 +68,12 @@ class UserController extends Controller
     public function notifications(int $id)
     {
         $user = User::find($id);
+        $this->authorize('notifications', $user);
         
         return view('pages.notifications');
     }
 
     public function report(Request $request, $id){
-        //$this->authorize('report', $user);
 
         $validatedData = $request->validate([
             'message' => 'required|string',
@@ -128,7 +90,9 @@ class UserController extends Controller
     }
 
     public function reportVerified(Request $request){
-        //$this->authorize('report', $user);
+        if (!Auth::user()->hasEventWithMoreThan1000Attendees()){
+            return redirect()->back()->with('error', 'Need 1000 attendees yet');
+        }
 
         $validatedData = $request->validate([
             'message' => 'required|string',
@@ -144,6 +108,7 @@ class UserController extends Controller
     }
 
     public function submitAppeal(Request $request){
+        $this->authorize('submitAppeal', Auth::user());
 
         $validated = $request->validate([
             'message' => 'required|string|min:10|max:1000',
@@ -158,5 +123,10 @@ class UserController extends Controller
 
         return redirect()->route('blocked')->with('success', 'Your appeal has been submitted and is under review.');
     }
+
+    public function blocked(){
+        return view('pages.blocked');
+    }
+
     
 }

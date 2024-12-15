@@ -15,7 +15,7 @@
 
         <div class="filter-group">
             <label for="query">Search</label>
-            <input type="text" name="query" id="query" value="{{ old('query', $query) }}">
+            <input type="text" name="query" id="query" placeholder="search ..." value="{{ old('query', $query) }}">
         </div>
 
         <div class="filter-group">
