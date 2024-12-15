@@ -16,6 +16,8 @@ trait ImageTrait
             $url = $request->file('profile_image')->store('profile_images', 'public');
         } else if ($type == 'event_image') {
             $url = $request->file('event_image')->store('event_images', 'public');
+        } else if ($type == 'comment_image') {
+            $url = $request->file('comment_image')->store('comment_images', 'public');
         }
         return $url;
     }

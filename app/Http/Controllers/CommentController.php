@@ -3,10 +3,11 @@
 namespace App\Http\Controllers;
 
 use App\Models\Comment;
+use App\Models\Event;
+use App\Traits\ImageTrait;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Validator;
-use App\Models\Event;
 use Illuminate\Support\Facades\DB;
 
 class CommentController extends Controller
@@ -23,12 +24,18 @@ class CommentController extends Controller
         $event = Event::find($request->event_id);
         $this->authorize('create', $event);
 
-        Comment::create([
+        $comment = Comment::create([
             'author_id' => $request->author_id,
             'event_id' => $request->event_id,
             'content' => $request->comment,
             'date_time' => new \DateTime(),
         ]);
+
+        if ($request->hasFile('comment_image')) { 
+            $url = ImageTrait::createImage($request, 'comment_image');
+            $comment->image()->create(['url' => $url]);
+            
+        }
 
         return redirect()->back()->with('success', 'Comment posted');
     }
@@ -62,6 +69,8 @@ class CommentController extends Controller
         if (!$comment) return redirect()->back()->with('error', 'Comment not found.');
 
         $this->authorize('delete', $comment);
+
+        ImageTrait::destroyImage($comment->image->url);
 
         foreach ($comment->replies()->get() as $reply) {
             $this->destroy($reply->id);
