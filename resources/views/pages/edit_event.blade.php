@@ -111,17 +111,15 @@
                     </div>
 
                     <div class="form-group">
-                        @if($event->private)
-                        <input type="checkbox" name="private" id="private" checked>
-                        @else
-                        <input type="checkbox" name="private" id="private">
-                        @endif
-                        <label for="private">Private</label>
-                        @if ($errors->has('private'))
-                        <span class="error">
-                            {{ $errors->first('private') }}
-                        </span>
-                        @endif
+                        <label for="private">
+                            @if($event->private)
+                            <input type="checkbox" name="private" id="private" class="hidden-checkbox" checked>
+                            @else
+                            <input type="checkbox" name="private" id="private" class="hidden-checkbox">
+                            @endif
+                            <span class="custom-checkbox"></span>
+                            Private
+                        </label>
                     </div>
 
                     <div class="form-group">

@@ -77,6 +77,9 @@ Route::get('/blocked', [UserController::class, 'blocked'])->name('blocked');
 Route::post('/blocked/appeal', [UserController::class, 'submitAppeal'])->name('user.appeal');
 
 
+Route::get('/user/notifications', [NotificationController::class, 'showUserNotifications'])->name('users.notifications');
+Route::post('/notification/event', [NotificationController::class, 'eventNotification']);
+
 
 
 // Events
