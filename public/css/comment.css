@@ -95,3 +95,8 @@
     border: 1px solid #8E64B0; 
     border-radius: 8px;
 }
+
+#new-comment-button {
+    display: none;
+    margin: 0;
+}
