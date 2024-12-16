@@ -98,5 +98,9 @@
 </html>
 
 <script>
-    var userId = @json(Auth::user()?->id);
+    @if (Auth::check())
+        var userId = @json(Auth::user()->id);
+    @else
+        var userId = @json(-1);
+    @endif
 </script>

@@ -52,39 +52,46 @@
 
 .edit {
     position: absolute;
-    right: 75px;
-    bottom: 5px;
+    right: 45px;
+    top: 12px;
     padding: 0;
 }
-
 .delete {
     position: absolute;
-    right: 40px;
-    bottom: 5px;
+    right: 8px;
+    top: 11px;
     padding: 0;
 
     form {
         margin: 0;
     }
 }
-
-.reply {
-    position: absolute;
-    right: 5px;
-    bottom: 5px;
-}
-
 .delete * {
-    color: red;
+    color: rgb(201, 23, 23);
 }
-
 .delete-comment-button {
     display: flex;
     align-items: center;
 }
-
 .comment-button-container {
     width: 30px;
     height: 30px;
     padding: 0;
+}
+
+#comment-host {
+    color: #7539a6;
+}
+.host {
+    color: white;
+    background-color: #7539a6;
+    border-radius: 10px;
+    padding: 4px 6px;
+}
+.comment-image {
+    max-width: 150px;
+    max-height: 150px;
+    object-fit: cover;
+    border: 1px solid #8E64B0; 
+    border-radius: 8px;
 }
