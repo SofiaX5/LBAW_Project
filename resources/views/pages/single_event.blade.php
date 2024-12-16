@@ -273,9 +273,12 @@
             </div>
 
             <div id="comments-container" class="d-flex flex-column gap-3 w-50">
-                <div class="d-flex align-items-center gap-6">
-                    <h3 class="fs-1 fw-bold">Comments</h3>
-                    <p id="comment-number" class="fs-3 medium mt-1"> {{ $event->comments()->count(); }}</p>
+                <div class="d-flex align-items-center justify-content-between gap-6">
+                    <div class="d-flex align-items-center gap-6">
+                        <h3 class="fs-1 fw-bold">Comments</h3>
+                        <p id="comment-number" class="fs-3 medium mt-1"> {{ $event->comments()->count(); }}</p>
+                    </div>
+                    <button class="button" id="new-comment-button">New Comment</button>
                 </div>
 
                 <div id="new-comment-container" style="display: {{$new_comment}}">
@@ -590,12 +593,25 @@
 
                 var comment = document.querySelector(('#comment-').concat(id));
                 var username = comment.querySelector('.username');
-                console.log(comment);
                 document.querySelector('#new-comment-title').textContent = ("Replying to ").concat(username.textContent);
+
+                var new_comment_button = document.querySelector('#new-comment-button');
+                new_comment_button.style.display = 'block';
 
                 document.querySelector('#comment').focus();
             })
         })
+
+        var new_comment_button = document.querySelector('#new-comment-button');
+        new_comment_button.addEventListener('click', () => {
+            var form = document.querySelector('#new-comment-form');
+            form.action = "{{ route('comments.store') }}";
+
+            document.querySelector('#new-comment-title').textContent = "";
+            new_comment_button.style.display = 'none';
+
+            document.querySelector('#comment').focus();
+        });
     }
     </script>
     @endpush
