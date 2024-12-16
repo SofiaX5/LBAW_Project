@@ -519,7 +519,11 @@ div.carousel-indicators button.indicator-color[data-bs-target] {
   background-color: #8E64B0;
 }
 
-.carousel-item {
+.edit-image-container {
+  width: 100%;
+}
+
+.carousel-item, .edit-image-container {
   position: relative;
 
   .carousel-delete-hidden {

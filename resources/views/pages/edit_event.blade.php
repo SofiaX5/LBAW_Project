@@ -51,7 +51,15 @@
                         @if (count($event->images()->get()) == 0)
                             <img clss="image" src="/icons/event.png" alt="Event Image">
                         @elseif(count($event->images()->get()) == 1)
-                            <img class="image" src="{{ asset('storage/' . $event->images()->first()->url) }}" alt="Event Image">
+                            <div class="edit-image-container">
+                                <input type="checkbox" class="carousel-delete-hidden" name="carousel-delete-0" id="carousel-delete-0" value="{{ $event->images()->first()->url }}">
+                                <label for="carousel-delete-0" class="carousel-delete carousel-delete-unchecked button">
+                                    <svg class="w-[35px] h-[35px] text-gray-800 dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M5 7h14m-9 3v8m4-8v8M10 3h4a1 1 0 0 1 1 1v3H9V4a1 1 0 0 1 1-1ZM6 7h12v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V7Z"/>
+                                    </svg>
+                                </label>
+                                <img class="image" src="{{ asset('storage/' . $event->images()->first()->url) }}" alt="Event Image">
+                            </div>
                         @else
                             <div id="carouselExampleIndicators" class="carousel carousel-dark slide">
                                 <div class="carousel-indicators">
