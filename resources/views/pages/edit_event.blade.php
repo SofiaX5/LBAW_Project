@@ -70,6 +70,12 @@
                                         @else
                                         <div class="carousel-item">
                                         @endif
+                                            <input type="checkbox" class="carousel-delete-hidden" name="carousel-delete-{{ $i }}" id="carousel-delete-{{ $i }}" value="{{ $event->images()->get()[$i]->url }}">
+                                            <label for="carousel-delete-{{ $i }}" class="carousel-delete carousel-delete-unchecked button">
+                                                <svg class="w-[35px] h-[35px] text-gray-800 dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                                                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M5 7h14m-9 3v8m4-8v8M10 3h4a1 1 0 0 1 1 1v3H9V4a1 1 0 0 1 1-1ZM6 7h12v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V7Z"/>
+                                                </svg>
+                                            </label>
                                             <img src="{{ asset('storage/' . $event->images()->get()[$i]->url) }}" class="d-block w-100 image" alt="Event Image">
                                         </div>
                                     @endfor
@@ -180,3 +186,29 @@
     </div>
 </section>
 @endsection
+
+@push('scripts')
+<script defer>
+    window.onload = function() {
+        const labels = document.querySelectorAll('.carousel-delete');
+        labels.forEach(label => {
+            label.addEventListener('click', () => {
+                var id = label.htmlFor;
+                id = id.split("-");
+                id = id[2];
+                
+                var checkbox = document.querySelector(('#carousel-delete-').concat(id));
+
+                if (checkbox.checked) {
+                    label.classList.remove('carousel-delete-checked');
+                    label.classList.add('carousel-delete-unchecked');
+                }
+                else {
+                    label.classList.add('carousel-delete-checked');
+                    label.classList.remove('carousel-delete-unchecked');
+                }
+            });
+        });
+    }
+</script>
+@endpush

@@ -67,6 +67,16 @@ trait EventTrait
             'private' => $privacy,
         ]);
 
+        for ($i = 0; $i < count($event->images()->get()); $i++) {
+            $checkbox = $request->input('carousel-delete-'.$i);
+            if ($checkbox == null) {
+                continue;
+            }
+            else {
+                ImageTrait::destroyImage($checkbox);
+            }
+        }
+
         $allowed_extentions = ['jpeg', 'png', 'jpg', 'gif'];
         if ($request->hasFile('event_image')) { 
             $files = $request->file('event_image');
