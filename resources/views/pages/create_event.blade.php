@@ -20,8 +20,11 @@
                     <img class="image-forms mb-6" src="/images/default_event.png" alt="Event Banner Image">
 
                     <div class="form-group mt-6 d-flex flex-column">
-                        <label for="event_image" class="form-label"> Event Image </label>
-                        <input type="file" name="event_image" id="event_image" class="form-control">
+                        <span class="contextual-help-parent">
+                            <label for="event_image" class="form-label contextual-help-subject"> Event Images </label>
+                            <div class="contextual-help"><p>For multiple images you must select them all in one go.</p><p>Hold the CTRL key and click on the images you want.</p></div>
+                        </span>
+                        <input type="file" name="event_image[]" id="event_image" class="form-control" multiple>
                     </div>
                 </div>
 

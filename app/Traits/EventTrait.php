@@ -51,12 +51,11 @@ trait EventTrait
             ],
             'location' => 'required|string|max:250',
             'capacity' => 'nullable|integer|min:1',
-            'event_image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'event_image' => 'nullable',
         ]);
-
+        
         $event = Event::find($id);
         $privacy = $request->has('private');
-        
         
 
         $event->update([
@@ -68,14 +67,28 @@ trait EventTrait
             'private' => $privacy,
         ]);
 
-        if ($request->hasFile('event_image')) { 
-            if ($event->images) {
-                $url = ImageTrait::updateImage($request, 'event_image', $event->images->url);
-                $event->images()->update(['url' => $url]);
-            } else {
-                $url = ImageTrait::createImage($request, 'event_image');
-                $event->images()->create(['url' => $url]);
+        for ($i = 0; $i < count($event->images()->get()); $i++) {
+            $checkbox = $request->input('carousel-delete-'.$i);
+            if ($checkbox == null) {
+                continue;
             }
+            else {
+                ImageTrait::destroyImage($checkbox);
+            }
+        }
+
+        $allowed_extentions = ['jpeg', 'png', 'jpg', 'gif'];
+        if ($request->hasFile('event_image')) { 
+            $files = $request->file('event_image');
+            $check = true;
+            foreach ($files as $file) {
+                if (!in_array($file->getClientOriginalExtension(), $allowed_extentions)) {
+                    $check = false;
+                    break;
+                }
+            }
+            if ($check) $urls = ImageTrait::addEventImage($request, $id);
+            else return redirect()->back()->with('error', 'Bad file extention. Allowed file extentions are: jpeg, png, jpg, gif.');
         }
 
         $event->tags()->sync($request->input('tags', []));

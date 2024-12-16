@@ -47,15 +47,57 @@
 
             <div class="d-flex justify-content-around flex-md-row flex-sm-column flex-column gap-6">
                 <div class="d-flex flex-column">
-                    @if (empty($event->images->url))
-                        <img id="image" src="/icons/event.png" alt="Event Image">
-                    @else
-                        <img id="image" src="{{ asset('storage/' . $event->images->url) }}" alt="Event Image">
-                    @endif
+                    <div id="images-container">
+                        @if (count($event->images()->get()) == 0)
+                            <img clss="image" src="/icons/event.png" alt="Event Image">
+                        @elseif(count($event->images()->get()) == 1)
+                            <img class="image" src="{{ asset('storage/' . $event->images()->first()->url) }}" alt="Event Image">
+                        @else
+                            <div id="carouselExampleIndicators" class="carousel carousel-dark slide">
+                                <div class="carousel-indicators">
+                                    @for ($i = 0; $i < count($event->images()->get()); $i++)
+                                        @if($i == 0)
+                                            <button type="button" class="active indicator-color" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="{{ $i }}" aria-current="true" aria-label="Slide {{ $i+1 }}"></button>
+                                        @else
+                                            <button type="button" class="indicator-color" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="{{ $i }}" aria-label="Slide {{ $i+1 }}"></button>
+                                        @endif
+                                    @endfor
+                                </div>
+                                <div class="carousel-inner">
+                                    @for ($i = 0; $i < count($event->images()->get()); $i++)
+                                        @if($i == 0)
+                                        <div class="carousel-item active">
+                                        @else
+                                        <div class="carousel-item">
+                                        @endif
+                                            <input type="checkbox" class="carousel-delete-hidden" name="carousel-delete-{{ $i }}" id="carousel-delete-{{ $i }}" value="{{ $event->images()->get()[$i]->url }}">
+                                            <label for="carousel-delete-{{ $i }}" class="carousel-delete carousel-delete-unchecked button">
+                                                <svg class="w-[35px] h-[35px] text-gray-800 dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                                                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M5 7h14m-9 3v8m4-8v8M10 3h4a1 1 0 0 1 1 1v3H9V4a1 1 0 0 1 1-1ZM6 7h12v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V7Z"/>
+                                                </svg>
+                                            </label>
+                                            <img src="{{ asset('storage/' . $event->images()->get()[$i]->url) }}" class="d-block w-100 image" alt="Event Image">
+                                        </div>
+                                    @endfor
+                                </div>
+                                <button class="carousel-control-prev carousel-control m-3 button" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="prev">
+                                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                                    <span class="visually-hidden">Previous</span>
+                                </button>
+                                <button class="carousel-control-next carousel-control m-3 button" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="next">
+                                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                                    <span class="visually-hidden">Next</span>
+                                </button>
+                            </div>
+                        @endif
+                    </div>
 
                     <div class="form-group mt-6 d-flex flex-column">
-                        <label for="event_image" class="form-label"> Event Image </label>
-                        <input type="file" name="event_image" id="event_image" class="form-control">
+                        <span class="contextual-help-parent">
+                            <label for="event_image" class="form-label contextual-help-subject"> Event Images </label>
+                            <div class="contextual-help"><p>For multiple images you must select them all in one go.</p><p>Hold the CTRL key and click on the images you want.</p></div>
+                        </span>
+                        <input type="file" name="event_image[]" id="event_image" class="form-control" multiple>
                     </div>
                 </div>
 
@@ -144,3 +186,29 @@
     </div>
 </section>
 @endsection
+
+@push('scripts')
+<script defer>
+    window.onload = function() {
+        const labels = document.querySelectorAll('.carousel-delete');
+        labels.forEach(label => {
+            label.addEventListener('click', () => {
+                var id = label.htmlFor;
+                id = id.split("-");
+                id = id[2];
+                
+                var checkbox = document.querySelector(('#carousel-delete-').concat(id));
+
+                if (checkbox.checked) {
+                    label.classList.remove('carousel-delete-checked');
+                    label.classList.add('carousel-delete-unchecked');
+                }
+                else {
+                    label.classList.add('carousel-delete-checked');
+                    label.classList.remove('carousel-delete-unchecked');
+                }
+            });
+        });
+    }
+</script>
+@endpush

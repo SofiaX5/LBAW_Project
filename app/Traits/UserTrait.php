@@ -50,11 +50,9 @@ trait UserTrait
 
         if ($request->hasFile('profile_image')) { 
             if ($user->image) {
-                $url = ImageTrait::updateImage($request, 'profile_image', $user->image->url);
-                $user->image()->update(['url' => $url]);
+                $url = ImageTrait::updateImage($request, 'profile_image', $user->image->url, $id);
             } else {
-                $url = ImageTrait::createImage($request, 'profile_image');
-                $user->image()->create(['url' => $url]);
+                $url = ImageTrait::createImage($request, 'profile_image', $id);
             }
         }
 
