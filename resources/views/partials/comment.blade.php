@@ -26,25 +26,31 @@
     <div class="flex-column row comment m-3 py-3 rounded ml">
         <div class="col" style="padding: 0">
             <div class="row comment-info-container d-flex flex-row align-items-center" id="comment-{{ $comment->id }}">
-                <div class="comment-info col">
-                    @if (empty($comment->author->image->url))
-                        <img class="profile-img w-[35px] h-[35px]" src="/icons/profile.png" alt="Profile Image">
-                    @else
-                        <img class="profile-img custom-img w-[35px] h-[35px]" src="{{ asset('storage/' . $comment->author->image->url) }}" alt="Profile Image">
-                    @endif
-                </div>
+                    <div class="comment-info col">
+                        <a href="{{ route('users.show', ['id' => $comment->author->id]) }}">
+                        @if (empty($comment->author->image->url))
+                            <img class="profile-img w-[35px] h-[35px]" src="/icons/profile.png" alt="Profile Image">
+                        @else
+                            <img class="profile-img custom-img w-[35px] h-[35px]" src="{{ asset('storage/' . $comment->author->image->url) }}" alt="Profile Image">
+                        @endif
+                        </a>
+                    </div>
                 @if($comment->author_id == $comment->event->host_id)
                     <div class="host comment-info col username">
-                        <h4 class="h3">{{ $comment->author->username }}</h4>
+                        <a href="{{ route('users.show', ['id' => $comment->author->id]) }}">
+                            <h4 class="h3">{{ $comment->author->username }}</h4>
+                        </a>
                     </div>
                     <div class="comment-info col">
                         <h4 id="comment-host" class="fs-4 medium">HOST</h4>
                     </div>
                 @else
                     <div class="comment-info col username">
-                    @if ($comment->author_id != NULL)    
-                        <h4 class="h3">{{ $comment->author->username }}</h4>
-                    @endif
+                        @if ($comment->author_id != NULL)    
+                            <a href="{{ route('users.show', ['id' => $comment->author->id]) }}">
+                                <h4 class="h3">{{ $comment->author->username }}</h4>
+                            </a>
+                        @endif
                     </div>
                 @endif
                 

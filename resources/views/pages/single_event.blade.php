@@ -53,12 +53,20 @@
     @can('view', $event)
         <div id="event-container" class="d-flex flex-md-row flex-sm-column flex-column justify-content-around gap-6">
             <div id="event-left" class="d-flex flex-column gap-6">
-                <div id="images-container">
                     @if (count($event->images()->get()) == 0)
-                        <img clss="image" src="/icons/event.png" alt="Event Image">
+                    <div class="d-flex justify-content-center">
+                        <div id="imagees-container" class="d-flex justify-content-center">
+                            <img class="imagee" src="/icons/event.png" alt="Event Image">
+                        </div>
+                    </div>
                     @elseif(count($event->images()->get()) == 1)
-                        <img class="image" src="{{ asset('storage/' . $event->images()->first()->url) }}" alt="Event Image">
-                    @else
+                    <div class="d-flex justify-content-center">
+                        <div id="imagees-container">
+                            <img class="imagee" src="{{ asset('storage/' . $event->images()->first()->url) }}" alt="Event Image">
+                        </div>
+                    </div>
+                        @else
+                    <div id="images-container">
                         <div id="carouselExampleIndicators" class="carousel carousel-dark slide">
                             <div class="carousel-indicators">
                                 @for ($i = 0; $i < count($event->images()->get()); $i++)
@@ -72,11 +80,11 @@
                             <div class="carousel-inner">
                                 @for ($i = 0; $i < count($event->images()->get()); $i++)
                                     @if($i == 0)
-                                    <div class="carousel-item active">
+                                    <div class="carousel-item active ml-[5vw]">
                                     @else
-                                    <div class="carousel-item">
+                                    <div class="carousel-item ml-[5vw]">
                                     @endif
-                                        <img src="{{ asset('storage/' . $event->images()->get()[$i]->url) }}" class="d-block w-100 image" alt="Event Image">
+                                        <img class="image" src="{{ asset('storage/' . $event->images()->get()[$i]->url) }}" alt="Event Image">
                                     </div>
                                 @endfor
                             </div>
@@ -89,9 +97,10 @@
                                 <span class="visually-hidden">Next</span>
                             </button>
                         </div>
+                    </div>
                     @endif
-                </div>
-                <div class="d-flex justify-content-evenly">
+                
+                <div id="event-buttons" class="d-flex justify-content-evenly w-100">
                     @can('notHost', $event)
                         @if (Auth::check())
                             @if(!$is_old)
@@ -276,28 +285,29 @@
             </div>
         @endif
 
+        @if (Auth::check() && $is_attendee)
         <div id="second-container" class="container-content d-flex p-5 gap-6">
             <div class="w-50"> 
             </div>
 
             <div id="comments-container" class="d-flex flex-column gap-3 w-50">
-                <div class="d-flex align-items-center justify-content-between gap-6">
-                    <div class="d-flex align-items-center gap-6">
-                        <h3 class="fs-1 fw-bold">Comments</h3>
-                        <p id="comment-number" class="fs-3 medium mt-1"> {{ $event->comments()->count(); }}</p>
-                    </div>
-                    <button class="button" id="new-comment-button">New Comment</button>
+                <div class="d-flex align-items-center gap-6">
+                    <h3 class="fs-1 fw-bold">Comments</h3>
+                    <p id="comment-number" class="fs-3 medium mt-1"> {{ $event->comments()->count(); }}</p>
                 </div>
 
                 <div id="new-comment-container" style="display: {{$new_comment}}">
-                    <h3 class="fs-2 medium" id="new-comment-title"> </h3>
+                    <div class="d-flex align-items-center justify-content-between gap-6">
+                        <h3 class="fs-2 medium" id="new-comment-title"> </h3>
+                        <button class="stop-button medium" id="new-comment-button" style="display: none;"> Stop replying </button>
+                    </div>    
                     <div class="m-3">
                         <form action="{{ route('comments.store') }}" method="post" id="new-comment-form" enctype="multipart/form-data">
                             {{ csrf_field() }}
                             <input type="hidden" name="author_id" id="author_id" value="{{ Auth::user()?->id }}">
                             <input type="hidden" name="event_id" id="event_id" value="{{ $event->id }}">
                             <div id="comment-box" class="d-flex flex-column p-4">
-                                <textarea id="comment" class="" name="comment" cols="30" rows="10" placeholder="Add your comment..." style="height: 10px; resize: none;" required></textarea>
+                                <textarea id="comment" class="fs-3" name="comment" cols="30" rows="10" placeholder="Add your comment..." style="height: 10px; resize: none;" required></textarea>
                                 <div class="d-flex justify-content-between align-items-center gap-6 mt-4">
                                     <input id="comment_image" class="form-control w-50" type="file" name="comment_image">
                                     <button class="button fs-4 h-[35px] d-flex align-items-center justify-content-center gap-2" type="submit">
@@ -315,18 +325,22 @@
                     </div>  
                 </div>
 
+                @if ($event->comments->isEmpty())
+                    <h3 class="ml-6 fs-2 medium">No Comments</h3>
+                @else
                 {{-- select * from comment where event_id = 'id' and --}}
                 <div id="comment-container" class="ml-2 mr-2 p-1" style="display: {{$comments}}">
                     <div class="pr-2" id="comments">
                         @forelse ($event->comments()->whereNotIn('id', DB::table('reply')->select('reply_id'))->orderBy('date_time', 'desc')->get() as $comment)
                             @include('partials.comment', $comment)
-                        @empty
-                            <h3 class="display-4">No Comments</h3>
+                        @empty 
                         @endforelse
                     </div>
                 </div>
+                @endif
             </div>
         </div>
+        @endif
 
     @else
         <div class="container-content d-flex h-75 text-center align-items-center justify-content-center">

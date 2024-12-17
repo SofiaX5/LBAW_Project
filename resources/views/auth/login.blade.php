@@ -42,8 +42,7 @@
                 @endif
             </div>
 
-            <div class="check-group pb-4">
-                
+            <div class="check-group mb-6 pr-4 d-flex justify-content-end">
                 <a href="{{ route('email.send.form') }}" class="link"> <p class="fs-4"> Forgot password? </p> </a>
             </div>
 

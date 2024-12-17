@@ -70,7 +70,7 @@
                         @endif
                     </div>
 
-                    <div class="form-group">
+                    <div class="form-group mb-0">
                         <label for="capacity"> Capacity </label>
                         <input type="number" name="capacity" id="capacity" value="{{ old('capacity') }}" placeholder="Max number of attendees if wanted">
                         @if ($errors->has('capacity'))
@@ -81,22 +81,15 @@
                     </div>
 
                     <div class="form-group" id="price-container" style="display: none; margin-left: 20px;">
-                        <label for="price" style="font-size: 1em;" >Ticket Price</label>
-                        <span style="font-size: 0.9em; margin-right: 5px;">€</span>
-                        <input 
-                            type="number" 
-                            name="price" 
-                            id="price" 
-                            value="0" 
-                            placeholder="Price for each ticket"
-                            style="width: 80px; font-size: 0.9em;"
+                        <label for="price" class="fs-4 mr-6">Ticket Price € </label>
+                        <input type="number" name="price" id="price" value="0" placeholder="Price for each ticket" style="width: 80px;"
                             @if (!Auth::user()->verified_host) disabled @endif>
                         @if ($errors->has('price'))
                             <span class="error">{{ $errors->first('price') }}</span>
                         @endif
                     </div>
 
-                    <div class="form-group mt-2 mb-4">
+                    <div class="form-group mt-6 mb-4">
                         <label for="private">
                             <input type="hidden" name="private" value="0">
                             <input type="checkbox" name="private" id="private" class="ml-3 hidden-checkbox" value="1">
