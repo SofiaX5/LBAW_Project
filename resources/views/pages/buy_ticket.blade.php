@@ -23,11 +23,11 @@
                 @method('PUT')
                 <input type="hidden" name="event_id" value="{{ $event->id }}">
                 <input type="hidden" name="user_id" value="{{ $user_id }}">
-                <input type="hidden" name="price" value="{{ $event->price }}">
+                <input type="hidden" name="price" value="{{ $event->ticket_price }}">
                 <p class="card-text">Date of purshase: {{ $ticket->purchase_date }}</p>
                 <div class="form-group">
                     <label for="price">Ticket Price:</label>
-                    <input type="text" class="form-control" id="price" name="price" value="{{ number_format($event->price, 2) }}" disabled>
+                    <input type="text" class="form-control" id="price" name="price" value="{{ number_format($event->ticket_price, 2) }}" disabled>
                 </div>
 
                 <button type="submit" class="btn btn-primary mt-3">Refund Ticket</button>
@@ -40,7 +40,7 @@
                 <input type="hidden" name="price" value="{{ $event->price }}">
                 <div class="form-group">
                     <label for="price">Ticket Price:</label>
-                    <input type="text" class="form-control" id="price" name="price" value="{{ number_format($event->price, 2) }}" disabled>
+                    <input type="text" class="form-control" id="price" name="price" value="{{ number_format($event->ticket_price, 2) }}" disabled>
                 </div>
 
                 <button type="submit" class="btn btn-primary mt-3">Buy Ticket</button>

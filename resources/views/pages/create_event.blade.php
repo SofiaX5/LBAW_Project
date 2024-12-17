@@ -3,6 +3,7 @@
 
 <head>
     <link href="{{ url('css/event.css') }}" rel="stylesheet">
+    <script src="{{ asset('js/create_event.js') }}" defer ></script>
 </head>
 
 
@@ -76,6 +77,22 @@
                         <span class="error">
                             {{ $errors->first('capacity') }}
                         </span>
+                        @endif
+                    </div>
+
+                    <div class="form-group" id="price-container" style="display: none; margin-left: 20px;">
+                        <label for="price" style="font-size: 1em;" >Ticket Price</label>
+                        <span style="font-size: 0.9em; margin-right: 5px;">€</span>
+                        <input 
+                            type="number" 
+                            name="price" 
+                            id="price" 
+                            value="0" 
+                            placeholder="Price for each ticket"
+                            style="width: 80px; font-size: 0.9em;"
+                            @if (!Auth::user()->verified_host) disabled @endif>
+                        @if ($errors->has('price'))
+                            <span class="error">{{ $errors->first('price') }}</span>
                         @endif
                     </div>
 
