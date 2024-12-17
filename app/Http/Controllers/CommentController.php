@@ -70,7 +70,9 @@ class CommentController extends Controller
 
         $this->authorize('delete', $comment);
 
-        ImageTrait::destroyImage($comment->image->url);
+        if (!empty($comment->image->url)){
+            ImageTrait::destroyImage($comment->image->url);
+        }
 
         foreach ($comment->replies()->get() as $reply) {
             $this->destroy($reply->id);

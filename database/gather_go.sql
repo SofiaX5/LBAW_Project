@@ -101,7 +101,7 @@ CREATE TABLE notification (
     content TEXT NOT NULL, 
     date_time TIMESTAMP NOT NULL DEFAULT NOW(),
     type TEXT NOT NULL CHECK (type IN ('Invite','Event')),
-    invite_id INT REFERENCES invite(id) ON UPDATE CASCADE ON DELETE SET NULL,
+    invite_id INT REFERENCES invite(id) ON UPDATE CASCADE ON DELETE CASCADE,
     event_id INT REFERENCES event(id) ON UPDATE CASCADE ON DELETE CASCADE,
     receiver_id INT REFERENCES users(id) ON UPDATE CASCADE ON DELETE CASCADE
 );
