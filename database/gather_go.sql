@@ -46,7 +46,8 @@ CREATE TABLE event (
     date_time TIMESTAMP NOT NULL,
     location TEXT NOT NULL,
     capacity INT CHECK (capacity > 0 OR capacity IS NULL),
-    private BOOLEAN NOT NULL DEFAULT false
+    private BOOLEAN NOT NULL DEFAULT false,
+    price NUMERIC NOT NULL DEFAULT 0 CHECK (price >= 0)
 );
 
 CREATE TABLE attendee (
@@ -111,7 +112,6 @@ CREATE TABLE ticket (
     buyer_id INT NOT NULL REFERENCES users(id) ON UPDATE CASCADE ON DELETE CASCADE,
     event_id INT NOT NULL REFERENCES event(id) ON UPDATE CASCADE ON DELETE CASCADE,
     purchase_date TIMESTAMP NOT NULL DEFAULT NOW(),
-    price NUMERIC CHECK (price > 0),
     status TEXT NOT NULL DEFAULT 'Active' CHECK (status IN ('Active', 'Inactive', 'Refunded'))
 );
 
@@ -412,12 +412,12 @@ INSERT INTO notification (content, type, event_id, receiver_id) VALUES
 
 
 
-INSERT INTO ticket (buyer_id, event_id, price, status) VALUES 
-(3, 1, 50.00, 'Active'),         
-(3, 2, 50.00, 'Active'),         
-(3, 3, 50.00, 'Refunded'), -- He refund the ticket    
-(4, 4, NULL, 'Active'),          
-(5, 6, 10.00, 'Active');        
+INSERT INTO ticket (buyer_id, event_id, status) VALUES 
+(3, 1, 'Active'),         
+(3, 2, 'Active'),         
+(3, 3, 'Refunded'), -- He refund the ticket    
+(4, 4, 'Active'),          
+(5, 6, 'Active');        
 
 INSERT INTO admin (name, username, email, password) VALUES 
 ('Admin 1', 'admin1', 'admin1@example.com', '$2y$10$NVsUVwiesMYuLGy2TV24wO.8wVD30XezDlKXHBFObRFi9Xiwg5Sk6'),
@@ -11398,7 +11398,7 @@ insert into users (name, username, email, password, verified_host) values ('Dari
 
 insert into event (name, host_id, description, date_time, location, capacity, private) values ('Industry Networking Night', 58, 'Join us for an exciting networking event with industry leaders.', '2025-04-04 02:23:17', '23 Meadow Vale Crossing', null, false);
 insert into event (name, host_id, description, date_time, location, capacity, private) values ('Professional Skills Workshop', 636, 'A workshop designed to help you develop professional skills.', '2025-04-06 09:05:56', '963 Myrtle Way', 4034, false);
-insert into event (name, host_id, description, date_time, location, capacity, private) values ('Local Talent Music Night', 200, 'An evening of music and culture celebrating local talent.', '2025-06-12 18:04:56', '04 Dunning Lane', 1293, false);
+insert into event (name, host_id, description, date_time, location, capacity, private, price) values ('Local Talent Music Night', 200, 'An evening of music and culture celebrating local talent.', '2025-06-12 18:04:56', '04 Dunning Lane', 1293, false, 12.3);
 insert into event (name, host_id, description, date_time, location, capacity, private) values ('Trends Gala Night', 71, 'A private gala for invited guests to discuss upcoming trends.', '2025-01-17 14:11:55', '04 Coolidge Road', null, true);
 insert into event (name, host_id, description, date_time, location, capacity, private) values ('Entrepreneurship Secrets', 613, 'Learn the secrets of entrepreneurship in this inspiring seminar.', '2025-06-10 17:03:42', '2326 Summerview Street', 2318, true);
 insert into event (name, host_id, description, date_time, location, capacity, private) values ('Tech Innovations Expo', 974, 'Discover cutting-edge innovations at our tech expo.', '2025-04-14 06:36:26', '11 Sauthoff Parkway', 6582, false);

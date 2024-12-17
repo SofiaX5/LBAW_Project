@@ -3,63 +3,70 @@
 namespace App\Http\Controllers;
 
 use App\Models\Ticket;
+use App\Models\Event;
 use Illuminate\Http\Request;
-
+use Illuminate\Support\Facades\Auth;
 class TicketController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
-    public function index()
-    {
-        //
-    }
-
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
-    }
-
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(Request $request)
     {
-        //
+        $user_id = Auth::user()->id;
+        $request->validate([
+            'event_id' => 'required|exists:event,id',
+            'price' => 'required|numeric|min:0',
+        ]);
+
+        $event_id = $request->input('event_id');
+
+        $existingTicket = Ticket::where('buyer_id', $user_id)
+                            ->where('event_id', $request->event_id)
+                            ->where('status', 'Active')
+                            ->first();
+
+        if ($existingTicket) {
+            return redirect()->back()->with('error', 'You already have an active ticket for this event.');
+        }
+
+        $ticket = Ticket::create([
+            'buyer_id' => $user_id,
+            'event_id' => $request->event_id,
+            'status' => 'Active',
+            'purchase_date' => now(),
+        ]);
+
+        $event = Event::find($event_id);
+
+        if ($event) {
+            $event->addAttendee($ticket->buyer_id);
+        }
+        return redirect()->back()->with('success', 'Ticket purchased with success.');
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(Ticket $ticket)
+    public function refund(Request $request)
     {
-        //
+        
+        $user_id = Auth::user()->id;
+        
+        $request->validate([
+            'event_id' => 'required|exists:event,id',
+            'price' => 'required|numeric|min:0',
+        ]);
+
+        $ticket = Ticket::where('buyer_id', $user_id)
+                    ->where('event_id', $request->event_id)
+                    ->where('status', 'Active')
+                    ->first();
+
+        if (!$ticket) return redirect()->back()->with('error', 'Ticket not found.');
+        if ($ticket->status == 'Refunded') return redirect()->back()->with('error', 'Ticket already refunded.');
+        
+        $ticket->update(['status' => 'Refunded']);
+        $event = Event::find($request->event_id);
+
+        if ($event) {
+            $event->removeAttendee($ticket->buyer_id);
+        }
+        return redirect()->back()->with('success', 'Ticket refunded with success.');
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(Ticket $ticket)
-    {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, Ticket $ticket)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(Ticket $ticket)
-    {
-        //
-    }
 }

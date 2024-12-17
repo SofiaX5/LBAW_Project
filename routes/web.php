@@ -18,6 +18,7 @@ use App\Http\Controllers\StaticController;
 use App\Http\Controllers\CommentController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\GoogleController;
+use App\Http\Controllers\TicketController;
 use App\Http\Middleware\AdminMiddleware;
 use App\Http\Middleware\UserMiddleware;
 
@@ -71,6 +72,10 @@ Route::middleware([UserMiddleware::class])->group(function () {
     Route::get('/comments/{id}/vote', [CommentController::class, 'vote'])->name('comments.vote');
     Route::post('/comments/{id}/reply', [CommentController::class, 'reply'])->name('comments.reply');
 
+    // Tickets
+    Route::post('/tickets', [TicketController::class, 'store'])->name('tickets.store');
+    Route::put('/tickets/refund', [TicketController::class, 'refund'])->name('tickets.refund');
+
 });
 
 Route::get('/blocked', [UserController::class, 'blocked'])->name('blocked');
@@ -96,6 +101,8 @@ Route::get('/events/{id}/manage_attendees', [EventController::class, 'showAttend
 Route::get('/events/{id}/manage_attendees/{attendee_id}', [EventController::class, 'removeAttendee'])->name('events.manage_attendees.remove');
 Route::get('/events/{id}/attend/{user_id}', [EventController::class, 'changeAttendance'])->name('events.attend.update')->middleware('auth');
 Route::get('/events/{id}/list_attendees', [EventController::class, 'showAttendeesList'])->name('events.list_attendees');
+
+Route::get('/events/{id}/buy_ticket/{user_id}', [EventController::class, 'showBuyTicket'])->name('events.buyTicket');
 
 Route::get('/search', [EventController::class, 'search'])->name('events.search');
 
