@@ -69,10 +69,7 @@ trait EventTrait
 
         for ($i = 0; $i < count($event->images()->get()); $i++) {
             $checkbox = $request->input('carousel-delete-'.$i);
-            if ($checkbox == null) {
-                continue;
-            }
-            else {
+            if ($checkbox != null) {
                 ImageTrait::destroyImage($checkbox);
             }
         }
