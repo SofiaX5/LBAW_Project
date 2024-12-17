@@ -76,13 +76,7 @@ class AdminReportController extends Controller
         if (!$report) return redirect()->route('admin.reports.index')->with('error', 'Report not found.');      
 
         $user = $report->reported;
-        if (!$user) return redirect()->route('admin.reports.show', $id)
-                                        ->with('error', 'User already deleted.');
-        if ($user->blocked) return redirect()->route('admin.reports.show', $id)
-                                        ->with('error', 'User already blocked.');
-
-        $user->blocked = true;
-        $user->save();
+        $this->blockUser($user);
 
         return $this->solveReport($id);
     }
@@ -92,16 +86,11 @@ class AdminReportController extends Controller
         if (!$report) return redirect()->route('admin.reports.index')->with('error', 'Report not found.');      
 
         $user = $report->reporter;
-        if (!$user) return redirect()->route('admin.reports.show', $id)
-                                        ->with('error', 'User already deleted.');
-        if (!$user->blocked) return redirect()->route('admin.reports.show', $id)
-                                        ->with('error', 'User already unblocked.');
-
-        $user->blocked = false;
-        $user->save();
+        $this->unblockUser($user);
 
         return $this->solveReport($id);
     }
+
 
     public function updateVerifyUser(string $id){
         $report = Report::find($id);

@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Event;
 use App\Models\Report;
 use App\Models\Tag;
+use App\Models\Ticket;
 use App\Traits\EventTrait;
 use App\Traits\ImageTrait;
 use Illuminate\Http\Request;
@@ -328,5 +329,15 @@ class EventController extends Controller
         return response()->json([
             "joined" => $joined,
         ]);
+    }
+
+    public function showBuyTicket($id, $user_id)
+    {
+        $event = Event::find($id);
+        if (!$event) {
+            return redirect()->back()->with('error', 'Event not found.');
+        }
+        $ticket = Ticket::checkIfTicketExists($user_id, $id);
+        return view('pages.buy_ticket', compact('event', 'user_id', 'ticket'));
     }
 }

@@ -18,6 +18,7 @@ use App\Http\Controllers\StaticController;
 use App\Http\Controllers\CommentController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\GoogleController;
+use App\Http\Controllers\TicketController;
 use App\Http\Middleware\AdminMiddleware;
 use App\Http\Middleware\UserMiddleware;
 
@@ -71,6 +72,10 @@ Route::middleware([UserMiddleware::class])->group(function () {
     Route::get('/comments/{id}/vote', [CommentController::class, 'vote'])->name('comments.vote');
     Route::post('/comments/{id}/reply', [CommentController::class, 'reply'])->name('comments.reply');
 
+    // Tickets
+    Route::post('/tickets', [TicketController::class, 'store'])->name('tickets.store');
+    Route::put('/tickets/refund', [TicketController::class, 'refund'])->name('tickets.refund');
+
 });
 
 Route::get('/blocked', [UserController::class, 'blocked'])->name('blocked');
@@ -97,6 +102,8 @@ Route::get('/events/{id}/manage_attendees/{attendee_id}', [EventController::clas
 Route::get('/events/{id}/attend/{user_id}', [EventController::class, 'changeAttendance'])->name('events.attend.update')->middleware('auth');
 Route::get('/events/{id}/list_attendees', [EventController::class, 'showAttendeesList'])->name('events.list_attendees');
 
+Route::get('/events/{id}/buy_ticket/{user_id}', [EventController::class, 'showBuyTicket'])->name('events.buyTicket');
+
 Route::get('/search', [EventController::class, 'search'])->name('events.search');
 
 // Admin
@@ -116,6 +123,7 @@ Route::middleware([AdminMiddleware::class])->group(function () {
         Route::get('/{id}/edit', [AdminUserController::class, 'edit'])->name('admin.users.edit');
         Route::put('/{id}', [AdminUserController::class, 'update'])->name('admin.users.update');
         Route::put('/{id}/block', [AdminUserController::class, 'block'])->name('admin.users.block');
+        Route::put('/{id}/unblock', [AdminUserController::class, 'unBlock'])->name('admin.users.unblock');        
         Route::delete('/{id}', [AdminUserController::class, 'destroy'])->name('admin.users.destroy');
     });
     

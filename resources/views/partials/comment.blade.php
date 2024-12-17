@@ -46,9 +46,11 @@
                     </div>
                 @else
                     <div class="comment-info col username">
-                        <a href="{{ route('users.show', ['id' => $comment->author->id]) }}">
-                            <h4 class="h3">{{ $comment->author->username }}</h4>
-                        </a>
+                        @if ($comment->author_id != NULL)    
+                            <a href="{{ route('users.show', ['id' => $comment->author->id]) }}">
+                                <h4 class="h3">{{ $comment->author->username }}</h4>
+                            </a>
+                        @endif
                     </div>
                 @endif
                 
