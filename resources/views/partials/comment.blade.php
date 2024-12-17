@@ -42,7 +42,9 @@
                     </div>
                 @else
                     <div class="comment-info col username">
+                    @if ($comment->author_id != NULL)    
                         <h4 class="h3">{{ $comment->author->username }}</h4>
+                    @endif
                     </div>
                 @endif
                 

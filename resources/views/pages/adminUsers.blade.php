@@ -63,11 +63,19 @@
                                     @method('DELETE')
                                     <button type="submit" class="button delete-button ml-3">Delete</button>
                                 </form>
-                                <form action="{{ route('admin.users.block', ['id' => $user->id]) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this user?')">
+                                @if (!$user->blocked)
+                                <form action="{{ route('admin.users.block', ['id' => $user->id]) }}" method="POST" onsubmit="return confirm('Are you sure you want to block this user?')">
                                     @csrf
                                     @method('PUT')
                                     <button type="submit" class="button delete-button ml-3">Block</button>
                                 </form>
+                                @else
+                                <form action="{{ route('admin.users.unblock', ['id' => $user->id]) }}" method="POST" onsubmit="return confirm('Are you sure you want to unblock this user?')">
+                                    @csrf
+                                    @method('PUT')
+                                    <button type="submit" class="button delete-button ml-3">Unblock</button>
+                                </form>
+                                @endif
                             </td>
                         </tr>
                     @endforeach

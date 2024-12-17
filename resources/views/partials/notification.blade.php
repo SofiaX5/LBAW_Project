@@ -30,9 +30,11 @@
             <img class="w-[40px] h-[40px]" src="/icons/user.png" alt="User Image">
             <div class="d-flex flex-column gap-1">
                 <div class="d-flex">
+                    @if ($notification->invite->inviter)
                     <p class="fs-4 fw-bold mr-2">INVITE BY:</p> 
                     <a href="{{ route('users.show', ['id' => $notification->invite->inviter->id]) }}">
                         <p class="notif-hover fs-4 medium">{{$notification->invite->inviter->username}}</p>
+                     @endif
                     </a>
                 </div>
                 <p class="fs-4 medium"> {{$notification->content}}</p>

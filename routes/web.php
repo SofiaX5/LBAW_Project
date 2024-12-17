@@ -116,6 +116,7 @@ Route::middleware([AdminMiddleware::class])->group(function () {
         Route::get('/{id}/edit', [AdminUserController::class, 'edit'])->name('admin.users.edit');
         Route::put('/{id}', [AdminUserController::class, 'update'])->name('admin.users.update');
         Route::put('/{id}/block', [AdminUserController::class, 'block'])->name('admin.users.block');
+        Route::put('/{id}/unblock', [AdminUserController::class, 'unBlock'])->name('admin.users.unblock');        
         Route::delete('/{id}', [AdminUserController::class, 'destroy'])->name('admin.users.destroy');
     });
     
