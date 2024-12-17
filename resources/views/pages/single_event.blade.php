@@ -53,12 +53,20 @@
     @can('view', $event)
         <div id="event-container" class="d-flex flex-md-row flex-sm-column flex-column justify-content-around gap-6">
             <div id="event-left" class="d-flex flex-column gap-6">
-                <div id="images-container">
                     @if (count($event->images()->get()) == 0)
-                        <img clss="image" src="/icons/event.png" alt="Event Image">
+                    <div class="d-flex justify-content-center">
+                        <div id="imagees-container" class="d-flex justify-content-center">
+                            <img class="imagee" src="/icons/event.png" alt="Event Image">
+                        </div>
+                    </div>
                     @elseif(count($event->images()->get()) == 1)
-                        <img class="image" src="{{ asset('storage/' . $event->images()->first()->url) }}" alt="Event Image">
-                    @else
+                    <div class="d-flex justify-content-center">
+                        <div id="imagees-container">
+                            <img class="imagee" src="{{ asset('storage/' . $event->images()->first()->url) }}" alt="Event Image">
+                        </div>
+                    </div>
+                        @else
+                    <div id="images-container">
                         <div id="carouselExampleIndicators" class="carousel carousel-dark slide">
                             <div class="carousel-indicators">
                                 @for ($i = 0; $i < count($event->images()->get()); $i++)
@@ -72,11 +80,11 @@
                             <div class="carousel-inner">
                                 @for ($i = 0; $i < count($event->images()->get()); $i++)
                                     @if($i == 0)
-                                    <div class="carousel-item active">
+                                    <div class="carousel-item active ml-[5vw]">
                                     @else
-                                    <div class="carousel-item">
+                                    <div class="carousel-item ml-[5vw]">
                                     @endif
-                                        <img src="{{ asset('storage/' . $event->images()->get()[$i]->url) }}" class="d-block w-100 image" alt="Event Image">
+                                        <img class="image" src="{{ asset('storage/' . $event->images()->get()[$i]->url) }}" alt="Event Image">
                                     </div>
                                 @endfor
                             </div>
@@ -89,9 +97,10 @@
                                 <span class="visually-hidden">Next</span>
                             </button>
                         </div>
+                    </div>
                     @endif
-                </div>
-                <div class="d-flex justify-content-evenly">
+                
+                <div id="event-buttons" class="d-flex justify-content-evenly w-100">
                     @can('notHost', $event)
                         @if (Auth::check())
                             @if(!$is_old)

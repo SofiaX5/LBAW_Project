@@ -6,6 +6,18 @@
 
 
 /* Left */
+#event-left {
+    width: 35vw;
+}
+@media (max-width: 770px) {
+    #event-left {
+        width: 100%;
+        justify-content: center;
+    }
+    #event-buttons {
+        flex-direction: column;
+    }
+}
 #join-leave-event {
     width: 150px;
 }

@@ -74,9 +74,9 @@
                                 <div class="carousel-inner">
                                     @for ($i = 0; $i < count($event->images()->get()); $i++)
                                         @if($i == 0)
-                                        <div class="carousel-item active">
+                                        <div class="carousel-item active ml-[5vw]"">
                                         @else
-                                        <div class="carousel-item">
+                                        <div class="carousel-item ml-[5vw]"">
                                         @endif
                                             <input type="checkbox" class="carousel-delete-hidden" name="carousel-delete-{{ $i }}" id="carousel-delete-{{ $i }}" value="{{ $event->images()->get()[$i]->url }}">
                                             <label for="carousel-delete-{{ $i }}" class="carousel-delete carousel-delete-unchecked button">
