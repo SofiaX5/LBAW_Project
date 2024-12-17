@@ -7,6 +7,7 @@
 @extends($layout)
 
 <head>
+    <link href="{{ url('css/poll.css') }}" rel="stylesheet">
     <link href="{{ url('css/single_event.css') }}" rel="stylesheet">
     <link href="{{ url('css/event.css') }}" rel="stylesheet">
 </head>
@@ -232,27 +233,28 @@
             </div>
         </div>
 
-        <div id="container-content p-5 poll-container" class="row" style="display: {{($is_attendee || $event->host_id == $user_id) ? 'block' : 'none'}}">
-            <h3 class="display-4">Polls</h3>
-            <div id="existing-polls" class="mb-4">
-                <h5>Event Polls:</h5>
-                <ul id="poll-list">
-                    @forelse($event->polls as $poll)
-                        <li class="poll-answers" id="poll-{{ $poll->id }}-answers" style="display: {{($poll->answered($user_id)|| $event->host_id == $user_id) ? 'block' : 'none'}}">
-                            <strong>{{ $poll->question }}</strong>
-                                @can('delete', $poll)
-                                    <form action="{{ route('polls.destroy', ['id' => $poll->id]) }}" method="POST" onsubmit="return confirm('Are you sure?');">
-                                        {{ csrf_field() }}
-                                        @method('DELETE')
-                                        <button type="submit" class="button delete-button">
-                                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="white" class="bi bi-trash" viewBox="0 0 16 16">
+        <div id="poll-container" class="d-flex flex-column gap-5" style="display: {{($is_attendee || $event->host_id == $user_id) ? 'block' : 'none'}}">
+            <div class="container-content p-5">
+                <h1 class="fs-2 fw-bold"> Polls </h3>
+                <div class="events-container">
+                    <div class="row row-cols-1 row-cols-sm-1 row-cols-md-3 row-cols-lg-4 g-5 p-4">
+                        @forelse($event->polls as $poll)
+                            <div class="card poll-answers" id="poll-{{ $poll->id }}-answers" style="display: {{($poll->answered($user_id)|| $event->host_id == $user_id) ? 'block' : 'none'}}">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <h1 class="card-title fs-2 pt-1 poll-title">{{ $poll->question }}</h1>
+                                    @can('delete', $poll)
+                                        <form action="{{ route('polls.destroy', ['id' => $poll->id]) }}" method="POST" onsubmit="return confirm('Are you sure?');">
+                                            {{ csrf_field() }}
+                                            @method('DELETE')
+                                            <button type="submit" class="button delete-button delete-poll-button mt-2">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="white" class="bi bi-trash" viewBox="0 0 16 16">
                                                 <path d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0z"/>
                                                 <path d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4zM2.5 3h11V2h-11z"/>
-                                            </svg>
-                                        </button>
-                                    </form>
-                                @endcan
-                            <ul>
+                                                </svg>
+                                            </button>
+                                        </form>
+                                    @endcan
+                                </div>
                                 @php
                                     $totalVotes = $poll->results->sum('answers_count');
                                 @endphp
@@ -265,17 +267,16 @@
                                     <div option-id="{{ $option->id }}" class="d-flex align-items-center mb-2">
                                         <span class="me-2">{{ $option->name }}</span>
                                             <div class="progress flex-grow-1" style="height: 20px;">
-                                                <div class="progress-bar" role="progressbar" style="width: {{ $percentage }}%;" aria-valuenow="{{ $percentage }}" aria-valuemin="0" aria-valuemax="100">
-                                                    {{ $percentage }}%
-                                                </div>
+                                                <div class="progress-bar poll-bar" role="progressbar" style="width: {{ $percentage }}%;" aria-valuenow="{{ $percentage }}" aria-valuemin="0" aria-valuemax="100"> {{ $percentage }}% </div>
                                             </div>
                                         <span class="total ms-2">{{ $option->answers_count }} votes</span>
                                     </div>
                                 @endforeach
-                            </ul>
-                        </li>
-                        <li class="poll" id="poll-{{ $poll->id }}" style="display: {{(!($poll->answered($user_id)|| $event->host_id == $user_id)) ? 'block' : 'none'}}">
-                            <p>{{ $poll->question }}</p>
+                            </div>
+                            <div class="card poll" id="poll-{{ $poll->id }}" style="display: {{(!($poll->answered($user_id)|| $event->host_id == $user_id)) ? 'block' : 'none'}}">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <h1 class="card-title fs-2 pt-1 poll-title poll-title-interactive">{{ $poll->question }}</h1>
+                                </div>
                                 @foreach ($poll->options as $option)
                                     <div>
                                         <button class="poll-option-button" id="option-{{ $option->id }}" value="{{ $option->id }}">
@@ -283,47 +284,49 @@
                                         </button>
                                     </div>
                                 @endforeach
-                            </form>
-                        </li>
-                    @empty
-                        <p>No polls created for this event yet.</p>
-                    @endforelse
-                </ul>
+                            </div>
+                        @empty
+                            <p>No polls created for this event yet.</p>
+                        @endforelse
+                    </div>
+                </div>
             </div>
         </div>
 
         @can('createPoll', $event)
-            <div id="create-poll" class="row">
-                <h5>Create a New Poll:</h5>
-                <form id="poll-form" method="POST" action="{{ route('polls.store') }}">
-                    {{ csrf_field() }}
-                    <input type="hidden" name="event_id" value="{{ $event->id }}">
+            <div id="create-poll" class="row justify-content-center">
+                <div class="col-md-8">
+                    <h1 class="fs-2 fw-bold text-center">Create a New Poll:</h1>
+                    <form id="poll-form" method="POST" action="{{ route('polls.store') }}">
+                        {{ csrf_field() }}
+                        <input type="hidden" name="event_id" value="{{ $event->id }}">
 
-                    <div class="mb-3">
-                        <label for="question" class="form-label">Poll Question:</label>
-                        <input type="text" class="form-control @error('question') is-invalid @enderror" id="question" name="question" required>
-                        @error('question')
-                            <div class="invalid-feedback">{{ $message }}</div>
-                        @enderror
-                    </div>
-
-                    <div id="options-section" class="mb-3">
-                        <label class="form-label">Options:</label>
-                        <div class="input-group mb-2">
-                            <input type="text" class="form-control @error('options.*') is-invalid @enderror" name="options[]" placeholder="Add" required>
+                        <div class="mb-3">
+                            <label for="question" class="form-label">Poll Question:</label>
+                            <input type="text" class="form-control @error('question') is-invalid @enderror" id="question" name="question" required>
+                            @error('question')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
                         </div>
-                        <div class="input-group mb-2">
-                            <input type="text" class="form-control @error('options.*') is-invalid @enderror" name="options[]" placeholder="Add" required>
-                        </div>
-                        <button type="button" id="add-option" class="button">Add Option</button>
-                        <button type="button" id="remove-option" class="button delete-button" style="display: none">Remove Option</button>
-                        @error('options.*')
-                            <div class="invalid-feedback">{{ $message }}</div>
-                        @enderror
-                    </div>
 
-                    <button type="submit" class="button">Create Poll</button>
-                </form>
+                        <div id="options-section" class="mb-3">
+                            <label class="form-label">Options:</label>
+                            <div class="input-group mb-2">
+                                <input type="text" class="form-control @error('options.*') is-invalid @enderror" name="options[]" placeholder="Add" required>
+                            </div>
+                            <div class="input-group mb-2">
+                                <input type="text" class="form-control @error('options.*') is-invalid @enderror" name="options[]" placeholder="Add" required>
+                            </div>
+                            <button type="button" id="add-option" class="button">Add Option</button>
+                            <button type="button" id="remove-option" class="button delete-button" style="display: none">Remove Option</button>
+                            @error('options.*')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
+
+                        <button type="submit" class="button">Create Poll</button>
+                    </form>
+                </div>
             </div>
         @endcan
 
