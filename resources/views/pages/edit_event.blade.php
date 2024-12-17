@@ -150,6 +150,7 @@
                         @endif
                     </div>
 
+                    @if ($event->capacity)
                     <div class="form-group">
                         <label for="capacity">Capacity:</label>
                         <input type="number" name="capacity" id="capacity" placeholder="Max number of attendees if wanted" value="{{ $event->capacity }}" min="1" title="This field should be blank if you want your event to have an unlimited capacity">
@@ -159,6 +160,25 @@
                         </span>
                         @endif
                     </div>
+                    @endif
+
+                    @if ($event->capacity)
+                    <div class="form-group" id="price-container" style="margin-left: 20px;">
+                        <label for="price" style="font-size: 1em;" >Ticket Price</label>
+                        <span style="font-size: 0.9em; margin-right: 5px;">€</span>
+                        <input 
+                            type="number" 
+                            name="price" 
+                            id="price" 
+                            value="{{ $event->ticket_price}}"
+                            placeholder="Price for each ticket"
+                            style="width: 80px; font-size: 0.9em;"
+                            @if (Auth::guard('admin')->check() || !Auth::user()->verified_host) disabled @endif>
+                        @if ($errors->has('price'))
+                            <span class="error">{{ $errors->first('price') }}</span>
+                        @endif
+                    </div>
+                    @endif
 
                     <div class="form-group">
                         <label for="private">

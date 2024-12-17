@@ -33,6 +33,7 @@ class Event extends Model
         'location',
         'capacity',
         'private',
+        'ticket_price',
     ];
 
     protected $casts = [
