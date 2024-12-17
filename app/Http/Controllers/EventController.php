@@ -66,10 +66,11 @@ class EventController extends Controller
             'capacity' => 'nullable|integer|min:1',
             'private' => 'required|in:0,1',
             'event_image' => 'nullable',
+            'price' => 'nullable|numeric|min:0',
         ]);
 
         $userId = $request->user()->id;
-
+        
         $event = Event::create([
             'name' => $request->name,
             'host_id' => $userId,
@@ -78,6 +79,7 @@ class EventController extends Controller
             'location' => $request->location,
             'capacity' => $request->capacity,
             'private' => $request->private,
+            'ticket_price' => $request->price?: 0,
         ]);
 
         $allowed_extentions = ['jpeg', 'png', 'jpg', 'gif'];

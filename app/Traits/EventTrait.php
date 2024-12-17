@@ -25,7 +25,6 @@ trait EventTrait
         $event = Event::find($id);
         if (!$event) return redirect()->back()->with('error', 'Event not found.');
         
-        $this->authorize('edit', $event);
 
         $tags = Tag::all();
         $selectedTags = $event->tags->pluck('id')->toArray();
@@ -52,11 +51,17 @@ trait EventTrait
             'location' => 'required|string|max:250',
             'capacity' => 'nullable|integer|min:1',
             'event_image' => 'nullable',
+            'price' => 'nullable|numeric|min:0',
         ]);
         
         $event = Event::find($id);
         $privacy = $request->has('private');
         
+        if ($event->capacity && $request->capacity == 0) return redirect()->
+        back()->with('error', 'Cannot change event to unlimited because you are solding tickets');
+
+        if (!$event->capacity && $request->capacity > 0) return redirect()->
+        back()->with('error', 'Cannot change event to limited because you are not solding tickets');
 
         $event->update([
             'name' => $request->input('name'),
@@ -65,6 +70,7 @@ trait EventTrait
             'location' => $request->input('location'),
             'capacity' => $request->input('capacity') ?: null,
             'private' => $privacy,
+            'ticket_price' => $request->price?: 0,
         ]);
 
         for ($i = 0; $i < count($event->images()->get()); $i++) {
