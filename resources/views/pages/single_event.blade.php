@@ -101,10 +101,18 @@
                                         <input type="hidden" name="event_id" id="event_id" value="{{ $event->id }}">
                                         <input type="hidden" name="user_id" id="user_id" value="{{ $user_id }}">
                                         <button id="join-leave-event" class="button">
-                                            @cannot('isAttendee', $event)
-                                                Join Event
+                                            @if($event->capacity)
+                                                @cannot('isAttendee', $event)
+                                                    Buy Ticket
+                                                @else
+                                                    Refund Ticket
+                                                @endif
                                             @else
-                                                Leave Event
+                                                @cannot('isAttendee', $event)
+                                                    Join Event
+                                                @else
+                                                    Leave Event
+                                                @endif
                                             @endif
                                         </button>
                                         <p id="success-message" class="position absolute h3 text-success"> </p>
@@ -434,17 +442,28 @@
         }
 
         // Joining and leaving events javascript
+        const storeTicketRoute = "{{ route('tickets.store') }}"; 
+        const refundTicketRoute = "{{ route('tickets.refund') }}"; 
+        const isLimited = {{ $event->capacity ? 'true' : 'false' }};
         const button = document.getElementById("join-leave-event");
         if (button) {
             
             button.addEventListener("click", async function(e) {
                 e.preventDefault();
 
-                var response = await fetch("{{ route('events.attend.update', ['id' => $event->id, 'user_id' => $user_id]) }}", {
-                    method: "GET",
-                    headers: {},
-                });
+                let route = "";
+                let response;
 
+                if (isLimited) {
+                    route = "{{ route('events.buyTicket', ['id' => $event->id, 'user_id' => $user_id]) }}";
+                    window.location.href = route; 
+                } else {
+                    response = await fetch("{{ route('events.attend.update', ['id' => $event->id, 'user_id' => $user_id]) }}", {
+                        method: "GET",
+                        headers: {},
+                    });
+                }
+                
                 const new_comment = document.querySelector("#new-comment-container");
                 const comments = document.querySelector("#comment-container");
 

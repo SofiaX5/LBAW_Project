@@ -8,33 +8,64 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 class TicketController extends Controller
 {
-
-
     public function store(Request $request)
     {
+        $user_id = Auth::user()->id;
         $request->validate([
             'event_id' => 'required|exists:event,id',
             'price' => 'required|numeric|min:0',
         ]);
 
+        $event_id = $request->input('event_id');
+
+        $existingTicket = Ticket::where('buyer_id', $user_id)
+                            ->where('event_id', $request->event_id)
+                            ->where('status', 'Active')
+                            ->first();
+
+        if ($existingTicket) {
+            return redirect()->back()->with('error', 'You already have an active ticket for this event.');
+        }
+
         $ticket = Ticket::create([
-            'buyer_id' => Auth::id(),
+            'buyer_id' => $user_id,
             'event_id' => $request->event_id,
-            'price' => $request->price,
             'status' => 'Active',
             'purchase_date' => now(),
         ]);
 
+        $event = Event::find($event_id);
+
+        if ($event) {
+            $event->addAttendee($ticket->buyer_id);
+        }
         return redirect()->back()->with('success', 'Ticket purchased with success.');
     }
 
-    public function refund($id)
+    public function refund(Request $request)
     {
-        $ticket = Ticket::find($id);
-        if (!$ticket) return redirect()->back()->with('error', 'Ticket not found.');
+        
+        $user_id = Auth::user()->id;
+        
+        $request->validate([
+            'event_id' => 'required|exists:event,id',
+            'price' => 'required|numeric|min:0',
+        ]);
 
+        $ticket = Ticket::where('buyer_id', $user_id)
+                    ->where('event_id', $request->event_id)
+                    ->where('status', 'Active')
+                    ->first();
+
+        if (!$ticket) return redirect()->back()->with('error', 'Ticket not found.');
         if ($ticket->status == 'Refunded') return redirect()->back()->with('error', 'Ticket already refunded.');
+        
         $ticket->update(['status' => 'Refunded']);
+        $event = Event::find($request->event_id);
+
+        if ($event) {
+            $event->removeAttendee($ticket->buyer_id);
+        }
         return redirect()->back()->with('success', 'Ticket refunded with success.');
     }
 

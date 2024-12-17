@@ -10,7 +10,8 @@ class Ticket extends Model
     use HasFactory;
 
     protected $table = 'ticket';
-
+    public $timestamps = false;
+    
     protected $fillable = [
         'buyer_id',
         'event_id',
@@ -27,5 +28,13 @@ class Ticket extends Model
     public function event()
     {
         return $this->belongsTo(Event::class, 'event_id');
+    }
+
+    public static function checkIfTicketExists($user_id, $event_id)
+    {
+        return self::where('buyer_id', $user_id)
+                    ->where('event_id', $event_id)
+                    ->where('status', 'Active')
+                    ->first();
     }
 }
