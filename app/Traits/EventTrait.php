@@ -99,7 +99,7 @@ trait EventTrait
 
         $event->tags()->sync($request->input('tags', []));
 
-        if (Auth::user()->isAdmin()) {
+        if (Auth::guard('admin')->check()) {
             return redirect()->route('admin.events.show', ['id' => $event->id])->with('success', 'Event updated successfully!');
         }
         return redirect()->route('events.show', ['id' => $event->id])->with('success', 'Event updated successfully!');

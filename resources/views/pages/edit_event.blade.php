@@ -132,7 +132,7 @@
 
                     <div class="form-group">
                         <label for="date_time">Date & Time: </label>
-                        <input type="datetime-local" name="date_time" id="date_time" value="{{ $event->date_time }}" min="{{ now()->format('Y-m-d\TH:i') }}" title="You can't create an event in the past">
+                        <input type="datetime-local" name="date_time" id="date_time" value="{{ \Carbon\Carbon::parse($event->date_time)->format('Y-m-d\TH:i') }}" title="You can't create an event in the past">
                         @if ($errors->has('date_time'))
                         <span class="error">
                             {{ $errors->first('date_time') }}
