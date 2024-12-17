@@ -180,15 +180,15 @@
                         </span>
                     @endif
                 </div>
-
-                @if (Auth::guard('admin')->check())
-                    <a id="event-host" class="mb-2" href="{{ route('admin.users.show', ['id' => $event->host_id]) }}">
-                @else
-                    <a id="event-host" class="mb-2" href="{{ route('users.show', ['id' => $event->host_id]) }}">
+                @if ($event->host_id != null)
+                    @if (Auth::guard('admin')->check())
+                        <a id="event-host" class="mb-2" href="{{ route('admin.users.show', ['id' => $event->host_id]) }}">
+                    @else
+                        <a id="event-host" class="mb-2" href="{{ route('users.show', ['id' => $event->host_id]) }}">
+                    @endif
+                            <h2> <span class="fw-bold"> By: </span> {{ $event->findHost($event->host_id)->username }} </h2>
+                        </a>
                 @endif
-                        <h2> <span class="fw-bold"> By: </span> {{ $event->findHost($event->host_id)->username }} </h2>
-                    </a>
-
                 <p id="event-description"> {{ $event->description }}</p>
                 
                 <div id="event-info" class="d-flex justify-content-around align-items-center gap-6 mt-6">

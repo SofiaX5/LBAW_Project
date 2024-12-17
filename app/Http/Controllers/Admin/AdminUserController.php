@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Traits\UserTrait;
+use App\Traits\AdminTrait;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
@@ -11,6 +12,7 @@ use App\Models\User;
 class AdminUserController extends Controller
 {
     use UserTrait;
+    use AdminTrait;
 
     public function index(Request $request){
         $query = $request->input('query');
@@ -84,14 +86,11 @@ class AdminUserController extends Controller
 
     public function block(int $id){
         $user = User::find($id);
-        if (!$user) return redirect()->back()->with('error', 'Report not found.');      
+        return $this->blockUser($user);
+    }
 
-        if ($user->blocked) return redirect()->back()
-                                        ->with('error', 'User already blocked.');
-        $user->blocked = true;
-        $user->save();
-
-        return redirect()->back()
-                    ->with('success', 'User blocked with success.');
+    public function unBlock(int $id){
+        $user = User::find($id);
+        return $this->unBlockUser($user);
     }
 }

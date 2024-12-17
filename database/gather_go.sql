@@ -41,7 +41,7 @@ CREATE TABLE users (
 CREATE TABLE event (
     id SERIAL PRIMARY KEY,
     name TEXT NOT NULL,
-    host_id INT NOT NULL REFERENCES users(id) ON UPDATE CASCADE ON DELETE CASCADE,
+    host_id INT REFERENCES users(id) ON UPDATE CASCADE ON DELETE SET NULL,
     description VARCHAR(500),   
     date_time TIMESTAMP NOT NULL,
     location TEXT NOT NULL,
@@ -68,7 +68,7 @@ CREATE TABLE tagged_event (
 
 CREATE TABLE comment (
     id SERIAL PRIMARY KEY,
-    author_id INT NOT NULL REFERENCES users(id) ON UPDATE CASCADE ON DELETE CASCADE,
+    author_id INT REFERENCES users(id) ON UPDATE CASCADE ON DELETE SET NULL,
     event_id INT NOT NULL REFERENCES event(id) ON UPDATE CASCADE ON DELETE CASCADE,
     content TEXT NOT NULL,
     date_time TIMESTAMP NOT NULL DEFAULT NOW()
@@ -76,7 +76,7 @@ CREATE TABLE comment (
 
 CREATE TABLE reply (
     comment_id INT NOT NULL REFERENCES comment(id) ON UPDATE CASCADE ON DELETE CASCADE,
-    reply_id INT REFERENCES comment(id),
+    reply_id INT REFERENCES comment(id)ON UPDATE CASCADE ON DELETE CASCADE,
     PRIMARY KEY (reply_id, comment_id)
 );
 
@@ -88,7 +88,7 @@ CREATE TABLE vote (
 
 CREATE TABLE invite (
     id SERIAL PRIMARY KEY,
-    inviter_id INT REFERENCES users(id) ON UPDATE CASCADE ON DELETE CASCADE,
+    inviter_id INT REFERENCES users(id) ON UPDATE CASCADE ON DELETE SET NULL,
     invited_id INT NOT NULL REFERENCES users(id) ON UPDATE CASCADE ON DELETE CASCADE,
     event_id INT NOT NULL REFERENCES event(id) ON UPDATE CASCADE ON DELETE CASCADE,
     status TEXT NOT NULL DEFAULT 'Pending' CHECK (status IN ('Pending', 'Accepted', 'Declined')),
@@ -101,7 +101,7 @@ CREATE TABLE notification (
     content TEXT NOT NULL, 
     date_time TIMESTAMP NOT NULL DEFAULT NOW(),
     type TEXT NOT NULL CHECK (type IN ('Invite','Event')),
-    invite_id INT REFERENCES invite(id) ON UPDATE CASCADE ON DELETE CASCADE,
+    invite_id INT REFERENCES invite(id) ON UPDATE CASCADE ON DELETE SET NULL,
     event_id INT REFERENCES event(id) ON UPDATE CASCADE ON DELETE CASCADE,
     receiver_id INT REFERENCES users(id) ON UPDATE CASCADE ON DELETE CASCADE
 );
@@ -27021,7 +27021,7 @@ VALUES
 ('/profile_images/LYRMJZW9XPFTONq.jpg', 693),
 ('/profile_images/FY9ZWJMLRXTOPNq.jpg', 110),
 ('/profile_images/WMLZRJ9TFXPYONq.jpg', 672),
-('/profile_images/9JYPZTWXRLFMONq.jpg', 578);
+('/profile_images/9JYPZTWXRLFMONq.jpg', 578),
 ('/profile_images/RLZWX9TYFJMONqP.jpg', 62),
 ('/profile_images/JZR9YWLXTPFMONq.jpg', 181),
 ('/profile_images/WFML9TYJZRXONqP.jpg', 684),
@@ -27030,7 +27030,7 @@ VALUES
 ('/profile_images/9JRMZWXTYFLONqP.jpg', 189),
 ('/profile_images/YXTFZWRM9LJONqP.jpg', 53),
 ('/profile_images/JRML9YWXTFZONqP.jpg', 57),
-('/profile_images/ZLYRMWX9JTFONqP.jpg', 711);
+('/profile_images/ZLYRMWX9JTFONqP.jpg', 711),
 ('/profile_images/QWER1TYUO2PASDF.jpg', 95),
 ('/profile_images/ZXCV3BNML4KJHG.jpg', 668),
 ('/profile_images/PLKM5OIUJ6NBVCX.jpg', 574),
@@ -27201,7 +27201,7 @@ VALUES
 ('/profile_images/ASDF8GJK6LOPQWXZVM.jpg', 915),
 ('/profile_images/ZXCVBNM4LK5JHGTRVA.jpg', 92),
 ('/profile_images/WERTYU3IKOP7LQAZXCV.jpg', 71),
-('/profile_images/ZXCV6BNML8KJHGFTRP.jpg', 77),
+('/profile_images/ZXCV6BNML8KJHGFTRP.jpg', 77);
 /*
 ('/profile_images/PLMN7KJ9OIUYHGTREA.jpg', ),
 ('/profile_images/AWSXZ9EDCVB3RFVTGLR.jpg', ),
