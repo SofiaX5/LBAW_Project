@@ -20,11 +20,23 @@ class Poll extends Model
 
     public function event()
     {
-        return $this->belongsTo(Event::class);
+        return $this->belongsTo(Event::class, 'event_id');
     }
 
     public function options()
     {
         return $this->hasMany(Option::class);
+    }
+
+    public function results()
+    {
+        return $this->options()->withCount('answers');
+    }
+
+    public function answered(int $user_id)
+    {
+        return $this->options->contains(function ($option) use ($user_id) {
+            return $option->answers->contains('id', $user_id);
+        });
     }
 }

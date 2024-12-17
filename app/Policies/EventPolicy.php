@@ -38,6 +38,14 @@ class EventPolicy
         return $auth_user->id == $event->host_id;
     }
 
+    public function createPoll(UserInterface $auth_user, Event $event)
+    {
+        if ($auth_user->isAdmin()) {
+            return false;
+        }
+        return $auth_user->id == $event->host_id;
+    }
+
     public function edit(UserInterface $auth_user, Event $event)
     {
         if ($auth_user->isAdmin()) {

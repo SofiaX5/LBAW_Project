@@ -18,6 +18,8 @@ use App\Http\Controllers\StaticController;
 use App\Http\Controllers\CommentController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\GoogleController;
+use App\Http\Controllers\PollController;
+use App\Http\Controllers\OptionController;
 
 Route::redirect('/', '/home');
 
@@ -147,6 +149,8 @@ Route::controller(GoogleController::class)->group(function () {
 Route::post('/comments/{id}/reply', [CommentController::class, 'reply'])->name('comments.reply');
 
 // Polls
-Route::post('/polls', [PollController::class, 'store'])->name('polls.store')->middleware('auth');
-Route::post('/polls/{id}/options', [OptionController::class, 'store'])->name('options.store')->middleware('auth');
+Route::post('/polls', [PollController::class, 'store'])->name('polls.store');
+Route::post('/polls/{id}/options', [OptionController::class, 'store'])->name('options.store');
+Route::delete('/polls/{id}', [PollController::class, 'destroy'])->name('polls.destroy');
+Route::post('/polls/answer', [OptionController::class, 'answer'])->name('polls.answer');
 

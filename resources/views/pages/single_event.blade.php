@@ -55,7 +55,7 @@
                 <div id="images-container">
                     <img id="image" src="/images/{{ $event->images?->url ?? 'default_event_banner.png'}}" alt="Event Image">
                 </div>
-                <div class="d-flex justify-content-around">
+                <div class="d-flex justify-content-around" id="helper-div-name">
                     @can('notHost', $event)
                         @if (Auth::check())
                             <form method="get">
@@ -80,7 +80,6 @@
                     @can('manageAttendees', $event)
                         <a id="b" class="button" href="{{ route('events.manage_attendees', ['id' => $event->id]) }}"> Manage Attendees </a>
                     @endcan
-                    <div id="list-attendees-container"> </div>
                 </div>
 
                 <div id="report-modal" class="report" style="display: none;">
@@ -233,27 +232,68 @@
             </div>
         </div>
 
-        <div id="poll-section" class="mt-5">
+        <div id="container-content p-5 poll-container" class="row" style="display: {{($is_attendee || $event->host_id == $user_id) ? 'block' : 'none'}}">
             <h3 class="display-4">Polls</h3>
             <div id="existing-polls" class="mb-4">
                 <h5>Event Polls:</h5>
                 <ul id="poll-list">
                     @forelse($event->polls as $poll)
-                        <li>
+                        <li class="poll-answers" id="poll-{{ $poll->id }}-answers" style="display: {{($poll->answered($user_id)|| $event->host_id == $user_id) ? 'block' : 'none'}}">
                             <strong>{{ $poll->question }}</strong>
+                                @can('delete', $poll)
+                                    <form action="{{ route('polls.destroy', ['id' => $poll->id]) }}" method="POST" onsubmit="return confirm('Are you sure?');">
+                                        {{ csrf_field() }}
+                                        @method('DELETE')
+                                        <button type="submit" class="button delete-button">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="white" class="bi bi-trash" viewBox="0 0 16 16">
+                                                <path d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0z"/>
+                                                <path d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4zM2.5 3h11V2h-11z"/>
+                                            </svg>
+                                        </button>
+                                    </form>
+                                @endcan
                             <ul>
+                                @php
+                                    $totalVotes = $poll->results->sum('answers_count');
+                                @endphp
                                 @foreach($poll->options as $option)
-                                    <li>{{ $option->name }}</li>
+                                    @php
+                                        $percentage = $totalVotes > 0
+                                            ? round(($option->answers_count / $totalVotes) * 100)
+                                            : 0;
+                                    @endphp
+                                    <div option-id="{{ $option->id }}" class="d-flex align-items-center mb-2">
+                                        <span class="me-2">{{ $option->name }}</span>
+                                            <div class="progress flex-grow-1" style="height: 20px;">
+                                                <div class="progress-bar" role="progressbar" style="width: {{ $percentage }}%;" aria-valuenow="{{ $percentage }}" aria-valuemin="0" aria-valuemax="100">
+                                                    {{ $percentage }}%
+                                                </div>
+                                            </div>
+                                        <span class="total ms-2">{{ $option->answers_count }} votes</span>
+                                    </div>
                                 @endforeach
                             </ul>
+                        </li>
+                        <li class="poll" id="poll-{{ $poll->id }}" style="display: {{(!($poll->answered($user_id)|| $event->host_id == $user_id)) ? 'block' : 'none'}}">
+                            <p>{{ $poll->question }}</p>
+                                @foreach ($poll->options as $option)
+                                    <div>
+                                        <button class="poll-option-button" id="option-{{ $option->id }}" value="{{ $option->id }}">
+                                            {{ $option->name }}
+                                        </button>
+                                    </div>
+                                @endforeach
+                            </form>
                         </li>
                     @empty
                         <p>No polls created for this event yet.</p>
                     @endforelse
                 </ul>
             </div>
+        </div>
 
-            <div id="create-poll">
+        @can('createPoll', $event)
+            <div id="create-poll" class="row">
                 <h5>Create a New Poll:</h5>
                 <form id="poll-form" method="POST" action="{{ route('polls.store') }}">
                     {{ csrf_field() }}
@@ -270,12 +310,13 @@
                     <div id="options-section" class="mb-3">
                         <label class="form-label">Options:</label>
                         <div class="input-group mb-2">
-                            <input type="text" class="form-control @error('options.*') is-invalid @enderror" name="options[]" placeholder="Option 1" required>
+                            <input type="text" class="form-control @error('options.*') is-invalid @enderror" name="options[]" placeholder="Add" required>
                         </div>
                         <div class="input-group mb-2">
-                            <input type="text" class="form-control @error('options.*') is-invalid @enderror" name="options[]" placeholder="Option 2" required>
+                            <input type="text" class="form-control @error('options.*') is-invalid @enderror" name="options[]" placeholder="Add" required>
                         </div>
                         <button type="button" id="add-option" class="button">Add Option</button>
+                        <button type="button" id="remove-option" class="button delete-button" style="display: none">Remove Option</button>
                         @error('options.*')
                             <div class="invalid-feedback">{{ $message }}</div>
                         @enderror
@@ -284,7 +325,7 @@
                     <button type="submit" class="button">Create Poll</button>
                 </form>
             </div>
-        </div>
+        @endcan
 
     @else
         <div class="container-content d-flex h-75 text-center align-items-center justify-content-center">
@@ -356,6 +397,39 @@
         }
     }
 
+    async function handlePollAnswer(option) {
+        const option_id = option.value;
+        const response = await fetch("{{ route('polls.answer') }}", {
+            method: 'POST',
+            headers: {
+                'X-CSRF-TOKEN': '{{ csrf_token() }}',
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+                option_id: option_id,
+            }),
+        });
+
+        const responseData = await response.json();
+        if (responseData.status === 'success') {
+            const poll = option.closest('.poll')
+            const pollAnswers = poll.previousElementSibling;
+
+            const optionDiv = pollAnswers.querySelector(`[option-id="${option_id}"]`);
+            const progressBar = optionDiv.querySelector('.progress-bar');
+            progressBar.style.width = `${responseData.percentage}%`;
+            progressBar.setAttribute('aria-valuenow', responseData.percentage);
+            progressBar.textContent = `${responseData.percentage}%`;
+            const votes = optionDiv.querySelector('.total');
+            votes.textContent = `${responseData.count} votes`;
+
+            poll.style.display = 'none';
+            pollAnswers.style.display = 'block';
+        } else {
+            alert('An error occurred. Please try again.');
+        }
+    }
+
     function editPress(id) {
         id = id.split("-");
         id = id[1];
@@ -389,10 +463,10 @@
         }
 
         // See attendees list
-        const list_attendees_container = document.getElementById("list-attendees-container");
-        const list_attendees_button = `<a id="list-attendees-button" class="button" href="{{ route('events.list_attendees', ['id' => $event->id]) }}"> See Attendees List </a>`;
+        const list_attendees_container = document.getElementById("helper-div-name");
+        const list_attendees_button = `<div id="list-attendees-container"><a id="list-attendees-button" class="button" href="{{ route('events.list_attendees', ['id' => $event->id]) }}"> See Attendees List </a></div>`;
         if (isAuthenticated && !@json(Auth::guard('admin')->check()) && {{ ($is_attendee && $event->host_id != $user_id) ? 'true' : 'false'}}) {
-            list_attendees_container.innerHTML = list_attendees_button; 
+            list_attendees_container.innerHTML += list_attendees_button; 
         }
 
         // Joining and leaving events javascript
@@ -409,6 +483,7 @@
 
                 const new_comment = document.querySelector("#new-comment-container");
                 const comments = document.querySelector("#comment-container");
+                const polls = document.getElementById("poll-container");
 
                 response = await response.json();
                 if (response["error"] == undefined) {
@@ -418,16 +493,18 @@
                             const sendInviteButton = document.getElementById('sendInviteButton');
                             sendInviteButton.addEventListener('click', handleInvite)
                         }
-                        list_attendees_container.innerHTML = list_attendees_button;
+                        list_attendees_container.innerHTML += list_attendees_button;
                         buttonSwitch("Leave Event", "You have successfully joined this event.");
                         new_comment.style.display = "block";
                         comments.style.display = "block";
+                        polls.style.display = "block";
                     } else {
-                        list_attendees_container.innerHTML = ``;
+                        document.getElementById("list-attendees-container").remove();
                         inviteSection.innerHTML = ``;
                         buttonSwitch("Join Event", "You have successfully left this event.");
                         new_comment.style.display = "none";
                         comments.style.display = "none";
+                        polls.style.display = "none";
                     }
                 } else {
                     alert(response["error"]);
@@ -445,6 +522,13 @@
         if (sendInviteButton) {
             sendInviteButton.addEventListener('click', handleInvite);
         }
+
+        const pollOptions = document.querySelectorAll('.poll-option-button');
+        pollOptions.forEach((option) => {
+            option.addEventListener('click', () => {
+                handlePollAnswer(option);
+            });
+        });
 
         var edits = document.querySelectorAll('.edit-comment-button');
         edits.forEach((edit) => {
@@ -570,12 +654,35 @@
             const input = document.createElement('input');
             input.type = 'text';
             input.name = 'options[]';
-            input.placeholder = `Option ${optionsSection.children.length - 1}`;
+            input.placeholder = `Add`;
             input.className = 'form-control';
             input.required = true;
 
             inputGroup.appendChild(input);
             optionsSection.insertBefore(inputGroup, document.getElementById('add-option'));
+
+            if (optionsSection.children.length - 3 > 2) {
+                document.getElementById('remove-option').style.display = 'block';
+            }
+            if (optionsSection.children.length - 3 >= 6) {
+                document.getElementById('add-option').style.display = 'none';
+            }
+        });
+
+        document.getElementById('remove-option').addEventListener('click', function() {
+            const optionsSection = document.getElementById('options-section');
+
+            if (optionsSection.children.length - 3 <= 2) {
+                return;
+            }
+            optionsSection.removeChild(optionsSection.children[optionsSection.children.length - 3]);
+
+            if (optionsSection.children.length - 3 <= 2) {
+                document.getElementById('remove-option').style.display = 'none';
+            }
+            if (optionsSection.children.length - 3 < 6) {
+                document.getElementById('add-option').style.display = 'block';
+            }
         });
     }
     </script>

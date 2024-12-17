@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Models\Option;
 use Illuminate\Http\Request;
 
+use Illuminate\Support\Facades\Auth;
+
 class OptionController extends Controller
 {
     /**
@@ -26,21 +28,9 @@ class OptionController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    //SHOULD CHANGE THIS TO BE ONLY FOR A SINGLE OPTION MAYBE
     public function store(Request $request)
     {
-        $validated = $request->validate([
-            'poll_id' => 'required|exists:polls,id',
-            'options' => 'required|array',
-            'options.*' => 'required|string|max:255',
-        ]);
-
-        $options = [];
-        foreach ($validated['options'] as $optionName) {
-            $options[] = Option::create(['name' => $optionName, 'poll_id' => $validated['poll_id']]);
-        }
-
-        return response()->json(['options' => $options], 201);
+        //
     }
 
     /**
@@ -73,5 +63,22 @@ class OptionController extends Controller
     public function destroy(Option $option)
     {
         //
+    }
+
+    public function answer(Request $request)
+    {
+        $validated = $request->validate([
+            'option_id' => 'required|exists:option,id'
+        ]);
+
+        $option = Option::findOrFail($request->option_id);
+
+        $poll = $option->poll;
+
+        $this->authorize('answer', $poll);
+
+        $option->answers()->attach(Auth::user()->id);
+
+        return response()->json(['status' => 'success', 'count' => $option->answers_count, 'percentage' => round(($option->answers_count / $poll->options->sum('answers_count'))*100)]);
     }
 }
