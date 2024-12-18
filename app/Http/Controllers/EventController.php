@@ -188,7 +188,11 @@ class EventController extends Controller
 
         $this->authorize('changeAttendance', $event);
 
+        $calendar = new \App\Providers\GoogleCalendarServiceProvider($attendee_id);
+        $google = $calendar->removeEvent($event);
+        
         $event->removeAttendee($attendee_id);
+
         return redirect()->route('events.manage_attendees', ['id' => $event->id]);
     }
 
