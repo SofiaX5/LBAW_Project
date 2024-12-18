@@ -142,6 +142,7 @@ Route::middleware([AdminMiddleware::class])->group(function () {
         Route::delete('/{id}', [AdminEventController::class, 'destroy'])->name('admin.events.destroy');
         Route::put('/comments/{id}', [CommentController::class, 'update'])->name('admin.comments.update');
         Route::delete('comments/{id}', [CommentController::class, 'destroy'])->name('admin.comments.destroy');
+        Route::delete('/polls/{id}', [PollController::class, 'destroy'])->name('admin.polls.destroy');
     });
 
     Route::prefix('/admin/reports')->group(function () {

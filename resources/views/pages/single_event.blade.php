@@ -342,17 +342,22 @@
         </div>
         @endif
 
-        <div id="poll-container" class=" flex-column gap-5" style="display: {{($is_attendee || $event->host_id == $user_id) ? 'block' : 'none'}}">
+        <div id="poll-container" class=" flex-column gap-5" style="display: {{(Auth::guard('admin')->check() || $is_attendee || $event->host_id == $user_id) ? 'block' : 'none'}}">
             <div class="container-content p-5">
                 <h1 class="fs-2 fw-bold"> Polls </h3>
                 <div class="events-container">
                     <div class="row row-cols-1 row-cols-sm-1 row-cols-md-3 row-cols-lg-4 g-5 p-4">
                         @forelse($event->polls as $poll)
-                            <div class="card poll-answers" id="poll-{{ $poll->id }}-answers" style="display: {{($poll->answered($user_id)|| $event->host_id == $user_id) ? 'block' : 'none'}}">
+                            <div class="card poll-answers" id="poll-{{ $poll->id }}-answers" style="display: {{(Auth::guard('admin')->check() || $poll->answered($user_id) || $event->host_id == $user_id) ? 'block' : 'none'}}">
                                 <div class="d-flex justify-content-between align-items-center">
                                     <h1 class="card-title fs-2 pt-1 poll-title">{{ $poll->question }}</h1>
+                                    {{-- Policy seems  --}}
                                     @can('delete', $poll)
-                                        <form action="{{ route('polls.destroy', ['id' => $poll->id]) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this poll?');">
+                                        @if(Auth::guard('admin')->check())
+                                            <form action="{{ route('admin.polls.destroy', ['id' => $poll->id]) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this poll?');">
+                                        @else
+                                            <form action="{{ route('polls.destroy', ['id' => $poll->id]) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this poll?');">
+                                        @endif
                                             {{ csrf_field() }}
                                             @method('DELETE')
                                             <button type="submit" class="button delete-button delete-poll-button mt-2">
@@ -382,7 +387,7 @@
                                     </div>
                                 @endforeach
                             </div>
-                            <div class="card poll" id="poll-{{ $poll->id }}" style="display: {{(!($poll->answered($user_id)|| $event->host_id == $user_id)) ? 'block' : 'none'}}">
+                            <div class="card poll" id="poll-{{ $poll->id }}" style="display: {{(!(Auth::guard('admin')->check() || $poll->answered($user_id)|| $event->host_id == $user_id)) ? 'block' : 'none'}}">
                                 <div class="d-flex justify-content-between align-items-center">
                                     <h1 class="card-title fs-2 pt-1 poll-title poll-title-interactive">{{ $poll->question }}</h1>
                                 </div>

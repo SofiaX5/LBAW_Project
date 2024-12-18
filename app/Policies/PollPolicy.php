@@ -4,15 +4,18 @@ namespace App\Policies;
 
 use App\Models\Poll;
 use App\Models\User;
+use App\Models\Admin;
 use App\Models\Event;
 
 use App\Interfaces\UserInterface;
 
+use Illuminate\Auth\Access\HandlesAuthorization;
 use Illuminate\Support\Facades\Auth;
 
 class PollPolicy
 {
-    public function createPoll(UserInterface $user, Event $event) {
+    public function createPoll(UserInterface $user, Event $event): bool
+    {
         if ($user->isAdmin()) return false;
         
         return $user->id == $event->host_id;
