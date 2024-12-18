@@ -74,9 +74,9 @@
                                 <div class="carousel-inner">
                                     @for ($i = 0; $i < count($event->images()->get()); $i++)
                                         @if($i == 0)
-                                        <div class="carousel-item active">
+                                        <div class="carousel-item active ml-[5vw]"">
                                         @else
-                                        <div class="carousel-item">
+                                        <div class="carousel-item ml-[5vw]"">
                                         @endif
                                             <input type="checkbox" class="carousel-delete-hidden" name="carousel-delete-{{ $i }}" id="carousel-delete-{{ $i }}" value="{{ $event->images()->get()[$i]->url }}">
                                             <label for="carousel-delete-{{ $i }}" class="carousel-delete carousel-delete-unchecked button">
@@ -102,7 +102,7 @@
 
                     <div class="form-group mt-6 d-flex flex-column">
                         <span class="contextual-help-parent">
-                            <label for="event_image" class="form-label contextual-help-subject"> Event Images </label>
+                            <label for="event_image" class="form-label contextual-help-subject mt-6"> Add Images </label>
                             <div class="contextual-help"><p>For multiple images you must select them all in one go.</p><p>Hold the CTRL key and click on the images you want.</p></div>
                         </span>
                         <input type="file" name="event_image[]" id="event_image" class="form-control" multiple>
@@ -132,7 +132,7 @@
 
                     <div class="form-group">
                         <label for="date_time">Date & Time: </label>
-                        <input type="datetime-local" name="date_time" id="date_time" value="{{ $event->date_time }}" min="{{ now()->format('Y-m-d\TH:i') }}" title="You can't create an event in the past">
+                        <input type="datetime-local" name="date_time" id="date_time" value="{{ \Carbon\Carbon::parse($event->date_time)->format('Y-m-d\TH:i') }}" title="You can't create an event in the past">
                         @if ($errors->has('date_time'))
                         <span class="error">
                             {{ $errors->first('date_time') }}
@@ -150,6 +150,7 @@
                         @endif
                     </div>
 
+                    @if ($event->capacity)
                     <div class="form-group">
                         <label for="capacity">Capacity:</label>
                         <input type="number" name="capacity" id="capacity" placeholder="Max number of attendees if wanted" value="{{ $event->capacity }}" min="1" title="This field should be blank if you want your event to have an unlimited capacity">
@@ -159,6 +160,25 @@
                         </span>
                         @endif
                     </div>
+                    @endif
+
+                    @if ($event->capacity)
+                    <div class="form-group" id="price-container" style="margin-left: 20px;">
+                        <label for="price" style="font-size: 1em;" >Ticket Price</label>
+                        <span style="font-size: 0.9em; margin-right: 5px;">€</span>
+                        <input 
+                            type="number" 
+                            name="price" 
+                            id="price" 
+                            value="{{ $event->ticket_price}}"
+                            placeholder="Price for each ticket"
+                            style="width: 80px; font-size: 0.9em;"
+                            @if (Auth::guard('admin')->check() || !Auth::user()->verified_host) disabled @endif>
+                        @if ($errors->has('price'))
+                            <span class="error">{{ $errors->first('price') }}</span>
+                        @endif
+                    </div>
+                    @endif
 
                     <div class="form-group">
                         <label for="private">

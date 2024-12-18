@@ -13,7 +13,6 @@ class TicketController extends Controller
         $user_id = Auth::user()->id;
         $request->validate([
             'event_id' => 'required|exists:event,id',
-            'price' => 'required|numeric|min:0',
         ]);
 
         $event_id = $request->input('event_id');
@@ -49,7 +48,7 @@ class TicketController extends Controller
         
         $request->validate([
             'event_id' => 'required|exists:event,id',
-            'price' => 'required|numeric|min:0',
+            
         ]);
 
         $ticket = Ticket::where('buyer_id', $user_id)

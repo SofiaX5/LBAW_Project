@@ -10,11 +10,16 @@
 
 @php
 $is_old = (new \DateTime()) > $event->date_time;
+$requests = $event->requests();
 @endphp
 
 <section id="attendee_table">
     <div class="events-container p-5">
         <h1 class="fs-1 fw-bold mb-6"> Attendees </h1>
+
+        <div class="pagination-container fs-4 pl-6 ml-6 pr-6 mr-6 mt-6 mb-6">
+            {{ $attendees->links('pagination::bootstrap-5') }}
+        </div>
 
         @if (count($attendees) > 0)
             <table class="table table-striped">
@@ -74,6 +79,101 @@ $is_old = (new \DateTime()) > $event->date_time;
             <p class="fs-4">Your event has no attendees.</p>
         @endif
     </div>
+    @if($event->private)
+        <br><br>
+        <div class="events-container p-5">
+            <h1 class="fs-1 fw-bold mb-6"> Requests </h1>
+            @if(count($requests) > 0)
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th></th>
+                            <th>Name</th>
+                            <th>Username</th>
+                            <th>Email</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody id="pending-requests">
+                        @foreach($requests as $request)
+                            <tr data-id="{{ $request->request_id }}">
+                                <td class="fs-4 p-3">
+                                    @if (empty($request->image->url))
+                                        <img class="profile-img-big" width="70" height="70" src="/icons/profile.png" alt="Profile Image">
+                                    @else
+                                        <img class="profile-img-big custom-img-big" width="70" height="70" src="{{ asset('storage/' . $request->image->url) }}" alt="Profile Image">
+                                    @endif
+                                </td>
+                                <td>{{ $request->name }}</td>
+                                <td>{{ $request->username }}</td>
+                                <td>{{ $request->email }}</td>
+                                <td>
+                                    <div class="d-flex gap-6">
+                                        <a href="{{ route('users.show', $request->id) }}" class="button"> View profile </a>
+                                        <button class="button reject-btn" title="Reject"> Reject ❌ </button>
+                                        <button class="button accept-btn mr-2" title="Accept"> Accept ✔ </button>
+                                </td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            @else
+                <p class="fs-4">Your event has no pending participation requests.</p>
+            @endif
+        </div>
+    @endif
 </section>
 
 @endsection
+
+@push('scripts')
+    <script defer>
+        /* Requests */
+        window.onload = function () {
+            const requestList = document.getElementById('pending-requests');
+
+            // Accept or reject request
+            async function handleRequest(requestId, status) {
+                try {
+                    const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
+
+                    const response = await fetch("{{ route('requests.respond') }}", {
+                        method: 'PUT',
+                        headers: {
+                            'X-CSRF-TOKEN': csrfToken,
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({
+                            request_id: requestId,
+                            status: status,
+                        }),
+                    });
+
+                    const responseData = await response.json();
+
+                    if (responseData.status === 'success') {
+                        window.location.reload();
+                    } else {
+                        console.error(responseData.message);
+                    }
+                } catch (error) {
+                    console.error('Failed to update request.', error);
+                }
+            }
+
+            // Event delegation for accept and reject buttons
+            if (requestList) {
+                requestList.addEventListener('click', function (e) {
+                    const target = e.target;
+                    if (target.classList.contains('accept-btn')) {
+                        const requestId = target.closest('tr').getAttribute('data-id');
+                        handleRequest(requestId, 'Accepted');
+                    } else if (target.classList.contains('reject-btn')) {
+                        const requestId = target.closest('tr').getAttribute('data-id');
+                        handleRequest(requestId, 'Declined');
+                    }
+                });
+            }
+        };
+    </script>
+@endpush

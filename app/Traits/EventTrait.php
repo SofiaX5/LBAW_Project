@@ -25,7 +25,6 @@ trait EventTrait
         $event = Event::find($id);
         if (!$event) return redirect()->back()->with('error', 'Event not found.');
         
-        $this->authorize('edit', $event);
 
         $tags = Tag::all();
         $selectedTags = $event->tags->pluck('id')->toArray();
@@ -52,12 +51,19 @@ trait EventTrait
             'location' => 'required|string|max:250',
             'capacity' => 'nullable|integer|min:1',
             'event_image' => 'nullable',
+            'price' => 'nullable|numeric|min:0',
         ]);
         
         $event = Event::find($id);
         $privacy = $request->has('private');
         
         $old_event = $event;
+
+        if ($event->capacity && $request->capacity == 0) return redirect()->
+        back()->with('error', 'Cannot change event to unlimited because you are selling tickets');
+
+        if (!$event->capacity && $request->capacity > 0) return redirect()->
+        back()->with('error', 'Cannot change event to limited because you are not selling tickets');
 
         $event->update([
             'name' => $request->input('name'),
@@ -66,6 +72,7 @@ trait EventTrait
             'location' => $request->input('location'),
             'capacity' => $request->input('capacity') ?: null,
             'private' => $privacy,
+            'ticket_price' => $request->price?: 0,
         ]);
 
         foreach ($event->attendees as $attendee) {
@@ -75,10 +82,7 @@ trait EventTrait
 
         for ($i = 0; $i < count($event->images()->get()); $i++) {
             $checkbox = $request->input('carousel-delete-'.$i);
-            if ($checkbox == null) {
-                continue;
-            }
-            else {
+            if ($checkbox != null) {
                 ImageTrait::destroyImage($checkbox);
             }
         }
@@ -99,7 +103,7 @@ trait EventTrait
 
         $event->tags()->sync($request->input('tags', []));
 
-        if (Auth::user()->isAdmin()) {
+        if (Auth::guard('admin')->check()) {
             return redirect()->route('admin.events.show', ['id' => $event->id])->with('success', 'Event updated successfully!');
         }
         return redirect()->route('events.show', ['id' => $event->id])->with('success', 'Event updated successfully!');

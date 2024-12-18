@@ -68,10 +68,11 @@ class EventController extends Controller
             'capacity' => 'nullable|integer|min:1',
             'private' => 'required|in:0,1',
             'event_image' => 'nullable',
+            'price' => 'nullable|numeric|min:0',
         ]);
 
         $userId = $request->user()->id;
-
+        
         $event = Event::create([
             'name' => $request->name,
             'host_id' => $userId,
@@ -80,6 +81,7 @@ class EventController extends Controller
             'location' => $request->location,
             'capacity' => $request->capacity,
             'private' => $request->private,
+            'ticket_price' => $request->price?: 0,
         ]);
 
         $allowed_extentions = ['jpeg', 'png', 'jpg', 'gif'];
@@ -160,8 +162,8 @@ class EventController extends Controller
     public function showAttendees($id) {
         $event = Event::find($id);
         if (!$event) return redirect()->route('users.events', ['id' => Auth::user()->id])->with('error', 'Event not found.');
-
-        $attendees = $event->attendees;
+        
+        $attendees = $event->attendees()->paginate(20);
         return view('pages.manage_attendees', [
             'event' => $event,
             'attendees' => $attendees,
@@ -204,6 +206,7 @@ class EventController extends Controller
         ]);
 
         $query = $request->input('query');
+        $private = $request->input('private', false);
         $tagsChecked = $request->input('tags', []);  
         $timing = $request->input('timing', null);
         $capacity = $request->input('capacity', null);
@@ -213,10 +216,8 @@ class EventController extends Controller
         $tags = Tag::all();
 
         // Select all public events
-        $eventsQuery = Event::select('id', 'name', 'description', 'location', 'date_time')
-            ->withCount('attendees')
-            ->where('private', false);
-
+        $eventsQuery = Event::select('id', 'name', 'description', 'location', 'date_time', 'private')
+            ->withCount('attendees');
         
         if ($query) { // If we have a query, FTS
             $modifiedQuery = implode(' | ', array_map(function ($term) {
@@ -224,6 +225,11 @@ class EventController extends Controller
             }, explode(' ', $query)));
 
             $eventsQuery->whereRaw("tsvectors @@ to_tsquery('simple', ?)", [$modifiedQuery]);
+        }
+
+        // Private events
+        if (!$private) {
+            $eventsQuery->where('private', false);
         }
 
         // Filters
@@ -265,11 +271,13 @@ class EventController extends Controller
             'month' => $month,
             'year' => $year,
             'day' => $day,
+            'private' => $private,
         ]);
         
         return view('pages.search_results', compact(
             'events', 
             'query', 
+            'private', 
             'tags', 
             'tagsChecked', 
             'timing', 

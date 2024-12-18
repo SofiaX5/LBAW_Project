@@ -18,6 +18,9 @@ use App\Http\Controllers\StaticController;
 use App\Http\Controllers\CommentController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\GoogleController;
+use App\Http\Controllers\RequestController;
+use App\Http\Controllers\PollController;
+use App\Http\Controllers\OptionController;
 use App\Http\Controllers\TicketController;
 use App\Http\Middleware\AdminMiddleware;
 use App\Http\Middleware\UserMiddleware;
@@ -76,6 +79,15 @@ Route::middleware([UserMiddleware::class])->group(function () {
     Route::post('/tickets', [TicketController::class, 'store'])->name('tickets.store');
     Route::put('/tickets/refund', [TicketController::class, 'refund'])->name('tickets.refund');
 
+    // Polls
+    Route::post('/polls', [PollController::class, 'store'])->name('polls.store');
+    Route::delete('/polls/{id}', [PollController::class, 'destroy'])->name('polls.destroy');
+    Route::post('/polls/answer', [OptionController::class, 'answer'])->name('polls.answer');
+
+    // Requests
+    Route::get('/events/{id}/requests', [RequestController::class, 'getPending'])->name('requests.get_pending')->middleware('auth');
+    Route::post('/requests', [RequestController::class, 'create'])->name('requests.send')->middleware('auth');
+    Route::put('/requests/respond', [RequestController::class, 'respond'])->name('requests.respond')->middleware('auth');
 });
 
 Route::get('/blocked', [UserController::class, 'blocked'])->name('blocked');
@@ -135,6 +147,7 @@ Route::middleware([AdminMiddleware::class])->group(function () {
         Route::delete('/{id}', [AdminEventController::class, 'destroy'])->name('admin.events.destroy');
         Route::put('/comments/{id}', [CommentController::class, 'update'])->name('admin.comments.update');
         Route::delete('comments/{id}', [CommentController::class, 'destroy'])->name('admin.comments.destroy');
+        Route::delete('/polls/{id}', [PollController::class, 'destroy'])->name('admin.polls.destroy');
     });
 
     Route::prefix('/admin/reports')->group(function () {
@@ -163,3 +176,4 @@ Route::controller(GoogleController::class)->group(function () {
     Route::get('auth/google/call-back', 'callbackGoogle')->name('google-call-back');
 });
 
+Route::post('/comments/{id}/reply', [CommentController::class, 'reply'])->name('comments.reply');
