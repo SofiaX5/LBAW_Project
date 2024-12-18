@@ -15,6 +15,7 @@ DROP TABLE IF EXISTS comment CASCADE;
 DROP TABLE IF EXISTS reply CASCADE;
 DROP TABLE IF EXISTS vote CASCADE;
 DROP TABLE IF EXISTS invite CASCADE;
+DROP TABLE IF EXISTS request CASCADE;
 DROP TABLE IF EXISTS notification CASCADE;
 DROP TABLE IF EXISTS ticket CASCADE;
 DROP TABLE IF EXISTS admin CASCADE;
@@ -94,6 +95,14 @@ CREATE TABLE invite (
     status TEXT NOT NULL DEFAULT 'Pending' CHECK (status IN ('Pending', 'Accepted', 'Declined')),
     CHECK (inviter_id != invited_id),
     UNIQUE (inviter_id, invited_id, event_id)
+);
+
+CREATE TABLE request (
+    id SERIAL PRIMARY KEY,
+    requester_id INT REFERENCES users(id) ON UPDATE CASCADE ON DELETE CASCADE,
+    event_id INT NOT NULL REFERENCES event(id) ON UPDATE CASCADE ON DELETE CASCADE,
+    status TEXT NOT NULL DEFAULT 'Pending' CHECK (status IN ('Pending', 'Accepted', 'Declined')),
+    UNIQUE (requester_id, event_id)
 );
 
 CREATE TABLE notification (

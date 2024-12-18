@@ -18,6 +18,7 @@ use App\Http\Controllers\StaticController;
 use App\Http\Controllers\CommentController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\GoogleController;
+use App\Http\Controllers\RequestController;
 
 Route::redirect('/', '/home');
 
@@ -146,3 +147,7 @@ Route::controller(GoogleController::class)->group(function () {
 
 Route::post('/comments/{id}/reply', [CommentController::class, 'reply'])->name('comments.reply');
 
+// Requests
+Route::get('/events/{id}/requests', [RequestController::class, 'getPending'])->name('requests.get_pending')->middleware('auth');
+Route::post('/requests', [RequestController::class, 'create'])->name('requests.send')->middleware('auth');
+Route::put('/requests/respond', [RequestController::class, 'respond'])->name('requests.respond')->middleware('auth');

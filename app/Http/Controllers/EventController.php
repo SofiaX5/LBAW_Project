@@ -158,6 +158,7 @@ class EventController extends Controller
         ]);
 
         $query = $request->input('query');
+        $private = $request->input('private', false);
         $tagsChecked = $request->input('tags', []);  
         $timing = $request->input('timing', null);
         $capacity = $request->input('capacity', null);
@@ -167,10 +168,8 @@ class EventController extends Controller
         $tags = Tag::all();
 
         // Select all public events
-        $eventsQuery = Event::select('id', 'name', 'description', 'location', 'date_time')
-            ->withCount('attendees')
-            ->where('private', false);
-
+        $eventsQuery = Event::select('id', 'name', 'description', 'location', 'date_time', 'private')
+            ->withCount('attendees');
         
         if ($query) { // If we have a query, FTS
             $modifiedQuery = implode(' | ', array_map(function ($term) {
@@ -178,6 +177,11 @@ class EventController extends Controller
             }, explode(' ', $query)));
 
             $eventsQuery->whereRaw("tsvectors @@ to_tsquery('simple', ?)", [$modifiedQuery]);
+        }
+
+        // Private events
+        if (!$private) {
+            $eventsQuery->where('private', false);
         }
 
         // Filters
@@ -224,6 +228,7 @@ class EventController extends Controller
         return view('pages.search_results', compact(
             'events', 
             'query', 
+            'private', 
             'tags', 
             'tagsChecked', 
             'timing', 

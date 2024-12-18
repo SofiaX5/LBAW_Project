@@ -19,6 +19,11 @@
         </div>
 
         <div class="filter-group">
+            <label for="private">Include Private events</label>
+            <input type="checkbox" name="private" id="private" value="1" {{ old('private', $private) ? 'checked' : '' }}>
+        </div>
+
+        <div class="filter-group">
             <label>Tags</label>
             <div class="d-flex flex-wrap gap-2">
                 @foreach ($tags as $tag)

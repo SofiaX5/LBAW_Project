@@ -259,7 +259,10 @@
     @else
         <div class="container-content d-flex h-75 text-center align-items-center justify-content-center">
             <div class="m-auto">
-                <h2 class="display-5"> You are not allowed to view this event. </h2>
+                <h2 class="display-5"> This is a private event. </h2>
+                <br><br>
+                <button id="sendRequestButton" class="button" class="mt-3"> Request to Join </button>
+                <p id="requestMessage" class="mb-1"></p>
             </div>
         </div>
     @endcan
@@ -322,6 +325,42 @@
         } catch (error) {
             inviteMessage.textContent = 'An error occurred. Please try again.';
             inviteMessage.style.color = 'red';
+            console.error(error);
+        }
+    }
+
+    async function handleRequest(e) {
+        e.preventDefault();
+        const isAuthenticated = @json(Auth::check());
+        if (!isAuthenticated) {
+            // Redirect to login if not authenticated
+            window.location.href = "{{ route('login.form') }}";
+            return;
+        }
+
+        try {
+            const response = await fetch("{{ route('requests.send') }}", {
+                method: 'POST',
+                headers: {
+                    'X-CSRF-TOKEN': '{{ csrf_token() }}',
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    event_id: {{ $event->id }},
+                }),
+            });
+
+            const responseData = await response.json();
+            if (responseData.status === "error") {
+                requestMessage.textContent = responseData.message;
+                requestMessage.style.color = 'red';
+            } else if (responseData.status === "success") {
+                requestMessage.textContent = responseData.message;
+                requestMessage.style.color = 'green';
+            }
+        } catch (error) {
+            requestMessage.textContent = 'An error occurred. Please try again.';
+            requestMessage.style.color = 'red';
             console.error(error);
         }
     }
@@ -414,6 +453,12 @@
         // Send invite when clicking the button
         if (sendInviteButton) {
             sendInviteButton.addEventListener('click', handleInvite);
+        }
+
+        const sendRequestButton = document.getElementById('sendRequestButton');
+        const requestMessage = document.getElementById('requestMessage');
+        if (sendRequestButton) {
+            sendRequestButton.addEventListener('click', handleRequest);
         }
 
         var edits = document.querySelectorAll('.edit-comment-button');

@@ -30,6 +30,9 @@
             <div id="event-body" class="card-body">
                 <h1 class="card-title fs-2 pt-1"> {{ $event->name }} </h1>
 
+                @if ($event->private)
+                    <p class="card-text fs-4">Private Event</p>
+                @else
                 <div class="d-flex justify-content-between align-items-start pt-2 pr-3">
                     <div class="left d-flex flex-column gap-2">
                         <div class="event-info d-flex align-items-center pt-3 pb-3">
@@ -60,6 +63,7 @@
                         </div>
                     </div>
                 </div>
+                @endif
             </div>
         </div>
     </a>
