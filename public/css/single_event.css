@@ -77,3 +77,9 @@
     border: 1px solid #ccc;
     border-radius: 10px;
 }
+
+
+#success-message {
+    display: flex;
+    flex-direction: column;
+}

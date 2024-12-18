@@ -57,7 +57,7 @@
                     @if (count($event->images()->get()) == 0)
                         <img clss="image" src="/icons/event.png" alt="Event Image">
                     @elseif(count($event->images()->get()) == 1)
-                        <img class="image" src="{{ asset('storage/' . $event->images()->first()->url) }}" alt="Event Image">
+                        <img class="image" src="{{ asset('storage' . $event->images()->first()->url) }}" alt="Event Image">
                     @else
                         <div id="carouselExampleIndicators" class="carousel carousel-dark slide">
                             <div class="carousel-indicators">
@@ -76,7 +76,7 @@
                                     @else
                                     <div class="carousel-item">
                                     @endif
-                                        <img src="{{ asset('storage/' . $event->images()->get()[$i]->url) }}" class="d-block w-100 image" alt="Event Image">
+                                        <img src="{{ asset('storage' . $event->images()->get()[$i]->url) }}" class="d-block w-100 image" alt="Event Image">
                                     </div>
                                 @endfor
                             </div>
@@ -115,7 +115,7 @@
                                                 @endif
                                             @endif
                                         </button>
-                                        <p id="success-message" class="position absolute h3 text-success"> </p>
+                                        <div id="success-message" class="position absolute h3"></div>
                                     </form>
                                 </div>
                             @endif
@@ -349,11 +349,13 @@
     function buttonSwitch(button, message) {
         document.getElementById("join-leave-event").textContent = button;
         var message_box = document.getElementById("success-message");
-        message_box.textContent = message;
+        message_box.innerHTML = message;
         message_box.style.display = "flex";
+        message_box.style.flexDirection = "column";
+        
         setTimeout(function() {
             message_box.style.display = "none";
-        }, 2000); 
+        }, 3000); 
     }
 
     async function handleInvite(e) {
@@ -466,7 +468,7 @@
                 
                 const new_comment = document.querySelector("#new-comment-container");
                 const comments = document.querySelector("#comment-container");
-
+                console.log(response);
                 response = await response.json();
                 if (response["error"] == undefined) {
                     if (response['joined']) {
@@ -476,13 +478,18 @@
                             sendInviteButton.addEventListener('click', handleInvite)
                         }
                         list_attendees_container.innerHTML = list_attendees_button;
-                        buttonSwitch("Leave Event", "You have successfully joined this event.");
+                        message = "<p style=\"color: green;\">You have successfully joined this event.</p>";
+                        if (response['google'] == 'added_to_calendar') message += "<p style=\"color: green;\">We added this event to your Google Calendar.</p>";
+                        buttonSwitch("Leave Event", message);
                         new_comment.style.display = "block";
                         comments.style.display = "block";
                     } else {
                         list_attendees_container.innerHTML = ``;
                         inviteSection.innerHTML = ``;
-                        buttonSwitch("Join Event", "You have successfully left this event.");
+                        message = "<p style=\"color: green;\">You have successfully left this event.</p>";
+                        if (response['google'] == 'removed_from_calendar') message += "<p style=\"color: green;\">We removed this event from your Google Calendar.</p>";
+                        else if (response['google'] == 'failed_to_remove_from_calendar') message += "<p style=\"color: red;\">Sorry. We couldn't remove this event from your Google Calendar. :(</p>";
+                        buttonSwitch("Join Event", message);
                         new_comment.style.display = "none";
                         comments.style.display = "none";
                     }

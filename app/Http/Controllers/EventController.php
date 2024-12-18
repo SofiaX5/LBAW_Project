@@ -328,13 +328,19 @@ class EventController extends Controller
 
         $event->save();
 
+        $google = "";
+
         if ($joined) {
-            $calendar = new \App\Providers\GoogleCalendarServiceProvider();
-            $calendar->addEvent($event);
+            $calendar = new \App\Providers\GoogleCalendarServiceProvider($user_id);
+            $google = $calendar->addEvent($event);
+        } else {
+            $calendar = new \App\Providers\GoogleCalendarServiceProvider($user_id);
+            $google = $calendar->removeEvent($event);
         }
         
         return response()->json([
             "joined" => $joined,
+            "google" => "$google",
         ]);
     }
 
