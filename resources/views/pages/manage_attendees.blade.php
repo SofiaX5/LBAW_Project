@@ -10,6 +10,7 @@
 
 @php
 $is_old = (new \DateTime()) > $event->date_time;
+$requests = $event->requests();
 @endphp
 
 <section id="attendee_table">
@@ -78,20 +79,43 @@ $is_old = (new \DateTime()) > $event->date_time;
         <br><br>
         <div class="events-container p-5">
             <h1 class="fs-1 fw-bold mb-6"> Requests </h1>
-            <table class="table table-striped">
-                <thead>
-                    <tr>
-                        <th></th>
-                        <th>Name</th>
-                        <th>Username</th>
-                        <th>Email</th>
-                        <th></th>
-                    </tr>
-                </thead>
-                <tbody id="pending-requests">
-                    
-                </tbody>
-            </table>
+            @if(count($requests) > 0)
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th></th>
+                            <th>Name</th>
+                            <th>Username</th>
+                            <th>Email</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody id="pending-requests">
+                        @foreach($requests as $request)
+                            <tr data-id="{{ $request->request_id }}">
+                                <td class="fs-4 p-3">
+                                    @if (empty($request->image->url))
+                                        <img class="profile-img-big" width="70" height="70" src="/icons/profile.png" alt="Profile Image">
+                                    @else
+                                        <img class="profile-img-big custom-img-big" width="70" height="70" src="{{ asset('storage/' . $request->image->url) }}" alt="Profile Image">
+                                    @endif
+                                </td>
+                                <td>{{ $request->name }}</td>
+                                <td>{{ $request->username }}</td>
+                                <td>{{ $request->email }}</td>
+                                <td>
+                                    <div class="d-flex gap-6">
+                                        <a href="{{ route('users.show', $request->id) }}" class="button"> View profile </a>
+                                        <button class="button reject-btn" title="Reject"> Reject ❌ </button>
+                                        <button class="button accept-btn mr-2" title="Accept"> Accept ✔ </button>
+                                </td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            @else
+                <p class="fs-4">Your event has no pending participation requests.</p>
+            @endif
         </div>
     @endif
 </section>
@@ -103,57 +127,6 @@ $is_old = (new \DateTime()) > $event->date_time;
         /* Requests */
         window.onload = function () {
             const requestList = document.getElementById('pending-requests');
-
-            // Fetch and display pending requests
-            async function loadRequests() {
-                try {
-                    const response = await fetch("{{ route('requests.get_pending', ['id' => $event->id]) }}", {
-                        method: 'GET',
-                    });
-
-                    const requests = await response.json();
-
-                    requestList.innerHTML = ''; // Clear the list
-                    if (requests.length === 0) {
-                        const temp = requestList.closest('table');
-                        const message = document.createElement('p');
-                        message.classList.add('fs-4');
-                        message.textContent = 'Your event has no pending participation requests.';
-                        temp.parentNode.appendChild(message);
-                        temp.remove();
-                        return;
-                    }
-
-                    requests.forEach(request => {
-                        console.log(request.id);
-                        const listItem = document.createElement('tr');
-                        const userRoute = "{{ route('users.show', ':id') }}";
-                        listItem.setAttribute('data-id', request.request_id);
-                        listItem.innerHTML =`
-                            <td class="fs-4 p-3">
-                                @if (empty(` + request.image_url  + `))
-                                    <img class="profile-img-big" width="70" height="70" src="/icons/profile.png" alt="Profile Image">
-                                @else
-                                    <img class="profile-img-big custom-img-big" width="70" height="70" src="{{ asset('storage/' . ` + request.image_url + ` ) }}" alt="Profile Image">
-                                @endif
-                            </td>
-                            <td>` + request.name + ` </td>
-                            <td> ` + request.username + `</td>
-                            <td> ` + request.email + `</td>
-                            <td>
-                                <div class="d-flex gap-6">
-                                    <a href=${userRoute.replace(':id', request.id)} class="button"> View profile </a>
-                                    <button class="button reject-btn" title="Reject"> Reject ❌ </button>
-                                    <button class="button accept-btn mr-2" title="Accept"> Accept ✔ </button>
-                                </div>
-                            </td>
-                        `;
-                        requestList.appendChild(listItem);
-                    });
-                } catch (error) {
-                    console.error('Failed to load requests.', error);
-                }
-            }
 
             // Accept or reject request
             async function handleRequest(requestId, status) {
@@ -196,9 +169,6 @@ $is_old = (new \DateTime()) > $event->date_time;
                         handleRequest(requestId, 'Declined');
                     }
                 });
-
-                // Load requests on page load
-                loadRequests();
             }
         };
     </script>

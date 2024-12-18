@@ -20,7 +20,7 @@
 
         <div class="filter-group">
             <label for="private">Include Private events</label>
-            <input type="checkbox" name="private" id="private" value="1" {{ old('private', $private) ? 'checked' : '' }}>
+            <input type="checkbox" name="private" id="private" value="1" {{ old("private", $private) == "1" ? 'checked' : '' }}>
         </div>
 
         <div class="filter-group">

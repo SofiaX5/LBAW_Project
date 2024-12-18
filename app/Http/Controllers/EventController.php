@@ -261,6 +261,7 @@ class EventController extends Controller
             'month' => $month,
             'year' => $year,
             'day' => $day,
+            'private' => $private,
         ]);
         
         return view('pages.search_results', compact(

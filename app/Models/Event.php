@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\DB;
 use App\Models\User;
 use App\Models\Comment;
 use App\Models\Poll;
+use App\Models\Request;
 
 
 class Event extends Model
@@ -75,5 +76,20 @@ class Event extends Model
 
     public function polls() {
         return $this->hasMany(Poll::class);
+    }
+
+    public function requests() {
+        $requests = $this->hasMany(Request::class)
+        ->join('users', 'request.requester_id', '=', 'users.id')
+        ->where('status', 'Pending')
+        ->select('request.id as request_id', 'request.status as status', 'users.name as name', 'users.username as username', 'users.email as email', 'users.id as id')
+        ->get();
+
+        // Creating an array with the image url for each user. if the user has no image, the url will be null
+        foreach ($requests as $request) {
+            $request->image = User::find($request->id)->image;
+        }
+
+        return $requests;
     }
 }   
