@@ -28,6 +28,7 @@ class User extends Authenticatable implements UserInterface
         'email',
         'password',
         'google_id',
+        'access_token',
     ];
 
     /**
@@ -85,7 +86,15 @@ class User extends Authenticatable implements UserInterface
                     ->where('date_time', '<', now())
                     ->groupBy('event_id')
                     ->havingRaw('COUNT(attendee_id) > ?', [1000]);
-            })
-            ->exists();
+            })->exists();
+    }
+
+    public function getAccessToken() {
+        return $this->access_token;
+    }
+    
+    public function setAccessToken($access_token) {
+        $this->update(['access_token' => $access_token]);
+        $this->save();
     }
 }

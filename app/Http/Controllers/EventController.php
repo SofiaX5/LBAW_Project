@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Event;
+use App\Models\User;
 use App\Models\Report;
 use App\Models\Tag;
 use App\Models\Ticket;
@@ -10,6 +11,7 @@ use App\Traits\EventTrait;
 use App\Traits\ImageTrait;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+
 
 class EventController extends Controller
 {
@@ -325,6 +327,11 @@ class EventController extends Controller
         }
 
         $event->save();
+
+        if ($joined) {
+            $calendar = new \App\Providers\GoogleCalendarServiceProvider();
+            $calendar->addEvent($event);
+        }
         
         return response()->json([
             "joined" => $joined,

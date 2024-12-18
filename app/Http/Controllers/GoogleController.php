@@ -13,7 +13,7 @@ use App\Models\User;
 class GoogleController extends Controller
 {
     public function redirect() {
-        return Socialite::driver('google')->redirect();
+        return Socialite::driver('google')->scopes(['https://www.googleapis.com/auth/calendar.events'])->redirect();
     }
 
     public function callbackGoogle() {
@@ -28,12 +28,15 @@ class GoogleController extends Controller
                 'name' => $google_user->getName(),
                 'email' => $google_user->getEmail(),
                 'google_id' => $google_user->getId(),
+                'access_token' => $google_user->token,
             ]);
 
             Auth::login($new_user);
 
         // Otherwise, simply log in with the existing user
         } else {
+            $user->setAccessToken($google_user->token);
+            $user->save();
             Auth::login($user);
         }
 
@@ -41,4 +44,3 @@ class GoogleController extends Controller
         return redirect()->intended('home');
     }
 }
-
