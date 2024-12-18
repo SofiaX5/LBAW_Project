@@ -156,8 +156,8 @@ class EventController extends Controller
     public function showAttendees($id) {
         $event = Event::find($id);
         if (!$event) return redirect()->route('users.events', ['id' => Auth::user()->id])->with('error', 'Event not found.');
-
-        $attendees = $event->attendees;
+        
+        $attendees = $event->attendees()->paginate(20);
         return view('pages.manage_attendees', [
             'event' => $event,
             'attendees' => $attendees,

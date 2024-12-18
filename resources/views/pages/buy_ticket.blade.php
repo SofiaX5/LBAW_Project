@@ -98,6 +98,7 @@
                     </form>
                 @else
                     <form action="{{ route('tickets.store') }}" method="POST">
+                    @if ($event->ticket_price != 0)
                         <div class="form-group place mb-3">
                             <label for="cardNumber" class="form-label fs-3 medium ml-1"> Card Number</label>
                             <input type="text" class="form-control" id="cardNumber" name="cardNumber" placeholder="xxxx-xxxx-xxxx-xxxx" minlength="19" maxlength="19" required>
@@ -113,6 +114,7 @@
                                 <input type="text" class="form-control" id="cvv" name="cvv" placeholder="123" minlength="3" maxlength="3" required>
                             </div>
                         </div>
+                    @endif
                         @csrf
                         <input type="hidden" name="event_id" value="{{ $event->id }}">
                         <input type="hidden" name="user_id" value="{{ $user_id }}">

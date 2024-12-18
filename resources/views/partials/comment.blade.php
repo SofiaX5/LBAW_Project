@@ -27,13 +27,17 @@
         <div class="col" style="padding: 0">
             <div class="row comment-info-container d-flex flex-row align-items-center" id="comment-{{ $comment->id }}">
                     <div class="comment-info col">
-                        <a href="{{ route('users.show', ['id' => $comment->author->id]) }}">
+                        @if ($comment->author_id != NULL)
+                            <a href="{{ route('users.show', ['id' => $comment->author->id]) }}">
+                        @endif
                         @if (empty($comment->author->image->url))
                             <img class="profile-img w-[35px] h-[35px]" src="/icons/profile.png" alt="Profile Image">
                         @else
                             <img class="profile-img custom-img w-[35px] h-[35px]" src="{{ asset('storage/' . $comment->author->image->url) }}" alt="Profile Image">
                         @endif
-                        </a>
+                        @if ($comment->author_id != NULL)
+                            </a>
+                        @endif
                     </div>
                 @if($comment->author_id == $comment->event->host_id)
                     <div class="host comment-info col username">
