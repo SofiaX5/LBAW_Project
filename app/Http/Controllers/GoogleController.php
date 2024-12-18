@@ -37,8 +37,6 @@ class GoogleController extends Controller
 
         // Otherwise, simply log in with the existing user
         } else {
-            // dd($google_user->refreshToken);
-            $user->setAccessToken($google_user->token);
             $user->save();
             Auth::login($user);
         }
