@@ -139,6 +139,10 @@ class EventController extends Controller
         if ($event->date_time > $nowPlus24Hours) { // Delete if event is not in the next 24 hours
             $this->authorize('delete', $event);
             try {
+                foreach ($event->attendees as $attendee) {
+                    $calendar = new \App\Providers\GoogleCalendarServiceProvider($attendee->id);
+                    $calendar->removeEvent($event);
+                }
                 $event->delete();
                 return redirect()->route('users.events', ['id' => Auth::user()->id])
                                 ->with('success', 'Event deleted with sucess.');
