@@ -3,32 +3,16 @@
 namespace App\Http\Controllers;
 
 use App\Models\Comment;
+use App\Models\Event;
+use App\Traits\ImageTrait;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Validator;
-use App\Models\Event;
+use Illuminate\Support\Facades\DB;
 
 class CommentController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
-    public function index()
-    {
-        //
-    }
 
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
-    }
-
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(Request $request)
     {
         $request->validate([
@@ -40,35 +24,22 @@ class CommentController extends Controller
         $event = Event::find($request->event_id);
         $this->authorize('create', $event);
 
-        Comment::create([
+        $comment = Comment::create([
             'author_id' => $request->author_id,
             'event_id' => $request->event_id,
             'content' => $request->comment,
             'date_time' => new \DateTime(),
         ]);
 
-        return redirect()->route('events.show', ['id' => $request->event_id]);
+        if ($request->hasFile('comment_image')) { 
+            $url = ImageTrait::createImage($request, 'comment_image');
+            $comment->image()->create(['url' => $url]);
+            
+        }
+
+        return redirect()->back()->with('success', 'Comment posted');
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(Comment $comment)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(Comment $comment)
-    {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     */
     public function update(Request $request, int $id)
     {
 
@@ -77,7 +48,8 @@ class CommentController extends Controller
         ]);
 
         $comment = Comment::find($id);
-        
+        if (!$comment) return redirect()->back()->with('error', 'Comment not found.');
+
         $this->authorize('update', $comment);
 
         $comment->update([
@@ -91,25 +63,42 @@ class CommentController extends Controller
         ]);
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(Request $request, int $id)
+    public function destroy(int $id)
     {
         $comment = Comment::find($id);
+        if (!$comment) return redirect()->back()->with('error', 'Comment not found.');
+
         $this->authorize('delete', $comment);
+
+<<<<<<< HEAD
+        if (!empty($comment->image->url)) {
+=======
+        if (!empty($comment->image->url)){
+>>>>>>> 05fb5fd058aec5c3d72db9b1f6efb36a8755857b
+            ImageTrait::destroyImage($comment->image->url);
+        }
+
+        foreach ($comment->replies()->get() as $reply) {
+            $this->destroy($reply->id);
+        }
+
+        if ($comment->parent()->first() != NULL) {
+            $comment->parent()->first()->deleteReply($id);
+        }
     
         $comment->delete();
         
         if (Auth::guard('admin')->check()) {
             return redirect()->route('admin.events.show', ['id' => $comment->event_id]);
         }
-        return redirect()->route('events.show', ['id' => $comment->event_id]);   
+        return redirect()->back()->with('success', 'Comment deleted');
     }
 
-    public function vote(Request $request, int $id) {
+    public function vote(int $id) {
         
         $comment = Comment::find($id);
+        if (!$comment) return redirect()->back()->with('error', 'Comment not found.');
+
         $this->authorize('vote', $comment);
 
         $user = Auth::user();
@@ -134,6 +123,8 @@ class CommentController extends Controller
         ]);
 
         $comment = Comment::find($id);
+        if (!$comment) return redirect()->back()->with('error', 'Comment not found.');
+        
         $this->authorize('reply', $comment);
 
         $reply = Comment::create([
@@ -145,6 +136,7 @@ class CommentController extends Controller
 
         $comment->addReply($reply->id);
 
-        return redirect()->route('events.show', ['id' => $request->event_id]);
+        return redirect()->back()->with('success', 'Comment replied');
+
     }
 }

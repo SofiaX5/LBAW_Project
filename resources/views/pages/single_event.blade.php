@@ -48,38 +48,97 @@
             $comments = "none";
         @endphp
     @endif
-
+    @php
+        $is_old = (new \DateTime()) > $event->date_time;
+    @endphp
     @can('view', $event)
         <div id="event-container" class="d-flex flex-md-row flex-sm-column flex-column justify-content-around gap-6">
-            {{-- Might become an image slider if there are multiple images --}}
             <div id="event-left" class="d-flex flex-column gap-6">
-                <div id="images-container">
-                    <img id="image" src="/images/{{ $event->images?->url ?? 'default_event_banner.png'}}" alt="Event Image">
-                </div>
-                <div class="d-flex justify-content-around" id="helper-div-name">
+                @if (count($event->images()->get()) == 0)
+                    <div class="d-flex justify-content-center">
+                        <div id="imagees-container" class="d-flex justify-content-center">
+                            <img class="imagee" src="/icons/event.png" alt="Event Image">
+                        </div>
+                    </div>
+                @elseif(count($event->images()->get()) == 1)
+                    <div class="d-flex justify-content-center">
+                        <div id="imagees-container">
+                            <img class="imagee" src="{{ asset('storage/' . $event->images()->first()->url) }}" alt="Event Image">
+                        </div>
+                    </div>
+                @else
+                    <div id="images-container">
+                        <div id="carouselExampleIndicators" class="carousel carousel-dark slide">
+                            <div class="carousel-indicators">
+                                @for ($i = 0; $i < count($event->images()->get()); $i++)
+                                    @if($i == 0)
+                                        <button type="button" class="active indicator-color" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="{{ $i }}" aria-current="true" aria-label="Slide {{ $i+1 }}"></button>
+                                    @else
+                                        <button type="button" class="indicator-color" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="{{ $i }}" aria-label="Slide {{ $i+1 }}"></button>
+                                    @endif
+                                @endfor
+                            </div>
+                            <div class="carousel-inner">
+                                @for ($i = 0; $i < count($event->images()->get()); $i++)
+                                    @if($i == 0)
+                                    <div class="carousel-item active ml-[5vw]">
+                                    @else
+                                    <div class="carousel-item ml-[5vw]">
+                                    @endif
+                                        <img class="image" src="{{ asset('storage/' . $event->images()->get()[$i]->url) }}" alt="Event Image">
+                                    </div>
+                                @endfor
+                            </div>
+                            <button class="carousel-control-prev carousel-control m-3 button" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="prev">
+                                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                                <span class="visually-hidden">Previous</span>
+                            </button>
+                            <button class="carousel-control-next carousel-control m-3 button" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="next">
+                                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                                <span class="visually-hidden">Next</span>
+                            </button>
+                        </div>
+                    </div>
+                @endif
+                
+                <div id="event-buttons" class="d-flex justify-content-evenly w-100">
                     @can('notHost', $event)
                         @if (Auth::check())
-                            <form method="get">
-                                {{ csrf_field() }}
-                                <input type="hidden" name="event_id" id="event_id" value="{{ $event->id }}">
-                                <input type="hidden" name="user_id" id="user_id" value="{{ $user_id }}">
-                                <button id="join-leave-event" class="button">
-                                    @cannot('isAttendee', $event)
-                                        Join Event 
-                                    @else
-                                        Leave Event
-                                    @endif
-                                </button>
-                                <p id="success-message" class="position absolute h3 text-success"> </p>   
-                            </form>
-                            
-                            <a class="button" href="#" onclick="document.getElementById('report-modal').style.display='flex'; return false;">Report Event</a>
+                            @if(!$is_old)
+                                <div>
+                                    <form method="get">
+                                        {{ csrf_field() }}
+                                        <input type="hidden" name="event_id" id="event_id" value="{{ $event->id }}">
+                                        <input type="hidden" name="user_id" id="user_id" value="{{ $user_id }}">
+                                        <button id="join-leave-event" class="button">
+                                            @if($event->capacity)
+                                                @cannot('isAttendee', $event)
+                                                    Buy Ticket
+                                                @else
+                                                    Refund Ticket
+                                                @endif
+                                            @else
+                                                @cannot('isAttendee', $event)
+                                                    Join Event
+                                                @else
+                                                    Leave Event
+                                                @endif
+                                            @endif
+                                        </button>
+                                        <p id="success-message" class="position absolute h3 text-success"> </p>
+                                    </form>
+                                </div>
+                            @endif
+
+                            <div><a class="button" href="#" onclick="document.getElementById('report-modal').style.display='flex'; return false;">Report Event</a></div>
                         @else
-                            <a class="button" href="{{ route('login.form') }}"> Join Event </a>
+                            @if(!$is_old)
+                                <div><a class="button" href="{{ route('login.form') }}"> Join Event </a></div>
+                            @endif
                         @endif
                     @endcan
                     @can('manageAttendees', $event)
-                        <a id="b" class="button" href="{{ route('events.manage_attendees', ['id' => $event->id]) }}"> Manage Attendees </a>
+                        <div><a id="b" class="button" href="{{ route('events.manage_attendees', ['id' => $event->id]) }}"> Manage Attendees </a></div>
                     @endcan
                 </div>
 
@@ -102,9 +161,8 @@
                 <div class="d-flex justify-content-between align-items-center gap-6">
                     <div class="d-flex align-items-center gap-4">
                         <h1 id="event-name" class="fw-bold mb-2"> {{ $event->name }} </h1>
-                        {{-- Add context clue --}}
 
-                        <span id="event-privacy" class="mb-6">
+                        <span id="event-privacy" class="mb-6 contextual-help-parent">
                             @if ($event->private)
                                 <svg class="w-[48px] h-[48px] text-gray-800 dark:text-black contextual-help-subject" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
                                     <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4" d="M12 14v3m-3-6V7a3 3 0 1 1 6 0v4m-8 0h10a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1Z"/>
@@ -119,26 +177,35 @@
                         </span>
                     </div>  
 
-                    @can('edit', $event)
+                    @if((Auth::check() && $user_id == $event->host_id) || Auth::guard('admin')->check())
                         <span id="event_edit" class="mb-6 ml-6">
-                            <a href="{{ route($prefix . 'events.edit', ['id' => $event->id]) }} ">
-                                <svg class="w-[48px] h-[48px] text-gray-800 dark:text-black contextual-help-subject" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
-                                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4" d="m14.304 4.844 2.852 2.852M7 7H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1v-4.5m2.409-9.91a2.017 2.017 0 0 1 0 2.853l-6.844 6.844L8 14l.713-3.565 6.844-6.844a2.015 2.015 0 0 1 2.852 0Z"/>
-                                </svg>
-                                <div class="contextual-help"><p>Edit event information</p></div>
-                            </a>
+                            @if($is_old)
+                                <a href="#" class="contextual-help-parent">
+                                    <svg class="w-[48px] h-[48px] text-gray-800 dark:text-black contextual-help-subject" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4" d="m14.304 4.844 2.852 2.852M7 7H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1v-4.5m2.409-9.91a2.017 2.017 0 0 1 0 2.853l-6.844 6.844L8 14l.713-3.565 6.844-6.844a2.015 2.015 0 0 1 2.852 0Z"/>
+                                    </svg>
+                                    <div class="contextual-help"><p>This event has already ended.</p><p>It is no longer editable</p></div>
+                                </a>
+                            @else
+                                <a href="{{ route($prefix . 'events.edit', ['id' => $event->id]) }}" class="contextual-help-parent">
+                                    <svg class="w-[48px] h-[48px] text-gray-800 dark:text-black contextual-help-subject" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4" d="m14.304 4.844 2.852 2.852M7 7H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1v-4.5m2.409-9.91a2.017 2.017 0 0 1 0 2.853l-6.844 6.844L8 14l.713-3.565 6.844-6.844a2.015 2.015 0 0 1 2.852 0Z"/>
+                                    </svg>
+                                    <div class="contextual-help"><p>Edit event information</p></div>
+                                </a>
+                            @endif
                         </span>
-                    @endcan
+                    @endif
                 </div>
-
-                @if (Auth::guard('admin')->check())
-                    <a id="event-host" class="mb-2" href="{{ route('admin.users.show', ['id' => $event->host_id]) }}">
-                @else
-                    <a id="event-host" class="mb-2" href="{{ route('users.show', ['id' => $event->host_id]) }}">
+                @if ($event->host_id != null)
+                    @if (Auth::guard('admin')->check())
+                        <a id="event-host" class="mb-2" href="{{ route('admin.users.show', ['id' => $event->host_id]) }}">
+                    @else
+                        <a id="event-host" class="mb-2" href="{{ route('users.show', ['id' => $event->host_id]) }}">
+                    @endif
+                            <h2> <span class="fw-bold"> By: </span> {{ $event->findHost($event->host_id)->username }} </h2>
+                        </a>
                 @endif
-                        <h2> <span class="fw-bold"> By: </span> {{ $event->findHost($event->host_id)->username }} </h2>
-                    </a>
-
                 <p id="event-description"> {{ $event->description }}</p>
                 
                 <div id="event-info" class="d-flex justify-content-around align-items-center gap-6 mt-6">
@@ -207,33 +274,75 @@
             </div>
         </div>
 
-        <div id="comments-container" class="row">
-            <div class="col-12 col-xl mt-6" id="new-comment-container" style="display: {{$new_comment}}">
-                <h3 class="display-3" id="new-comment-title">Add a comment</h3>
-                <div class="m-3">
-                    <form action="{{ route('comments.store') }}" method="post" id="new-comment-form">
-                        {{ csrf_field() }}
-                        <input type="hidden" name="author_id" id="author_id" value="{{ Auth::user()?->id }}">
-                        <input type="hidden" name="event_id" id="event_id" value="{{ $event->id }}">
-                        <textarea class="p-2" name="comment" id="comment" cols="30" rows="10" placeholder="Your Comment" required></textarea>
-                        <button class="button mt-3" type="submit">Post Comment</button>
-                    </form>
-                </div>  
+        @if (session('error'))
+        <div class="alert alert-danger">
+            {{ session('error') }}
+        </div>
+        @endif
+        @if (session('success'))
+            <div class="alert alert-success">
+                {{ session('success') }}   
             </div>
-            {{-- select * from comment where event_id = 'id' and --}}
-            <div class="col-12 col-xl mr-6 mt-6 pr-6" id="comment-container" style="display: {{$comments}}">
-                <h3 class="display-3">Comments</h3>
-                <div class="pr-2" id="comments">
-                    @forelse ($event->comments()->whereNotIn('id', DB::table('reply')->select('reply_id'))->orderBy('date_time', 'desc')->get() as $comment)
-                        @include('partials.comment', $comment)
-                    @empty
-                        <h3 class="display-4">No Comments</h3>
-                    @endforelse
+        @endif
+
+        @if (Auth::check() && $is_attendee)
+        <div id="second-container" class="container-content d-flex p-5 gap-6">
+            <div class="w-50"> 
+            </div>
+
+            <div id="comments-container" class="d-flex flex-column gap-3 w-50">
+                <div class="d-flex align-items-center gap-6">
+                    <h3 class="fs-1 fw-bold">Comments</h3>
+                    <p id="comment-number" class="fs-3 medium mt-1"> {{ $event->comments()->count(); }}</p>
                 </div>
+
+                <div id="new-comment-container" style="display: {{$new_comment}}">
+                    <div class="d-flex align-items-center justify-content-between gap-6">
+                        <h3 class="fs-2 medium" id="new-comment-title"> </h3>
+                        <button class="stop-button medium" id="new-comment-button" style="display: none;"> Stop replying </button>
+                    </div>    
+                    <div class="m-3">
+                        <form action="{{ route('comments.store') }}" method="post" id="new-comment-form" enctype="multipart/form-data">
+                            {{ csrf_field() }}
+                            <input type="hidden" name="author_id" id="author_id" value="{{ Auth::user()?->id }}">
+                            <input type="hidden" name="event_id" id="event_id" value="{{ $event->id }}">
+                            <div id="comment-box" class="d-flex flex-column p-4">
+                                <textarea id="comment" class="fs-3" name="comment" cols="30" rows="10" placeholder="Add your comment..." style="height: 10px; resize: none;" required></textarea>
+                                <div class="d-flex justify-content-between align-items-center gap-6 mt-4">
+                                    <input id="comment_image" class="form-control w-50" type="file" name="comment_image">
+                                    <button class="button fs-4 h-[35px] d-flex align-items-center justify-content-center gap-2" type="submit">
+                                        Post 
+                                        <img class="w-[15px] h-[15px] ml-1" src="/icons/send.png" alt="Send Icon">
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                        @if ($errors->has('comment'))
+                        <span class="error">
+                            {{ $errors->first('comment') }}
+                        </span>
+                        @endif
+                    </div>  
+                </div>
+
+                @if ($event->comments->isEmpty())
+                    <h3 class="ml-6 fs-2 medium">No Comments</h3>
+                @else
+                {{-- select * from comment where event_id = 'id' and --}}
+                <div id="comment-container" class="ml-2 mr-2 p-1" style="display: {{$comments}}">
+                    <div class="pr-2" id="comments">
+                        @forelse ($event->comments()->whereNotIn('id', DB::table('reply')->select('reply_id'))->orderBy('date_time', 'desc')->get() as $comment)
+                            @include('partials.comment', $comment)
+                        @empty 
+                        @endforelse
+                    </div>
+                </div>
+                @endif
             </div>
         </div>
+        @endif
 
-        <div id="poll-container" class="d-flex flex-column gap-5" style="display: {{($is_attendee || $event->host_id == $user_id) ? 'block' : 'none'}}">
+        <div id="poll-container" class=" flex-column gap-5" style="display: {{($is_attendee || $event->host_id == $user_id) ? 'block' : 'none'}}">
             <div class="container-content p-5">
                 <h1 class="fs-2 fw-bold"> Polls </h3>
                 <div class="events-container">
@@ -243,7 +352,7 @@
                                 <div class="d-flex justify-content-between align-items-center">
                                     <h1 class="card-title fs-2 pt-1 poll-title">{{ $poll->question }}</h1>
                                     @can('delete', $poll)
-                                        <form action="{{ route('polls.destroy', ['id' => $poll->id]) }}" method="POST" onsubmit="return confirm('Are you sure?');">
+                                        <form action="{{ route('polls.destroy', ['id' => $poll->id]) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this poll?');">
                                             {{ csrf_field() }}
                                             @method('DELETE')
                                             <button type="submit" class="button delete-button delete-poll-button mt-2">
@@ -337,6 +446,10 @@
             </div>
         </div>
     @endcan
+
+    <article class="post" id="post1">
+        <button class="not-clicked" onclick="notification(1, 'teste')">Like!</button>
+    </article>
 @endif
 
 @endsection
@@ -461,29 +574,40 @@
                     <button id="sendInviteButton" class="button" class="mt-3"> Invite </button>
                 </div>
             </div>`;
-        if (isAuthenticated && !@json(Auth::guard('admin')->check()) && {{ (($is_attendee && !$event->private) || $event->host_id == $user_id) ? 'true' : 'false'}}) {
+        if (isAuthenticated && !@json(Auth::guard('admin')->check()) && {{ (($is_attendee && !$event->private) || $event->host_id == $user_id) ? 'true' : 'false' }} && {{ (!$is_old) ? 'true' : 'false' }}) {
             inviteSection.innerHTML = buf; 
         }
 
         // See attendees list
-        const list_attendees_container = document.getElementById("helper-div-name");
+        const list_attendees_container = document.getElementById("event-buttons");
         const list_attendees_button = `<div id="list-attendees-container"><a id="list-attendees-button" class="button" href="{{ route('events.list_attendees', ['id' => $event->id]) }}"> See Attendees List </a></div>`;
         if (isAuthenticated && !@json(Auth::guard('admin')->check()) && {{ ($is_attendee && $event->host_id != $user_id) ? 'true' : 'false'}}) {
             list_attendees_container.innerHTML += list_attendees_button; 
         }
 
         // Joining and leaving events javascript
+        const storeTicketRoute = "{{ route('tickets.store') }}"; 
+        const refundTicketRoute = "{{ route('tickets.refund') }}"; 
+        const isLimited = {{ $event->capacity ? 'true' : 'false' }};
         const button = document.getElementById("join-leave-event");
         if (button) {
             
             button.addEventListener("click", async function(e) {
                 e.preventDefault();
 
-                var response = await fetch("{{ route('events.attend.update', ['id' => $event->id, 'user_id' => $user_id]) }}", {
-                    method: "GET",
-                    headers: {},
-                });
+                let route = "";
+                let response;
 
+                if (isLimited) {
+                    route = "{{ route('events.buyTicket', ['id' => $event->id, 'user_id' => $user_id]) }}";
+                    window.location.href = route; 
+                } else {
+                    response = await fetch("{{ route('events.attend.update', ['id' => $event->id, 'user_id' => $user_id]) }}", {
+                        method: "GET",
+                        headers: {},
+                    });
+                }
+                
                 const new_comment = document.querySelector("#new-comment-container");
                 const comments = document.querySelector("#comment-container");
                 const polls = document.getElementById("poll-container");
@@ -567,7 +691,7 @@
                     edit_form.style.display = "none";
 
                     var content = document.getElementById(('comment-content-').concat(id));
-                    content.innerHTML = '<p class="comment-content lead ml-5">' + new_comment + '</p>';
+                    content.innerHTML = '<p class="comment-content lead ml-[50px]">' + new_comment + '</p>';
                     content.style.display = "block";
                 }
             });
@@ -642,8 +766,10 @@
 
                 var comment = document.querySelector(('#comment-').concat(id));
                 var username = comment.querySelector('.username');
-                console.log(comment);
                 document.querySelector('#new-comment-title').textContent = ("Replying to ").concat(username.textContent);
+
+                var new_comment_button = document.querySelector('#new-comment-button');
+                new_comment_button.style.display = 'block';
 
                 document.querySelector('#comment').focus();
             })
@@ -686,6 +812,17 @@
             if (optionsSection.children.length - 3 < 6) {
                 document.getElementById('add-option').style.display = 'block';
             }
+        });
+
+        var new_comment_button = document.querySelector('#new-comment-button');
+        new_comment_button.addEventListener('click', () => {
+            var form = document.querySelector('#new-comment-form');
+            form.action = "{{ route('comments.store') }}";
+
+            document.querySelector('#new-comment-title').textContent = "";
+            new_comment_button.style.display = 'none';
+
+            document.querySelector('#comment').focus();
         });
     }
     </script>

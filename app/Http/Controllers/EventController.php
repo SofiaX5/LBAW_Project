@@ -5,7 +5,9 @@ namespace App\Http\Controllers;
 use App\Models\Event;
 use App\Models\Report;
 use App\Models\Tag;
+use App\Models\Ticket;
 use App\Traits\EventTrait;
+use App\Traits\ImageTrait;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -13,6 +15,28 @@ class EventController extends Controller
 {
     use EventTrait;
     
+    public function index()
+    {
+        $this->authorize('index', Event::class);
+
+        $upcomingEvents = Event::withCount('attendees')
+                                ->where('date_time', '>=', now())
+                                ->where('private', false)
+                                ->orderBy('date_time', 'asc')
+                                ->get();
+
+        $trendingEvents = Event::withCount('attendees')
+                                ->where('private', false)
+                                ->orderBy('attendees_count', 'desc')
+                                ->get();
+
+        return view('pages.home', [
+            'upcomingEvents' => $upcomingEvents,
+            'trendingEvents' => $trendingEvents,
+        ]);
+    }
+
+
     public function create(){
         $this->authorize('create', Event::class);
         $tags = Tag::all();
@@ -41,10 +65,12 @@ class EventController extends Controller
             'location' => 'required|string|max:250',
             'capacity' => 'nullable|integer|min:1',
             'private' => 'required|in:0,1',
+            'event_image' => 'nullable',
+            'price' => 'nullable|numeric|min:0',
         ]);
 
         $userId = $request->user()->id;
-
+        
         $event = Event::create([
             'name' => $request->name,
             'host_id' => $userId,
@@ -53,7 +79,27 @@ class EventController extends Controller
             'location' => $request->location,
             'capacity' => $request->capacity,
             'private' => $request->private,
+            'ticket_price' => $request->price?: 0,
         ]);
+
+        $allowed_extentions = ['jpeg', 'png', 'jpg', 'gif'];
+        if ($request->hasFile('event_image')) { 
+            $files = $request->file('event_image');
+            $check = true;
+            foreach ($files as $file) {
+                if (!in_array($file->getClientOriginalExtension(), $allowed_extentions)) {
+                    $check = false;
+                    break;
+                }
+            }
+            if ($check) $urls = ImageTrait::addEventImage($request, $event->id);
+            else return redirect()->back()->with('error', 'Bad file extention. Allowed file extentions are: jpeg, png, jpg, gif.');
+        }
+
+        // if ($request->hasFile('event_image')) { 
+        //     $url = ImageTrait::createImage($request, 'event_image');
+        //     $event->images()->create(['url' => $url]);
+        // }
 
         // Get tags of the event
         $event->tags()->sync($request->input('tags', []));
@@ -62,7 +108,6 @@ class EventController extends Controller
 
     public function show(int $id)
     {
-        // Policy para private ?
         return $this->ShowEvent($id); // Use of event trait
     }
 
@@ -70,7 +115,6 @@ class EventController extends Controller
         $event = Event::find($id);
         if (!$event) return redirect()->route('events.show', ['id' => $event->id])->with('error', 'Event not found.');
 
-        // $this->authorize('edit', $event);
         return $this->EditEvent($id);
     }
 
@@ -87,6 +131,8 @@ class EventController extends Controller
         $event = Event::find($id);
         if (!$event) return redirect()->route('users.events', ['id' => Auth::user()->id])->with('error', 'Event not found.');
         
+        $this->authorize('delete', $event);
+
         $now = new \DateTime();
         $nowPlus24Hours = $now->add(new \DateInterval('PT24H'));
     
@@ -135,6 +181,8 @@ class EventController extends Controller
     public function removeAttendee($id, $attendee_id) {
         $event = Event::find($id);
         if (!$event) return redirect()->route('users.events', ['id' => Auth::user()->id])->with('error', 'Event not found.');
+
+        $this->authorize('changeAttendance', $event);
 
         $event->removeAttendee($attendee_id);
         return redirect()->route('events.manage_attendees', ['id' => $event->id]);
@@ -228,7 +276,7 @@ class EventController extends Controller
         //$this->authorize('report', $event);
 
         $validatedData = $request->validate([
-            'message' => 'required|string',
+            'message' => 'required|string|max:1000',
         ]);
 
         Report::create([
@@ -242,13 +290,15 @@ class EventController extends Controller
         return redirect()->back()->with('success', 'Report submitted successfully!');
     }
 
-    public function changeAttendance(Request $request, $id, $user_id)
+    public function changeAttendance($id, $user_id)
     {
         $event = Event::find($id);
         if (!$event) return response()->json([
             "error" => "This event does not exist.",
         ]);
 
+        $this->authorize('changeAttendance', $event);
+        
         $attendee = $event->attendees()->where('attendee_id', '=', (int)$user_id)->first() == NULL;
         $joined = false;
 
@@ -281,5 +331,15 @@ class EventController extends Controller
         return response()->json([
             "joined" => $joined,
         ]);
+    }
+
+    public function showBuyTicket($id, $user_id)
+    {
+        $event = Event::find($id);
+        if (!$event) {
+            return redirect()->back()->with('error', 'Event not found.');
+        }
+        $ticket = Ticket::checkIfTicketExists($user_id, $id);
+        return view('pages.buy_ticket', compact('event', 'user_id', 'ticket'));
     }
 }

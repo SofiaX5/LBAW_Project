@@ -2,20 +2,29 @@
 .card {
     width: 100%;
     min-width: 200px;
-    max-width: 400px; 
+    max-width: 400px;
     height: 315px;
     overflow: hidden;
 }
+
 .image-container {
     width: 100%;
     height: 175px;
     overflow: hidden;
 }
+
+.image-container #image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
 #event-image {
     width: 100%;
     height: 100%;
     object-fit: cover;
 }
+
 #event-body {
     border-top: 1px solid #4CA7BB;
 }
@@ -26,6 +35,7 @@
     padding: 10px;
     align-self: center;
 }
+
 #time p {
     color: #ffffff;
 }
@@ -36,14 +46,19 @@
     transition: all 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
     display: inline-block;
 }
+
 .event-card:hover {
     background-color: #68b3c4;
     transform: scale(1.05);
     box-shadow: 0px 5px 15px 5px rgba(0, 0, 0, 0.4);
 }
-.event-card:hover h1, .event-card:hover p, .event-card:hover path {
-    color: #ffffff; 
+
+.event-card:hover h1,
+.event-card:hover p,
+.event-card:hover path {
+    color: #ffffff;
 }
+
 .event-card:hover h1 {
     font-weight: 550;
 }
@@ -52,26 +67,26 @@
 /* Home */
 .banner-container {
     background-color: #8E64B0;
-    opacity: 85%; 
+    opacity: 85%;
     border-radius: 10px;
-    padding: 8rem 2rem; 
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    padding: 8rem 3rem 3rem 3rem;
     text-align: center;
 }
+
 .banner {
-    max-width: 1400px; 
-    font-size: 6rem; 
-    line-height: 1.2; 
-    
+    max-width: 1400px;
+    font-size: 6rem;
+    line-height: 1.2;
+    padding-bottom: 4rem;
 }
+
 .banner p {
     color: #5bc9d8;
     font-weight: 550;
 }
+
 .banner .highlight {
-    color: white; 
+    color: white;
     font-weight: bold;
 }
 
@@ -79,19 +94,20 @@
     background-color: #F0F0F0;
     padding: 20px;
     border-radius: 10px;
-    overflow-x: auto; 
-    white-space: nowrap; 
+    overflow-x: auto;
+    white-space: nowrap;
 }
+
 .events-container .row {
-    display: flex; 
+    display: flex;
     gap: 2rem;
-    flex-wrap: nowrap; 
+    flex-wrap: nowrap;
 }
 
 
 /* My events */
 #createEventButton {
-    height:auto;
+    height: auto;
 }
 
 
@@ -113,14 +129,173 @@
     cursor: pointer;
     transition: all 0.3s ease;
 }
+
 .tag input[type="checkbox"] {
     display: none;
 }
+
 .tag:hover {
     background-color: #e6e6e6;
     border-color: #999;
 }
+
 .tag.selected {
     background-color: #ccc;
     border-color: #ccc;
+}
+
+
+/* Roulette */
+#roulette-list {
+    display: flex;
+    overflow-x: hidden;
+    justify-content: flex-start;
+    gap: 0;
+    width: 100%;
+}
+
+#event-container2 {
+    background-color: #74c8d3;
+}
+
+#event-container2:first-of-type {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+#event-container2:first-of-type::-webkit-scrollbar {
+    display: none;
+}
+
+.roulette-card {
+    margin: 0;
+    padding: 10px;
+    color: #4CA7BB;
+    background-color: #ffffff;
+    border: 1.5px solid #4CA7BB;
+    width: 345px;
+    height: 100px;
+    box-sizing: border-box;
+    flex-shrink: 0;
+}
+
+#selector-indicator {
+    color: #4CA7BB;
+    padding-left: 7rem;
+    padding-top: 3rem;
+}
+
+.highlighted {
+    background-color: #4CA7BB;
+    border-color: #3c8c9e;
+
+    transition: background-color 0.3s ease, transform 0.3s ease;
+    transform: scale(1.1);
+    z-index: 1;
+}
+
+.highlighted h1 {
+    color: white;
+}
+
+#chosen {
+    display: none;
+}
+
+
+/* Image slider */
+#images-container {
+    display: flex;
+    justify-content: center;
+    height: 40vh;
+    width: 40vw;
+    position: relative;
+    overflow: hidden;
+}
+#imagees-container {
+    height: 40vh;
+    width: 30vw;
+    overflow: hidden;
+}
+.imagee {
+    min-height: 100%;
+    min-width: 100%;
+    object-fit: cover;
+    border: 3px solid #8E64B0;
+    border-radius: 10px;
+}
+.carousel, .carousel-inner {
+    height: 100%;
+    width: 100%;
+}
+.carousel-item {
+    height: 100%; 
+    min-width: 74%;
+    max-width: 74%;
+    border: 3px solid #8E64B0;
+    border-radius: 10px;
+    overflow: hidden; 
+}
+.image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    
+}
+#carouselExampleIndicators {
+    width: 100%; 
+    overflow: hidden;
+}
+
+button.carousel-control,
+button.carousel-control:hover,
+button.carousel-control:focus {
+    background-color: #8E64B0;
+    width: 4em;
+    height: 4em;
+    position: absolute;
+    top: 42%;
+
+    span {
+        color: #8E64B0;
+    }
+}
+
+div.carousel-indicators button.indicator-color[data-bs-target] {
+    background-color: #8E64B0;
+}
+
+
+.edit-image-container {
+    width: 100%;
+}
+
+.carousel-item,
+.edit-image-container {
+    position: relative;
+
+    .carousel-delete-hidden {
+        display: none;
+    }
+
+    .carousel-delete {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+
+        svg path {
+            color: white;
+        }
+    }
+
+    .carousel-delete-unchecked {
+        border-color: #f37a7a;
+        background-color: #f37a7a;
+    }
+
+    .carousel-delete-checked {
+        border-color: #ff0000;
+        background-color: #ff0000;
+    }
+
 }

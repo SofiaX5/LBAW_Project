@@ -50,7 +50,7 @@ class MailModel extends Mailable
     public function content()
     {
         return new Content(
-            view: 'emails.example'
+            view: 'integrations.email'
         );
     }
 

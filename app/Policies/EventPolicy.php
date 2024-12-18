@@ -13,15 +13,6 @@ use App\Interfaces\UserInterface;
 
 class EventPolicy
 {
-    // public function before(?UserInterface $user, string $ability): bool|null
-    // {
-    //     if ($user?->isAdmin()) {
-    //         return true;
-    //     }
-
-    //     return null;
-    // }
-
     public function create(UserInterface $auth_user)
     {
         if ($auth_user->isAdmin()) {
@@ -35,7 +26,7 @@ class EventPolicy
         if ($auth_user->isAdmin()) {
             return true;
         }
-        return $auth_user->id == $event->host_id;
+        return $auth_user->id == $event->host_id && !((new \DateTime()) > $event->date_time);
     }
 
     public function createPoll(UserInterface $auth_user, Event $event)
@@ -51,7 +42,7 @@ class EventPolicy
         if ($auth_user->isAdmin()) {
             return true;
         }
-        return $auth_user->id == $event->host_id;
+        return $auth_user->id == $event->host_id && !((new \DateTime()) > $event->date_time);
     }
 
     public function manageAttendees(UserInterface $auth_user, Event $event)
@@ -67,8 +58,7 @@ class EventPolicy
         if ($auth_user->isAdmin()) {
             return true;
         }
-        return $auth_user->id == $event->host_id;
-        // return ($auth_user->id == $event->host_id) || Auth::guard('admin')->check(); -> PORQUE NÃO FUNCIONA?
+        return $auth_user->id == $event->host_id && !((new \DateTime()) > $event->date_time);
     }
 
     public function isAttendee(UserInterface $auth_user, Event $event) {
@@ -92,5 +82,20 @@ class EventPolicy
         $is_attendee = $event->attendees()->where('attendee_id', '=', $auth_user?->id)->first() != NULL;
         return !$event->private || $is_attendee || $event->host_id == $auth_user?->id;
     }
+
+    public function changeAttendance(UserInterface $auth_user, Event $event) : bool {
+        return !((new \DateTime()) > $event->date_time);
+    }
+    
+    public function index(?UserInterface $auth_user){
+        if ($auth_user?->isAdmin()) {
+            return false;
+        }
+        if (Auth::check() && Auth::user()->blocked){ 
+            return false;
+        }
+        return true;
+    }
+
 
 }

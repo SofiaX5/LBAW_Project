@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Traits\UserTrait;
+use App\Traits\AdminTrait;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
@@ -11,7 +12,7 @@ use App\Models\User;
 class AdminUserController extends Controller
 {
     use UserTrait;
-
+    use AdminTrait;
 
     public function index(Request $request){
         $query = $request->input('query');
@@ -22,19 +23,19 @@ class AdminUserController extends Controller
                         ->orWhere('email', 'like', "%{$query}%");
         })->paginate(10); 
 
-        return view('pages.adminUsers', compact('users'));
+        return view('pages.adminUsers', compact('users', 'query'));
     }
 
     public function create(){
         return view('pages.adminCreateUser');
     }
 
-    public function store(StoreUserAd $request){
+    public function store(Request $request){
         $request->validate([
             'name' => 'required|string|max:250',
             'username' => 'required|max:20|unique:users',
             'email' => 'required|email|max:250|unique:users',
-            'password' => 'required|min:8|confirmed'
+            'password' => '|min:8|confirmed'
         ]);
 
         $user = User::create([
@@ -69,28 +70,27 @@ class AdminUserController extends Controller
     public function destroy(int $id)
     {
         $user = User::find($id);
-        if (!$user) return redirect()->route('admin.users.index')->with('error', 'User not found.');
+        if (!$user) return redirect()->back()->with('error', 'User not found.');
 
         // Delete user
         try {
             $user->delete();
-            return redirect()->route('admin.users.index')
+            return redirect()->back()
                              ->with('success', 'User deleted successfully.');
         } catch (\Exception $e) {
             dd($e);
-            return redirect()->route('admin.users.index')
+            return redirect()->back()
                              ->with('error', 'An error occurred while deleting the user.');
         }
     }
 
     public function block(int $id){
         $user = User::find($id);
-        if (!$user) return redirect()->route('admin.users.index')->with('error', 'Report not found.');      
+        return $this->blockUser($user);
+    }
 
-        $user->blocked = true;
-        $user->save();
-
-        return redirect()->route('admin.users.index')
-                    ->with('success', 'User blocked with success.');
+    public function unBlock(int $id){
+        $user = User::find($id);
+        return $this->unBlockUser($user);
     }
 }
