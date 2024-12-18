@@ -30,7 +30,8 @@ class GoogleController extends Controller
                 'name' => $google_user->getName(),
                 'email' => $google_user->getEmail(),
                 'google_id' => $google_user->getId(),
-                'access_token' => $google_user->refreshToken(),
+                'access_token' => $google_user->token,
+                'refresh_token' => $google_user->refreshToken,
             ]);
 
             Auth::login($new_user);

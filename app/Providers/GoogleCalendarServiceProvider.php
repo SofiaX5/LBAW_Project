@@ -24,7 +24,7 @@ class GoogleCalendarServiceProvider extends ServiceProvider
             return;
         }
 
-        Socialite::driver('google')->refreshToken($user->refresh_token);
+        $user->refresh_token();
 
         $client = new \Google_Client();
         $client->setClientId(config('179974730270-vjnte6r6as2vnnf6dcs4pknb875rqq3c.apps.googleusercontent.com'));
@@ -32,6 +32,7 @@ class GoogleCalendarServiceProvider extends ServiceProvider
         $client->setRedirectUri(config('http://127.0.0.1:8000/auth/google/call-back'));        
         $client->addScope(Calendar::CALENDAR);
         $client->setAccessType("offline");
+        $client->setAccessToken($user->getAccessToken());
         
         $this->calendar_service = new \Google_Service_Calendar($client);
     }

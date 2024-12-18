@@ -37,6 +37,7 @@ CREATE TABLE users (
     blocked BOOLEAN NOT NULL DEFAULT false,
     google_id VARCHAR,
     remember_token TEXT,
+    access_token VARCHAR,
     refresh_token VARCHAR
 );
 
