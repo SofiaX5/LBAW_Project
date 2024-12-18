@@ -17,15 +17,14 @@ trait EventTrait
             return view('pages.single_event', ['event' => $event, 'error' => false]);
         }
         else {
-            return redirect()->route('home')->with('error', 'Event not found.');
+            return redirect()->back()->with('error', 'Event not found.');
         }
     }
         
     public function EditEvent(int $id){
         $event = Event::find($id);
-        if (!$event) return redirect()->route('home')->with('error', 'Event not found.');
+        if (!$event) return redirect()->back()->with('error', 'Event not found.');
         
-        $this->authorize('edit', $event);
 
         $tags = Tag::all();
         $selectedTags = $event->tags->pluck('id')->toArray();
@@ -51,13 +50,18 @@ trait EventTrait
             ],
             'location' => 'required|string|max:250',
             'capacity' => 'nullable|integer|min:1',
-            'event_image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'event_image' => 'nullable',
+            'price' => 'nullable|numeric|min:0',
         ]);
-
+        
         $event = Event::find($id);
         $privacy = $request->has('private');
         
-        $this->authorize('edit', $event);
+        if ($event->capacity && $request->capacity == 0) return redirect()->
+        back()->with('error', 'Cannot change event to unlimited because you are solding tickets');
+
+        if (!$event->capacity && $request->capacity > 0) return redirect()->
+        back()->with('error', 'Cannot change event to limited because you are not solding tickets');
 
         $event->update([
             'name' => $request->input('name'),
@@ -66,21 +70,33 @@ trait EventTrait
             'location' => $request->input('location'),
             'capacity' => $request->input('capacity') ?: null,
             'private' => $privacy,
+            'ticket_price' => $request->price?: 0,
         ]);
 
-        if ($request->hasFile('event_image')) { 
-            if ($event->images) {
-                $url = ImageTrait::updateImage($request, 'event_image', $event->images->url);
-                $event->images()->update(['url' => $url]);
-            } else {
-                $url = ImageTrait::createImage($request, 'event_image');
-                $event->images()->create(['url' => $url]);
+        for ($i = 0; $i < count($event->images()->get()); $i++) {
+            $checkbox = $request->input('carousel-delete-'.$i);
+            if ($checkbox != null) {
+                ImageTrait::destroyImage($checkbox);
             }
+        }
+
+        $allowed_extentions = ['jpeg', 'png', 'jpg', 'gif'];
+        if ($request->hasFile('event_image')) { 
+            $files = $request->file('event_image');
+            $check = true;
+            foreach ($files as $file) {
+                if (!in_array($file->getClientOriginalExtension(), $allowed_extentions)) {
+                    $check = false;
+                    break;
+                }
+            }
+            if ($check) $urls = ImageTrait::addEventImage($request, $id);
+            else return redirect()->back()->with('error', 'Bad file extention. Allowed file extentions are: jpeg, png, jpg, gif.');
         }
 
         $event->tags()->sync($request->input('tags', []));
 
-        if (Auth::user()->isAdmin()) {
+        if (Auth::guard('admin')->check()) {
             return redirect()->route('admin.events.show', ['id' => $event->id])->with('success', 'Event updated successfully!');
         }
         return redirect()->route('events.show', ['id' => $event->id])->with('success', 'Event updated successfully!');

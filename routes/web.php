@@ -19,8 +19,14 @@ use App\Http\Controllers\CommentController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\GoogleController;
 use App\Http\Controllers\RequestController;
+use App\Http\Controllers\PollController;
+use App\Http\Controllers\OptionController;
+use App\Http\Controllers\TicketController;
+use App\Http\Middleware\AdminMiddleware;
+use App\Http\Middleware\UserMiddleware;
 
-Route::redirect('/', '/home');
+
+Route::get('/', [HomeController::class, 'redirectBasedOnAuth']);
 
 // Authentication
 Route::controller(LoginController::class)->group(function () {
@@ -38,27 +44,58 @@ Route::post('/send', [MailController::class, 'send'])->name('email.send.action')
 Route::get('/password/edit/{email}/{code}', [MailController::class, 'editPassword'])->name('password.edit');
 Route::post('/password/update', [MailController::class, 'updatePassword'])->name('password.update');
 
-Route::get('/home', [HomeController::class, 'index'])->name('home');
+Route::get('/home', [EventController::class, 'index'])->name('home');
 
 // Static Pages
 Route::get('/about_us', [StaticController::class, 'about_us'])->name('about_us');
 Route::get('/contacts', [StaticController::class, 'contacts'])->name('contacts');
 
-// User
-Route::get('/users/{id}', [UserController::class, 'show'])->name('users.show');
-Route::get('/users/{id}/edit', [UserController::class, 'edit'])->name('users.edit');
-Route::put('/users/{id}', [UserController::class, 'update'])->name('users.update');
-Route::delete('/users/{id}', [UserController::class, 'destroy'])->name('users.destroy');
-Route::get('/users/{id}/myEvents', [UserController::class, 'myEvents'])->name('users.events');
+Route::middleware([UserMiddleware::class])->group(function () {
+    // User
+    Route::get('/users/{id}', [UserController::class, 'show'])->name('users.show');
+    Route::get('/users/{id}/edit', [UserController::class, 'edit'])->name('users.edit');
+    Route::put('/users/{id}', [UserController::class, 'update'])->name('users.update');
+    Route::delete('/users/{id}', [UserController::class, 'destroy'])->name('users.destroy');
+    Route::get('/users/{id}/myEvents', [UserController::class, 'myEvents'])->name('users.events');
 
-Route::post('/users/reportVerified', [UserController::class, 'reportVerified'])->name('users.reportVerified');
-Route::post('/users/{id}/report', [UserController::class, 'report'])->name('users.report');
-Route::get('/users/{id}/myEvents', [UserController::class, 'myEvents'])->name('users.events');
+    Route::post('/users/reportVerified', [UserController::class, 'reportVerified'])->name('users.reportVerified');
+    Route::post('/users/{id}/report', [UserController::class, 'report'])->name('users.report');
+    Route::get('/users/{id}/myEvents', [UserController::class, 'myEvents'])->name('users.events');
+    Route::get('/user/notifications', [NotificationController::class, 'showUserNotifications'])->name('users.notifications');
 
-Route::get('/blocked', [HomeController::class, 'blocked'])->name('blocked');
+    // Invites
+    Route::get('/invites', [InviteController::class, 'getPending'])->name('invites.get_pending')->middleware('auth');
+    Route::post('/invites', [InviteController::class, 'create'])->name('invites.send')->middleware('auth');
+    Route::put('/invites/respond', [InviteController::class, 'respond'])->name('invites.respond')->middleware('auth');
+
+    // Comments
+    Route::post('/comments', [CommentController::class, 'store'])->name('comments.store');
+    Route::put('/comments/{id}', [CommentController::class, 'update'])->name('comments.update');
+    Route::delete('comments/{id}', [CommentController::class, 'destroy'])->name('comments.destroy');
+    Route::get('/comments/{id}/vote', [CommentController::class, 'vote'])->name('comments.vote');
+    Route::post('/comments/{id}/reply', [CommentController::class, 'reply'])->name('comments.reply');
+
+    // Tickets
+    Route::post('/tickets', [TicketController::class, 'store'])->name('tickets.store');
+    Route::put('/tickets/refund', [TicketController::class, 'refund'])->name('tickets.refund');
+
+    // Polls
+    Route::post('/polls', [PollController::class, 'store'])->name('polls.store');
+    Route::delete('/polls/{id}', [PollController::class, 'destroy'])->name('polls.destroy');
+    Route::post('/polls/answer', [OptionController::class, 'answer'])->name('polls.answer');
+
+    // Requests
+    Route::get('/events/{id}/requests', [RequestController::class, 'getPending'])->name('requests.get_pending')->middleware('auth');
+    Route::post('/requests', [RequestController::class, 'create'])->name('requests.send')->middleware('auth');
+    Route::put('/requests/respond', [RequestController::class, 'respond'])->name('requests.respond')->middleware('auth');
+});
+
+Route::get('/blocked', [UserController::class, 'blocked'])->name('blocked');
 Route::post('/blocked/appeal', [UserController::class, 'submitAppeal'])->name('user.appeal');
 
+
 Route::get('/user/notifications', [NotificationController::class, 'showUserNotifications'])->name('users.notifications');
+Route::post('/notification/event', [NotificationController::class, 'eventNotification']);
 
 
 
@@ -77,10 +114,12 @@ Route::get('/events/{id}/manage_attendees/{attendee_id}', [EventController::clas
 Route::get('/events/{id}/attend/{user_id}', [EventController::class, 'changeAttendance'])->name('events.attend.update')->middleware('auth');
 Route::get('/events/{id}/list_attendees', [EventController::class, 'showAttendeesList'])->name('events.list_attendees');
 
+Route::get('/events/{id}/buy_ticket/{user_id}', [EventController::class, 'showBuyTicket'])->name('events.buyTicket');
+
 Route::get('/search', [EventController::class, 'search'])->name('events.search');
 
 // Admin
-Route::middleware('auth:admin')->group(function () {
+Route::middleware([AdminMiddleware::class])->group(function () {
 
     Route::prefix('/admin/tags')->group(function () {
         Route::get('/', [AdminTagController::class, 'index'])->name('admin.tags.index');
@@ -96,6 +135,7 @@ Route::middleware('auth:admin')->group(function () {
         Route::get('/{id}/edit', [AdminUserController::class, 'edit'])->name('admin.users.edit');
         Route::put('/{id}', [AdminUserController::class, 'update'])->name('admin.users.update');
         Route::put('/{id}/block', [AdminUserController::class, 'block'])->name('admin.users.block');
+        Route::put('/{id}/unblock', [AdminUserController::class, 'unBlock'])->name('admin.users.unblock');        
         Route::delete('/{id}', [AdminUserController::class, 'destroy'])->name('admin.users.destroy');
     });
     
@@ -107,6 +147,7 @@ Route::middleware('auth:admin')->group(function () {
         Route::delete('/{id}', [AdminEventController::class, 'destroy'])->name('admin.events.destroy');
         Route::put('/comments/{id}', [CommentController::class, 'update'])->name('admin.comments.update');
         Route::delete('comments/{id}', [CommentController::class, 'destroy'])->name('admin.comments.destroy');
+        Route::delete('/polls/{id}', [PollController::class, 'destroy'])->name('admin.polls.destroy');
     });
 
     Route::prefix('/admin/reports')->group(function () {
@@ -128,16 +169,6 @@ Route::middleware('auth:admin')->group(function () {
     });
 });
 
-// Invites
-Route::get('/invites', [InviteController::class, 'getPending'])->name('invites.get_pending')->middleware('auth');
-Route::post('/invites', [InviteController::class, 'create'])->name('invites.send')->middleware('auth');
-Route::put('/invites/respond', [InviteController::class, 'respond'])->name('invites.respond')->middleware('auth');
-
-// Comments
-Route::post('/comments', [CommentController::class, 'store'])->name('comments.store');
-Route::put('/comments/{id}', [CommentController::class, 'update'])->name('comments.update');
-Route::delete('comments/{id}', [CommentController::class, 'destroy'])->name('comments.destroy');
-Route::get('/comments/{id}/vote', [CommentController::class, 'vote'])->name('comments.vote');
 
 
 Route::controller(GoogleController::class)->group(function () {
@@ -146,8 +177,3 @@ Route::controller(GoogleController::class)->group(function () {
 });
 
 Route::post('/comments/{id}/reply', [CommentController::class, 'reply'])->name('comments.reply');
-
-// Requests
-Route::get('/events/{id}/requests', [RequestController::class, 'getPending'])->name('requests.get_pending')->middleware('auth');
-Route::post('/requests', [RequestController::class, 'create'])->name('requests.send')->middleware('auth');
-Route::put('/requests/respond', [RequestController::class, 'respond'])->name('requests.respond')->middleware('auth');

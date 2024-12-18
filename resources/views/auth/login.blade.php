@@ -42,14 +42,7 @@
                 @endif
             </div>
 
-            <div class="check-group pb-4">
-                <div id="remember-container">
-                    <label for="remember" class="remember-btn">
-                        <input type="checkbox" name="remember" id="remember" {{ old('remember') ? 'checked' : '' }}>
-                        <span> Remember Me </span>
-                    </label>
-                </div>
-                
+            <div class="check-group mb-6 pr-4 d-flex justify-content-end">
                 <a href="{{ route('email.send.form') }}" class="link"> <p class="fs-4"> Forgot password? </p> </a>
             </div>
 

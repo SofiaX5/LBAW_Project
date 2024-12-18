@@ -8,6 +8,8 @@ use Illuminate\Database\Eloquent\Model;
 use App\Models\User;
 use App\Models\Event;
 
+use Illuminate\Database\Eloquent\Relations\HasMany;
+
 
 class Comment extends Model
 {
@@ -65,5 +67,13 @@ class Comment extends Model
 
     public function addReply($reply_id) {
         $this->replies()->attach($reply_id);
+    }
+
+    public function deleteReply($reply_id) {
+        $this->replies()->detach($reply_id);
+    }
+
+    public function image() {
+        return $this->hasOne(Image::class, 'comment_id');
     }
 }

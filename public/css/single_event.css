@@ -1,4 +1,3 @@
-
 #event-container {
     background-color: #F0F0F0;
     padding: 30px;
@@ -7,18 +6,17 @@
 
 
 /* Left */
-#event-left #images-container{
-    background-size: cover; 
-    background-position: center;
-    position: relative;
+#event-left {
+    width: 35vw;
 }
-#image{
-    border: 3px solid #8E64B0;
-    border-radius: 10px;
-    height: 45vh;
-    width: 70vh;
-    object-fit: cover; 
-    object-position: center;
+@media (max-width: 770px) {
+    #event-left {
+        width: 100%;
+        justify-content: center;
+    }
+    #event-buttons {
+        flex-direction: column;
+    }
 }
 #join-leave-event {
     width: 150px;
@@ -29,33 +27,85 @@
 #event-content h1 {
     font-size: 3rem;
 }
+
 #event-content h2 {
     font-size: 2.2rem;
     font-weight: 550;
 }
+
 #event-content p {
     font-size: 1.7rem;
 }
 
 #event-description {
-    max-width: 60vh; 
+    max-width: 60vh;
 }
+
 #event-host {
-    width: fit-content; 
+    width: fit-content;
 }
-#event-info{ 
+
+#event-info {
     padding-top: 3rem;
 }
-#event-info .event-pair { 
+
+#event-info .event-pair {
     display: flex;
     flex-direction: column;
     align-items: center;
     padding-right: 1rem;
 }
+
 #tag-event {
-    cursor:default;
+    cursor: default;
 }
+
 #tag-event:hover {
     background-color: transparent;
     border-color: #ccc;
+}
+
+
+/* Comments */
+#second-container {
+    margin-top: 3rem;
+}
+
+#comment,
+.new-comment-content {
+    border: none;
+}
+
+#comment-box,
+#edit-box {
+    background-color: #FBFBFB;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+}
+
+#comment-container {
+    background-color: #FBFBFB;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+}
+
+.stop-button {
+    width: 130px;
+    height: 35px;
+
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.4rem;
+    text-align: center;
+    color: #ffffff;
+
+    background-color: #8E64B0;
+    border: 2px solid #8E64B0;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.stop-button:hover {
+    background-color: #835DA3;
+    border-color: #835DA3;
+    transform: scale(1.1);
 }

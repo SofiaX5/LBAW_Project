@@ -7,8 +7,6 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
-
-// Added to define Eloquent relationships.
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 use App\Interfaces\UserInterface;
@@ -84,6 +82,7 @@ class User extends Authenticatable implements UserInterface
         return $this->hostEvents()
             ->whereHas('attendees', function ($query) {
                 $query->select('event_id')
+                    ->where('date_time', '<', now())
                     ->groupBy('event_id')
                     ->havingRaw('COUNT(attendee_id) > ?', [1000]);
             })

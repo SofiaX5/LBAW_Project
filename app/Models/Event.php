@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\DB;
 
 use App\Models\User;
 use App\Models\Comment;
+use App\Models\Poll;
 
 
 class Event extends Model
@@ -33,6 +34,7 @@ class Event extends Model
         'location',
         'capacity',
         'private',
+        'ticket_price',
     ];
 
     protected $casts = [
@@ -51,10 +53,8 @@ class Event extends Model
         return $this->belongsToMany(User::class, 'attendee', 'event_id', 'attendee_id');
     }
 
-    // Currently each event only has one image. In the future will have to change to many.
     public function images() {
-        return $this->hasOne(Image::class);
-    
+        return $this->hasMany(Image::class);
     }
 
     public function addAttendee($user_id) {
@@ -71,5 +71,9 @@ class Event extends Model
 
     public function comments() {
         return $this->hasMany(Comment::class);
+    }
+
+    public function polls() {
+        return $this->hasMany(Poll::class);
     }
 }   

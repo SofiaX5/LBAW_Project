@@ -13,7 +13,7 @@
     $time2 = substr($time, 0, 2) . 'h' . substr($time, 3, 2);   // Hour h Minute
 @endphp
 
-<div id="notification" class="d-flex justify-content-between align-items-center m-1 p-4">
+<div id="notification" class="notif d-flex justify-content-between align-items-center m-1 p-4">
     <div class="d-flex gap-6">
         @php if ($notification->type == "Event") { @endphp
             <img class="w-[40px] h-[40px]" src="/icons/event-calendar.png" alt="User Image">
@@ -30,9 +30,11 @@
             <img class="w-[40px] h-[40px]" src="/icons/user.png" alt="User Image">
             <div class="d-flex flex-column gap-1">
                 <div class="d-flex">
+                    @if ($notification->invite->inviter)
                     <p class="fs-4 fw-bold mr-2">INVITE BY:</p> 
                     <a href="{{ route('users.show', ['id' => $notification->invite->inviter->id]) }}">
                         <p class="notif-hover fs-4 medium">{{$notification->invite->inviter->username}}</p>
+                     @endif
                     </a>
                 </div>
                 <p class="fs-4 medium"> {{$notification->content}}</p>

@@ -3,6 +3,7 @@
 
 <head>
     <link href="{{ url('css/event.css') }}" rel="stylesheet">
+    <script src="{{ asset('js/create_event.js') }}" defer ></script>
 </head>
 
 
@@ -20,15 +21,18 @@
                     <img class="image-forms mb-6" src="/images/default_event.png" alt="Event Banner Image">
 
                     <div class="form-group mt-6 d-flex flex-column">
-                        <label for="event_image" class="form-label"> Event Image </label>
-                        <input type="file" name="event_image" id="event_image" class="form-control">
+                        <span class="contextual-help-parent">
+                            <label for="event_image" class="form-label contextual-help-subject"> Event Images </label>
+                            <div class="contextual-help"><p>For multiple images you must select them all in one go.</p><p>Hold the CTRL key and click on the images you want.</p></div>
+                        </span>
+                        <input type="file" name="event_image[]" id="event_image" class="form-control" multiple>
                     </div>
                 </div>
 
                 <div class="content-forms">
                     <div class="form-group">
                         <label for="name"> Name * </label>
-                        <input type="text" name="name" id="name" value="{{ old('name') }}" required>
+                        <input type="text" name="name" id="name" value="{{ old('name') }}" placeholder="Name" required>
                         @if ($errors->has('name'))
                         <span class="error">
                             {{ $errors->first('name') }}
@@ -38,8 +42,8 @@
 
                     <div class="form-group">
                         <label for="description"> Description * </label>
-                        <input type="text" name="description" id="description" value="{{ old('description') }}" required>
-                        @if ($errors->has('name'))
+                        <input type="text" name="description" id="description" value="{{ old('description') }}" placeholder="About what..." required>
+                        @if ($errors->has('description'))
                         <span class="description">
                             {{ $errors->first('description') }}
                         </span>
@@ -58,7 +62,7 @@
 
                     <div class="form-group">
                         <label for="location"> Location * </label>
-                        <input type="text" name="location" id="location" value="{{ old('location') }}" required>
+                        <input type="text" name="location" id="location" value="{{ old('location') }}" placeholder="Place of event" required>
                         @if ($errors->has('location'))
                         <span class="error">
                             {{ $errors->first('location') }}
@@ -66,9 +70,9 @@
                         @endif
                     </div>
 
-                    <div class="form-group">
+                    <div class="form-group mb-0">
                         <label for="capacity"> Capacity </label>
-                        <input type="number" name="capacity" id="capacity" value="{{ old('capacity') }}" placeholder="---">
+                        <input type="number" name="capacity" id="capacity" value="{{ old('capacity') }}" placeholder="Max number of attendees if wanted">
                         @if ($errors->has('capacity'))
                         <span class="error">
                             {{ $errors->first('capacity') }}
@@ -76,7 +80,16 @@
                         @endif
                     </div>
 
-                    <div class="form-group mt-2 mb-4">
+                    <div class="form-group" id="price-container" style="display: none; margin-left: 20px;">
+                        <label for="price" class="fs-4 mr-6">Ticket Price € </label>
+                        <input type="number" name="price" id="price" value="0" placeholder="Price for each ticket" style="width: 80px;"
+                            @if (!Auth::user()->verified_host) disabled @endif>
+                        @if ($errors->has('price'))
+                            <span class="error">{{ $errors->first('price') }}</span>
+                        @endif
+                    </div>
+
+                    <div class="form-group mt-6 mb-4">
                         <label for="private">
                             <input type="hidden" name="private" value="0">
                             <input type="checkbox" name="private" id="private" class="ml-3 hidden-checkbox" value="1">

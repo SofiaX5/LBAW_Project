@@ -9,7 +9,7 @@
 
             <div class="form-group">
                 <label for="name">Name</label>
-                <input id="name" type="text" name="name" value="{{ old('name') }}" required autofocus>
+                <input id="name" type="text" name="name" value="{{ old('name') }}" placeholder="Name" required autofocus>
                 @if ($errors->has('name'))
                 <span class="error">
                     {{ $errors->first('name') }}
@@ -19,7 +19,7 @@
 
             <div class="form-group">
                 <label for="email">E-mail</label>
-                <input id="email" type="email" name="email" value="{{ old('email') }}" required autofocus>
+                <input id="email" type="email" name="email" value="{{ old('email') }}" placeholder="Email" required autofocus>
                 @if ($errors->has('email'))
                     <span class="error">
                     {{ $errors->first('email') }}
@@ -29,7 +29,7 @@
 
             <div class="form-group">
                 <label for="username" >Username</label>
-                <input id="username" type="text" name="username" value="{{ old('username') }}" required>
+                <input id="username" type="text" name="username" value="{{ old('username') }}"  placeholder="Username" required>
                 @if ($errors->has('username'))
                     <span class="error">
                         {{ $errors->first('username') }}
@@ -39,7 +39,7 @@
 
             <div class="form-group">
                 <label for="password">Password</label>
-                <input id="password" type="password" name="password" required>
+                <input id="password" type="password" name="password" placeholder="Password" required>
                 @if ($errors->has('password'))
                 <span class="error">
                     {{ $errors->first('password') }}
@@ -49,7 +49,7 @@
 
             <div class="form-group">
                 <label for="password-confirm">Confirm Password</label>
-                <input id="password-confirm" type="password" name="password_confirmation" required>
+                <input id="password-confirm" type="password" name="password_confirmation" placeholder="Password" required>
             </div>
 
             <button class="button auth-button" type="submit"> Create </button>

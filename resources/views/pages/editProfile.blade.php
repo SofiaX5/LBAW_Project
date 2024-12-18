@@ -42,22 +42,42 @@
                 <div  class="content-forms">
                     <div class="form-group">
                         <label for="name"> Name </label>
-                        <input type="text" name="name" id="name" value="{{ old('name', $user->name) }}" required>
+                        <input type="text" name="name" id="name" value="{{ old('name', $user->name) }} " placeholder="Name" required>
+                        @if ($errors->has('name'))
+                        <span class="error">
+                            {{ $errors->first('name') }}
+                        </span>
+                        @endif
                     </div>
 
                     <div class="form-group">
                         <label for="username"> Username </label>
-                        <input type="text" name="username" id="username" value="{{ old('username', $user->username) }}" required>
+                        <input type="text" name="username" id="username" value="{{ old('username', $user->username) }}" placeholder="Username" required>
+                        @if ($errors->has('username'))
+                        <span class="error">
+                            {{ $errors->first('username') }}
+                        </span>
+                        @endif
                     </div>
 
                     <div class="form-group">
                         <label for="email"> Email </label>
-                        <input type="text" name="email" id="email" value="{{ old('email', $user->email) }}" required>
+                        <input type="text" name="email" id="email" value="{{ old('email', $user->email) }}" placeholder="Email" required>
+                        @if ($errors->has('email'))
+                        <span class="error">
+                            {{ $errors->first('email') }}
+                        </span>
+                        @endif
                     </div>
 
                     <div class="form-group">
                         <label for="new-password"> New Password </label>
-                        <input type="password" name="new-password" id="new-password">
+                        <input type="password" name="new-password" id="new-password" placeholder="New password">
+                        @if ($errors->has('new-password'))
+                        <span class="error">
+                            {{ $errors->first('new-password') }}
+                        </span>
+                        @endif
                     </div>
 
                     <div class="d-flex justify-content-center mt-6">
