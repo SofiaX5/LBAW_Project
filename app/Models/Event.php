@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\DB;
 
 use App\Models\User;
 use App\Models\Comment;
+use App\Models\Poll;
 
 
 class Event extends Model
@@ -70,5 +71,9 @@ class Event extends Model
 
     public function comments() {
         return $this->hasMany(Comment::class);
+    }
+
+    public function polls() {
+        return $this->hasMany(Poll::class);
     }
 }   

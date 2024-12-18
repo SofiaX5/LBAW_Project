@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Models\Option;
 use Illuminate\Http\Request;
 
+use Illuminate\Support\Facades\Auth;
+
 class OptionController extends Controller
 {
     /**
@@ -61,5 +63,22 @@ class OptionController extends Controller
     public function destroy(Option $option)
     {
         //
+    }
+
+    public function answer(Request $request)
+    {
+        $validated = $request->validate([
+            'option_id' => 'required|exists:option,id'
+        ]);
+
+        $option = Option::findOrFail($request->option_id);
+
+        $poll = $option->poll;
+
+        $this->authorize('answer', $poll);
+
+        $option->answers()->attach(Auth::user()->id);
+
+        return response()->json(['status' => 'success', 'count' => $option->answers_count, 'percentage' => round(($option->answers_count / $poll->options->sum('answers_count'))*100)]);
     }
 }

@@ -1,0 +1,44 @@
+#poll-container {
+  margin-top: 2em;
+}
+
+.progress-bar.poll-bar {
+    background-color: #8E64B0;
+}
+
+.card.poll-answers {
+  padding: 1em;
+}
+
+#create-poll {
+  margin-top: 3em;
+}
+
+.poll-option-button {
+  text-align: left;
+  width:100%;
+  background:none;
+  border:none;
+  border-radius: 2px;
+  padding:0;
+  padding-left: 2px;
+  color:inherit;
+  height: 2.3em;
+}
+
+.poll-title-interactive {
+  margin-top: 0.5em;
+}
+
+.card.poll-answers {
+  border-radius: 10px;
+}
+
+.card.poll {
+  white-space: normal;
+  border-radius: 10px;
+}
+
+.poll-title {
+  white-space: normal;
+}
