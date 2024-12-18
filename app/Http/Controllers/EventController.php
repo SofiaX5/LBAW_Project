@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Event;
+use App\Models\User;
 use App\Models\Report;
 use App\Models\Tag;
 use App\Models\Ticket;
@@ -10,6 +11,7 @@ use App\Traits\EventTrait;
 use App\Traits\ImageTrait;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+
 
 class EventController extends Controller
 {
@@ -139,6 +141,10 @@ class EventController extends Controller
         if ($event->date_time > $nowPlus24Hours) { // Delete if event is not in the next 24 hours
             $this->authorize('delete', $event);
             try {
+                foreach ($event->attendees as $attendee) {
+                    $calendar = new \App\Providers\GoogleCalendarServiceProvider($attendee->id);
+                    $calendar->removeEvent($event);
+                }
                 $event->delete();
                 return redirect()->route('users.events', ['id' => Auth::user()->id])
                                 ->with('success', 'Event deleted with sucess.');
@@ -184,7 +190,11 @@ class EventController extends Controller
 
         $this->authorize('changeAttendance', $event);
 
+        $calendar = new \App\Providers\GoogleCalendarServiceProvider($attendee_id);
+        $google = $calendar->removeEvent($event);
+        
         $event->removeAttendee($attendee_id);
+
         return redirect()->route('events.manage_attendees', ['id' => $event->id]);
     }
 
@@ -333,9 +343,20 @@ class EventController extends Controller
         }
 
         $event->save();
+
+        $google = "";
+
+        if ($joined) {
+            $calendar = new \App\Providers\GoogleCalendarServiceProvider($user_id);
+            $google = $calendar->addEvent($event);
+        } else {
+            $calendar = new \App\Providers\GoogleCalendarServiceProvider($user_id);
+            $google = $calendar->removeEvent($event);
+        }
         
         return response()->json([
             "joined" => $joined,
+            "google" => "$google",
         ]);
     }
 

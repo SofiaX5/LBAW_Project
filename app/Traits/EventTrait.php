@@ -57,11 +57,13 @@ trait EventTrait
         $event = Event::find($id);
         $privacy = $request->has('private');
         
+        $old_event = $event;
+
         if ($event->capacity && $request->capacity == 0) return redirect()->
-        back()->with('error', 'Cannot change event to unlimited because you are solding tickets');
+        back()->with('error', 'Cannot change event to unlimited because you are selling tickets');
 
         if (!$event->capacity && $request->capacity > 0) return redirect()->
-        back()->with('error', 'Cannot change event to limited because you are not solding tickets');
+        back()->with('error', 'Cannot change event to limited because you are not selling tickets');
 
         $event->update([
             'name' => $request->input('name'),
@@ -72,6 +74,11 @@ trait EventTrait
             'private' => $privacy,
             'ticket_price' => $request->price?: 0,
         ]);
+
+        foreach ($event->attendees as $attendee) {
+            $calendar = new \App\Providers\GoogleCalendarServiceProvider($attendee->id);
+            $calendar->updateEvent($old_event, $event);
+        }
 
         for ($i = 0; $i < count($event->images()->get()); $i++) {
             $checkbox = $request->input('carousel-delete-'.$i);

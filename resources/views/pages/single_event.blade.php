@@ -125,7 +125,7 @@
                                                 @endif
                                             @endif
                                         </button>
-                                        <p id="success-message" class="position absolute h3 text-success"> </p>
+                                        <div id="success-message" class="position absolute h3"></div>
                                     </form>
                                 </div>
                             @endif
@@ -465,11 +465,13 @@
     function buttonSwitch(button, message) {
         document.getElementById("join-leave-event").textContent = button;
         var message_box = document.getElementById("success-message");
-        message_box.textContent = message;
+        message_box.innerHTML = message;
         message_box.style.display = "flex";
+        message_box.style.flexDirection = "column";
+        
         setTimeout(function() {
             message_box.style.display = "none";
-        }, 2000); 
+        }, 3000); 
     }
 
     async function handleInvite(e) {
@@ -661,15 +663,20 @@
                             const sendInviteButton = document.getElementById('sendInviteButton');
                             sendInviteButton.addEventListener('click', handleInvite)
                         }
-                        list_attendees_container.innerHTML += list_attendees_button;
-                        buttonSwitch("Leave Event", "You have successfully joined this event.");
+                        list_attendees_container.innerHTML = list_attendees_button;
+                        message = "<p style=\"color: green;\">You have successfully joined this event.</p>";
+                        if (response['google'] == 'added_to_calendar') message += "<p style=\"color: green;\">We added this event to your Google Calendar.</p>";
+                        buttonSwitch("Leave Event", message);
                         new_comment.style.display = "block";
                         comments.style.display = "block";
                         polls.style.display = "block";
                     } else {
                         document.getElementById("list-attendees-container").remove();
                         inviteSection.innerHTML = ``;
-                        buttonSwitch("Join Event", "You have successfully left this event.");
+                        message = "<p style=\"color: green;\">You have successfully left this event.</p>";
+                        if (response['google'] == 'removed_from_calendar') message += "<p style=\"color: green;\">We removed this event from your Google Calendar.</p>";
+                        else if (response['google'] == 'failed_to_remove_from_calendar') message += "<p style=\"color: red;\">Sorry. We couldn't remove this event from your Google Calendar. :(</p>";
+                        buttonSwitch("Join Event", message);
                         new_comment.style.display = "none";
                         comments.style.display = "none";
                         polls.style.display = "none";
