@@ -351,7 +351,7 @@
                             <div class="card poll-answers" id="poll-{{ $poll->id }}-answers" style="display: {{(Auth::guard('admin')->check() || $poll->answered($user_id) || $event->host_id == $user_id) ? 'block' : 'none'}}">
                                 <div class="d-flex justify-content-between align-items-center">
                                     <h1 class="card-title fs-2 pt-1 poll-title">{{ $poll->question }}</h1>
-                                    {{-- Policy seems  --}}
+                                    {{-- Policy seems not to work for admins --}}
                                     @can('delete', $poll)
                                         @if(Auth::guard('admin')->check())
                                             <form action="{{ route('admin.polls.destroy', ['id' => $poll->id]) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this poll?');">
@@ -447,7 +447,10 @@
     @else
         <div class="container-content d-flex h-75 text-center align-items-center justify-content-center">
             <div class="m-auto">
-                <h2 class="display-5"> You are not allowed to view this event. </h2>
+                <h2 class="display-5"> This is a private event. </h2>
+                <br><br>
+                <button id="sendRequestButton" class="button" class="mt-3"> Request to Join </button>
+                <p id="requestMessage" class="mb-1"></p>
             </div>
         </div>
     @endcan
@@ -518,6 +521,42 @@
         }
     }
 
+    async function handleRequest(e) {
+        e.preventDefault();
+        const isAuthenticated = @json(Auth::check());
+        if (!isAuthenticated) {
+            // Redirect to login if not authenticated
+            window.location.href = "{{ route('login.form') }}";
+            return;
+        }
+
+        try {
+            const response = await fetch("{{ route('requests.send') }}", {
+                method: 'POST',
+                headers: {
+                    'X-CSRF-TOKEN': '{{ csrf_token() }}',
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    event_id: {{ $event->id }},
+                }),
+            });
+
+            const responseData = await response.json();
+            if (responseData.status === "error") {
+                requestMessage.textContent = responseData.message;
+                requestMessage.style.color = 'red';
+            } else if (responseData.status === "success") {
+                requestMessage.textContent = responseData.message;
+                requestMessage.style.color = 'green';
+            }
+        } catch (error) {
+            requestMessage.textContent = 'An error occurred. Please try again.';
+            requestMessage.style.color = 'red';
+            console.error(error);
+        }
+    }
+    
     async function handlePollAnswer(option) {
         const option_id = option.value;
         const response = await fetch("{{ route('polls.answer') }}", {
@@ -655,6 +694,12 @@
             sendInviteButton.addEventListener('click', handleInvite);
         }
 
+        const sendRequestButton = document.getElementById('sendRequestButton');
+        const requestMessage = document.getElementById('requestMessage');
+        if (sendRequestButton) {
+            sendRequestButton.addEventListener('click', handleRequest);
+        }
+        
         const pollOptions = document.querySelectorAll('.poll-option-button');
         pollOptions.forEach((option) => {
             option.addEventListener('click', () => {

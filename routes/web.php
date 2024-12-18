@@ -18,6 +18,7 @@ use App\Http\Controllers\StaticController;
 use App\Http\Controllers\CommentController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\GoogleController;
+use App\Http\Controllers\RequestController;
 use App\Http\Controllers\PollController;
 use App\Http\Controllers\OptionController;
 use App\Http\Controllers\TicketController;
@@ -83,6 +84,10 @@ Route::middleware([UserMiddleware::class])->group(function () {
     Route::delete('/polls/{id}', [PollController::class, 'destroy'])->name('polls.destroy');
     Route::post('/polls/answer', [OptionController::class, 'answer'])->name('polls.answer');
 
+    // Requests
+    Route::get('/events/{id}/requests', [RequestController::class, 'getPending'])->name('requests.get_pending')->middleware('auth');
+    Route::post('/requests', [RequestController::class, 'create'])->name('requests.send')->middleware('auth');
+    Route::put('/requests/respond', [RequestController::class, 'respond'])->name('requests.respond')->middleware('auth');
 });
 
 Route::get('/blocked', [UserController::class, 'blocked'])->name('blocked');
