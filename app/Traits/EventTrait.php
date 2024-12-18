@@ -57,6 +57,7 @@ trait EventTrait
         $event = Event::find($id);
         $privacy = $request->has('private');
         
+        $old_event = $event;
 
         $event->update([
             'name' => $request->input('name'),
@@ -66,6 +67,11 @@ trait EventTrait
             'capacity' => $request->input('capacity') ?: null,
             'private' => $privacy,
         ]);
+
+        foreach ($event->attendees as $attendee) {
+            $calendar = new \App\Providers\GoogleCalendarServiceProvider($attendee->id);
+            $calendar->updateEvent($old_event, $event);
+        }
 
         for ($i = 0; $i < count($event->images()->get()); $i++) {
             $checkbox = $request->input('carousel-delete-'.$i);

@@ -79,6 +79,36 @@ class GoogleCalendarServiceProvider extends ServiceProvider
         return "failed_to_remove_from_calendar";
     }
 
+    public function updateEvent(Event $old_event, Event $new_event) {
+        if ($this->calendar_service == null) return "no_google";
+
+        $time_min = $old_event->date_time->subHour()->toDateTime()->format(\DateTime::RFC3339);
+
+        $opt_params = [
+            'timeMin' => $time_min,
+        ];
+        $events = $this->calendar_service->events->listEvents('primary', $opt_params);
+
+        foreach ($events as $to_update) {
+            if ($to_update->getSummary() == $old_event->name) {
+                $start = new \Google_Service_Calendar_EventDateTime();
+                $start->setDateTime($new_event->date_time->toDateTime()->format(\DateTime::RFC3339));
+                $end = new \Google_Service_Calendar_EventDateTime();
+                $end->setDateTime($new_event->date_time->add(new \DateInterval('PT2H'))->toDateTime()->format(\DateTime::RFC3339));
+
+                $to_update->setSummary($new_event->name);
+                $to_update->setLocation($new_event->location);
+                $to_update->setStart($start);
+                $to_update->setEnd($end);
+
+                $this->calendar_service->events->update('primary', $to_update->getId(), $to_update);
+                return "updated_in_calendar";
+            }
+        }
+
+        return "failed_to_update_in_calendar";
+    }
+
     /**
      * Register services.
      */
