@@ -203,6 +203,8 @@ class EventController extends Controller
         $day = $request->input('day');
         $month = $request->input('month');
         $year = $request->input('year');
+        $sort = $request->input('sort');
+        $sort_order = $request->input('sort_order');
         $tags = Tag::all();
 
         // Select all public events
@@ -253,6 +255,16 @@ class EventController extends Controller
             $eventsQuery->whereYear('date_time', $year);
         }
 
+        if ($sort === 'date') {
+            $eventsQuery->orderBy('date_time', in_array($sort_order, ['asc', 'desc']) ? $sort_order : 'asc');
+        } elseif ($sort === 'attendees') {
+            $eventsQuery->orderBy('attendees_count', in_array($sort_order, ['asc', 'desc']) ? $sort_order : 'desc');
+        } elseif ($sort === 'name') {
+            $eventsQuery->orderBy('name', in_array($sort_order, ['asc', 'desc']) ? $sort_order : 'desc');
+        } elseif ($sort === 'location') {
+            $eventsQuery->orderBy('location', in_array($sort_order, ['asc', 'desc']) ? $sort_order : 'desc');
+        }
+
         $events = $eventsQuery->paginate(6)->appends([
             'query' => $query,
             'tags' => $tagsChecked,
@@ -262,6 +274,8 @@ class EventController extends Controller
             'year' => $year,
             'day' => $day,
             'private' => $private,
+            'sort' => $sort,
+            'sort_order' => $sort_order,
         ]);
         
         return view('pages.search_results', compact(
@@ -275,6 +289,8 @@ class EventController extends Controller
             'month',
             'year',
             'day',
+            'sort',
+            'sort_order',
         ));        
     }
 

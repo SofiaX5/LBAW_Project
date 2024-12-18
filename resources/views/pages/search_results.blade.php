@@ -109,6 +109,42 @@
                 </select>
             </div>
         </div>
+
+        <div class="filter-group">
+            <label>Sort results by:</label>
+            <div class="d-flex justify-content-around align-items-center">
+                <div class="form-check">
+                    <input type="radio" class="form-check-input" name="sort" id="sort-relevance" value="" {{ old('sort', $sort) === null ? 'checked' : '' }}>
+                    <label class="form-check-label fs-5" for="sort-relevance">Relevance</label>
+                </div>
+                <div class="form-check">
+                    <input type="radio" class="form-check-input" name="sort" id="sort-date" value="date" {{ old('sort', $sort) === 'date' ? 'checked' : '' }}>
+                    <label class="form-check-label fs-5" for="sort-date">Date</label>
+                </div>
+                <div class="form-check">
+                    <input type="radio" class="form-check-input" name="sort" id="sort-attendees" value="attendees" {{ old('sort', $sort) === 'attendees' ? 'checked' : '' }}>
+                    <label class="form-check-label fs-5" for="sort-attendees">Attendees</label>
+                </div>
+                <div class="form-check">
+                    <input type="radio" class="form-check-input" name="sort" id="sort-name" value="name" {{ old('sort', $sort) === 'name' ? 'checked' : '' }}>
+                    <label class="form-check-label fs-5" for="sort-name">Name</label>
+                </div>
+                <div class="form-check">
+                    <input type="radio" class="form-check-input" name="sort" id="sort-location" value="location" {{ old('sort', $sort) === 'location' ? 'checked' : '' }}>
+                    <label class="form-check-label fs-5" for="sort-location">Location</label>
+                </div>
+            </div>
+            <div class="d-flex justify-content-around align-items-center">
+                <div class="form-check">
+                    <input type="radio" class="form-check-input" name="sort_order" id="sort-asc" value="asc" {{ old('sort_order', $sort_order) === 'asc' ? 'checked' : '' }}>
+                    <label class="form-check-label fs-5" for="sort-asc">Ascending</label>
+                </div>
+                <div class="form-check">
+                    <input type="radio" class="form-check-input" name="sort_order" id="sort-desc" value="desc" {{ old('sort_order', $sort_order) === 'desc' ? 'checked' : '' }}>
+                    <label class="form-check-label fs-5" for="sort-desc">Descending</label>
+                </div>
+            </div>
+        </div>
     </form>
 </div>
 
