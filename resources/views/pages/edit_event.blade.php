@@ -153,7 +153,20 @@
 
                     @if ($event->capacity)
                     <div class="form-group mb-0">
-                        <label for="capacity">Capacity:</label>
+                        <label for="capacity" class="d-flex gap-6 align-items-center">
+                            Capacity
+                            <span class="contextual-help-parent">
+                                <svg class="w-[20px] h-[20px] text-gray-800 dark:text-white contextual-help-subject" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.529 9.988a2.502 2.502 0 1 1 5 .191A2.441 2.441 0 0 1 12 12.582V14m-.01 3.008H12M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/>
+                                </svg>         
+                                <div class="contextual-help">
+                                    <p><strong class="text-danger">Read Carefully</strong></p>
+                                    <p>This field dictates the capacity of your event.</p>
+                                    <p>If you leave it empty your event will have an unlimited capacity, if that is the case you won't be able to change it later on.</p>
+                                    <p>If you limit the capacity of your event you won't be able to make it unlimited in the future.</p>
+                                </div>
+                            </span>
+                        </label>
                         <input type="number" name="capacity" id="capacity" placeholder="Max number of attendees if wanted" value="{{ $event->capacity }}" min="1" title="This field should be blank if you want your event to have an unlimited capacity">
                         @if ($errors->has('capacity'))
                         <span class="error">
@@ -164,8 +177,21 @@
                     @endif
 
                     @if ($event->capacity)
-                    <div class="form-group" id="price-container" style="margin-left: 20px;">
-                        <label for="price" class="fs-4 mr-6">Ticket Price € </label>
+                    <div class="form-group d-flex" id="price-container" style="display: none; margin-left: 20px;">
+                        <label for="price" class="fs-4 mr-6 d-flex gap-6 align-items-center">
+                            Ticket Price €
+                            <span class="contextual-help-parent">
+                                <svg class="w-[20px] h-[20px] text-gray-800 dark:text-white contextual-help-subject" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.529 9.988a2.502 2.502 0 1 1 5 .191A2.441 2.441 0 0 1 12 12.582V14m-.01 3.008H12M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/>
+                                </svg>         
+                                <div class="contextual-help">
+                                    <p><strong class="text-danger">Read Carefully</strong></p>
+                                    <p>Set the price of your tickets here. </p>
+                                    <p>Every event with a limited capacity has tickets. </p>
+                                    <p>Only a <strong style="color:goldenrod">verified host</strong> can have an event with a price greater than <strong>0 €</strong>.</p>
+                                </div>
+                            </span>
+                        </label>
                         <input type="number" name="price" id="price" value="{{ $event->ticket_price}}" placeholder="Price for each ticket" style="width: 80px;"
                             @if (Auth::guard('admin')->check() || !Auth::user()->verified_host) disabled @endif>
                         @if ($errors->has('price'))

@@ -15,50 +15,52 @@ class AdminController extends Controller
     public function show(string $id)
     {
         $admin = Admin::find($id);
-        //$this->authorize('view', $admin);
-        
-        if ($admin) {
-            return view('pages.admin_profile', ['admin' => $admin]);
-        } else {
-            return redirect()->route('login.form');
+        if (\Auth::guard('admin')->getUser()->can('view',  $admin)) {
+            if ($admin) {
+                return view('pages.admin_profile', ['admin' => $admin]);
+            } else {
+                return redirect()->route('login.form');
+            }
         }
     }
 
     public function edit(string $id)
     {
         $admin = Admin::find($id);
-        //$this->authorize('edit', $admin);
-        return view('pages.editAdminProfile', ['admin' => $admin, 
+        if (\Auth::guard('admin')->getUser()->can('edit',  $admin)) {
+            return view('pages.editAdminProfile', ['admin' => $admin, 
                                        'old' => ['name' => $admin->name, 
                                                  'username' => $admin->username,
                                                  'email' => $admin->email,
                                                  'password' => $admin->password ] ]);
+        }
     }
 
 
     public function update(Request $request, string $id)
     {
         $admin = Admin::find($id);        
-        //$this->authorize('update', $admin);
-        $request->validate([
-            'name' => 'required|string|max:255',
-            'username' => 'required|string|max:255|unique:admin,username,' . $id,
-            'email' => 'required|email|max:255|unique:admin,email,' . $id,
-            'new-password' => 'nullable|min:8|string',
-        ]);
+        if (\Auth::guard('admin')->getUser()->can('update',  $admin)) {
+            $request->validate([
+                'name' => 'required|string|max:255',
+                'username' => 'required|string|max:255|unique:admin,username,' . $id,
+                'email' => 'required|email|max:255|unique:admin,email,' . $id,
+                'new-password' => 'nullable|min:8|string',
+            ]);
 
-        // Update data
-        $admin->name = $request->input('name');
-        $admin->username= $request->input('username'); 
-        $admin->email = $request->input('email');
+            // Update data
+            $admin->name = $request->input('name');
+            $admin->username= $request->input('username'); 
+            $admin->email = $request->input('email');
 
-        if (!empty($request->input('new-password'))) {
-            $admin->password = Hash::make($request->input('new-password'));
-        }
+            if (!empty($request->input('new-password'))) {
+                $admin->password = Hash::make($request->input('new-password'));
+            }
 
-        $admin->save();
-        return redirect()->route('admin.profile.show', ['id' => $admin->id])
-                        ->with('success', 'Profile updated successfully!');
+            $admin->save();
+            return redirect()->route('admin.profile.show', ['id' => $admin->id])
+                            ->with('success', 'Profile updated successfully!');
+    }
     }
 
 }

@@ -12,22 +12,6 @@ use App\Interfaces\UserInterface;
 class CommentPolicy
 {
     /**
-     * Determine whether the user can view any models.
-     */
-    public function viewAny(UserInterface $user): bool
-    {
-        //
-    }
-
-    /**
-     * Determine whether the user can view the model.
-     */
-    public function view(UserInterface $user, Comment $comment): bool
-    {
-        //
-    }
-
-    /**
      * Determine whether the user can create models.
      */
     public function create(UserInterface $user, Event $event): bool
@@ -75,7 +59,7 @@ class CommentPolicy
     public function reply(UserInterface $user, Comment $comment) : bool {
         
         if ($user->isAdmin()) return false;
-        // sleep(3);
+
         $event = Event::find($comment->event_id);
         $is_attendee = $event->attendees()->where('attendee_id', '=', $user->id)->first() != NULL;
         $is_host = $event->host_id == $user->id;

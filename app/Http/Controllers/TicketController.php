@@ -67,6 +67,8 @@ class TicketController extends Controller
         if ($event) {
             $event->removeAttendee($ticket->buyer_id);
         }
+        $calendar = new \App\Providers\GoogleCalendarServiceProvider($user_id);
+        $google = $calendar->removeEvent($event);
         return redirect()->back()->with('success', 'Ticket refunded with success.');
     }
 
