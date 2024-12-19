@@ -17,6 +17,10 @@ $requests = $event->requests();
     <div class="events-container p-5">
         <h1 class="fs-1 fw-bold mb-6"> Attendees </h1>
 
+        <div class="pagination-container fs-4 pl-6 ml-6 pr-6 mr-6 mt-6 mb-6">
+            {{ $attendees->links('pagination::bootstrap-5') }}
+        </div>
+
         @if (count($attendees) > 0)
             <table class="table table-striped">
                 <thead>

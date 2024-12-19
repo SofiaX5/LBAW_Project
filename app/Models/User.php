@@ -8,6 +8,7 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Laravel\Socialite\Facades\Socialite;
 
 use App\Interfaces\UserInterface;
 
@@ -28,6 +29,8 @@ class User extends Authenticatable implements UserInterface
         'email',
         'password',
         'google_id',
+        'access_token',
+        'refresh_token',
     ];
 
     /**
@@ -85,7 +88,19 @@ class User extends Authenticatable implements UserInterface
                     ->where('date_time', '<', now())
                     ->groupBy('event_id')
                     ->havingRaw('COUNT(attendee_id) > ?', [1000]);
-            })
-            ->exists();
+            })->exists();
+    }
+
+    public function getAccessToken() {
+        return $this->access_token;
+    }
+    
+    public function refresh_token() {
+        $driver = Socialite::driver('google')->refreshToken($this->refresh_token);
+        $this->update([
+            'access_token' => $driver->token,
+            'refresh_token' => $driver->refreshToken,
+        ]);
+        $this->save();
     }
 }

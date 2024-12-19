@@ -89,6 +89,12 @@
     border-radius: 10px;
 }
 
+
+#success-message {
+    display: flex;
+    flex-direction: column;
+}
+
 .stop-button {
     width: 130px;
     height: 35px;

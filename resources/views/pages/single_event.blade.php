@@ -125,7 +125,7 @@
                                                 @endif
                                             @endif
                                         </button>
-                                        <p id="success-message" class="position absolute h3 text-success"> </p>
+                                        <div id="success-message" class="position absolute h3"></div>
                                     </form>
                                 </div>
                             @endif
@@ -285,12 +285,112 @@
             </div>
         @endif
 
-        @if (Auth::check() && $is_attendee)
-        <div id="second-container" class="container-content d-flex p-5 gap-6">
-            <div class="w-50"> 
+        @if (Auth::check() && ($is_attendee || $event->host_id == $user_id))
+        <div id="second-container" class="d-flex gap-6">
+            <div id="poll-container" class="container-content d-flex flex-column p-5 gap-6 w-50" style="display: {{(Auth::guard('admin')->check() || $is_attendee || $event->host_id == $user_id) ? 'block' : 'none'}}">
+                <h3 class="fs-1 fw-bold"> Polls </h3>
+                @if ($event->polls->count() != 0)
+                <div class="events-container">
+                    <div class="row row-cols-1 row-cols-sm-1 row-cols-md-3 row-cols-lg-4 g-5">
+                        @forelse($event->polls as $poll)
+                            <div class="card poll-answers" id="poll-{{ $poll->id }}-answers" style="display: {{(Auth::guard('admin')->check() || $poll->answered($user_id) || $event->host_id == $user_id) ? 'block' : 'none'}}">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <h1 class="card-title fs-2 pb-6 poll-title">{{ $poll->question }}</h1>
+                                    {{-- Policy seems not to work for admins --}}
+                                    @can('delete', $poll)
+                                        @if(Auth::guard('admin')->check())
+                                            <form action="{{ route('admin.polls.destroy', ['id' => $poll->id]) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this poll?');">
+                                        @else
+                                            <form action="{{ route('polls.destroy', ['id' => $poll->id]) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this poll?');">
+                                        @endif
+                                            {{ csrf_field() }}
+                                            @method('DELETE')
+                                            <button type="submit" class="button delete-button delete-poll-button d-flex justify-content-center align-items-center pl-4 pr-4">
+                                                <svg class="w-[20px] h-[20px]" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                                                    <path stroke="white" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M5 7h14m-9 3v8m4-8v8M10 3h4a1 1 0 0 1 1 1v3H9V4a1 1 0 0 1 1-1ZM6 7h12v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V7Z"/>
+                                                </svg>
+                                            </button>
+                                        </form>
+                                    @endcan
+                                </div>
+                                @php
+                                    $totalVotes = $poll->results->sum('answers_count');
+                                @endphp
+                                @foreach($poll->options as $option)
+                                    @php
+                                        $percentage = $totalVotes > 0
+                                            ? round(($option->answers_count / $totalVotes) * 100)
+                                            : 0;
+                                    @endphp
+                                    <div option-id="{{ $option->id }}" class="d-flex align-items-center mb-2">
+                                        <span class="me-2">{{ $option->name }}</span>
+                                            <div class="progress flex-grow-1" style="height: 20px;">
+                                                <div class="progress-bar poll-bar" role="progressbar" style="width: {{ $percentage }}%;" aria-valuenow="{{ $percentage }}" aria-valuemin="0" aria-valuemax="100"> {{ $percentage }}% </div>
+                                            </div>
+                                        <span class="total ms-2">{{ $option->answers_count }} votes</span>
+                                    </div>
+                                @endforeach
+                            </div>
+                            <div class="card poll" id="poll-{{ $poll->id }}" style="display: {{(!(Auth::guard('admin')->check() || $poll->answered($user_id)|| $event->host_id == $user_id)) ? 'block' : 'none'}}">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <h1 class="card-title fs-2 pt-1 poll-title poll-title-interactive">{{ $poll->question }}</h1>
+                                </div>
+                                @foreach ($poll->options as $option)
+                                    <div>
+                                        <button class="poll-option-button" id="option-{{ $option->id }}" value="{{ $option->id }}">
+                                            {{ $option->name }}
+                                        </button>
+                                    </div>
+                                @endforeach
+                            </div>
+                        @empty
+                        @endforelse
+                    </div>
+                </div>
+                @else
+                    <p class="fs-4">No polls created for this event yet.</p>
+                @endif 
+
+                @can('createPoll', $event)
+                    <div id="create-poll" class="d-flex flex-column justify-content-center align-items-center mt-6 p-6">
+                        <div class="col-md-8">
+                            <h1 class="fs-2 fw-bold text-center mb-5">Create a New Poll</h1>
+                            <form id="poll-form" method="POST" action="{{ route('polls.store') }}">
+                                {{ csrf_field() }}
+                                <input type="hidden" name="event_id" value="{{ $event->id }}">
+
+                                <div class="mb-6">
+                                    <label for="question" class="form-label">Poll Question:</label>
+                                    <input type="text" class="form-control @error('question') is-invalid @enderror" id="question" name="question" required>
+                                    @error('question')
+                                        <div class="invalid-feedback">{{ $message }}</div>
+                                    @enderror
+                                </div>
+
+                                <div id="options-section" class="mb-3">
+                                    <label class="form-label">Options:</label>
+                                    <div class="input-group mb-2">
+                                        <input type="text" class="form-control @error('options.*') is-invalid @enderror" name="options[]" placeholder="Add" required>
+                                    </div>
+                                    <div class="input-group mb-2">
+                                        <input type="text" class="form-control @error('options.*') is-invalid @enderror" name="options[]" placeholder="Add" required>
+                                    </div>
+                                    <div id="poll-buttons" class="d-flex gap-6 justify-content-between mt-3">
+                                        <button type="button" id="add-option" class="button">Add Option</button> 
+                                        <button type="button" id="remove-option" class="button delete-button" style="display: none">Remove Option</button>
+                                        <button type="submit" class="button">Create Poll</button>
+                                    </div>
+                                    @error('options.*')
+                                        <div class="invalid-feedback">{{ $message }}</div>
+                                    @enderror
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                @endcan
             </div>
 
-            <div id="comments-container" class="d-flex flex-column gap-3 w-50">
+            <div id="comments-container" class="container-content d-flex flex-column p-5 gap-6 w-50">
                 <div class="d-flex align-items-center gap-6">
                     <h3 class="fs-1 fw-bold">Comments</h3>
                     <p id="comment-number" class="fs-3 medium mt-1"> {{ $event->comments()->count(); }}</p>
@@ -341,109 +441,6 @@
             </div>
         </div>
         @endif
-
-        <div id="poll-container" class=" flex-column gap-5" style="display: {{(Auth::guard('admin')->check() || $is_attendee || $event->host_id == $user_id) ? 'block' : 'none'}}">
-            <div class="container-content p-5">
-                <h1 class="fs-2 fw-bold"> Polls </h3>
-                <div class="events-container">
-                    <div class="row row-cols-1 row-cols-sm-1 row-cols-md-3 row-cols-lg-4 g-5 p-4">
-                        @forelse($event->polls as $poll)
-                            <div class="card poll-answers" id="poll-{{ $poll->id }}-answers" style="display: {{(Auth::guard('admin')->check() || $poll->answered($user_id) || $event->host_id == $user_id) ? 'block' : 'none'}}">
-                                <div class="d-flex justify-content-between align-items-center">
-                                    <h1 class="card-title fs-2 pt-1 poll-title">{{ $poll->question }}</h1>
-                                    {{-- Policy seems not to work for admins --}}
-                                    @can('delete', $poll)
-                                        @if(Auth::guard('admin')->check())
-                                            <form action="{{ route('admin.polls.destroy', ['id' => $poll->id]) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this poll?');">
-                                        @else
-                                            <form action="{{ route('polls.destroy', ['id' => $poll->id]) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this poll?');">
-                                        @endif
-                                            {{ csrf_field() }}
-                                            @method('DELETE')
-                                            <button type="submit" class="button delete-button delete-poll-button mt-2">
-                                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="white" class="bi bi-trash" viewBox="0 0 16 16">
-                                                <path d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0z"/>
-                                                <path d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4zM2.5 3h11V2h-11z"/>
-                                                </svg>
-                                            </button>
-                                        </form>
-                                    @endcan
-                                </div>
-                                @php
-                                    $totalVotes = $poll->results->sum('answers_count');
-                                @endphp
-                                @foreach($poll->options as $option)
-                                    @php
-                                        $percentage = $totalVotes > 0
-                                            ? round(($option->answers_count / $totalVotes) * 100)
-                                            : 0;
-                                    @endphp
-                                    <div option-id="{{ $option->id }}" class="d-flex align-items-center mb-2">
-                                        <span class="me-2">{{ $option->name }}</span>
-                                            <div class="progress flex-grow-1" style="height: 20px;">
-                                                <div class="progress-bar poll-bar" role="progressbar" style="width: {{ $percentage }}%;" aria-valuenow="{{ $percentage }}" aria-valuemin="0" aria-valuemax="100"> {{ $percentage }}% </div>
-                                            </div>
-                                        <span class="total ms-2">{{ $option->answers_count }} votes</span>
-                                    </div>
-                                @endforeach
-                            </div>
-                            <div class="card poll" id="poll-{{ $poll->id }}" style="display: {{(!(Auth::guard('admin')->check() || $poll->answered($user_id)|| $event->host_id == $user_id)) ? 'block' : 'none'}}">
-                                <div class="d-flex justify-content-between align-items-center">
-                                    <h1 class="card-title fs-2 pt-1 poll-title poll-title-interactive">{{ $poll->question }}</h1>
-                                </div>
-                                @foreach ($poll->options as $option)
-                                    <div>
-                                        <button class="poll-option-button" id="option-{{ $option->id }}" value="{{ $option->id }}">
-                                            {{ $option->name }}
-                                        </button>
-                                    </div>
-                                @endforeach
-                            </div>
-                        @empty
-                            <p>No polls created for this event yet.</p>
-                        @endforelse
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        @can('createPoll', $event)
-            <div id="create-poll" class="row justify-content-center">
-                <div class="col-md-8">
-                    <h1 class="fs-2 fw-bold text-center">Create a New Poll:</h1>
-                    <form id="poll-form" method="POST" action="{{ route('polls.store') }}">
-                        {{ csrf_field() }}
-                        <input type="hidden" name="event_id" value="{{ $event->id }}">
-
-                        <div class="mb-3">
-                            <label for="question" class="form-label">Poll Question:</label>
-                            <input type="text" class="form-control @error('question') is-invalid @enderror" id="question" name="question" required>
-                            @error('question')
-                                <div class="invalid-feedback">{{ $message }}</div>
-                            @enderror
-                        </div>
-
-                        <div id="options-section" class="mb-3">
-                            <label class="form-label">Options:</label>
-                            <div class="input-group mb-2">
-                                <input type="text" class="form-control @error('options.*') is-invalid @enderror" name="options[]" placeholder="Add" required>
-                            </div>
-                            <div class="input-group mb-2">
-                                <input type="text" class="form-control @error('options.*') is-invalid @enderror" name="options[]" placeholder="Add" required>
-                            </div>
-                            <button type="button" id="add-option" class="button">Add Option</button>
-                            <button type="button" id="remove-option" class="button delete-button" style="display: none">Remove Option</button>
-                            @error('options.*')
-                                <div class="invalid-feedback">{{ $message }}</div>
-                            @enderror
-                        </div>
-
-                        <button type="submit" class="button">Create Poll</button>
-                    </form>
-                </div>
-            </div>
-        @endcan
-
     @else
         <div class="container-content d-flex h-75 text-center align-items-center justify-content-center">
             <div class="m-auto">
@@ -468,11 +465,13 @@
     function buttonSwitch(button, message) {
         document.getElementById("join-leave-event").textContent = button;
         var message_box = document.getElementById("success-message");
-        message_box.textContent = message;
+        message_box.innerHTML = message;
         message_box.style.display = "flex";
+        message_box.style.flexDirection = "column";
+        
         setTimeout(function() {
             message_box.style.display = "none";
-        }, 2000); 
+        }, 3000); 
     }
 
     async function handleInvite(e) {
@@ -664,15 +663,20 @@
                             const sendInviteButton = document.getElementById('sendInviteButton');
                             sendInviteButton.addEventListener('click', handleInvite)
                         }
-                        list_attendees_container.innerHTML += list_attendees_button;
-                        buttonSwitch("Leave Event", "You have successfully joined this event.");
+                        list_attendees_container.innerHTML = list_attendees_button;
+                        message = "<p style=\"color: green;\">You have successfully joined this event.</p>";
+                        if (response['google'] == 'added_to_calendar') message += "<p style=\"color: green;\">We added this event to your Google Calendar.</p>";
+                        buttonSwitch("Leave Event", message);
                         new_comment.style.display = "block";
                         comments.style.display = "block";
                         polls.style.display = "block";
                     } else {
                         document.getElementById("list-attendees-container").remove();
                         inviteSection.innerHTML = ``;
-                        buttonSwitch("Join Event", "You have successfully left this event.");
+                        message = "<p style=\"color: green;\">You have successfully left this event.</p>";
+                        if (response['google'] == 'removed_from_calendar') message += "<p style=\"color: green;\">We removed this event from your Google Calendar.</p>";
+                        else if (response['google'] == 'failed_to_remove_from_calendar') message += "<p style=\"color: red;\">Sorry. We couldn't remove this event from your Google Calendar. :(</p>";
+                        buttonSwitch("Join Event", message);
                         new_comment.style.display = "none";
                         comments.style.display = "none";
                         polls.style.display = "none";
@@ -825,6 +829,7 @@
             })
         })
 
+        if (document.getElementById('add-option') != null) {
         document.getElementById('add-option').addEventListener('click', function() {
             const optionsSection = document.getElementById('options-section');
             const inputGroup = document.createElement('div');
@@ -838,33 +843,37 @@
             input.required = true;
 
             inputGroup.appendChild(input);
-            optionsSection.insertBefore(inputGroup, document.getElementById('add-option'));
+            optionsSection.insertBefore(inputGroup, document.getElementById('poll-buttons'));
 
-            if (optionsSection.children.length - 3 > 2) {
+            if (optionsSection.children.length - 2 > 2) {
                 document.getElementById('remove-option').style.display = 'block';
             }
-            if (optionsSection.children.length - 3 >= 6) {
+            if (optionsSection.children.length - 2 >= 6) {
                 document.getElementById('add-option').style.display = 'none';
             }
         });
+        }
 
+        if (document.getElementById('remove-option') != null) {
         document.getElementById('remove-option').addEventListener('click', function() {
             const optionsSection = document.getElementById('options-section');
 
-            if (optionsSection.children.length - 3 <= 2) {
+            if (optionsSection.children.length - 2 <= 2) {
                 return;
             }
             optionsSection.removeChild(optionsSection.children[optionsSection.children.length - 3]);
 
-            if (optionsSection.children.length - 3 <= 2) {
+            if (optionsSection.children.length - 2 <= 2) {
                 document.getElementById('remove-option').style.display = 'none';
             }
-            if (optionsSection.children.length - 3 < 6) {
+            if (optionsSection.children.length - 2 < 6) {
                 document.getElementById('add-option').style.display = 'block';
             }
         });
+        }
 
         var new_comment_button = document.querySelector('#new-comment-button');
+        console.log(new_comment_button);
         new_comment_button.addEventListener('click', () => {
             var form = document.querySelector('#new-comment-form');
             form.action = "{{ route('comments.store') }}";

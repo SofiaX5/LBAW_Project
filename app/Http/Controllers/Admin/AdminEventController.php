@@ -61,6 +61,10 @@ class AdminEventController extends Controller
 
         // Delete event
         try {
+            foreach ($event->attendees as $attendee) {
+                $calendar = new \App\Providers\GoogleCalendarServiceProvider($attendee->id);
+                $calendar->removeEvent($event);
+            }
             $event->delete();
             return redirect()->route('admin.events.index')
                              ->with('success', 'Event deleted with sucess.');

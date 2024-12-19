@@ -36,7 +36,9 @@ CREATE TABLE users (
     verified_host BOOLEAN NOT NULL DEFAULT false,
     blocked BOOLEAN NOT NULL DEFAULT false,
     google_id VARCHAR,
-    remember_token TEXT
+    remember_token TEXT,
+    access_token VARCHAR,
+    refresh_token VARCHAR
 );
 
 CREATE TABLE event (
