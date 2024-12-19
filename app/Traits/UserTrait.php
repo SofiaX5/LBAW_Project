@@ -6,6 +6,7 @@ use App\Models\User;
 use App\Traits\ImageTrait;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Auth;
 
 
 trait UserTrait
@@ -13,6 +14,11 @@ trait UserTrait
     public function ShowUserAccount(int $id) {
         $user = User::find($id);
         if ($user) {
+            if ($id == Auth::user()->id) {
+                $eventsAttend = $user->futureEvents()->withCount('attendees')->get();
+                $eventsAttended = $user->pastEvents()->withCount('attendees')->get();
+                return view('pages.profile', ['user' => $user, 'error' => false, 'eventsAttend' => $eventsAttend, 'eventsAttended' => $eventsAttended]);
+            }
             return view('pages.profile', ['user' => $user, 'error' => false]);    
         } else {
             return view('pages.profile', ['user' => $user, 'error' => true]); 
