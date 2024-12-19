@@ -29,7 +29,7 @@
             <div class="d-flex flex-wrap gap-2">
                 @foreach ($tags as $tag)
                     <div class="tag">
-                        <input type="checkbox" name="tags[]" value="{{ $tag->id }}" 
+                        <input class="checkboxes" type="checkbox" name="tags[]" value="{{ $tag->id }}" 
                             {{ in_array($tag->id, old('tags', $tagsChecked)) ? 'checked' : '' }}>
                         <p class="fs-5 fw-bold">{{ $tag->name }}</p>
                     </div>

@@ -9,7 +9,7 @@ document.addEventListener('DOMContentLoaded', function() {
     toggleSortOrder(sortValue !== '');
 });
 
-document.getElementById('apply-filters').addEventListener('click', function () {
+function refresh() {
     const form = document.getElementById('filter-form');
     const formData = new FormData(form);
 
@@ -35,4 +35,29 @@ document.getElementById('apply-filters').addEventListener('click', function () {
         .catch(error => {
             console.error('There was a problem with the fetch operation:', error);
         });
+}
+
+
+const form = document.getElementById('filter-form');
+document.getElementById('apply-filters').addEventListener('click', refresh);
+form.addEventListener('input', refresh);
+form.addEventListener('change', refresh);
+
+
+document.addEventListener('DOMContentLoaded', () => {
+    const tags = document.querySelectorAll('.tag');
+
+    tags.forEach(tag => {
+        const checkbox = tag.querySelector('input[type="checkbox"]');
+        
+        if (checkbox.checked) {
+            tag.classList.add('selected');
+        }
+
+        tag.addEventListener('click', () => {
+            checkbox.checked = !checkbox.checked;
+            tag.classList.toggle('selected', checkbox.checked);
+            refresh()
+        });
+    });
 });
