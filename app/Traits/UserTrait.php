@@ -14,7 +14,7 @@ trait UserTrait
     public function ShowUserAccount(int $id) {
         $user = User::find($id);
         if ($user) {
-            if ($id == Auth::user()->id) {
+            if (!Auth::guard('admin')->check() && $id == Auth::user()->id) {
                 $eventsAttend = $user->futureEvents()->withCount('attendees')->get();
                 $eventsAttended = $user->pastEvents()->withCount('attendees')->get();
                 return view('pages.profile', ['user' => $user, 'error' => false, 'eventsAttend' => $eventsAttend, 'eventsAttended' => $eventsAttended]);

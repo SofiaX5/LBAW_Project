@@ -10,8 +10,8 @@
     <link href="{{ url('css/user.css') }}" rel="stylesheet">
     <script src="{{ asset('js/calendar.js') }}" defer></script>
     <script>
-    const eventsAttend = @json($eventsAttend);
-    const eventsAttended = @json($eventsAttended);
+    const eventsAttend = @json(isset($eventsAttend) ? $eventsAttend : []);
+    const eventsAttended = @json(isset($eventsAttended) ? $eventsAttended : []);
     </script>
 </head>
 

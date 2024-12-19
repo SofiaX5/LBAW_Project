@@ -46,9 +46,9 @@
                         <tr>
                             <td class="fs-4 p-3">
                                 @if (empty($user->image->url))
-                                    <img id="profile-img" width="70" height="70" src="/icons/profile.png" alt="Profile Image">
+                                    <img class="profile-img-big" width="70" height="70" src="/icons/profile.png" alt="Profile Image">
                                 @else
-                                    <img id="profile-img" width="70" height="70" src="{{ asset('images/' . $user->image->url) }}" alt="Profile Image">
+                                    <img class="profile-img-big custom-img-big" width="70" height="70" src="{{ asset('storage/' . $user->image->url) }}" alt="Profile Image">
                                 @endif
                             </td>
                             <td class="fs-4 p-3">{{ $user->name }}</td>

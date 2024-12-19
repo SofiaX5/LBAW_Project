@@ -45,7 +45,7 @@
             @endif
         </div>
 
-        <div id="tag-new" class="create-tag ">
+        <div id="tag-new" class="create-tag">
             <h2 class="fs-2 fw-bold mt-2 mb-4">Create New Tag</h2>
             <form method="POST" action="{{ route('admin.tags.create') }}" class="ml-6 pl-6 mr-6 pr-6">
                 @csrf
