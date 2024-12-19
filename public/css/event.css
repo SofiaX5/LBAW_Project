@@ -2,9 +2,15 @@
 .card {
     width: 100%;
     min-width: 200px;
-    max-width: 400px;
+    max-width: 500px;
     height: 315px;
     overflow: hidden;
+}
+
+.card-text, .card-title {
+    white-space: nowrap; 
+    overflow: hidden; 
+    text-overflow: ellipsis;
 }
 
 .image-container {
@@ -33,7 +39,6 @@
     background-color: #8E64B0;
     border-radius: 10px;
     padding: 10px;
-    align-self: center;
 }
 
 #time p {
@@ -102,6 +107,16 @@
     display: flex;
     gap: 2rem;
     flex-wrap: nowrap;
+}
+
+.m-roulette {
+    margin-top: 1rem;
+}
+
+@media (max-width: 700px) {
+    .m-roulette {
+        margin-top: 4rem;
+    }
 }
 
 

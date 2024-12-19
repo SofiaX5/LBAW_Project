@@ -92,7 +92,7 @@
 
         <footer class="footer fixed-bottom">
             <h2> &copy; GatherGo </h2>
-            <a href="{{ route('contacts') }}""> Contacts </a>
+            <a href="{{ route('contacts') }}"> Contacts </a>
         </footer>
     </body>
 </html>

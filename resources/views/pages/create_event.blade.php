@@ -3,7 +3,7 @@
 
 <head>
     <link href="{{ url('css/event.css') }}" rel="stylesheet">
-    <script src="{{ asset('js/create_event.js') }}" defer ></script>
+    <script src="{{ asset('js/create_edit_event.js') }}" defer ></script>
 </head>
 
 
