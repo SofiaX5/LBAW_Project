@@ -12,22 +12,6 @@ use App\Interfaces\UserInterface;
 class CommentPolicy
 {
     /**
-     * Determine whether the user can view any models.
-     */
-    public function viewAny(UserInterface $user): bool
-    {
-        //
-    }
-
-    /**
-     * Determine whether the user can view the model.
-     */
-    public function view(UserInterface $user, Comment $comment): bool
-    {
-        //
-    }
-
-    /**
      * Determine whether the user can create models.
      */
     public function create(UserInterface $user, Event $event): bool
