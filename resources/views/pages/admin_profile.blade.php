@@ -37,8 +37,12 @@
         <div id="profile-buttons" class="d-flex flex-column">
             @if (Auth::guard('admin')->check())
                 <div class="d-flex">
-                    <a class="button ml-2 mr-2" href="{{ route('admin.profile.edit', ['id' => Auth::guard('admin')->user()->id]) }}"> Edit profile </a> 
-                    <a class="button ml-2 mr-2" href="{{ route('logout') }}"> Logout </a> 
+                    {{-- @cannot('edit', $admin) --}}
+                    @if (Auth::guard('admin')->id() == $admin->id)
+                    <a class="button ml-2 mr-2" href="{{ route('admin.profile.edit', ['id' => $admin->id]) }}"> Edit profile </a> 
+                    <a class="button ml-2 mr-2" href="{{ route('logout') }}"> Logout </a>
+                    @endif
+                    {{-- @endcan --}}
                 </div>
             @endif
         </div>

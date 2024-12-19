@@ -13,7 +13,8 @@ class AdminEventController extends Controller
 
     public function index(Request $request){
         $query = $request->input('query'); 
-
+        
+        // \Auth::guard('admin')->getUser()->can('index');
         if (!empty($query)) { // FTS 
             $modifiedQuery = implode(' | ', array_map(function ($term) {
                 return $term . ':*';
@@ -39,20 +40,20 @@ class AdminEventController extends Controller
 
     public function show(string $id)
     {
-        \Auth::guard('admin')->getUser()->can('view', Event::find($id));
-        return $this->ShowEvent($id); // Use of the event trait
+        if (\Auth::guard('admin')->getUser()->can('view', Event::find($id)))
+            return $this->ShowEvent($id); // Use of the event trait
     }
 
     public function edit(string $id)
     {   
-        \Auth::guard('admin')->getUser()->can('edit', Event::find($id));
-        return $this->EditEvent($id); // Use of the event trait
+        if (\Auth::guard('admin')->getUser()->can('edit', Event::find($id)))
+            return $this->EditEvent($id); // Use of the event trait
     }
 
     public function update(Request $request, string $id)
     {
-        \Auth::guard('admin')->getUser()->can('update', Event::find($id));
-        return $this->UpdateEvent($request, $id); // Use of the event trait
+        if (\Auth::guard('admin')->getUser()->can('update', Event::find($id)))
+            return $this->UpdateEvent($request, $id); // Use of the event trait
     }
 
     public function destroy(string $id)
@@ -60,19 +61,20 @@ class AdminEventController extends Controller
         $event = Event::find($id);
         if (!$event) return redirect()->route('admin.events.index')->with('error', 'Event not found.');
 
-        \Auth::guard('admin')->getUser()->can('delete', $event);
-        // Delete event
-        try {
-            foreach ($event->attendees as $attendee) {
-                $calendar = new \App\Providers\GoogleCalendarServiceProvider($attendee->id);
-                $calendar->removeEvent($event);
+        if (\Auth::guard('admin')->getUser()->can('delete', $event)) {
+            // Delete event
+            try {
+                foreach ($event->attendees as $attendee) {
+                    $calendar = new \App\Providers\GoogleCalendarServiceProvider($attendee->id);
+                    $calendar->removeEvent($event);
+                }
+                $event->delete();
+                return redirect()->route('admin.events.index')
+                                ->with('success', 'Event deleted with sucess.');
+            } catch (\Exception $e) {
+                return redirect()->route('admin.events.index')
+                                ->with('error', 'An error occurred while deleting the event.');
             }
-            $event->delete();
-            return redirect()->route('admin.events.index')
-                             ->with('success', 'Event deleted with sucess.');
-        } catch (\Exception $e) {
-            return redirect()->route('admin.events.index')
-                             ->with('error', 'An error occurred while deleting the event.');
         }
     }
 }
