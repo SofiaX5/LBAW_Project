@@ -9,6 +9,7 @@
 <head>
     <link href="{{ url('css/event.css') }}" rel="stylesheet">
     <link href="{{ url('css/single_event.css') }}" rel="stylesheet">
+    <script src="{{ asset('js/create_edit_event.js') }}" defer ></script>
 </head>
 
 @section('title', '{{ $event->name }}')
@@ -151,8 +152,8 @@
                     </div>
 
                     @if ($event->capacity)
-                    <div class="form-group">
-                        <label for="capacity">
+                    <div class="form-group mb-0">
+                        <label for="capacity" class="d-flex gap-6 align-items-center">
                             Capacity
                             <span class="contextual-help-parent">
                                 <svg class="w-[20px] h-[20px] text-gray-800 dark:text-white contextual-help-subject" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
@@ -178,7 +179,6 @@
                     @if ($event->capacity)
                     <div class="form-group d-flex" id="price-container" style="display: none; margin-left: 20px;">
                         <label for="price" class="fs-4 mr-6 d-flex gap-6 align-items-center">
-                        {{-- <label for="price" style="font-size: 1em;" > --}}
                             Ticket Price €
                             <span class="contextual-help-parent">
                                 <svg class="w-[20px] h-[20px] text-gray-800 dark:text-white contextual-help-subject" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
@@ -186,14 +186,14 @@
                                 </svg>         
                                 <div class="contextual-help">
                                     <p><strong class="text-danger">Read Carefully</strong></p>
-                                    <p>This field dictates the price of your event.</p>
-                                    <p>Every event with a limited capacity has tickets</p>
-                                    <p>Only a <strong style="color:goldenrod">verified host</strong> can have an event with a price greater than <strong>0</strong>.</p>
+                                    <p>Set the price of your tickets here. </p>
+                                    <p>Every event with a limited capacity has tickets. </p>
+                                    <p>Only a <strong style="color:goldenrod">verified host</strong> can have an event with a price greater than <strong>0 €</strong>.</p>
                                 </div>
                             </span>
                         </label>
-                        <input type="number" name="price" id="price" value="0" placeholder="Price for each ticket" style="width: 80px;"
-                            @if (!Auth::user()->verified_host) disabled @endif>
+                        <input type="number" name="price" id="price" value="{{ $event->ticket_price}}" placeholder="Price for each ticket" style="width: 80px;"
+                            @if (Auth::guard('admin')->check() || !Auth::user()->verified_host) disabled @endif>
                         @if ($errors->has('price'))
                             <span class="error">{{ $errors->first('price') }}</span>
                         @endif

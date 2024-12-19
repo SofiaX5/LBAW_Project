@@ -3,7 +3,7 @@
 
 <head>
     <link href="{{ url('css/event.css') }}" rel="stylesheet">
-    <script src="{{ asset('js/create_event.js') }}" defer ></script>
+    <script src="{{ asset('js/create_edit_event.js') }}" defer ></script>
 </head>
 
 
@@ -79,9 +79,9 @@
                                 </svg>         
                                 <div class="contextual-help">
                                     <p><strong class="text-danger">Read Carefully</strong></p>
-                                    <p>This field dictates the capacity of your event.</p>
-                                    <p>If you leave it empty your event will have an unlimited capacity, if that is the case you won't be able to change it later on.</p>
-                                    <p>If you limit the capacity of your event you won't be able to make it unlimited in the future.</p>
+                                    <p>Set your event's capacity here. </p> 
+                                    <p>Leaving it blank makes it unlimited and setting a limit means there will be tickets for your event. </p>
+                                    <p>After creating the event, you can't change from unlimited to limited or vice-versa.</p>
                                 </div>
                             </span>
                         </label>
@@ -102,9 +102,9 @@
                                 </svg>         
                                 <div class="contextual-help">
                                     <p><strong class="text-danger">Read Carefully</strong></p>
-                                    <p>This field dictates the price of your event.</p>
-                                    <p>Every event with a limited capacity has tickets</p>
-                                    <p>Only a <strong style="color:goldenrod">verified host</strong> can have an event with a price greater than <strong>0</strong>.</p>
+                                    <p>Set the price of your tickets here. </p>
+                                    <p>Every event with a limited capacity has tickets. </p>
+                                    <p>Only a <strong style="color:goldenrod">verified host</strong> can have an event with a price greater than <strong>0 €</strong>.</p>
                                 </div>
                             </span>
                         </label>

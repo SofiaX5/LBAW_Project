@@ -16,9 +16,9 @@
     </div>
 
     <div class="events-container d-flex flex-column justify-content-center" id="event-container2" style="overflow: hidden;">
-        <div class="d-flex justify-content-between mr-2 mt-2 ml-2 mb-3">
-            <h1 class="fs-1 fw-bold text-light">Roulette</h1>
-            <span id="selector-indicator" class="fs-1">▼</span>
+        <div class="d-flex justify-content-between mr-2 mt-2 ml-2">
+            <h1 class="fs-1 fw-bold text-light mt-6">Roulette</h1>
+            <span id="selector-indicator" class="m-roulette fs-1 mb-3">▼</span>
             <button class="button w-[150px]" id="spin-button">Spin</button>
         </div>
         <div class="row row-cols-1 row-cols-sm-1 row-cols-md-3 row-cols-lg-4 g-5">

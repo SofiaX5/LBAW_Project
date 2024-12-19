@@ -46,6 +46,13 @@
 }
 
 /* Tags */
+#tag-new {
+    background-color: #FBFBFB;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    padding: 1rem;
+    max-height: 230px;
+}
 @media (max-width: 770px) {
     #tag-table, #tag-new  {
         width: 100%;
