@@ -49,6 +49,7 @@ Route::get('/home', [EventController::class, 'index'])->name('home');
 // Static Pages
 Route::get('/about_us', [StaticController::class, 'about_us'])->name('about_us');
 Route::get('/contacts', [StaticController::class, 'contacts'])->name('contacts');
+Route::get('/unauthorized', [StaticController::class, 'unauthorized'])->name('unauthorized');
 
 Route::middleware([UserMiddleware::class])->group(function () {
     // User
@@ -64,9 +65,9 @@ Route::middleware([UserMiddleware::class])->group(function () {
     Route::get('/user/notifications', [NotificationController::class, 'showUserNotifications'])->name('users.notifications');
 
     // Invites
-    Route::get('/invites', [InviteController::class, 'getPending'])->name('invites.get_pending')->middleware('auth');
-    Route::post('/invites', [InviteController::class, 'create'])->name('invites.send')->middleware('auth');
-    Route::put('/invites/respond', [InviteController::class, 'respond'])->name('invites.respond')->middleware('auth');
+    Route::get('/invites', [InviteController::class, 'getPending'])->name('invites.get_pending');
+    Route::post('/invites', [InviteController::class, 'create'])->name('invites.send');
+    Route::put('/invites/respond', [InviteController::class, 'respond'])->name('invites.respond');
 
     // Comments
     Route::post('/comments', [CommentController::class, 'store'])->name('comments.store');
@@ -85,9 +86,9 @@ Route::middleware([UserMiddleware::class])->group(function () {
     Route::post('/polls/answer', [OptionController::class, 'answer'])->name('polls.answer');
 
     // Requests
-    Route::get('/events/{id}/requests', [RequestController::class, 'getPending'])->name('requests.get_pending')->middleware('auth');
-    Route::post('/requests', [RequestController::class, 'create'])->name('requests.send')->middleware('auth');
-    Route::put('/requests/respond', [RequestController::class, 'respond'])->name('requests.respond')->middleware('auth');
+    Route::get('/events/{id}/requests', [RequestController::class, 'getPending'])->name('requests.get_pending');
+    Route::post('/requests', [RequestController::class, 'create'])->name('requests.send');
+    Route::put('/requests/respond', [RequestController::class, 'respond'])->name('requests.respond');
 });
 
 Route::get('/blocked', [UserController::class, 'blocked'])->name('blocked');

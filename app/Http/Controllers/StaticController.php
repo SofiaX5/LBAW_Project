@@ -15,4 +15,9 @@ class StaticController extends Controller
     {
         return view('pages.contacts');
     }
+
+    public function unauthorized()
+    {
+        return view('pages.unauthorized');
+    }
 }

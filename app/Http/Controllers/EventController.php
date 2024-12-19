@@ -19,7 +19,16 @@ class EventController extends Controller
     
     public function index()
     {
-        $this->authorize('index', Event::class);
+        if (\Auth::guard('admin')->check()) {
+            $user_check = \Auth::guard('admin')->getUser();
+        } else {
+            $user_check = Auth::user();
+        }       
+        if ($user_check) {
+            if ($user_check->cannot('index',  Event::class)) {
+                return redirect()->route('unauthorized');
+            }
+        } 
 
         $upcomingEvents = Event::withCount('attendees')
                                 ->where('date_time', '>=', now())
@@ -40,13 +49,38 @@ class EventController extends Controller
 
 
     public function create(){
-        $this->authorize('create', Event::class);
+        if (\Auth::guard('admin')->check()) {
+            $user_check = \Auth::guard('admin')->getUser();
+        } else {
+            $user_check = Auth::user();
+        } 
+
+        if ($user_check) {
+            if ($user_check->cannot('create',  Event::class)) {
+                return redirect()->route('unauthorized');
+            }
+        } else {
+            return redirect()->route('unauthorized');
+        }
+
         $tags = Tag::all();
         return view('pages.create_event', compact('tags'));
     }
 
     public function store(Request $request){
-        $this->authorize('create', Event::class);
+        if (\Auth::guard('admin')->check()) {
+            $user_check = \Auth::guard('admin')->getUser();
+        } else {
+            $user_check = Auth::user();
+        } 
+
+        if ($user_check) {
+            if ($user_check->cannot('create',  Event::class)) {
+                return redirect()->route('unauthorized');
+            }
+        } else {
+            return redirect()->route('unauthorized');
+        }
 
         $request->validate([
             'name' => 'required|string|max:250',
@@ -124,7 +158,20 @@ class EventController extends Controller
         $event = Event::find($id);
         if (!$event) return redirect()->route('events.show', ['id' => $event->id])->with('error', 'Event not found.');
 
-        $this->authorize('update', $event);
+        if (\Auth::guard('admin')->check()) {
+            $user_check = \Auth::guard('admin')->getUser();
+        } else {
+            $user_check = Auth::user();
+        } 
+
+        if ($user_check) {
+            if ($user_check->cannot('update', $event)) {
+                return redirect()->route('unauthorized');
+            }
+        } else {
+            return redirect()->route('unauthorized');
+        }
+
         return $this->UpdateEvent($request, $id);
     }
 
@@ -133,13 +180,38 @@ class EventController extends Controller
         $event = Event::find($id);
         if (!$event) return redirect()->route('users.events', ['id' => Auth::user()->id])->with('error', 'Event not found.');
         
-        $this->authorize('delete', $event);
+        if (\Auth::guard('admin')->check()) {
+            $user_check = \Auth::guard('admin')->getUser();
+        } else {
+            $user_check = Auth::user();
+        } 
+
+        if ($user_check) {
+            if ($user_check->cannot('delete', $event)) {
+                return redirect()->route('unauthorized');
+            }
+        } else {
+            return redirect()->route('unauthorized');
+        }
 
         $now = new \DateTime();
         $nowPlus24Hours = $now->add(new \DateInterval('PT24H'));
     
         if ($event->date_time > $nowPlus24Hours) { // Delete if event is not in the next 24 hours
-            $this->authorize('delete', $event);
+            if (\Auth::guard('admin')->check()) {
+                $user_check = \Auth::guard('admin')->getUser();
+            } else {
+                $user_check = Auth::user();
+            } 
+    
+            if ($user_check) {
+                if ($user_check->cannot('delete',  $event)) {
+                    return redirect()->route('unauthorized');
+                }
+            } else {
+                return redirect()->route('unauthorized');
+            }
+
             try {
                 foreach ($event->attendees as $attendee) {
                     $calendar = new \App\Providers\GoogleCalendarServiceProvider($attendee->id);
@@ -188,7 +260,19 @@ class EventController extends Controller
         $event = Event::find($id);
         if (!$event) return redirect()->route('users.events', ['id' => Auth::user()->id])->with('error', 'Event not found.');
 
-        $this->authorize('changeAttendance', $event);
+        if (\Auth::guard('admin')->check()) {
+            $user_check = \Auth::guard('admin')->getUser();
+        } else {
+            $user_check = Auth::user();
+        } 
+
+        if ($user_check) {
+            if ($user_check->cannot('changeAttendance',  $event)) {
+                return redirect()->route('unauthorized');
+            }
+        } else {
+            return redirect()->route('unauthorized');
+        }
 
         $calendar = new \App\Providers\GoogleCalendarServiceProvider($attendee_id);
         $google = $calendar->removeEvent($event);
@@ -310,7 +394,19 @@ class EventController extends Controller
     }
 
     public function report(Request $request, $id){
-        //$this->authorize('report', $event);
+        /*if (\Auth::guard('admin')->check()) {
+            $user_check = \Auth::guard('admin')->getUser();
+        } else {
+            $user_check = Auth::user();
+        } 
+
+        if ($user_check) {
+            if ($user_check->cannot('report',  $event)) {
+                return redirect()->route('unauthorized');
+            }
+        } else {
+            return redirect()->route('unauthorized');
+        }*/
 
         $validatedData = $request->validate([
             'message' => 'required|string|max:1000',
@@ -334,7 +430,19 @@ class EventController extends Controller
             "error" => "This event does not exist.",
         ]);
 
-        $this->authorize('changeAttendance', $event);
+        if (\Auth::guard('admin')->check()) {
+            $user_check = \Auth::guard('admin')->getUser();
+        } else {
+            $user_check = Auth::user();
+        } 
+
+        if ($user_check) {
+            if ($user_check->cannot('changeAttendance',  $event)) {
+                return redirect()->route('unauthorized');
+            }
+        } else {
+            return redirect()->route('unauthorized');
+        }
         
         $attendee = $event->attendees()->where('attendee_id', '=', (int)$user_id)->first() == NULL;
         $joined = false;

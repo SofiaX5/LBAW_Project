@@ -22,7 +22,16 @@ class CommentController extends Controller
         ]);
 
         $event = Event::find($request->event_id);
-        $this->authorize('create', $event);
+
+        if (\Auth::guard('admin')->check()) {
+            $user_check = \Auth::guard('admin')->getUser();
+        } else {
+            $user_check = Auth::user();
+        } 
+
+        if ($user_check->cannot('create',  $event)) {
+            return redirect()->route('unauthorized');
+        }
 
         $comment = Comment::create([
             'author_id' => $request->author_id,
@@ -50,7 +59,15 @@ class CommentController extends Controller
         $comment = Comment::find($id);
         if (!$comment) return redirect()->back()->with('error', 'Comment not found.');
 
-        $this->authorize('update', $comment);
+        if (\Auth::guard('admin')->check()) {
+            $user_check = \Auth::guard('admin')->getUser();
+        } else {
+            $user_check = Auth::user();
+        } 
+
+        if ($user_check->cannot('update',  $comment)) {
+            return redirect()->route('unauthorized');
+        }
 
         $comment->update([
             'content' => $request->new_comment,
@@ -68,7 +85,15 @@ class CommentController extends Controller
         $comment = Comment::find($id);
         if (!$comment) return redirect()->back()->with('error', 'Comment not found.');
 
-        $this->authorize('delete', $comment);
+        if (\Auth::guard('admin')->check()) {
+            $user_check = \Auth::guard('admin')->getUser();
+        } else {
+            $user_check = Auth::user();
+        } 
+
+        if ($user_check->cannot('delete',  $comment)) {
+            return redirect()->route('unauthorized');
+        }
 
         if (!empty($comment->image->url)) {
             ImageTrait::destroyImage($comment->image->url);
@@ -95,7 +120,15 @@ class CommentController extends Controller
         $comment = Comment::find($id);
         if (!$comment) return redirect()->back()->with('error', 'Comment not found.');
 
-        $this->authorize('vote', $comment);
+        if (\Auth::guard('admin')->check()) {
+            $user_check = \Auth::guard('admin')->getUser();
+        } else {
+            $user_check = Auth::user();
+        } 
+
+        if ($user_check->cannot('vote',  $comment)) {
+            return redirect()->route('unauthorized');
+        }
 
         $user = Auth::user();
 
@@ -121,7 +154,15 @@ class CommentController extends Controller
         $comment = Comment::find($id);
         if (!$comment) return redirect()->back()->with('error', 'Comment not found.');
         
-        $this->authorize('reply', $comment);
+        if (\Auth::guard('admin')->check()) {
+            $user_check = \Auth::guard('admin')->getUser();
+        } else {
+            $user_check = Auth::user();
+        } 
+
+        if ($user_check->cannot('reply',  $comment)) {
+            return redirect()->route('unauthorized');
+        }
 
         $reply = Comment::create([
             'author_id' => $request->author_id,

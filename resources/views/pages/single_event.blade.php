@@ -41,7 +41,6 @@
         @endphp
     @else
         @php
-            dd($prefix);
             $user_id = -1;
             $is_attendee = false;
             $prefix = '';

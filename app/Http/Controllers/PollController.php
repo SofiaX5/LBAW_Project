@@ -39,7 +39,15 @@ class PollController extends Controller
             'options.*' => 'required|string|max:255'
         ]);
 
-        $this->authorize('createPoll', Event::findOrFail($request->event_id));
+        if (\Auth::guard('admin')->check()) {
+            $user_check = \Auth::guard('admin')->getUser();
+        } else {
+            $user_check = Auth::user();
+        } 
+
+        if ($user_check->cannot('createPoll',  Event::findOrFail($validated['event_id']))) {
+            return redirect()->route('unauthorized');
+        }
 
         $poll = Poll::create($validated);
         // This should probably be done in OptionController, but it works so whatever
@@ -81,7 +89,17 @@ class PollController extends Controller
     public function destroy(int $id)
     {
         $poll = Poll::findOrFail($id);
-        $this->authorize('delete', $poll);
+
+        if (\Auth::guard('admin')->check()) {
+            $user_check = \Auth::guard('admin')->getUser();
+        } else {
+            $user_check = Auth::user();
+        } 
+
+        if ($user_check->cannot('delete',  $comment)) {
+            return redirect()->route('unauthorized');
+        }
+
         $poll->delete();
 
         return redirect()->back()->with('success', 'Poll deleted successfully!');
