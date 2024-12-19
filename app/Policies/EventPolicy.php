@@ -60,21 +60,7 @@ class EventPolicy
         }
         return $auth_user->id == $event->host_id && !((new \DateTime()) > $event->date_time);
     }
-
-    public function isAttendee(UserInterface $auth_user, Event $event) {
-        if ($auth_user->isAdmin()) {
-            return false;
-        }
-        return $event->attendees()->where('attendee_id', '=', $auth_user->id)->first() != NULL;
-    }
-
-    public function notHost(UserInterface $auth_user, Event $event) {
-        if ($auth_user->isAdmin()) {
-            return false;
-        }
-        return $auth_user->id != $event->host_id;
-    }
-
+    
     public function view(?UserInterface $auth_user, Event $event) {
         if ($auth_user?->isAdmin()) {
             return true;
