@@ -2,15 +2,16 @@
 
 <head>
     <link href="{{ url('css/event.css') }}" rel="stylesheet">
+    <script src="{{ asset('js/search_events.js') }}" defer ></script>
 </head>
 
 @section('content')
 <section class="d-flex gap-3">
     <div class="container-content w-25 p-5">
-        <form method="GET" action="{{ route('events.search') }}">
+        <form method="GET" id="filter-form" action="{{ route('events.search') }}">
         <div class="d-flex justify-content-between align-items-center">
             <h1 class="fs-2 fw-bold">Filters</h1>
-            <button type="submit" class="button d-flex align-items-center h-[35px] fs-5 mt-6 ml-6">Apply</button>
+            <button type="button" id="apply-filters" class="button d-flex align-items-center h-[35px] fs-5 mt-6 ml-6">Apply</button>
         </div>
 
         <div class="filter-group">
@@ -28,7 +29,7 @@
             <div class="d-flex flex-wrap gap-2">
                 @foreach ($tags as $tag)
                     <div class="tag">
-                        <input type="checkbox" name="tags[]" value="{{ $tag->id }}" 
+                        <input class="checkboxes" type="checkbox" name="tags[]" value="{{ $tag->id }}" 
                             {{ in_array($tag->id, old('tags', $tagsChecked)) ? 'checked' : '' }}>
                         <p class="fs-5 fw-bold">{{ $tag->name }}</p>
                     </div>
@@ -149,38 +150,8 @@
     </form>
 </div>
 
-    <div class="container-content w-75 p-5">
-        @if ($events->isEmpty())
-            <h1 class="fs-2 fw-bold"> No events found matching your search criteria. </h1>
-        @else
-            @if (empty($query))
-                <h1 class="fs-2 fw-bold"> Search Results </h1>
-            @else
-                <h1 class="fs-2 fw-bold"> Search Results for "{{ $query }}" </h1>
-            @endif
-            <div class="pagination-container fs-4 mt-3 mb-3">
-                {{ $events->links('pagination::bootstrap-5') }}
-            </div>
-            
-            <div class="row row-cols-1 row-cols-sm-1 row-cols-md-2 row-cols-lg-3 g-5">
-                @foreach ($events as $event)
-                    @include('partials.eventCard', ['event' => $event])
-                @endforeach
-            </div>
-            
-        @endif
+    <div class="container-content w-75 p-5" id="search-results">
+        @include('partials.eventResults', ['events' => $events, 'query' => $query ?? ''])
+    </div>
+
 @endsection
-
-@push('scripts')
-    <script defer>
-        function toggleSortOrder(enable) {
-            document.getElementById('sort-asc').disabled = !enable;
-            document.getElementById('sort-desc').disabled = !enable;
-        }
-
-        // Initial call to set the correct state on page load
-        document.addEventListener('DOMContentLoaded', function() {
-            const sortValue = document.querySelector('input[name="sort"]:checked').value;
-            toggleSortOrder(sortValue !== '');
-        });
-    </script>
