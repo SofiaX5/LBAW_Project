@@ -98,7 +98,7 @@ class UserController extends Controller
             'message' => 'required|string',
         ]);
         Report::create([
-            'reporter_id' => auth()->id(),
+            'reported_id' => auth()->id(),
             'message' => $validatedData['message'],
             'type' => 'Verified Host',
             'status' => 'Pending',
@@ -115,7 +115,7 @@ class UserController extends Controller
         ]);
 
         Report::create([
-            'reporter_id' => auth()->id(),
+            'reported_id' => auth()->id(),
             'message' => $validated['message'],
             'type' => 'Appeal Unblock',
             'status' => 'Pending',
