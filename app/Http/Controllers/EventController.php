@@ -288,20 +288,25 @@ class EventController extends Controller
             'sort_order' => $sort_order,
         ]);
         
-        return view('pages.search_results', compact(
-            'events', 
-            'query', 
-            'private', 
-            'tags', 
-            'tagsChecked', 
-            'timing', 
-            'capacity',
-            'month',
-            'year',
-            'day',
-            'sort',
-            'sort_order',
-        ));        
+        $events = $eventsQuery->paginate(6)->appends($request->all());
+        if ($request->ajax()) {
+            return view('partials.eventResults', ['events' => $events])->render();
+        }
+    // Resposta normal
+    return view('pages.search_results', compact(
+        'events', 
+        'query', 
+        'private', 
+        'tags', 
+        'tagsChecked', 
+        'timing', 
+        'capacity',
+        'month',
+        'year',
+        'day',
+        'sort',
+        'sort_order',
+    ));       
     }
 
     public function report(Request $request, $id){

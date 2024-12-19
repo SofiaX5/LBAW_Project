@@ -38,6 +38,8 @@ class TicketController extends Controller
         if ($event) {
             $event->addAttendee($ticket->buyer_id);
         }
+        $calendar = new \App\Providers\GoogleCalendarServiceProvider(Auth::user()->id);
+        $google = $calendar->addEvent($event);
         return redirect()->back()->with('success', 'Ticket purchased with success.');
     }
 
