@@ -23,35 +23,39 @@
         </div>
     </div>
 @else
-    @if (Auth::check())
-        @php
-            $user_id = Auth::user()->id;
+    @php
+        $user_id = -1;
+        $is_attendee = false;
+        $prefix = '';
+        $new_comment = "none";
+        $comments = "none";
+        $is_old = (new \DateTime()) > $event->date_time;
+        $is_host = false;
+        $is_admin = false;
+        if (Auth::check() || Auth::guard('admin')->check()) {
+            $user_id = Auth::user() == null ? Auth::guard('admin')->getUser()->id : Auth::user()->id;
             $is_attendee = $event->attendees()->where('attendee_id', '=', $user_id)->first() != NULL;
             $prefix = '';
-            $new_comment = "none";
-            $comments = "none";
+        
+            if (Auth::check()) {
+                $is_host = $user_id == $event->host_id;
+            }
+
             if ($is_attendee || $user_id == $event->host_id) {
                 $new_comment = "block";
                 $comments = "block";
             }
-            if (Auth::user()->isAdmin()) {
+
+            if (Auth::guard('admin')->check()) {
                 $prefix = 'admin.';
                 $comments = "block";
+                $is_host = false;
+                $is_attendee = false;
+                $is_admin = true;
             }
-        @endphp
-    @else
-        @php
-            $user_id = -1;
-            $is_attendee = false;
-            $prefix = '';
-            $new_comment = "none";
-            $comments = "none";
-        @endphp
-    @endif
-    @php
-        $is_old = (new \DateTime()) > $event->date_time;
+        }
     @endphp
-    @can('view', $event)
+    @if ($is_admin || !$event->private || $is_attendee || $is_host)
         <div id="event-container" class="d-flex flex-md-row flex-sm-column flex-column justify-content-around gap-6">
             <div id="event-left" class="d-flex flex-column gap-6">
                 @if (count($event->images()->get()) == 0)
@@ -102,7 +106,7 @@
                 @endif
                 
                 <div id="event-buttons" class="d-flex justify-content-evenly w-100">
-                    @can('notHost', $event)
+                    @if (!$is_host)
                         @if (Auth::check())
                             @if(!$is_old)
                                 <div>
@@ -112,13 +116,13 @@
                                         <input type="hidden" name="user_id" id="user_id" value="{{ $user_id }}">
                                         <button id="join-leave-event" class="button">
                                             @if($event->capacity)
-                                                @cannot('isAttendee', $event)
+                                                @if (!$is_attendee)
                                                     Buy Ticket
                                                 @else
                                                     Refund Ticket
                                                 @endif
                                             @else
-                                                @cannot('isAttendee', $event)
+                                                @if (!$is_attendee)
                                                     Join Event
                                                 @else
                                                     Leave Event
@@ -136,10 +140,10 @@
                                 <div><a class="button" href="{{ route('login.form') }}"> Join Event </a></div>
                             @endif
                         @endif
-                    @endcan
-                    @can('manageAttendees', $event)
+                    @endif
+                    @if ($is_host)
                         <div><a id="b" class="button" href="{{ route('events.manage_attendees', ['id' => $event->id]) }}"> Manage Attendees </a></div>
-                    @endcan
+                    @endif
                 </div>
 
                 <div id="report-modal" class="report" style="display: none;">
@@ -285,7 +289,7 @@
             </div>
         @endif
 
-        @if (Auth::check() && ($is_attendee || $event->host_id == $user_id))
+        @if ((Auth::check() && ($is_attendee || $event->host_id == $user_id)) || Auth::guard('admin')->check())
         <div id="second-container" class="d-flex gap-6">
             <div id="poll-container" class="container-content d-flex flex-column p-5 gap-6 w-50" style="display: {{(Auth::guard('admin')->check() || $is_attendee || $event->host_id == $user_id) ? 'block' : 'none'}}">
                 <h3 class="fs-1 fw-bold"> Polls </h3>
@@ -296,13 +300,8 @@
                             <div class="card poll-answers" id="poll-{{ $poll->id }}-answers" style="display: {{(Auth::guard('admin')->check() || $poll->answered($user_id) || $event->host_id == $user_id) ? 'block' : 'none'}}">
                                 <div class="d-flex justify-content-between align-items-center">
                                     <h1 class="card-title fs-2 pb-6 poll-title">{{ $poll->question }}</h1>
-                                    {{-- Policy seems not to work for admins --}}
-                                    @can('delete', $poll)
-                                        @if(Auth::guard('admin')->check())
-                                            <form action="{{ route('admin.polls.destroy', ['id' => $poll->id]) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this poll?');">
-                                        @else
-                                            <form action="{{ route('polls.destroy', ['id' => $poll->id]) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this poll?');">
-                                        @endif
+                                    @if (($is_admin || $is_host) && !$is_old)
+                                        <form action="{{ route($prefix .'polls.destroy', ['id' => $poll->id]) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this poll?');">
                                             {{ csrf_field() }}
                                             @method('DELETE')
                                             <button type="submit" class="button delete-button delete-poll-button d-flex justify-content-center align-items-center pl-4 pr-4">
@@ -311,7 +310,7 @@
                                                 </svg>
                                             </button>
                                         </form>
-                                    @endcan
+                                    @endif
                                 </div>
                                 @php
                                     $totalVotes = $poll->results->sum('answers_count');
@@ -351,7 +350,7 @@
                     <p class="fs-4">No polls created for this event yet.</p>
                 @endif 
 
-                @can('createPoll', $event)
+                @if ($is_host)
                     <div id="create-poll" class="d-flex flex-column justify-content-center align-items-center mt-6 p-6">
                         <div class="col-md-8">
                             <h1 class="fs-2 fw-bold text-center mb-5">Create a New Poll</h1>
@@ -387,7 +386,7 @@
                             </form>
                         </div>
                     </div>
-                @endcan
+                @endif
             </div>
 
             <div id="comments-container" class="container-content d-flex flex-column p-5 gap-6 w-50">
@@ -450,7 +449,7 @@
                 <p id="requestMessage" class="mb-1"></p>
             </div>
         </div>
-    @endcan
+    @endif
 
     <article class="post" id="post1">
         <button class="not-clicked" onclick="notification(1, 'teste')">Like!</button>

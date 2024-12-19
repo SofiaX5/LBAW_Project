@@ -20,10 +20,6 @@ document.addEventListener("DOMContentLoaded", function () {
   window.addEventListener('resize', adjustLayout);
 });
 
-
-/* Tags */
-
-
 /* Notifications */
 function encodeForAjax(data) {
     if (data == null) return null;

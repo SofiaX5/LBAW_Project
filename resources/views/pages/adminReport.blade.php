@@ -9,9 +9,10 @@
             @if ($report->status == 'Resolved')
                 <p id="solved" class="card-text custom-tag fs-3 mb-3"><strong>Report solved by:</strong> {{ $report->admin->name }}</p>
             @endif
-
+            @if ($report->type == 'User' || $report->type == 'Event')
             <p class="card-text fs-3"><strong>Reporter:</strong> {{ $report->reporter ? $report->reporter->name : 'Unknown' }}</p>
-            @if ($report->type == 'User')
+            @endif
+            @if ($report->type != 'Event')
                 <p class="card-text fs-3"><strong>Reported:</strong> {{ $report->reported ? $report->reported->name : 'Unknown' }}</p>
             @endif
             <div class="d-flex gap-6 mb-2">

@@ -85,7 +85,7 @@ class AdminReportController extends Controller
         $report = Report::find($id);
         if (!$report) return redirect()->route('admin.reports.index')->with('error', 'Report not found.');      
 
-        $user = $report->reporter;
+        $user = $report->reported;
         $this->unblockUser($user);
 
         return $this->solveReport($id);
@@ -96,7 +96,7 @@ class AdminReportController extends Controller
         $report = Report::find($id);
         if (!$report) return redirect()->back()->with('error', 'Report not found.');  
         
-        $user = $report->reporter;
+        $user = $report->reported;
         if ($user->verified_host) return redirect()->back()
                                         ->with('error', 'User already verified.');
         
