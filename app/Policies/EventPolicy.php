@@ -38,7 +38,7 @@ class EventPolicy
     }
 
     public function edit(UserInterface $auth_user, Event $event)
-    {
+    {   
         if ($auth_user->isAdmin()) {
             return true;
         }
@@ -89,13 +89,11 @@ class EventPolicy
     
     public function index(?UserInterface $auth_user){
         if ($auth_user?->isAdmin()) {
-            return false;
+            return true;
         }
         if (Auth::check() && Auth::user()->blocked){ 
             return false;
         }
         return true;
     }
-
-
 }

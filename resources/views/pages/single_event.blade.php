@@ -23,10 +23,10 @@
         </div>
     </div>
 @else
-    @if (Auth::check())
+    @if (Auth::check() || Auth::guard('admin')->check())
         @php
-            $user_id = Auth::user()->id;
-            $is_attendee = $event->attendees()->where('attendee_id', '=', $user_id)->first() != NULL;
+            $user_id = Auth::user() == null ? Auth::guard('admin')->getUser()->id : Auth::user()->id;
+            $is_attendee = $event->attendees()->where('attendee_id', '=', $user_id)->first() != NULL && !Auth::guard('admin')->check();
             $prefix = '';
             $new_comment = "none";
             $comments = "none";
@@ -34,13 +34,14 @@
                 $new_comment = "block";
                 $comments = "block";
             }
-            if (Auth::user()->isAdmin()) {
+            if (Auth::guard('admin')->check()) {
                 $prefix = 'admin.';
                 $comments = "block";
             }
         @endphp
     @else
         @php
+            dd($prefix);
             $user_id = -1;
             $is_attendee = false;
             $prefix = '';
@@ -285,7 +286,7 @@
             </div>
         @endif
 
-        @if (Auth::check() && ($is_attendee || $event->host_id == $user_id))
+        @if ((Auth::check() && ($is_attendee || $event->host_id == $user_id)) || Auth::guard('admin')->check())
         <div id="second-container" class="d-flex gap-6">
             <div id="poll-container" class="container-content d-flex flex-column p-5 gap-6 w-50" style="display: {{(Auth::guard('admin')->check() || $is_attendee || $event->host_id == $user_id) ? 'block' : 'none'}}">
                 <h3 class="fs-1 fw-bold"> Polls </h3>
@@ -298,11 +299,11 @@
                                     <h1 class="card-title fs-2 pb-6 poll-title">{{ $poll->question }}</h1>
                                     {{-- Policy seems not to work for admins --}}
                                     @can('delete', $poll)
-                                        @if(Auth::guard('admin')->check())
+                                        {{-- @if(Auth::guard('admin')->check())
                                             <form action="{{ route('admin.polls.destroy', ['id' => $poll->id]) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this poll?');">
-                                        @else
-                                            <form action="{{ route('polls.destroy', ['id' => $poll->id]) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this poll?');">
-                                        @endif
+                                        @else --}}
+                                            <form action="{{ route($prefix .'polls.destroy', ['id' => $poll->id]) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this poll?');">
+                                        {{-- @endif --}}
                                             {{ csrf_field() }}
                                             @method('DELETE')
                                             <button type="submit" class="button delete-button delete-poll-button d-flex justify-content-center align-items-center pl-4 pr-4">
