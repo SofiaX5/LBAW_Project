@@ -39,18 +39,19 @@ class AdminEventController extends Controller
 
     public function show(string $id)
     {
+        \Auth::guard('admin')->getUser()->can('view', Event::find($id));
         return $this->ShowEvent($id); // Use of the event trait
     }
 
     public function edit(string $id)
-    {
-        //$this->authorize('edit', Event::find($id));
+    {   
+        \Auth::guard('admin')->getUser()->can('edit', Event::find($id));
         return $this->EditEvent($id); // Use of the event trait
     }
 
     public function update(Request $request, string $id)
     {
-        //$this->authorize('edit', $event);
+        \Auth::guard('admin')->getUser()->can('update', Event::find($id));
         return $this->UpdateEvent($request, $id); // Use of the event trait
     }
 
@@ -59,6 +60,7 @@ class AdminEventController extends Controller
         $event = Event::find($id);
         if (!$event) return redirect()->route('admin.events.index')->with('error', 'Event not found.');
 
+        \Auth::guard('admin')->getUser()->can('delete', $event);
         // Delete event
         try {
             foreach ($event->attendees as $attendee) {

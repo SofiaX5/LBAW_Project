@@ -38,7 +38,7 @@ class EventPolicy
     }
 
     public function edit(UserInterface $auth_user, Event $event)
-    {
+    {   
         if ($auth_user->isAdmin()) {
             return true;
         }
