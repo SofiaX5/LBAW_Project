@@ -48,23 +48,30 @@ function renderCalendar() {
     const allEvents = [...eventsAttend, ...eventsAttended];
 
     allEvents.forEach(event => {
-        const eventDate = new Date(event.date_time);
-        const year = eventDate.getFullYear();
-        const month = eventDate.getMonth();
-        const day = eventDate.getDate();
-        //const hour = eventDate.getHours();
-        //const minutes = eventDate.getMinutes();
- 
-        if (year === currentDate.getFullYear() && month === currentDate.getMonth()) {
-            const dayElements = calendarDays.querySelectorAll('.calendar-day');
+    const eventDate = new Date(event.date_time);
+    const year = eventDate.getFullYear();
+    const month = eventDate.getMonth();
+    const day = eventDate.getDate();
 
-            dayElements.forEach(dayElement => {
-                if (parseInt(dayElement.textContent) === day) {
-                    dayElement.classList.add('event');
-                }
-            });
-        }
-    });
+    if (year === currentDate.getFullYear() && month === currentDate.getMonth()) {
+        const dayElements = calendarDays.querySelectorAll('.calendar-day');
+
+        dayElements.forEach(dayElement => {
+            if (parseInt(dayElement.textContent) === day) {
+                dayElement.classList.add('event');
+
+                const eventInfo = document.createElement('div');
+                eventInfo.classList.add('event-calendar-info');
+                eventInfo.innerHTML = `
+                    <strong>${event.name}</strong><br>
+                    ${new Date(event.date_time).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                `;
+
+                dayElement.appendChild(eventInfo);
+            }
+        });
+    }
+});
 }
 
 prevMonthButton.addEventListener('click', () => {

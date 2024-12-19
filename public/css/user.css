@@ -151,6 +151,8 @@
     border: 1px solid #ddd;
     text-align: center;
     border-radius: 4px;
+    position: relative;
+    cursor: default;
 }
 .calendar-day.current {
     background-color: #b790d6;
@@ -167,6 +169,7 @@
 }
 .calendar-day.event:hover {
     background-color: #4CA7BB;
+    cursor: pointer;
 }
 .calendar-day.blank {
     background-color: transparent;
@@ -174,7 +177,9 @@
 }
 .calendar-day:hover {
     background-color: #e0e0e0;
-    cursor: pointer;
+}
+.calendar-day.blank:hover {
+    background-color: transparent;
 }
 .weekday {
     font-weight: bold;
@@ -182,4 +187,24 @@
 }
 .today {
     color: white;
+}
+
+.event-calendar-info {
+    display: none;
+    position: absolute;
+    bottom: 60px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #fff;
+    color: #333;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    z-index: 10;
+    width: 200px;
+    text-align: center;
+}
+.calendar-day:hover .event-calendar-info {
+    display: block;
 }
