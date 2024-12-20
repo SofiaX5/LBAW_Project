@@ -3167,8 +3167,6 @@
                 }
             ],
             "time": "2024-12-14T21:12:59+00:00"
-<<<<<<< HEAD
-=======
         },
         {
             "name": "psr/cache",
@@ -3218,7 +3216,6 @@
                 "source": "https://github.com/php-fig/cache/tree/3.0.0"
             },
             "time": "2021-02-03T23:26:27+00:00"
->>>>>>> fb16c8c5e7da51c39fbf7289ed694382a0bd4186
         },
         {
             "name": "psr/cache",
