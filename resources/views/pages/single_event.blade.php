@@ -297,11 +297,11 @@
                 <h3 class="fs-1 fw-bold"> Polls </h3>
                 @if ($event->polls->count() != 0)
                 <div class="events-container">
-                    <div class="row row-cols-1 row-cols-sm-1 row-cols-md-3 row-cols-lg-4 g-5">
+                    <div class="row row-cols-1 row-cols-sm-1 row-cols-md-2 row-cols-lg-3 g-5 p-3">
                         @forelse($event->polls as $poll)
                             <div class="card poll-answers" id="poll-{{ $poll->id }}-answers" style="display: {{(Auth::guard('admin')->check() || $poll->answered($user_id) || $event->host_id == $user_id) ? 'block' : 'none'}}">
                                 <div class="d-flex justify-content-between align-items-center">
-                                    <h1 class="card-title fs-2 pb-6 poll-title">{{ $poll->question }}</h1>
+                                    <h1 class="fs-2 pb-6 poll-title text-center">{{ $poll->question }}</h1>
                                     @if (($is_admin || $is_host) && !$is_old)
                                         <form action="{{ route($prefix .'polls.destroy', ['id' => $poll->id]) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this poll?');">
                                             {{ csrf_field() }}
@@ -334,7 +334,7 @@
                             </div>
                             <div class="card poll" id="poll-{{ $poll->id }}" style="display: {{(!(Auth::guard('admin')->check() || $poll->answered($user_id)|| $event->host_id == $user_id)) ? 'block' : 'none'}}">
                                 <div class="d-flex justify-content-between align-items-center">
-                                    <h1 class="card-title fs-2 pt-1 poll-title poll-title-interactive">{{ $poll->question }}</h1>
+                                    <h1 class="fs-2 pt-1 pb-3 poll-title poll-title-interactive text-center">{{ $poll->question }}</h1>
                                 </div>
                                 @foreach ($poll->options as $option)
                                     <div>

@@ -31,7 +31,7 @@
                 <h1 class="card-title fs-2 pt-1"> {{ $event->name }} </h1>
 
                 @if ($event->private)
-                    <p class="card-text fs-4">Private Event</p>
+                    <p class="card-text fs-3 ml-2 mt-3">Private Event</p>
                 @else
                 <div class="d-flex justify-content-between align-items-start pt-2 pr-3 gap-2">
                     <div class="left d-flex flex-column justify-content-start gap-2 w-[65%]">

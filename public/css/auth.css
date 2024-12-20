@@ -118,10 +118,13 @@
   margin-top: 1rem; 
 }
 .change-button:hover {
-  text-decoration: underline; 
+  text-decoration: underline;
 }
 .link:hover p{
   color: #8E64B0;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
 }
 
 .google-auth {
