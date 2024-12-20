@@ -429,7 +429,7 @@
                 @if ($event->comments->isEmpty())
                     <h3 class="ml-6 fs-2 medium">No Comments</h3>
                 @endif
-                <div id="comment-container" class="ml-2 mr-2 p-1" style="display: {{$comments}}">
+                <div id="comment-container" class="ml-2 mr-2 p-1">
                     <div class="pr-2" id="comments">
                         @forelse ($event->comments()->whereNotIn('id', DB::table('reply')->select('reply_id'))->orderBy('date_time', 'desc')->get() as $comment)
                             @include('partials.comment', $comment)
