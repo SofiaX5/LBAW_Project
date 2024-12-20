@@ -21,10 +21,14 @@
                     <img class="image-forms mb-6" src="/images/default_event.png" alt="Event Banner Image">
 
                     <div class="form-group mt-6 d-flex flex-column">
-                        <span class="contextual-help-parent">
-                            <label for="event_image" class="form-label contextual-help-subject"> Event Images </label>
-                            <div class="contextual-help"><p>For multiple images you must select them all in one go.</p><p>Hold the CTRL key and click on the images you want.</p></div>
-                        </span>
+                        <label for="event_image" class="form-label d-flex align-items-center gap-6">Event Images
+                            <span class="contextual-help-parent">
+                                <svg class="w-[20px] h-[20px] text-gray-800 dark:text-white contextual-help-subject" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.529 9.988a2.502 2.502 0 1 1 5 .191A2.441 2.441 0 0 1 12 12.582V14m-.01 3.008H12M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/>
+                                </svg>
+                                <div class="contextual-help contextual-help-left"><p>For multiple images you must select them all in one go.</p><p>Hold the CTRL key and click on the images you want.</p></div>
+                            </span>
+                        </label>
                         <input type="file" name="event_image[]" id="event_image" class="form-control" multiple>
                     </div>
                 </div>

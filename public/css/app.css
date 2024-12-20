@@ -302,6 +302,11 @@ main > header > .header-content a#button-login {
     font-weight: 550;
     margin: 0;
     right: 0px;
+    width: fit-content;
+  }
+
+  div.contextual-help-left {
+    left: 0px;
   }
 }
 
