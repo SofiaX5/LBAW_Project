@@ -38,6 +38,12 @@ class InviteController extends Controller
             return response()->json(['status' => 'error', 'message' => 'You cannot invite yourself.']);
         }
 
+        // Check if user is already in event
+        $isInviteeInEvent = $event->attendees()->where('attendee_id', $invitee->id)->exists();
+        if ($isInviteeInEvent) {
+            return response()->json(['status' => 'error', 'message' => 'This user is already part of the event.']);
+        }
+
         // Check if an invite already exists
         $existingInvite = Invite::where('inviter_id', $inviter->id)
             ->where('invited_id', $invitee->id)
@@ -72,6 +78,7 @@ class InviteController extends Controller
 
         $invite->update(['status' => $validated['status']]);
 
+        // If accepted add attendee to event
         if ($validated['status'] === 'Accepted') {
             $event = Event::findOrFail($invite->event_id);
             $event->addAttendee($invite->invited_id);
