@@ -235,10 +235,17 @@ class EventController extends Controller
         $event = Event::find($id);
         if (!$event) return redirect()->route('users.events', ['id' => Auth::user()->id])->with('error', 'Event not found.');
         
-        $attendees = $event->attendees()->paginate(20);
+        $attendees = $event->attendees()->paginate(15, ['*'], 'att');
+        $requests = $event->requests()->paginate(10, ['*'], 'req');
+
+        foreach ($requests as $request) {
+            $request->image = User::find($request->id)->image;
+        }
+
         return view('pages.manage_attendees', [
             'event' => $event,
             'attendees' => $attendees,
+            'requests' => $requests,
         ]);
     }
 
