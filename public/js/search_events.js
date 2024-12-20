@@ -53,7 +53,11 @@ document.addEventListener('DOMContentLoaded', () => {
         tag.addEventListener('click', () => {
             checkbox.checked = !checkbox.checked;
             tag.classList.toggle('selected', checkbox.checked);
-            refresh()
+            refresh();
         });
     });
+});
+
+window.addEventListener("pageshow", function () {
+    refresh();
 });
