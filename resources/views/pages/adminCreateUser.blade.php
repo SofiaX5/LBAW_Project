@@ -1,11 +1,15 @@
 @extends('layouts.admin')
 
-@section('content')
-    <div class="form-container">
-        <h1> Create a new user </h1>
+<head>
+    <link href="{{ url('css/user.css') }}" rel="stylesheet">
+</head>
 
-        <form class="form-box" method="POST" action="{{ route('admin.users.store') }}">
+@section('content')
+<section id="create-profile-admin" class="d-flex justify-content-center">
+    <div class="container-content w-75">
+        <form class="form-box p-6" method="POST" action="{{ route('admin.users.store') }}">
             {{ csrf_field() }}
+            <h1 id="title-profile" class="fw-bold mb-6 pb-3"> Create a new user </h1>
 
             <div class="form-group">
                 <label for="name">Name</label>
@@ -52,8 +56,9 @@
                 <input id="password-confirm" type="password" name="password_confirmation" placeholder="Password" required>
             </div>
 
-            <button class="button auth-button" type="submit"> Create </button>
-
+            <div class="d-flex justify-content-center">
+            <button class="button auth-button mt-3 w-[150px]" type="submit"> Create </button>
         </form>
     </div>
+</section>
 @endsection

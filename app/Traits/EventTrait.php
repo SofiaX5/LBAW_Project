@@ -60,10 +60,13 @@ trait EventTrait
         $old_event = $event;
 
         if ($event->capacity && $request->capacity == 0) return redirect()->
-        back()->with('error', 'Cannot change event to unlimited because you are selling tickets');
+            back()->with('error', 'Cannot change event capacity to unlimited because you are selling tickets');
 
         if (!$event->capacity && $request->capacity > 0) return redirect()->
-        back()->with('error', 'Cannot change event to limited because you are not selling tickets');
+            back()->with('error', 'Cannot limit event capacity because you are not selling tickets');
+
+        if (count($event->attendees) > $request->capacity) return redirect()->
+            back()->with('error', 'Cannot reduce capacity bellow the number of attendees');
 
         $event->update([
             'name' => $request->input('name'),

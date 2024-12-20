@@ -40,46 +40,49 @@
     <body>
         <main>
             <header class="header fixed-top">
-                <h1><a href="{{ route('home') }}"><span class="gather">Gather</span><span class="go">Go</span></a></h1>
-            
-                <nav class="navbar">
-                    <h2><a href="{{ route('home') }}">Home</a></h2>
-                    @if (Auth::check()) 
-                        <h2><a href="{{ route('users.events', ['id' => Auth::user()->id]) }}">My events</a></h2>
-                    @endif
-                    <h2><a href="{{ route('about_us') }}">About us</a></h2>
-                </nav>
-
-                <div class="search-container">
-                    <form id="search-form" action="{{ route('events.search') }}" method="GET">
-                        <a id="button-search" href="#" onclick="document.getElementById('search-form').submit(); return false;"> 
-                            <img id="icon-search" class="w-[20px] h-[20px]" src="/icons/search.png" alt="Search Icon">
-                        </a>
-                        <input type="text" name="query" placeholder="Search..." class="search-bar">
-                    </form>
-                </div>
-
-
-                <div class="profile-container">
-                    @if (Auth::check())
-                    <a id="button-notification" href="{{ route('users.notifications') }}"> 
-                        <img id="notification-img" src="/icons/notification.png" alt="Notification Icon">
-                    </a>
-
-                    <a id="button-profile" href="{{ route('users.show', ['id' => Auth::user()->id]) }}"> 
-                        @if (empty(Auth::user()->image->url))
-                            <img class="profile-img" src="/icons/profile.png" alt="Profile Image">
-                        @else
-                            <img id="custom-img" class="profile-img" src="{{ asset('storage/' . Auth::user()->image->url) }}" alt="Profile Image">
+                <button id="hamburger-menu" class="hamburger"> ☰</button>
+                <div id="header-content" class="header-content">
+                    <h1><a href="{{ route('home') }}"><span class="gather">Gather</span><span class="go">Go</span></a></h1>
+                
+                    <nav class="navbar">
+                        <h2><a href="{{ route('home') }}">Home</a></h2>
+                        @if (Auth::check()) 
+                            <h2><a href="{{ route('users.events', ['id' => Auth::user()->id]) }}">My events</a></h2>
                         @endif
-                        
-                        <p>{{ Auth::user()->name }}</p>
-                    </a>
-                    @else 
-                        <a id="button-login" href="{{ route('login.form') }}"> 
-                            Sign in
+                        <h2><a href="{{ route('about_us') }}">About us</a></h2>
+                    </nav>
+
+                    <div class="search-container">
+                        <form id="search-form" action="{{ route('events.search') }}" method="GET">
+                            <a id="button-search" href="#" onclick="document.getElementById('search-form').submit(); return false;"> 
+                                <img id="icon-search" class="w-[20px] h-[20px]" src="/icons/search.png" alt="Search Icon">
+                            </a>
+                            <input type="text" name="query" placeholder="Search..." class="search-bar">
+                        </form>
+                    </div>
+
+
+                    <div class="profile-container">
+                        @if (Auth::check())
+                        <a id="button-notification" href="{{ route('users.notifications') }}"> 
+                            <img id="notification-img" src="/icons/notification.png" alt="Notification Icon">
                         </a>
-                    @endif
+
+                        <a id="button-profile" href="{{ route('users.show', ['id' => Auth::user()->id]) }}"> 
+                            @if (empty(Auth::user()->image->url))
+                                <img class="profile-img" src="/icons/profile.png" alt="Profile Image">
+                            @else
+                                <img id="custom-img" class="profile-img" src="{{ asset('storage/' . Auth::user()->image->url) }}" alt="Profile Image">
+                            @endif
+                            
+                            <p>{{ Auth::user()->name }}</p>
+                        </a>
+                        @else 
+                            <a id="button-login" href="{{ route('login.form') }}"> 
+                                Sign in
+                            </a>
+                        @endif
+                    </div>
                 </div>
             </header>
 
@@ -90,9 +93,9 @@
             @include('partials.notificationPusher')
         </main>
 
-        <footer class="footer fixed-bottom">
+        <footer id="footer-content" class="footer fixed-bottom">
             <h2> &copy; GatherGo </h2>
-            <a href="{{ route('contacts') }}""> Contacts </a>
+            <a href="{{ route('contacts') }}"> Contacts </a>
         </footer>
     </body>
 </html>

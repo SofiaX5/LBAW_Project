@@ -11,17 +11,49 @@
         <form method="GET" id="filter-form" action="{{ route('events.search') }}">
         <div class="d-flex justify-content-between align-items-center">
             <h1 class="fs-2 fw-bold">Filters</h1>
-            <button type="button" id="apply-filters" class="button d-flex align-items-center h-[35px] fs-5 mt-6 ml-6">Apply</button>
+            <button type="button" id="apply-filters" class="" style="display: none;">Apply</button>
+        </div>
+
+        <div class="filter-group d-flex flex-column gap-3">
+            <label>Sort results by:</label>
+            <div class="d-flex flex-wrap justify-content-around align-items-center">
+                <div class="form-check pr-4">
+                    <input type="radio" class="form-check-input" name="sort" id="sort-relevance" value="" {{ old('sort', $sort) === null ? 'checked' : '' }} onclick="toggleSortOrder(false)">
+                    <label class="form-check-label fs-5" for="sort-relevance">Relevance</label>
+                </div>
+                <div class="form-check pr-4">
+                    <input type="radio" class="form-check-input" name="sort" id="sort-date" value="date" {{ old('sort', $sort) === 'date' ? 'checked' : '' }} onclick="toggleSortOrder(true)">
+                    <label class="form-check-label fs-5" for="sort-date">Date</label>
+                </div>
+                <div class="form-check pr-4">
+                    <input type="radio" class="form-check-input" name="sort" id="sort-attendees" value="attendees" {{ old('sort', $sort) === 'attendees' ? 'checked' : '' }} onclick="toggleSortOrder(true)">
+                    <label class="form-check-label fs-5" for="sort-attendees">Attendees</label>
+                </div>
+                <div class="form-check pr-4">
+                    <input type="radio" class="form-check-input" name="sort" id="sort-name" value="name" {{ old('sort', $sort) === 'name' ? 'checked' : '' }} onclick="toggleSortOrder(true)">
+                    <label class="form-check-label fs-5" for="sort-name">Name</label>
+                </div>
+                <div class="form-check pr-4">
+                    <input type="radio" class="form-check-input" name="sort" id="sort-location" value="location" {{ old('sort', $sort) === 'location' ? 'checked' : '' }} onclick="toggleSortOrder(true)">
+                    <label class="form-check-label fs-5" for="sort-location">Location</label>
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-around align-items-center">
+                <div class="form-check">
+                    <input type="radio" class="form-check-input" name="sort_order" id="sort-asc" value="asc" {{ (old('sort_order', $sort_order) === 'asc' || old('sort_order', $sort_order) === null) ? 'checked' : '' }}>
+                    <label class="form-check-label fs-5" for="sort-asc">Ascending</label>
+                </div>
+                <div class="form-check">
+                    <input type="radio" class="form-check-input" name="sort_order" id="sort-desc" value="desc" {{ old('sort_order', $sort_order) === 'desc' ? 'checked' : '' }}>
+                    <label class="form-check-label fs-5" for="sort-desc">Descending</label>
+                </div>
+            </div>
         </div>
 
         <div class="filter-group">
             <label for="query">Search</label>
             <input type="text" name="query" id="query" placeholder="Search..." value="{{ old('query', $query) }}">
-        </div>
-
-        <div class="filter-group">
-            <label for="private">Include Private events</label>
-            <input type="checkbox" name="private" id="private" value="1" {{ old("private", $private) == "1" ? 'checked' : '' }}>
         </div>
 
         <div class="filter-group">
@@ -34,6 +66,24 @@
                         <p class="fs-5 fw-bold">{{ $tag->name }}</p>
                     </div>
                 @endforeach
+            </div>
+        </div>
+
+        <div class="filter-group">
+            <label>Privacy</label>
+            <div class="d-flex justify-content-around align-items-center">
+                <div class="form-check">
+                    <input type="radio" class="form-check-input" name="private" id="private-public" value="public" {{ old('private', $private) === 'public' ? 'checked' : '' }}>
+                    <label class="form-check-label fs-5" for="private-public">Public</label>
+                </div>
+                <div class="form-check">
+                    <input type="radio" class="form-check-input" name="private" id="private-private" value="private" {{ old('private', $private) === 'private' ? 'checked' : '' }}>
+                    <label class="form-check-label fs-5" for="private-private">Private</label>
+                </div>
+                <div class="form-check">
+                    <input type="radio" class="form-check-input" name="private" id="private-both" value="" {{ old('private', $private) === null ? 'checked' : '' }}>
+                    <label class="form-check-label fs-5" for="private-both">Both</label>
+                </div>
             </div>
         </div>
 
@@ -108,43 +158,6 @@
                         </option>
                     @endforeach
                 </select>
-            </div>
-        </div>
-
-        <div class="filter-group">
-            <label>Sort results by:</label>
-            <div class="d-flex justify-content-around align-items-center">
-                <div class="form-check">
-                    <input type="radio" class="form-check-input" name="sort" id="sort-relevance" value="" {{ old('sort', $sort) === null ? 'checked' : '' }} onclick="toggleSortOrder(false)">
-                    <label class="form-check-label fs-5" for="sort-relevance">Relevance</label>
-                </div>
-                <div class="form-check">
-                    <input type="radio" class="form-check-input" name="sort" id="sort-date" value="date" {{ old('sort', $sort) === 'date' ? 'checked' : '' }} onclick="toggleSortOrder(true)">
-                    <label class="form-check-label fs-5" for="sort-date">Date</label>
-                </div>
-                <div class="form-check">
-                    <input type="radio" class="form-check-input" name="sort" id="sort-attendees" value="attendees" {{ old('sort', $sort) === 'attendees' ? 'checked' : '' }} onclick="toggleSortOrder(true)">
-                    <label class="form-check-label fs-5" for="sort-attendees">Attendees</label>
-                </div>
-                <div class="form-check">
-                    <input type="radio" class="form-check-input" name="sort" id="sort-name" value="name" {{ old('sort', $sort) === 'name' ? 'checked' : '' }} onclick="toggleSortOrder(true)">
-                    <label class="form-check-label fs-5" for="sort-name">Name</label>
-                </div>
-                <div class="form-check">
-                    <input type="radio" class="form-check-input" name="sort" id="sort-location" value="location" {{ old('sort', $sort) === 'location' ? 'checked' : '' }} onclick="toggleSortOrder(true)">
-                    <label class="form-check-label fs-5" for="sort-location">Location</label>
-                </div>
-            </div>
-            <br>
-            <div class="d-flex justify-content-around align-items-center">
-                <div class="form-check">
-                    <input type="radio" class="form-check-input" name="sort_order" id="sort-asc" value="asc" {{ (old('sort_order', $sort_order) === 'asc' || old('sort_order', $sort_order) === null) ? 'checked' : '' }}>
-                    <label class="form-check-label fs-5" for="sort-asc">Ascending</label>
-                </div>
-                <div class="form-check">
-                    <input type="radio" class="form-check-input" name="sort_order" id="sort-desc" value="desc" {{ old('sort_order', $sort_order) === 'desc' ? 'checked' : '' }}>
-                    <label class="form-check-label fs-5" for="sort-desc">Descending</label>
-                </div>
             </div>
         </div>
     </form>

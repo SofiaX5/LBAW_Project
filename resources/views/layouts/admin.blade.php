@@ -32,27 +32,30 @@
     </head>
     <body>
         <main>
-            <header class="p-3">
-                <h1><span class="gather">Gather</span><span class="go">Go</span></h1>
+            <header>
+                <button id="hamburger-menu" class="hamburger"> ☰</button>
+                <div id="header-content" class="header-content admin-bar">
+                    <h1><span class="gather">Gather</span><span class="go">Go</span></h1>
 
-                <nav class="navbar">
-                    <h2><a href="{{route('admin.users.index')}}">Users</a></h2>
-                    <h2><a href="{{route('admin.events.index')}}"> Events </a></h2>
-                    <h2><a href="{{route('admin.reports.index')}}"> Reports </a></h2>
-                    <h2><a href="{{route('admin.tags.index')}}"> Tags </a></h2>
-                </nav>
-                
-                <h1 id="admin" class="d-flex justify-content-center">Admin</h1> 
+                    <nav class="navbar">
+                        <h2><a href="{{route('admin.users.index')}}">Users</a></h2>
+                        <h2><a href="{{route('admin.events.index')}}"> Events </a></h2>
+                        <h2><a href="{{route('admin.reports.index')}}"> Reports </a></h2>
+                        <h2><a href="{{route('admin.tags.index')}}"> Tags </a></h2>
+                    </nav>
+                    
+                    <h1 id="admin" class="d-flex justify-content-center">Admin</h1> 
 
-                <div class="profile-container">
-                    <a id="button-profile" href="{{ route('admin.profile.show', ['id' => Auth::guard('admin')->user()->id]) }}"> 
-                        @if (empty(Auth::guard('admin')->user()->image->url))
-                            <img class="profile-img" src="/icons/profile.png" alt="Profile Image">
-                        @else
-                            <img class="profile-img" src="{{ asset('images/' . Auth::guard('admin')->user()->image->url) }}" alt="Profile Image">
-                        @endif
-                        <p>{{ Auth::guard('admin')->user()->name }}</p>
-                    </a>
+                    <div class="profile-container">
+                        <a id="button-profile" href="{{ route('admin.profile.show', ['id' => Auth::guard('admin')->user()->id]) }}"> 
+                            @if (empty(Auth::guard('admin')->user()->image->url))
+                                <img class="profile-img" src="/icons/profile.png" alt="Profile Image">
+                            @else
+                                <img class="profile-img" src="{{ asset('images/' . Auth::guard('admin')->user()->image->url) }}" alt="Profile Image">
+                            @endif
+                            <p>{{ Auth::guard('admin')->user()->name }}</p>
+                        </a>
+                    </div>
                 </div>
             </header>
             <section id="content">

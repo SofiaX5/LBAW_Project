@@ -77,7 +77,7 @@ input[type="text"]:focus, input[type="email"]:focus, input[type="password"]:focu
 }
 
 /* Navigation bar */
-main > header {
+main > header > .header-content {
   display: grid;                             
   grid-template-columns: 1fr 2fr 2fr auto; 
   gap: 30px;
@@ -85,15 +85,16 @@ main > header {
   background-color: #bfe7f7;   
   border-radius: 10px;              
   padding: 0.5rem 1.5rem;                              
-  margin: 0 1.5rem 1.5rem 1.5rem;                          
+  margin: 0 1.5rem 1.5rem 1.5rem;
+  transition: transform 0.3s ease-in-out;                       
 }
-main > header .navbar {
+main > header > .header-content .navbar {
   display: flex;           
   gap: 50px;               
   justify-content: start;
 }
 
-main > header .search-bar {
+main > header > .header-content .search-bar {
   color: #4CA7BB;
   font-size: 1.5rem;
   background-color: #F1F1F1;
@@ -105,17 +106,17 @@ main > header .search-bar {
   width: 100%;
   transition: border-color 0.3s ease;
 }
-main > header .search-bar:focus {
+main > header > .header-content .search-bar:focus {
   border: 1.5px solid #4CA7BB;  
   outline: none;
 }
-main > header .search-bar::placeholder {
+main > header > .header-content .search-bar::placeholder {
   color: #4CA7BB;
 }
-main > header .search-container {
+main > header > .header-content .search-container {
   position:relative;
 }
-main > header #icon-search {
+main > header > .header-content #icon-search {
   position: absolute;
   z-index: 1;
   left: 8px;
@@ -123,39 +124,39 @@ main > header #icon-search {
   transform: translateY(-50%);
 }
 
-main > header h1 {
+main > header > .header-content h1 {
   font-weight: bold; 
   font-size: 4rem; 
   color: #4CA7BB;
   margin: 0;
 }
-main > header h1 .gather {
+h1 .gather {
   color: #4CA7BB;
 }
-main > header h1 .go {
+h1 .go {
   color: #8E64B0;
 }
-main > header h2 {
+main > header > .header-content h2 {
   font-weight: 550; 
   font-size: 2rem; 
   color: #4CA7BB;
   margin: 0;
 }
-main > header .navbar h2 a:hover, footer a:hover {
+main > header > .header-content .navbar h2 a:hover, footer a:hover {
   color: #8E64B0;
 }
 
-main > header .profile-container {
+main > header > .header-content .profile-container {
   display: flex;
   align-items: center;
   gap: 15px;
 }
-main > header #notification-img {
+main > header > .header-content #notification-img {
   width: 30px;
   height: auto;
   margin-left: 2rem;
 }
-main > header a#button-profile {
+main > header > .header-content a#button-profile {
   display: flex;
   align-items: center;
   background-color: #4CA7BB;
@@ -163,28 +164,28 @@ main > header a#button-profile {
   padding: 2px;
   padding-left: 5px;
 }
-main > header a#button-profile p{
+main > header > .header-content a#button-profile p{
   color: #ffffff;
   font-size: 1.5rem;
   font-weight: 550;
 }
-main > header #button-profile .profile-img {
+main > header > .header-content #button-profile .profile-img {
   height: 40px;
   width: 40px;
   border-radius: 50%;
   object-fit: cover;
 }
-main > header #button-profile #custom-img {
+main > header > .header-content #button-profile #custom-img {
   height: 40px;
   width: 40px;
   border-radius: 50%;
   object-fit: cover;
   border: 1.5px solid #ffffff;
 }
-main > header #button-profile p {
+main > header > .header-content #button-profile p {
   padding: 1rem;
 }
-main > header a#button-login {
+main > header > .header-content a#button-login {
   color: #4CA7BB;
   font-weight: 700;
   font-size: 1.6rem;
@@ -194,44 +195,44 @@ main > header a#button-login {
   padding: 1rem 2.5rem;
 }
 
-@media (min-width: 860px) and (max-width: 1250px)  {
-  main > header {
+@media (min-width: 870px) and (max-width: 1250px)  {
+  main > header > .header-content{
     grid-template-columns: 1fr 4fr auto; 
     grid-template-rows: auto 30px; 
     padding: 1.5rem;
   }
-  main > header .search-container {
+  main > header > .header-content .search-container {
     grid-row: 2 / 3;
     grid-column: 1 / -1;
     margin: 0 1rem 1rem 1rem;
   }
-  main > header h1 {
+  main > header > .header-content h1 {
     margin-right: 1.5rem;
   }
 }
 
-@media (max-width: 860px) {
-  main > header {
+@media (max-width: 870px) {
+  main > header > .header-content{
     gap: 20px; 
     justify-content: center;
     padding: 1.5rem;
   }
-  main > header h1,  main > header .navbar,  main > header .search-container, main > header .profile-container {
+  main > header > .header-content h1,  main > header > .header-content .navbar,  
+  main > header > .header-content .search-container, main > header > .header-content .profile-container {
     grid-column: 1 / -1; 
     justify-content: center;
     text-align: center; 
   }
-  main > header .navbar{
+  main > header > .header-content .navbar{
     gap: 70px;
   }
-  main > header .search-container {
+  main > header > .header-content .search-container {
     justify-self: center; 
     width: 90%;
   }
-  main > header .profile-container {
+  main > header > .header-content .profile-container {
     gap:5%;
-  }
-  
+  } 
 }
 
 /* Content */
@@ -465,4 +466,61 @@ main > header a#button-login {
   border: 1px solid #4CA7BB;
   width: 40px;
   height: 40px;
+}
+
+
+.hamburger {
+  display: none;
+  background: none;
+  border: none;
+  cursor: none;
+  position: absolute;
+  top: 22px;
+  right: 30px;
+  z-index: 10;
+}
+.header-content.hidden {
+  transform: translateY(-100%);
+  visibility: hidden;
+}
+.admin-bar {
+  padding: 1.5rem !important;
+}
+
+@media (max-width: 880px) {
+  #hamburger-menu {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #a27dc1;
+    color: white;
+    font-size: 2rem;
+    width: 4rem;
+    height: 4rem;
+    border-radius: 0.5rem;
+    cursor: pointer;
+  }
+  #hamburger-menu:hover {
+    background-color: #835DA3;
+  }
+  .header-content {
+    transform: translateY(-100%);
+    visibility: hidden;
+    position:absolute;
+    width: 94vw;
+  }
+  .header-content.active {
+    display: grid;
+    visibility: visible;
+    transform: translateY(0);
+  }
+  #footer-content {
+    transform: translateY(100%);
+    visibility: hidden;
+    transition: transform 0.3s ease-in-out; 
+  }
+  #footer-content.active {
+    visibility: visible;
+    transform: translateY(0);
+  }
 }

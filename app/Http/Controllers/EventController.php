@@ -290,8 +290,8 @@ class EventController extends Controller
         ]);
 
         $query = $request->input('query');
-        $private = $request->input('private', false);
-        $tagsChecked = $request->input('tags', []);  
+        $tagsChecked = $request->input('tags', []);
+        $private = $request->input('private', null);  
         $timing = $request->input('timing', null);
         $capacity = $request->input('capacity', null);
         $day = $request->input('day');
@@ -313,16 +313,18 @@ class EventController extends Controller
             $eventsQuery->whereRaw("tsvectors @@ to_tsquery('simple', ?)", [$modifiedQuery]);
         }
 
-        // Private events
-        if (!$private) {
-            $eventsQuery->where('private', false);
-        }
-
         // Filters
         if (!empty($tagsChecked)) {
             $eventsQuery->whereHas('tags', function ($query) use ($tagsChecked) {
                 $query->whereIn('tag.id', $tagsChecked);
             });
+        }
+
+        // Private events
+        if ($private == 'public') {
+            $eventsQuery->where('private', false);
+        } elseif ($private == 'private') {
+            $eventsQuery->where('private', true);
         }
 
         if ($timing === 'coming') {

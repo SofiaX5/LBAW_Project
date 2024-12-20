@@ -3,7 +3,7 @@
 
 <head>
     <link href="{{ url('css/event.css') }}" rel="stylesheet">
-    <script src="{{ asset('js/create_event.js') }}" defer ></script>
+    <script src="{{ asset('js/create_edit_event.js') }}" defer ></script>
 </head>
 
 
@@ -71,7 +71,20 @@
                     </div>
 
                     <div class="form-group mb-0">
-                        <label for="capacity"> Capacity </label>
+                        <label for="capacity" class="d-flex gap-6 align-items-center">
+                            Capacity
+                            <span class="contextual-help-parent">
+                                <svg class="w-[20px] h-[20px] text-gray-800 dark:text-white contextual-help-subject" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.529 9.988a2.502 2.502 0 1 1 5 .191A2.441 2.441 0 0 1 12 12.582V14m-.01 3.008H12M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/>
+                                </svg>         
+                                <div class="contextual-help">
+                                    <p><strong class="text-danger">Read Carefully</strong></p>
+                                    <p>Set your event's capacity here. </p> 
+                                    <p>Leaving it blank makes it unlimited and setting a limit means there will be tickets for your event. </p>
+                                    <p>After creating the event, you can't change from unlimited to limited or vice-versa.</p>
+                                </div>
+                            </span>
+                        </label>
                         <input type="number" name="capacity" id="capacity" value="{{ old('capacity') }}" placeholder="Max number of attendees if wanted">
                         @if ($errors->has('capacity'))
                         <span class="error">
@@ -81,12 +94,26 @@
                     </div>
 
                     <div class="form-group" id="price-container" style="display: none; margin-left: 20px;">
-                        <label for="price" class="fs-4 mr-6">Ticket Price € </label>
-                        <input type="number" name="price" id="price" value="0" placeholder="Price for each ticket" style="width: 80px;"
+                        <label for="price" class="fs-4 mr-6 d-flex gap-6 align-items-center">
+                            Ticket Price €
+                            <span class="contextual-help-parent">
+                                <svg class="w-[20px] h-[20px] text-gray-800 dark:text-white contextual-help-subject" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.529 9.988a2.502 2.502 0 1 1 5 .191A2.441 2.441 0 0 1 12 12.582V14m-.01 3.008H12M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/>
+                                </svg>         
+                                <div class="contextual-help">
+                                    <p><strong class="text-danger">Read Carefully</strong></p>
+                                    <p>Set the price of your tickets here. </p>
+                                    <p>Every event with a limited capacity has tickets. </p>
+                                    <p>Only a <strong style="color:goldenrod">verified host</strong> can have an event with a price greater than <strong>0 €</strong>.</p>
+                                </div>
+                            </span>
+                        
+                        <input class="mt-3" type="number" name="price" id="price" value="0" placeholder="Price for each ticket" style="width: 80px;"
                             @if (!Auth::user()->verified_host) disabled @endif>
                         @if ($errors->has('price'))
                             <span class="error">{{ $errors->first('price') }}</span>
                         @endif
+                        </label>
                     </div>
 
                     <div class="form-group mt-6 mb-4">

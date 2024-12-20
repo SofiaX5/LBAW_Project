@@ -29,8 +29,7 @@
 
     </head>
     <body id="auth-body">
-        <!-- Hide scrollbar -->
-        <script> document.body.style.overflow = 'hidden'; </script>
+        
         
         <main>
             <section id="content">

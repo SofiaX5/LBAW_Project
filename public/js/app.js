@@ -4,13 +4,25 @@ document.addEventListener("DOMContentLoaded", function () {
   const content = document.querySelector("#content");
   const footer = document.querySelector(".footer");
 
+  const hamburgerMenu = document.getElementById('hamburger-menu');
+  const headerContent = document.getElementById('header-content');
+  const footerContent = document.getElementById('footer-content');
+
   function adjustLayout() {
       if (navbar && content && footer) {
           const navbarHeight = navbar.offsetHeight;
           const footerHeight = footer.offsetHeight;
 
-          content.style.paddingTop = navbarHeight + 10 + "px";
-          content.style.paddingBottom = footerHeight + "px";
+          if (navbarHeight < 155 && navbarHeight != 0) {
+            content.style.paddingTop = navbarHeight - 5 + "px";
+            content.style.paddingBottom = footerHeight - 10 + "px";
+          } else if (headerContent.classList.contains('active')) {
+            content.style.paddingTop = 300 + "px";
+            content.style.paddingBottom = 40 + "px";
+          } else {
+            content.style.paddingTop = 5 + "px";
+            content.style.paddingBottom = 5 + "px";
+          }
       } else {
           console.error("Navbar or Content not found.");
       }
@@ -18,11 +30,13 @@ document.addEventListener("DOMContentLoaded", function () {
 
   adjustLayout();
   window.addEventListener('resize', adjustLayout);
+
+  hamburgerMenu.addEventListener('click', () => {
+    headerContent.classList.toggle('active');
+    footerContent.classList.toggle('active');
+    adjustLayout();
+  });
 });
-
-
-/* Tags */
-
 
 /* Notifications */
 function encodeForAjax(data) {

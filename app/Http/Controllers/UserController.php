@@ -98,7 +98,7 @@ class UserController extends Controller
             'message' => 'required|string',
         ]);
         Report::create([
-            'reporter_id' => auth()->id(),
+            'reported_id' => auth()->id(),
             'message' => $validatedData['message'],
             'type' => 'Verified Host',
             'status' => 'Pending',
@@ -109,13 +109,13 @@ class UserController extends Controller
 
     public function submitAppeal(Request $request){
         $this->authorize('submitAppeal', Auth::user());
-
+        
         $validated = $request->validate([
-            'message' => 'required|string|min:10|max:1000',
+            'message' => 'required|string|max:1000',
         ]);
-
+        
         Report::create([
-            'reporter_id' => auth()->id(),
+            'reported_id' => auth()->id(),
             'message' => $validated['message'],
             'type' => 'Appeal Unblock',
             'status' => 'Pending',

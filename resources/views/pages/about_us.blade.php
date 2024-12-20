@@ -13,13 +13,13 @@
 @php
 $team = [
         ['name' => 'Alexandre Costa', 'image' => '/images/alexandre_profile.jpeg'],
-        ['name' => 'Max Ribeiro', 'image' => 'a'],
-        ['name' => 'Mateus Lima', 'image' => 'a'],
+        ['name' => 'Max Ribeiro', 'image' => '/icons/profile.png'],
+        ['name' => 'Mateus Lima', 'image' => '/icons/profile.png'],
         ['name' => 'Sofia Gonçalves', 'image' => '/images/sofia_profile.jpg'],
         ];
 
 $features = [
-        ['name' => 'Calendar', 'image' => '/images/calendar_feature.png', 'content' => 'a'],
+        ['name' => 'Calendar', 'image' => '/images/calendar_feature.png', 'content' => 'View your events on a calendar'],
         ['name' => 'Chats', 'image' => '/images/chat_feature.png', 'content' => 'Chat with other attendees'],
         ['name' => 'Tickets', 'image' => '/images/ticket_feature.png', 'content' => 'Buy tickets for events'],
         ];
@@ -36,15 +36,15 @@ $features = [
         <div class="text-center mt-6">
             <div class="d-flex flex-column align-items-center">
                 
-                <h1 class="fs-1 fw-bold p-6 ml-6 mr-6"> Main features </h1>
-                <div class="row row-cols-1 row-cols-sm-1 row-cols-md-6 row-cols-ld-6 justify-content-center gap-5 pt-2 mb-6">
+                <h1 class="fs-1 fw-bold p-6 ml-6 mr-6 mb-3"> Main features </h1>
+                <div class="row row-cols-1 row-cols-sm-1 row-cols-md-5 row-cols-ld-5 justify-content-center gap-5 pt-2 mb-6">
                 @foreach ($features as $feature)
                     @include('partials.featureCard', ['name' => $feature['name'], 'image' => $feature['image'], 'content' => $feature['content']])
                 @endforeach
                 </div>
                 
 
-                <h1 class="fs-1 fw-bold p-6 ml-6 mr-6 mt-6"> The Team </h1>
+                <h1 class="fs-1 fw-bold p-6 ml-6 mr-6 mt-6 mb-3"> The Team </h1>
                 <div class="row row-cols-1 row-cols-sm-1 row-cols-md-6 row-cols-ld-6 justify-content-center gap-5 pt-2">
                     @foreach ($team as $member)
                         @include('partials.userCard', ['name' => $member['name'], 'image' => $member['image']])

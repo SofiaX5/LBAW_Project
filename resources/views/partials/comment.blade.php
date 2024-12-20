@@ -4,21 +4,33 @@
 
 @php
     $user = Auth::user();
+    $admin = Auth::guard('admin')->user();
     $already_voted = false;
-    if (!$user?->isAdmin()) {
-        $already_voted = $comment->votes()->where('voter_id', '=', $user?->id)->first() != NULL;
-    }
-
     $upvote_display = "";
     $downvote_display = "";
-    
-    if ($already_voted) {
-        $upvote_display = "none";
-        $downvote_display = "block";
+    $is_admin = false;
+    $is_author = false;
+    $is_host = false;
+    $is_attendee = false;
+
+    if ($user != null) {
+        $already_voted = $comment->votes()->where('voter_id', '=', $user->id)->first() != NULL;
+        $is_author = $user->id == $comment->author_id;
+        $event = $comment->event;
+        $is_host = $user->id == $event->host_id;
+        $is_attendee = $event->attendees()->where('attendee_id', '=', $user->id)->first() != NULL;
+
+        if ($already_voted) {
+            $upvote_display = "none";
+            $downvote_display = "block";
+        }
+        else {
+            $downvote_display = "none";
+            $upvote_display = "block";
+        }
     }
-    else {
-        $downvote_display = "none";
-        $upvote_display = "block";
+    else if ($admin != null) {
+        $is_admin = true;
     }
 @endphp
 
@@ -54,6 +66,8 @@
                             <a href="{{ route('users.show', ['id' => $comment->author->id]) }}">
                                 <h4 class="h3">{{ $comment->author->username }}</h4>
                             </a>
+                        @else
+                            <h4 class="h3 deleted"> Deleted user </h4>
                         @endif
                     </div>
                 @endif
@@ -89,7 +103,7 @@
                 </div>
             </div>
         </div>
-        @can('update', $comment)
+        @if ($is_admin || $is_author)
             <div class="comment-info col edit comment-button-container">
                 <button class="edit-comment-button comment-button" id="edit-{{ $comment->id }}">
                     <svg class="w-[30px] h-[30px] text-gray-800 dark:text-black" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
@@ -97,8 +111,9 @@
                     </svg>
                 </button>
             </div>
-        @endcan
-        @can('delete', $comment)
+        @endif
+
+        @if($is_admin || $is_author || $is_host)
             <div class="comment-info col delete comment-button-container">
                 @if (Auth::guard('admin')->check())
                 <form method="POST" action="{{ route('admin.comments.destroy', ['id' => $comment->id]) }}" onsubmit="if(!confirm('Are you sure you want to delete this comment?')) {event.preventDefault(); }">
@@ -114,10 +129,10 @@
                     </button>
                 </form>
             </div>
-        @endcan
+        @endif
 
         <div class="d-flex align-items-center gap-6 mt-2">
-            @can('vote', $comment)
+            @if ($is_attendee || $is_host)
                 <div class="comment-info comment-button-container vote-{{ $comment->id }} ml-[55px]">
                     <form method="get" action="{{ route('comments.vote', ['id' => $comment->id]) }}" id="route-{{ $comment->id }}">
                         <button style="display: {{$downvote_display}}" class="comment-button downvote-button" id="downvote-button-{{ $comment->id }}">
@@ -133,8 +148,9 @@
                     </form>
                     <h5 class="fs-4 vote-count" id="vote-count-{{ $comment->id }}">{{ count($comment->votes) }}</h5>
                 </div>
-            @endcan
-            @can('reply', $comment)
+            @endif
+
+            @if ($is_attendee || $is_host)
                 <div class="comment-info col comment-button-container reply">
                     <input type="hidden" id="reply-route-{{ $comment->id }}" value="{{ route('comments.reply', ['id' => $comment->id]) }}">
                     <button class="reply-comment-button comment-button d-flex align-items-center" id="reply-{{ $comment->id }}">
@@ -150,7 +166,7 @@
                         <p class="fs-4"> {{ count($comment->replies) }} </p>
                     </button>
                 </div>
-            @endcan
+            @endif
         </div>
     </div>
     <div class="ml-6">
