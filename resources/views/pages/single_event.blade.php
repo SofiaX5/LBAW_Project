@@ -110,11 +110,11 @@
                         @if (Auth::check())
                             @if(!$is_old)
                                 <div>
-                                    <form method="get">
+                                    <form>
                                         {{ csrf_field() }}
                                         <input type="hidden" name="event_id" id="event_id" value="{{ $event->id }}">
                                         <input type="hidden" name="user_id" id="user_id" value="{{ $user_id }}">
-                                        <button id="join-leave-event" class="button">
+                                        <button type="button" id="join-leave-event" class="button">
                                             @if($event->capacity)
                                                 @if (!$is_attendee)
                                                     Buy Ticket
@@ -144,6 +144,9 @@
                     @if ($is_host)
                         <div><a id="b" class="button" href="{{ route('events.manage_attendees', ['id' => $event->id]) }}"> Manage Attendees </a></div>
                     @endif
+                    <div id="list-attendees-container" style="display: {{ $is_attendee ? 'block' : 'none' }}"> 
+                        <a id="list-attendees-button" class="button" href="{{ route('events.list_attendees', ['id' => $event->id]) }}"> See Attendees List </a>
+                    </div>
                 </div>
 
                 <div id="report-modal" class="report" style="display: none;">
@@ -289,9 +292,8 @@
             </div>
         @endif
 
-        @if ((Auth::check() && ($is_attendee || $event->host_id == $user_id)) || Auth::guard('admin')->check())
         <div id="second-container" class="d-flex gap-6">
-            <div id="poll-container" class="container-content d-flex flex-column p-5 gap-6 w-50" style="display: {{(Auth::guard('admin')->check() || $is_attendee || $event->host_id == $user_id) ? 'block' : 'none'}}">
+            <div id="poll-container" class="container-content flex-column p-5 gap-6 w-50" style="display: {{(Auth::guard('admin')->check() || $is_attendee || $event->host_id == $user_id) ? 'block' : 'none'}}">
                 <h3 class="fs-1 fw-bold"> Polls </h3>
                 @if ($event->polls->count() != 0)
                 <div class="events-container">
@@ -389,7 +391,7 @@
                 @endif
             </div>
 
-            <div id="comments-container" class="container-content d-flex flex-column p-5 gap-6 w-50">
+            <div id="comments-container" class="container-content flex-column p-5 gap-6 w-50" style="display: {{$comments}}">
                 <div class="d-flex align-items-center gap-6">
                     <h3 class="fs-1 fw-bold">Comments</h3>
                     <p id="comment-number" class="fs-3 medium mt-1"> {{ $event->comments()->count(); }}</p>
@@ -426,8 +428,7 @@
 
                 @if ($event->comments->isEmpty())
                     <h3 class="ml-6 fs-2 medium">No Comments</h3>
-                @else
-                {{-- select * from comment where event_id = 'id' and --}}
+                @endif
                 <div id="comment-container" class="ml-2 mr-2 p-1" style="display: {{$comments}}">
                     <div class="pr-2" id="comments">
                         @forelse ($event->comments()->whereNotIn('id', DB::table('reply')->select('reply_id'))->orderBy('date_time', 'desc')->get() as $comment)
@@ -436,10 +437,8 @@
                         @endforelse
                     </div>
                 </div>
-                @endif
             </div>
         </div>
-        @endif
     @else
         <div class="container-content d-flex h-75 text-center align-items-center justify-content-center">
             <div class="m-auto">
@@ -462,8 +461,8 @@
     @push('scripts')
     <script defer>
     function buttonSwitch(button, message) {
-        document.getElementById("join-leave-event").textContent = button;
-        var message_box = document.getElementById("success-message");
+        document.querySelector("#join-leave-event").textContent = button;
+        var message_box = document.querySelector("#success-message");
         message_box.innerHTML = message;
         message_box.style.display = "flex";
         message_box.style.flexDirection = "column";
@@ -622,10 +621,6 @@
 
         // See attendees list
         const list_attendees_container = document.getElementById("event-buttons");
-        const list_attendees_button = `<div id="list-attendees-container"><a id="list-attendees-button" class="button" href="{{ route('events.list_attendees', ['id' => $event->id]) }}"> See Attendees List </a></div>`;
-        if (isAuthenticated && !@json(Auth::guard('admin')->check()) && {{ ($is_attendee && $event->host_id != $user_id) ? 'true' : 'false'}}) {
-            list_attendees_container.innerHTML += list_attendees_button; 
-        }
 
         // Joining and leaving events javascript
         const storeTicketRoute = "{{ route('tickets.store') }}"; 
@@ -635,6 +630,7 @@
         if (button) {
             
             button.addEventListener("click", async function(e) {
+                e.stopPropagation();
                 e.preventDefault();
 
                 let route = "";
@@ -651,8 +647,9 @@
                 }
                 
                 const new_comment = document.querySelector("#new-comment-container");
-                const comments = document.querySelector("#comment-container");
+                const comments = document.querySelector("#comments-container");
                 const polls = document.getElementById("poll-container");
+                const list_attendees_button = document.querySelector('#list-attendees-container');
 
                 response = await response.json();
                 if (response["error"] == undefined) {
@@ -662,7 +659,7 @@
                             const sendInviteButton = document.getElementById('sendInviteButton');
                             sendInviteButton.addEventListener('click', handleInvite)
                         }
-                        list_attendees_container.innerHTML = list_attendees_button;
+                        list_attendees_button.style.display = 'block';
                         message = "<p style=\"color: green;\">You have successfully joined this event.</p>";
                         if (response['google'] == 'added_to_calendar') message += "<p style=\"color: green;\">We added this event to your Google Calendar.</p>";
                         buttonSwitch("Leave Event", message);
@@ -670,7 +667,7 @@
                         comments.style.display = "block";
                         polls.style.display = "block";
                     } else {
-                        document.getElementById("list-attendees-container").remove();
+                        list_attendees_button.style.display = 'none';
                         inviteSection.innerHTML = ``;
                         message = "<p style=\"color: green;\">You have successfully left this event.</p>";
                         if (response['google'] == 'removed_from_calendar') message += "<p style=\"color: green;\">We removed this event from your Google Calendar.</p>";
@@ -727,7 +724,6 @@
 
                 var route = document.querySelector(('#update-route-').concat(id)).value;
                 var new_comment = document.querySelector(('#new-comment-content-').concat(id)).value;
-                // var token = form.querySelector('input').value;
                 var data = new URLSearchParams({ new_comment: new_comment,});
                 var response = await fetch(route, {
                     method: "PUT",
@@ -854,25 +850,24 @@
         }
 
         if (document.getElementById('remove-option') != null) {
-        document.getElementById('remove-option').addEventListener('click', function() {
-            const optionsSection = document.getElementById('options-section');
+            document.getElementById('remove-option').addEventListener('click', function() {
+                const optionsSection = document.getElementById('options-section');
 
-            if (optionsSection.children.length - 2 <= 2) {
-                return;
-            }
-            optionsSection.removeChild(optionsSection.children[optionsSection.children.length - 3]);
+                if (optionsSection.children.length - 2 <= 2) {
+                    return;
+                }
+                optionsSection.removeChild(optionsSection.children[optionsSection.children.length - 3]);
 
-            if (optionsSection.children.length - 2 <= 2) {
-                document.getElementById('remove-option').style.display = 'none';
-            }
-            if (optionsSection.children.length - 2 < 6) {
-                document.getElementById('add-option').style.display = 'block';
-            }
-        });
+                if (optionsSection.children.length - 2 <= 2) {
+                    document.getElementById('remove-option').style.display = 'none';
+                }
+                if (optionsSection.children.length - 2 < 6) {
+                    document.getElementById('add-option').style.display = 'block';
+                }
+            });
         }
 
         var new_comment_button = document.querySelector('#new-comment-button');
-        console.log(new_comment_button);
         new_comment_button.addEventListener('click', () => {
             var form = document.querySelector('#new-comment-form');
             form.action = "{{ route('comments.store') }}";
