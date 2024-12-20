@@ -15,12 +15,8 @@ class RegisterController extends Controller
 {
     public function showRegistrationForm()
     {
-        if (Auth::check()) {
-            return redirect()->back()->with('error', 'You need to logout first');
-        } 
-        if (Auth::guard('admin')->check()){
-            return redirect()->back()->with('error', 'You need to logout first');
-        }
+        if (Auth::check()) return redirect()->back()->with('error', 'You need to logout first');
+        if (Auth::guard('admin')->check()) return redirect()->back()->with('error', 'You need to logout first');
             
         return view('auth.register');
     }
@@ -28,6 +24,7 @@ class RegisterController extends Controller
 
     public function processRegistration(Request $request)
     {
+        // Validation
         $request->validate([
             'name' => 'required|string|max:250',
             'username' => 'required|max:20|unique:users',
@@ -46,7 +43,6 @@ class RegisterController extends Controller
         $credentials = $request->only('email', 'password');
         Auth::attempt($credentials);
         $request->session()->regenerate();
-        $userId = Auth::user()->id;
-        return redirect()->route('users.show', ['id' => $userId]);
+        return redirect()->route('users.show', ['id' => Auth::user()->id]);
     }
 }

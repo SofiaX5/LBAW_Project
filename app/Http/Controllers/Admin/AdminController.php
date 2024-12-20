@@ -48,6 +48,8 @@ class AdminController extends Controller
                 'new-password' => 'nullable|min:8|string',
             ]);
 
+            if (!$admin) return redirect()->route('login.form');
+
             // Update data
             $admin->name = $request->input('name');
             $admin->username= $request->input('username'); 

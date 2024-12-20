@@ -11,8 +11,13 @@ class AdminEventController extends Controller
 {
     use EventTrait;
 
-    public function index(Request $request){
-        $query = $request->input('query'); 
+    public function index(Request $request)
+    {
+        // Validation
+        $validatedData = $request->validate([
+            'query' => 'nullable|string|max:255',
+        ]);
+        $query = $validatedData['query'] ?? null; 
         
         // \Auth::guard('admin')->getUser()->can('index');
         if (!empty($query)) { // FTS 
@@ -64,6 +69,7 @@ class AdminEventController extends Controller
         if (\Auth::guard('admin')->getUser()->can('delete', $event)) {
             // Delete event
             try {
+                // Delete event from google calendar
                 foreach ($event->attendees as $attendee) {
                     $calendar = new \App\Providers\GoogleCalendarServiceProvider($attendee->id);
                     $calendar->removeEvent($event);
@@ -71,7 +77,8 @@ class AdminEventController extends Controller
                 $event->delete();
                 return redirect()->route('admin.events.index')
                                 ->with('success', 'Event deleted with sucess.');
-            } catch (\Exception $e) {
+            } 
+            catch (\Exception $e) {
                 return redirect()->route('admin.events.index')
                                 ->with('error', 'An error occurred while deleting the event.');
             }
