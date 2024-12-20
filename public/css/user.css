@@ -4,6 +4,11 @@
     object-fit: cover;
     margin: 0 1rem 1rem 1rem;
 }
+@media (max-width: 995px) {
+    #profile .profile-image {
+        margin-top: 3rem;
+    }
+}
 #profile #profile-info>* {
     padding: 6px;
 }
@@ -87,6 +92,18 @@
 }
 #notification:hover .date-time {
     color: #ffffff;
+}
+.notification {
+    opacity: 0;
+    visibility: hidden;
+    position: absolute;
+    z-index: 1000;
+    transition: visibility 0.3s ease, opacity 0.3s ease;
+}
+.notification.show {
+    visibility: visible;
+    position: fixed;
+    opacity: 1;
 }
 .notif:hover {
     transform: scale(1.04);
