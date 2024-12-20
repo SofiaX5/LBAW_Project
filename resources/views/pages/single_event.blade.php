@@ -449,10 +449,6 @@
             </div>
         </div>
     @endif
-
-    <article class="post" id="post1">
-        <button class="not-clicked" onclick="notification(1, 'teste')">Like!</button>
-    </article>
 @endif
 
 @endsection

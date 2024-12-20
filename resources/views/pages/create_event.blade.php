@@ -93,7 +93,7 @@
                         @endif
                     </div>
 
-                    <div class="form-group d-flex" id="price-container" style="display: none; margin-left: 20px;">
+                    <div class="form-group" id="price-container" style="display: none; margin-left: 20px;">
                         <label for="price" class="fs-4 mr-6 d-flex gap-6 align-items-center">
                             Ticket Price €
                             <span class="contextual-help-parent">
@@ -107,12 +107,13 @@
                                     <p>Only a <strong style="color:goldenrod">verified host</strong> can have an event with a price greater than <strong>0 €</strong>.</p>
                                 </div>
                             </span>
-                        </label>
-                        <input type="number" name="price" id="price" value="0" placeholder="Price for each ticket" style="width: 80px;"
+                        
+                        <input class="mt-3" type="number" name="price" id="price" value="0" placeholder="Price for each ticket" style="width: 80px;"
                             @if (!Auth::user()->verified_host) disabled @endif>
                         @if ($errors->has('price'))
                             <span class="error">{{ $errors->first('price') }}</span>
                         @endif
+                        </label>
                     </div>
 
                     <div class="form-group mt-6 mb-4">

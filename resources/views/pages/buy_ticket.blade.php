@@ -22,7 +22,10 @@
 
 @section('content')
 <div class="container-content">
-    <h1 class="fs-1 fw-bold ml-3 mb-6">Buy Ticket</h1>
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="fs-1 fw-bold ml-3 mb-6">Buy Ticket</h1>
+        <a class="button mr-6" href="{{ route('events.show', ['id' => $event->id]) }}"> Go back to event </a>
+    </div>
 
     @if(session('error'))
         <div class="alert alert-danger">{{ session('error') }}</div>

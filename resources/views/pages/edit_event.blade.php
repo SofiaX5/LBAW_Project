@@ -9,7 +9,7 @@
 <head>
     <link href="{{ url('css/event.css') }}" rel="stylesheet">
     <link href="{{ url('css/single_event.css') }}" rel="stylesheet">
-    <script src="{{ asset('js/create_edit_event.js') }}" defer ></script>
+    <script src="{{ asset('js/create_edit_event.js') }}" defer></script>
 </head>
 
 @section('title', '{{ $event->name }}')
@@ -177,7 +177,7 @@
                     @endif
 
                     @if ($event->capacity)
-                    <div class="form-group d-flex" id="price-container" style="display: none; margin-left: 20px;">
+                    <div class="form-group" id="price-container" style="margin-left: 20px;">
                         <label for="price" class="fs-4 mr-6 d-flex gap-6 align-items-center">
                             Ticket Price €
                             <span class="contextual-help-parent">
@@ -191,12 +191,12 @@
                                     <p>Only a <strong style="color:goldenrod">verified host</strong> can have an event with a price greater than <strong>0 €</strong>.</p>
                                 </div>
                             </span>
-                        </label>
-                        <input type="number" name="price" id="price" value="{{ $event->ticket_price}}" placeholder="Price for each ticket" style="width: 80px;"
+                        <input type="number" class="mt-3" name="price" id="price" value="{{ $event->ticket_price}}" placeholder="Price for each ticket" style="width: 80px;"
                             @if (Auth::guard('admin')->check() || !Auth::user()->verified_host) disabled @endif>
                         @if ($errors->has('price'))
                             <span class="error">{{ $errors->first('price') }}</span>
                         @endif
+                        </label>
                     </div>
                     @endif
 

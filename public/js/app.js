@@ -15,7 +15,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
           if (navbarHeight < 155 && navbarHeight != 0) {
             content.style.paddingTop = navbarHeight - 5 + "px";
-            content.style.paddingBottom = footerHeight + "px";
+            content.style.paddingBottom = footerHeight - 10 + "px";
           } else if (headerContent.classList.contains('active')) {
             content.style.paddingTop = 300 + "px";
             content.style.paddingBottom = 40 + "px";

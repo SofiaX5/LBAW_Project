@@ -483,6 +483,9 @@ main > header > .header-content a#button-login {
   transform: translateY(-100%);
   visibility: hidden;
 }
+.admin-bar {
+  padding: 1.5rem !important;
+}
 
 @media (max-width: 880px) {
   #hamburger-menu {

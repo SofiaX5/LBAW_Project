@@ -32,8 +32,9 @@
     </head>
     <body>
         <main>
-            <header class="p-3">
-                <div id="header-content" class="header-content">
+            <header>
+                <button id="hamburger-menu" class="hamburger"> ☰</button>
+                <div id="header-content" class="header-content admin-bar">
                     <h1><span class="gather">Gather</span><span class="go">Go</span></h1>
 
                     <nav class="navbar">
