@@ -66,6 +66,8 @@
                             <a href="{{ route('users.show', ['id' => $comment->author->id]) }}">
                                 <h4 class="h3">{{ $comment->author->username }}</h4>
                             </a>
+                        @else
+                            <h4 class="h3 deleted"> Deleted user </h4>
                         @endif
                     </div>
                 @endif
