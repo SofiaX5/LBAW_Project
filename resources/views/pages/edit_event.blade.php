@@ -161,9 +161,9 @@
                                 </svg>         
                                 <div class="contextual-help">
                                     <p><strong class="text-danger">Read Carefully</strong></p>
-                                    <p>This field dictates the capacity of your event.</p>
-                                    <p>If you leave it empty your event will have an unlimited capacity, if that is the case you won't be able to change it later on.</p>
-                                    <p>If you limit the capacity of your event you won't be able to make it unlimited in the future.</p>
+                                    <p>Set your event's capacity here. </p> 
+                                    <p>Leaving it blank makes it unlimited and setting a limit means there will be tickets for your event. </p>
+                                    <p>After creating the event, you can't change from unlimited to limited or vice-versa.</p>
                                 </div>
                             </span>
                         </label>
