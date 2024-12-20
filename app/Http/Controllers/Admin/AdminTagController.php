@@ -17,27 +17,27 @@ class AdminTagController extends Controller
 
     public function store(Request $request)
     {
+        // Validation
         $request->validate([
             'name' => 'required|string|max:255|unique:tag,name',
         ]);
 
         Tag::create(['name' => $request->name]);
-        return redirect()->route('admin.tags.index')->with('success', 'Tag created successfully.');
+        return redirect()->back()->with('success', 'Tag created successfully.');
     }
 
     public function destroy($id)
     {
         $tag = Tag::find($id);
-        if (!$tag) redirect()->route('admin.tags.index')->with('error', 'Tag cannot be found.');
+        if (!$tag) redirect()->back()->with('error', 'Tag cannot be found.');
         
         // Delete tag
         try {
             $tag->delete();
         } catch (\Exception $e) {
-            return redirect()->route('admin.tags.index')
-                             ->with('error', 'An error occurred while deleting the tag.');
+            return redirect()->back()->with('error', 'An error occurred while deleting the tag.');
         }
 
-        return redirect()->route('admin.tags.index')->with('success', 'Tag deleted successfully.');
+        return redirect()->back()->with('success', 'Tag deleted successfully.');
     }
 }

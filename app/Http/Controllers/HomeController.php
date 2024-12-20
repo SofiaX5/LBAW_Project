@@ -9,8 +9,6 @@ use Illuminate\Support\Facades\Auth;
 
 class HomeController extends Controller
 {
-
-
     public function redirectBasedOnAuth()
     {
         if (Auth::guard('admin')->check()) { // Admin can't go into home

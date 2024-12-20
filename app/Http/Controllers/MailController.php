@@ -19,9 +19,8 @@ class MailController extends Controller
 
     function send(Request $request) {
         $user = User::where('email', $request->email)->first();
-        if (!$user) {
-            return back()->with('error', 'No user found with the provided email.');
-        }
+        if (!$user) return back()->with('error', 'No user found with the provided email.');
+
         $cod = mt_rand(1000, 9999);
         $missingVariables = [];
         $requiredEnvVariables = [
@@ -73,21 +72,25 @@ class MailController extends Controller
         ])->with('success', 'A code has been sent to your email!');
     }
 
-    function editPassword ($email, $code){
+    function editPassword ($email, $code)
+    {
         return view('pages.newPass', compact('email', 'code'));
     }
 
-    function updatePassword(Request $request) {
-
+    function updatePassword(Request $request)
+    {
+        // Wrong code
         if ($request->code !== $request->newCode) { 
             return redirect()->route('password.edit', [
                 'email' => $request->email,
                 'code' => $request->code, ])->with('error', 'Your code is wrong.');
         }
 
+        // Validate password
         $request->validate([
             'password' => 'nullable|string|min:8',
         ]);
+        
         $user = User::where('email', $request->email)->first();
         $user->password = Hash::make($request->password);
         $user->save();    

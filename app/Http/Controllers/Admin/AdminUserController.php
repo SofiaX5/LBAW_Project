@@ -14,8 +14,13 @@ class AdminUserController extends Controller
     use UserTrait;
     use AdminTrait;
 
-    public function index(Request $request){
-        $query = $request->input('query');
+    public function index(Request $request)
+    {
+        // Validation
+        $validatedData = $request->validate([
+            'query' => 'nullable|string|max:255',
+        ]);
+        $query = $validatedData['query'] ?? null; 
 
         $users = User::when($query, function ($queryBuilder) use ($query) {
             $queryBuilder->where('name', 'like', "%{$query}%")
@@ -26,11 +31,14 @@ class AdminUserController extends Controller
         return view('pages.adminUsers', compact('users', 'query'));
     }
 
-    public function create(){
+    public function create()
+    {
         return view('pages.adminCreateUser');
     }
 
-    public function store(Request $request){
+    public function store(Request $request)
+    {
+        // Validation
         $request->validate([
             'name' => 'required|string|max:250',
             'username' => 'required|max:20|unique:users',
@@ -46,8 +54,7 @@ class AdminUserController extends Controller
             'profile_image' => "profile_images/profile.png",
         ]);
 
-        $userId = $user->id;
-        return redirect()->route('admin.users.show', ['id' => $userId]);
+        return redirect()->route('admin.users.show', ['id' => $user->id]);
     }
 
     public function show(int $id)
@@ -63,8 +70,7 @@ class AdminUserController extends Controller
     public function update(Request $request, int $id)
     {
       $this->UpdateUserAccount($request, $id); // Use of user trait
-      return redirect()->route('admin.users.show', ['id' => $id])
-                        ->with('success', 'Profile updated successfully!');
+      return redirect()->route('admin.users.show', ['id' => $id])->with('success', 'Profile updated successfully!');
     }
 
     public function destroy(int $id)
@@ -75,22 +81,19 @@ class AdminUserController extends Controller
         // Delete user
         try {
             $user->delete();
-            return redirect()->back()
-                             ->with('success', 'User deleted successfully.');
+            return redirect()->back()->with('success', 'User deleted successfully.');
         } catch (\Exception $e) {
-            dd($e);
-            return redirect()->back()
-                             ->with('error', 'An error occurred while deleting the user.');
+            return redirect()->back()->with('error', 'An error occurred while deleting the user.');
         }
     }
 
-    public function block(int $id){
-        $user = User::find($id);
-        return $this->blockUser($user);
+    public function block(int $id)
+    {
+        return $this->blockUser(User::find($id)); // Use of admin trait
     }
 
-    public function unBlock(int $id){
-        $user = User::find($id);
-        return $this->unBlockUser($user);
+    public function unBlock(int $id)
+    {
+        return $this->unBlockUser(User::find($id)); // Use of admin trait
     }
 }
