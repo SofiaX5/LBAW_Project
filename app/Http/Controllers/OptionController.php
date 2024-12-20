@@ -75,7 +75,15 @@ class OptionController extends Controller
 
         $poll = $option->poll;
 
-        $this->authorize('answer', $poll);
+        if (\Auth::guard('admin')->check()) {
+            $user_check = \Auth::guard('admin')->getUser();
+        } else {
+            $user_check = Auth::user();
+        } 
+
+        if ($user_check->cannot('answer',  $poll)) {
+            return redirect()->route('unauthorized');
+        }
 
         $option->answers()->attach(Auth::user()->id);
 
