@@ -17,15 +17,16 @@
                 @enderror
             </div>
             @if (session('error'))
-            <div class="alert alert-danger">
-                {{ session('error') }}
-            </div>
+                <div class="alert alert-danger">
+                    {{ session('error') }}
+                </div>
             @endif
             @if (session('success'))
                 <div class="alert alert-success">
-                    {{ session('success') }}
+                    {{ session('success') }}   
                 </div>
             @endif
+
 
             <div class="d-flex justify-content-around gap-6 mt-6 pt-2">
                 <a class="button" href="{{ route('logout') }}"> Go back to login </a>   

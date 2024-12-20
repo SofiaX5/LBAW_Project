@@ -27,7 +27,11 @@
                         <td class="fs-4 p-3">{{ $report->id }}</td>
                         <td class="fs-4 p-3">{{ $report->type }}</td>
                         <td class="fs-4 p-3"> <p id="report-{{ $report->status }}" class="custom-tag"> {{ $report->status }} </p> </td>
+                        @if ($report->reporter)
                         <td class="fs-4 p-3">{{ $report->reporter ? $report->reporter->name : 'Unknown' }}</td>
+                        @else
+                        <td class="fs-4 p-3">{{ $report->reported ? $report->reported->name : 'Unknown' }}</td>
+                        @endif
                         <td class="fs-4 p-3">{{ $report->date_time->format('d/m/Y H:i') }}</td>
                         <td>
                             <a href="{{ route('admin.reports.show', $report->id) }}" class="button">View</a>

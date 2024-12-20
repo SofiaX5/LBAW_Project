@@ -109,11 +109,11 @@ class UserController extends Controller
 
     public function submitAppeal(Request $request){
         $this->authorize('submitAppeal', Auth::user());
-
+        
         $validated = $request->validate([
-            'message' => 'required|string|min:10|max:1000',
+            'message' => 'required|string|max:1000',
         ]);
-
+        
         Report::create([
             'reported_id' => auth()->id(),
             'message' => $validated['message'],
