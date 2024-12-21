@@ -7,9 +7,10 @@ use App\Models\User;
 use App\Models\Report;
 use App\Models\Tag;
 use App\Models\Ticket;
+use App\Models\Request;
 use App\Traits\EventTrait;
 use App\Traits\ImageTrait;
-use Illuminate\Http\Request;
+use Illuminate\Http\Request as httpRequest;
 use Illuminate\Support\Facades\Auth;
 
 
@@ -59,7 +60,7 @@ class EventController extends Controller
         return view('pages.create_event', compact('tags'));
     }
 
-    public function store(Request $request)
+    public function store(httpRequest $request)
     {
         if (\Auth::guard('admin')->check()) $user_check = \Auth::guard('admin')->getUser();
         else $user_check = Auth::user();
@@ -139,7 +140,7 @@ class EventController extends Controller
         return $this->EditEvent($id); // Use of event trait
     }
 
-    public function update(Request $request, int $id)
+    public function update(httpRequest $request, int $id)
     {
         $event = Event::find($id);
         if (!$event) return redirect()->route('events.show', ['id' => $event->id])->with('error', 'Event not found.');
@@ -233,12 +234,22 @@ class EventController extends Controller
         $calendar = new \App\Providers\GoogleCalendarServiceProvider($attendee_id);
         $google = $calendar->removeEvent($event);
         
+         // Check if the event is private and remove any associated accepted request
+        if ($event->private) {
+            $acceptedRequest = Request::where('event_id', $id)
+                ->where('requester_id', $attendee_id)
+                ->where('status', 'Accepted')
+                ->first();
+            if ($acceptedRequest) {
+                $acceptedRequest->delete();
+            }
+        }
         $event->removeAttendee($attendee_id);
         return redirect()->route('events.manage_attendees', ['id' => $event->id]);
     }
 
 
-    public function search(Request $request)
+    public function search(httpRequest $request)
     {
         $request->validate([
             'query' => 'nullable|string|max:255',
@@ -332,7 +343,7 @@ class EventController extends Controller
         ));       
     }
 
-    public function report(Request $request, $id)
+    public function report(httpRequest $request, $id)
     {
         /*if (\Auth::guard('admin')->check()) {
             $user_check = \Auth::guard('admin')->getUser();
