@@ -4,7 +4,7 @@ window.onload = function () {
     // Fetch and display pending invites
     async function loadInvites() {
         try {
-            const response = await fetch("{{ route('invites.get_pending') }}", {
+            const response = await fetch(routeInvitePending, {
                 method: 'GET',
             });
 
@@ -17,7 +17,7 @@ window.onload = function () {
             }
 
             invites.forEach(invite => {
-                const listItem = document.createElement('div');
+                const listItem = document.createElement('li');
                 listItem.setAttribute('data-id', invite.invite_id);
                 listItem.className = "invite d-flex justify-content-between align-items-center pt-2 pb-2 pl-5 pr-5";
                 listItem.innerHTML = `
@@ -37,12 +37,18 @@ window.onload = function () {
         }
     }
 
+    function showMessage(message) {
+        const messageContainer = document.createElement('div');
+        messageContainer.className = 'alert alert-success'; 
+        messageContainer.textContent = message;
+        document.body.appendChild(messageContainer);
+    }
     // Accept or reject invite
     async function handleInvite(inviteId, status) {
         try {
             const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
 
-            const response = await fetch("{{ route('invites.respond') }}", {
+            const response = await fetch(routeInviteRespond, {
                 method: 'PUT',
                 headers: {
                     'X-CSRF-TOKEN': csrfToken,
@@ -61,6 +67,7 @@ window.onload = function () {
                 if (inviteElement) {
                     inviteElement.remove(); // Remove invite from the list
                 }
+                showMessage(responseData.message);
             } else {
                 console.error(responseData.message);
             }

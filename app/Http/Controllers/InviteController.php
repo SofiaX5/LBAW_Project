@@ -44,13 +44,14 @@ class InviteController extends Controller
             return response()->json(['status' => 'error', 'message' => 'This user is already part of the event.']);
         }
 
-        // Check if an invite already exists
-        $existingInvite = Invite::where('inviter_id', $inviter->id)
-            ->where('invited_id', $invitee->id)
+        // Check if an invite pending already exists
+        $existingInvite = Invite::
+            where('invited_id', $invitee->id)
             ->where('event_id', $event->id)
+            ->where('status', 'Pending')
             ->exists();
 
-        if ($existingInvite) return response()->json(['status' => 'error', 'message' => 'This user has already been invited.']);
+        if ($existingInvite) return response()->json(['status' => 'error', 'message' => 'This user has already been invited to this event.']);
 
         $invite = Invite::create([
             'inviter_id' => $inviter->id,

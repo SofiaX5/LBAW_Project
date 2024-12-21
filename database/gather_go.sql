@@ -95,8 +95,7 @@ CREATE TABLE invite (
     invited_id INT NOT NULL REFERENCES users(id) ON UPDATE CASCADE ON DELETE CASCADE,
     event_id INT NOT NULL REFERENCES event(id) ON UPDATE CASCADE ON DELETE CASCADE,
     status TEXT NOT NULL DEFAULT 'Pending' CHECK (status IN ('Pending', 'Accepted', 'Declined')),
-    CHECK (inviter_id != invited_id),
-    UNIQUE (inviter_id, invited_id, event_id)
+    CHECK (inviter_id != invited_id)
 );
 
 CREATE TABLE request (
