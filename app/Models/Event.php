@@ -86,4 +86,9 @@ class Event extends Model
        
         return $requests;
     }
+    public function hasPassed()
+    {
+        return $this->date_time < now();
+    }
+
 }   

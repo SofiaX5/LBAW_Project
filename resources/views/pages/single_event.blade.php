@@ -55,7 +55,7 @@
             }
         }
     @endphp
-    @if ($is_admin || !$event->private || $is_attendee || $is_host)
+    @if ($is_admin || !$event->private || $is_attendee || $is_host || ($hasRequest))
         <div id="event-container" class="d-flex flex-md-row flex-sm-column flex-column justify-content-around gap-6">
             <div id="event-left" class="d-flex flex-column gap-6">
                 @if (count($event->images()->get()) == 0)
@@ -452,7 +452,11 @@
             <div class="m-auto">
                 <h2 class="display-5"> This is a private event. </h2>
                 <br><br>
-                <button id="sendRequestButton" class="button" class="mt-3"> Request to Join </button>
+                @if ($event->hasPassed())
+                    <button id="" class="button" class="mt-3"> Event has already passed </button>
+                @else
+                    <button id="sendRequestButton" class="button" class="mt-3"> Request to Join </button>
+                @endif
                 <p id="requestMessage" class="mb-1"></p>
             </div>
         </div>
@@ -544,6 +548,7 @@
             });
 
             const responseData = await response.json();
+            console.log(responseData); 
             if (responseData.status === "error") {
                 requestMessage.textContent = responseData.message;
                 requestMessage.style.color = 'red';
@@ -552,6 +557,7 @@
                 requestMessage.style.color = 'green';
             }
         } catch (error) {
+            console.log(1); 
             requestMessage.textContent = 'An error occurred. Please try again.';
             requestMessage.style.color = 'red';
             console.error(error);

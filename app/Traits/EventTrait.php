@@ -4,7 +4,8 @@ namespace App\Traits;
 
 use App\Models\Event;
 use App\Models\Tag;
-use Illuminate\Http\Request;
+use App\Models\Request;
+use Illuminate\Http\Request as HttpRequest;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Auth;
 
@@ -15,7 +16,11 @@ trait EventTrait
     {
         $event = Event::find($id);
         if ($event) {
-            return view('pages.single_event', ['event' => $event, 'error' => false]);
+            $hasRequest = false;
+            if (Request::isAccepted(Auth::user()->id, $event->id)){
+                $hasRequest = true;
+            }
+            return view('pages.single_event', ['event' => $event, 'error' => false, 'hasRequest' => $hasRequest]);
         }
         else {
             return redirect()->back()->with('error', 'Event not found.');
@@ -32,7 +37,7 @@ trait EventTrait
         return view('pages.edit_event', compact('event', 'tags', 'selectedTags'));
     }
 
-    public function UpdateEvent(Request $request, int $id)
+    public function UpdateEvent(HttpRequest $request, int $id)
     {
         //Validation
         $request->validate([

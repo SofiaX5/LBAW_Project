@@ -12,11 +12,13 @@ use App\Interfaces\UserInterface;
 class Admin extends Authenticatable implements UserInterface
 {
     use HasFactory;
-
-    // Don't add create and update timestamps in database.
+    
+    // Laravel default table name is the plural of the class name
     protected $table = 'admin';
     protected $guard = 'admin';
+    // Don't add create and update timestamps in database.
     public $timestamps  = false;
+
     /**
      * The attributes that are mass assignable.
      *
@@ -48,12 +50,6 @@ class Admin extends Authenticatable implements UserInterface
         'email_verified_at' => 'datetime',
         'password' => 'hashed',
     ];
-    
-
-    /*public function events(): HasMany
-    {
-        return $this->hasMany(Event::class);
-    }*/
 
     public function isAdmin() : bool {
         return true;

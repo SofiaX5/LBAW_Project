@@ -81,6 +81,7 @@ class InviteController extends Controller
         // If accepted add attendee to event
         if ($validated['status'] === 'Accepted') {
             $event = Event::findOrFail($invite->event_id);
+            if ($event->hasPassed()) response()->json(['status' => 'success', 'message' => 'Event has already passed']);
             $event->addAttendee($invite->invited_id);
         }
 
