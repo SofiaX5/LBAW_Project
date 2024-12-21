@@ -8,9 +8,11 @@ use Illuminate\Database\Eloquent\Model;
 class Poll extends Model
 {
     use HasFactory;
-
+    
+    // Laravel default table name is the plural of the class name
     protected $table = "poll";
 
+    // Don't add create and update timestamps in database.
     public $timestamps = false;
 
     protected $fillable = [

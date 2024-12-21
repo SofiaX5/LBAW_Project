@@ -113,9 +113,11 @@ class UserController extends Controller
         return redirect()->back()->with('success', 'Report submitted successfully!');
     }
 
-    public function submitAppeal(Request $request){
+    public function submitAppeal(Request $request)
+    {
         $this->authorize('submitAppeal', Auth::user());
-        
+
+        // Validation
         $validated = $request->validate([
             'message' => 'required|string|max:1000',
         ]);

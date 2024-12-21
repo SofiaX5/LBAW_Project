@@ -9,8 +9,11 @@ class Report extends Model
 {
     use HasFactory;
 
+    // Laravel default table name is the plural of the class name
     protected $table = 'report';
 
+    // Don't add create and update timestamps in database.
+    public $timestamps = false;
     protected $fillable = [
         'reporter_id',
         'reported_id',
@@ -24,8 +27,6 @@ class Report extends Model
     protected $casts = [
         'date_time' => 'datetime',
     ];
-
-    public $timestamps = false;
     
     public function reporter()
     {

@@ -13,15 +13,9 @@ use Illuminate\Mail\Mailables\Address;
 class MailModel extends Mailable
 {
 
-    // Necessary to pass data from the controller.
     public $mailData;
     public $cod;
 
-    /**
-     * Create a new message instance.
-     *
-     * @return void
-     */
     public function __construct($mailData, $cod)
     {
         // Necessary to pass data from the controller.

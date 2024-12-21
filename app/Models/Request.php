@@ -30,4 +30,13 @@ class Request extends Model
     {
         return $this->belongsTo(Event::class);
     }
+
+    public static function isAccepted($userId, $eventId)
+    {
+        return self::where('requester_id', $userId)
+            ->where('event_id', $eventId)
+            ->where('status', 'Accepted')
+            ->exists();
+    }
+
 }

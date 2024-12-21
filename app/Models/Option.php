@@ -9,8 +9,10 @@ class Option extends Model
 {
     use HasFactory;
     
+    // Laravel default table name is the plural of the class name
     protected $table = 'option';
 
+    // Don't add create and update timestamps in database.
     public $timestamps  = false;
 
     protected $fillable = [

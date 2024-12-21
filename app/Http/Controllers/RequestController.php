@@ -78,7 +78,8 @@ class RequestController extends Controller
 
         $nrequest->update(['status' => $validated['status']]);
 
-        if ($validated['status'] === 'Accepted') {
+        // In case there are tickets we cannot add already the user into the event
+        if ($validated['status'] === 'Accepted' && !$event->capacity) { 
             $event->addAttendee($nrequest->requester_id);
         }
 

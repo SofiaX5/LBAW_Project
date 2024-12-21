@@ -9,11 +9,13 @@ class Tag extends Model
 {
     use HasFactory;
 
+    // Laravel default table name is the plural of the class name
     protected $table = 'tag';
 
-    protected $fillable = ['name'];
+    // Don't add create and update timestamps in database.
+    public $timestamps  = false;
 
-    public $timestamps = false;
+    protected $fillable = ['name'];
 
     public function events(){
         return $this->belongsToMany(Event::class, 'tagged_event', 'tag_id', 'event_id');

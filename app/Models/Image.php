@@ -34,8 +34,4 @@ class Image extends Model
     public function user() : BelongsTo {
         return $this->belongsTo(User::class, 'user_id');
     }
-
-    // public function comment() : BelongsTo {
-    //     return $this->belongsTo(Comment::class);
-    // }
 }

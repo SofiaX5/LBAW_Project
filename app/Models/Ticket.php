@@ -9,8 +9,11 @@ class Ticket extends Model
 {
     use HasFactory;
 
+    // Laravel default table name is the plural of the class name
     protected $table = 'ticket';
-    public $timestamps = false;
+
+    // Don't add create and update timestamps in database.
+    public $timestamps  = false;
     
     protected $fillable = [
         'buyer_id',
