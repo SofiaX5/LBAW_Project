@@ -13,11 +13,36 @@ class AdminReportController extends Controller
 {
     use AdminTrait;
 
-    public function index()
+    public function index(Request $request)
     {
-        $reports = Report::with(['reporter', 'event', 'admin'])
-        ->orderBy('date_time', 'desc')
-        ->paginate(10);
+        $query = Report::with(['reporter', 'event', 'admin']);
+
+        if ($request->has('type') && $request->type != 'all') {
+            if ($request->type == 'event') {
+                $query->where('type', 'Event');
+            } else if ($request->type == 'user') {
+                $query->where('type', 'User');
+            } else if ($request->type == 'verified_host') {
+                $query->where('type', 'Verified Host');
+            }
+        }
+
+        if ($request->has('status') && $request->status != 'all') {
+            if ($request->status == 'resolved') {
+                $query->where('status', 'Resolved');
+            } else if ($request->status == 'pending') {
+                $query->where('status', 'Pending');
+            } 
+        }
+
+        if ($request->has('date_time')) {
+            $query->orderBy('date_time', $request->date_time);
+        } else {
+            $query->orderBy('date_time', 'desc');
+        }
+
+
+        $reports = $query->paginate(10)->appends($request->all());
 
         return view('pages.adminReports', compact('reports'));
     }
