@@ -237,15 +237,18 @@ class EventController extends Controller
             if ($user_check->cannot('changeAttendance',  $event)) return redirect()->route('unauthorized');    
         } else return redirect()->route('unauthorized');
 
+        // Refund ticket
         if (!empty($event->capacity)) {
             $ticket = Ticket::where('buyer_id', $attendee_id)
                     ->where('event_id', $id)
                     ->where('status', 'Active')
                     ->first();
 
-            if (!$ticket) return redirect()->back()->with('error', 'Ticket not found.');
-            if ($ticket->status == 'Refunded') return redirect()->back()->with('error', 'Ticket already refunded.');
-            $ticket->update(['status' => 'Refunded']);
+            // In case of an invitation, there is no ticket
+            if ($ticket){
+                if ($ticket->status == 'Refunded') return redirect()->back()->with('error', 'Ticket already refunded.');
+                $ticket->update(['status' => 'Refunded']);
+            }
         }
 
         // Remove event from attendee calendar
@@ -258,6 +261,7 @@ class EventController extends Controller
                 ->where('requester_id', $attendee_id)
                 ->where('status', 'Accepted')
                 ->first();
+            // In case of an invitation, there is no request to join
             if ($acceptedRequest) {
                 $acceptedRequest->delete();
             }
@@ -405,16 +409,47 @@ class EventController extends Controller
 
         if ($user_check){
             if ($user_check->cannot('changeAttendance',  $event)) {
-                return redirect()->route('unauthorized');
+                return response()->json([
+        "error" => "Unauthorized change.",
+    ], 403);
             }
-        }else return redirect()->route('unauthorized');
+        }else return response()->json([
+        "error" => "Unauthorized access.",
+    ], 403);
         
         $attendee = $event->attendees()->where('attendee_id', '=', (int)$user_id)->first() == NULL;
         $joined = false;
 
         // If it is attending then remove
-        if (!$attendee) $event->removeAttendee($user_id);
-        else { // If it is not attending then add to event
+        if (!$attendee){
+            $event->removeAttendee($user_id);
+            // Refund ticket
+            if (!empty($event->capacity)) {
+                $ticket = Ticket::where('buyer_id', $user_id)
+                        ->where('event_id', $id)
+                        ->where('status', 'Active')
+                        ->first();
+
+                // In case of an invitation, there is no ticket
+                if ($ticket){
+                    if ($ticket->status == 'Refunded') return redirect()->back()->with('error', 'Ticket already refunded.');
+                    $ticket->update(['status' => 'Refunded']);
+                }
+                
+            }
+
+            // Check if the event is private and remove any associated accepted request
+            if ($event->private) {
+                $acceptedRequest = Request::where('event_id', $id)
+                    ->where('requester_id', $user_id)
+                    ->where('status', 'Accepted')
+                    ->first();
+                // In case of an invitation, there is no request to join
+                if ($acceptedRequest) {
+                    $acceptedRequest->delete();
+                }
+            }
+        }else { // If it is not attending then add to event
             if ($event->private) {
                 return response()->json([
                     "error" => "This event is private. You must be invited to join.",
