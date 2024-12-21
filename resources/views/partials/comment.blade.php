@@ -91,7 +91,7 @@
         </div>
         <div class="col update-comment" id="update-{{ $comment->id }}">
             <div id="edit-box" class="mr-3 mt-3 mb-3 ml-[45px]">
-                @if (Auth::guard('admin')->check())
+                @if ($is_admin)
                 <input type="hidden" name="" id="update-route-{{ $comment->id }}" value="{{ route('admin.comments.update', ['id' => $comment->id]) }}">
                 @else
                 <input type="hidden" name="" id="update-route-{{ $comment->id }}" value="{{ route('comments.update', ['id' => $comment->id]) }}">

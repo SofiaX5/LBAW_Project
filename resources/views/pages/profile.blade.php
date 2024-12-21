@@ -33,8 +33,8 @@
 @if ($error)
     <div class="d-grid place-items-center">
         <div class="container-content d-flex w-50 h-100 text-center align-items-center justify-content-center">
-            <div class="m-auto">
-                <h2 class="display-5">This user doesn't exist.</h2>
+            <div class="m-auto p-6">
+                <h2 class="fs-1">This user doesn't exist.</h2>
             </div>
         </div>
     </div>

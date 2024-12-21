@@ -169,7 +169,7 @@
                     @if ($is_host)
                         <div><a id="b" class="button" href="{{ route('events.manage_attendees', ['id' => $event->id]) }}"> Manage Attendees </a></div>
                     @endif
-                    <div id="list-attendees-container" style="display: {{ $is_attendee ? 'block' : 'none' }}"> 
+                    <div id="list-attendees-container" style="display: {{ $is_attendee || $is_admin ? 'block' : 'none' }}"> 
                         <a id="list-attendees-button" class="button" href="{{ route('events.list_attendees', ['id' => $event->id]) }}"> See Attendees List </a>
                     </div>
                 </div>
@@ -295,12 +295,14 @@
                     </div>
                 </div>
 
+                @if (!$event->tags->isEmpty())
                 <div class="d-flex align-items-center gap-3 mt-6 pt-6">
                     <h2 class="fw-bold fs-2">Tags:</h2> 
                     @foreach ($event->tags as $tag)
                         <p id="tag-event" class="tag fs-4 fw-bold"> {{ $tag->name }} </p>
                     @endforeach
                 </div>
+                @endif
 
                 <div class="mt-4" id="inviteSection"></div>
             </div>
@@ -453,7 +455,7 @@
 
                 @if ($event->comments->isEmpty())
                     <h3 class="ml-6 fs-2 medium">No Comments</h3>
-                @endif
+                @else
                 <div id="comment-container" class="ml-2 mr-2 p-1">
                     <div class="pr-2" id="comments">
                         @forelse ($event->comments()->whereNotIn('id', DB::table('reply')->select('reply_id'))->orderBy('date_time', 'desc')->get() as $comment)
@@ -462,6 +464,7 @@
                         @endforelse
                     </div>
                 </div>
+                @endif
             </div>
         </div>
     @else

@@ -5,7 +5,11 @@
 
 <div class="d-flex flex-column align-items-center">
     @if (isset($id))
-    <a href="{{ route('users.show', $id) }}">
+        @if (Auth::guard('admin')->check())
+            <a href="{{ route('admin.users.show', $id) }}">
+        @else
+        <a href="{{ route('users.show', $id) }}">
+        @endif
     @endif
 
     <div class="card user-card d-flex flex-column align-items-center w-[200px] gap-6 p-6">
