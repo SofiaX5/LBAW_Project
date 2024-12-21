@@ -30,6 +30,12 @@ trait ImageTrait
                 array_push($urls, $url);
             }
             return $urls;
+        } else if ($type == 'comment_image') {
+            $url = $request->file('comment_image')->store('comment_images', 'public');
+            DB::table('image')->insert([
+                'comment_id' => $id,
+                'url' => $url,
+            ]);
         }
         return $url;
     }

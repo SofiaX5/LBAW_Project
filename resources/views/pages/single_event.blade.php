@@ -26,6 +26,7 @@
     @php
         $user_id = -1;
         $is_attendee = false;
+        $is_admin = Auth::guard('admin')->check();
         $prefix = '';
         $new_comment = "none";
         $comments = "none";
@@ -144,7 +145,7 @@
 
                             <div><a class="button" href="#" onclick="document.getElementById('report-modal').style.display='flex'; return false;">Report Event</a></div>
                         @else
-                            @if(!$is_old)
+                            @if(!$is_old && !$is_admin)
                                 <div><a class="button" href="{{ route('login.form') }}"> Join Event </a></div>
                             @endif
                         @endif
