@@ -281,6 +281,17 @@ class EventController extends Controller
             return redirect()->route('unauthorized');
         }
 
+        if (!empty($event->capacity)) {
+            $ticket = Ticket::where('buyer_id', $attendee_id)
+                    ->where('event_id', $id)
+                    ->where('status', 'Active')
+                    ->first();
+
+            if (!$ticket) return redirect()->back()->with('error', 'Ticket not found.');
+            if ($ticket->status == 'Refunded') return redirect()->back()->with('error', 'Ticket already refunded.');
+            $ticket->update(['status' => 'Refunded']);
+        }
+
         $calendar = new \App\Providers\GoogleCalendarServiceProvider($attendee_id);
         $google = $calendar->removeEvent($event);
         

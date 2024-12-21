@@ -114,7 +114,7 @@
                                         {{ csrf_field() }}
                                         <input type="hidden" name="event_id" id="event_id" value="{{ $event->id }}">
                                         <input type="hidden" name="user_id" id="user_id" value="{{ $user_id }}">
-                                        @if (empty($event->capacity) || ($event->capacity && !$is_attendee && count($event->attendees) < $event->capacity))
+                                        @if (empty($event->capacity) || $is_attendee || ($event->capacity && !$is_attendee && count($event->attendees) < $event->capacity))
                                         <button type="button" id="join-leave-event" class="button">
                                             @if($event->capacity)
                                                 @if (!$is_attendee)
