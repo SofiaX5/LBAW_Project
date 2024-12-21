@@ -625,7 +625,10 @@
                     <button id="sendInviteButton" class="button" class="mt-3"> Invite </button>
                 </div>
             </div>`;
-        if (isAuthenticated && !@json(Auth::guard('admin')->check()) && {{ (($is_attendee && !$event->private) || $event->host_id == $user_id) ? 'true' : 'false' }} && {{ (!$is_old) ? 'true' : 'false' }}) {
+        if (isAuthenticated && !@json(Auth::guard('admin')->check()) 
+        && {{ (($is_attendee && !$event->private) || $event->host_id == $user_id) ? 'true' : 'false' }} 
+        && {{ (!$is_old) ? 'true' : 'false' }}
+        && {{ !$event->capacity ? 'true' : 'false' }}) { 
             inviteSection.innerHTML = buf; 
         }
 
@@ -662,6 +665,7 @@
                 const list_attendees_button = document.querySelector('#list-attendees-container');
 
                 response = await response.json();
+
                 if (response["error"] == undefined) {
                     if (response['joined']) {
                         if ({{ !$event->private ? 'true' : 'false'}}) {
@@ -686,6 +690,10 @@
                         new_comment.style.display = "none";
                         comments.style.display = "none";
                         polls.style.display = "none";
+
+                        if ({{ $event->private ? 'true' : 'false'}}) {
+                            location.reload();
+                        }
                     }
                 } else {
                     alert(response["error"]);
