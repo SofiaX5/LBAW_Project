@@ -63,11 +63,18 @@
     position:absolute;
 }
 .dropdown-report.type {
-    transform: translate(30px, -35px);
+    transform: translate(25px, -35px);
 }
 .dropdown-report.status {
-    transform: translate(40px, -35px);
+    transform: translate(35px, -35px);
 }
 .dropdown-report.date_time {
-    transform: translate(110px, -35px);
+    transform: translate(105px, -35px);
+}
+
+#report-t, #report-s {
+    width: 20%;
+}
+#report-dt {
+    width: 25%;
 }

@@ -17,7 +17,7 @@ trait EventTrait
         $event = Event::find($id);
         if ($event) {
             $hasRequest = false;
-            if (Request::isAccepted(Auth::user()->id, $event->id)){
+            if (!Auth::guard('admin')->check() && Auth::check() && Request::isAccepted(Auth::user()->id, $event->id)){
                 $hasRequest = true;
             }
             return view('pages.single_event', ['event' => $event, 'error' => false, 'hasRequest' => $hasRequest]);
