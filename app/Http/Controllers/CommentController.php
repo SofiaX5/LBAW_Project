@@ -39,7 +39,7 @@ class CommentController extends Controller
 
         // If request has image, create comment image
         if ($request->hasFile('comment_image')) { 
-            $url = ImageTrait::createImage($request, 'comment_image');
+            $url = ImageTrait::createImage($request, 'comment_image', $comment->id);
             $comment->image()->create(['url' => $url]);
         }
 

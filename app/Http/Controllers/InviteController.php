@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Auth;
 use App\Models\Invite;
 use App\Models\User;
 use App\Models\Event;
+use App\Models\Notification;
 
 class InviteController extends Controller
 {
@@ -58,6 +59,15 @@ class InviteController extends Controller
             'invited_id' => $invitee->id,
             'event_id' => $validated['event_id'],
             'status' => 'Pending',
+        ]);
+
+        $now = now();
+        Notification::create([
+            'content' => "You have been invited to '{$event->name}'",
+            'date_time' => $now,
+            'type' => 'Invite',
+            'invite_id' => $invite->id,
+            'receiver_id' => $invitee->id,
         ]);
 
         return response()->json(['status' => 'success', 'message' => 'Invitation sent successfully!']);
