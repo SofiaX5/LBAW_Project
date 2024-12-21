@@ -195,10 +195,17 @@ class EventController extends Controller
         $event = Event::find($id);
         if (!$event) return redirect()->route('users.events', ['id' => Auth::user()->id])->with('error', 'Event not found.');
         
-        $attendees = $event->attendees()->paginate(20);
+        $attendees = $event->attendees()->paginate(15, ['*'], 'att');
+        $requests = $event->requests()->paginate(10, ['*'], 'req');
+
+        foreach ($requests as $request) {
+            $request->image = User::find($request->id)->image;
+        }
+
         return view('pages.manage_attendees', [
             'event' => $event,
             'attendees' => $attendees,
+            'requests' => $requests,
         ]);
     }
 
@@ -228,6 +235,17 @@ class EventController extends Controller
         if ($user_check) {
             if ($user_check->cannot('changeAttendance',  $event)) return redirect()->route('unauthorized');    
         } else return redirect()->route('unauthorized');
+
+        if (!empty($event->capacity)) {
+            $ticket = Ticket::where('buyer_id', $attendee_id)
+                    ->where('event_id', $id)
+                    ->where('status', 'Active')
+                    ->first();
+
+            if (!$ticket) return redirect()->back()->with('error', 'Ticket not found.');
+            if ($ticket->status == 'Refunded') return redirect()->back()->with('error', 'Ticket already refunded.');
+            $ticket->update(['status' => 'Refunded']);
+        }
 
         // Remove event from attendee calendar
         $calendar = new \App\Providers\GoogleCalendarServiceProvider($attendee_id);

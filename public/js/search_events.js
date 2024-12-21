@@ -8,10 +8,13 @@ function toggleSortOrder(enable) {
     toggleSortOrder(sortValue !== '');
 });
 
-function refresh() {
+function refresh(page = 1) {
     const form = document.getElementById('filter-form');
     const formData = new FormData(form);
     const queryParams = new URLSearchParams(formData);
+
+    // Adicione o número da página aos parâmetros
+    queryParams.set('page', page);
 
     fetch(`${form.action}?${queryParams.toString()}`, {
         method: 'GET',
@@ -27,6 +30,10 @@ function refresh() {
         })
         .then(html => {
             document.getElementById('search-results').innerHTML = html;
+
+            // Atualize a URL para refletir a nova página
+            const newUrl = `${form.action}?${queryParams.toString()}`;
+            history.pushState(null, '', newUrl);
         })
         .catch(error => {
             console.error('There was a problem with the fetch operation:', error);
@@ -53,7 +60,8 @@ document.addEventListener('DOMContentLoaded', () => {
         tag.addEventListener('click', () => {
             checkbox.checked = !checkbox.checked;
             tag.classList.toggle('selected', checkbox.checked);
-            refresh()
+            refresh();
         });
     });
 });
+

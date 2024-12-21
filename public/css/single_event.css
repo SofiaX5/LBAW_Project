@@ -115,3 +115,17 @@
     border-color: #835DA3;
     transform: scale(1.1);
 }
+
+.sold-out {
+height: 50px;
+  padding: 0.5rem 3em;
+
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.4rem;
+  color: #ffffff;
+  text-transform: none;
+
+  background-color: rgb(201, 23, 23);
+  border: 2px solid rgb(201, 23, 23);
+  border-radius: 10px;
+}
