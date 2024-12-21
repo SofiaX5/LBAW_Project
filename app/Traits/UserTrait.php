@@ -11,10 +11,11 @@ use Illuminate\Support\Facades\Auth;
 
 trait UserTrait
 {
-    public function ShowUserAccount(int $id) {
+    public function ShowUserAccount(int $id)
+    {
         $user = User::find($id);
         if ($user) {
-            if (!Auth::guard('admin')->check() && $id == Auth::user()->id) {
+            if (!Auth::guard('admin')->check() && $id == Auth::user()->id) { // Check own user to pass info to calendar
                 $eventsAttend = $user->futureEvents()->withCount('attendees')->get();
                 $eventsAttended = $user->pastEvents()->withCount('attendees')->get();
                 return view('pages.profile', ['user' => $user, 'error' => false, 'eventsAttend' => $eventsAttend, 'eventsAttended' => $eventsAttended]);
@@ -25,8 +26,10 @@ trait UserTrait
         }
     }
 
-    public function EditUserAccount(int $id){
+    public function EditUserAccount(int $id)
+    {
         $user = User::find($id);
+        if (!$user) return redirect()->back()->with('error', 'User not found.');
         return view('pages.editProfile', ['user' => $user, 
                                        'old' => ['name' => $user->name, 
                                                  'username' => $user->username,
@@ -36,6 +39,7 @@ trait UserTrait
 
     public function UpdateUserAccount(Request $request, int $id)
     {
+        // Validation
         $request->validate([
             'name' => 'required|string|max:255',
             'username' => 'required|string|max:255|unique:users,username,' . $id,
@@ -45,7 +49,8 @@ trait UserTrait
         ]);
 
         $user = User::find($id);
-        
+        if (!$user) return redirect()->back()->with('error', 'User not found.');
+
         $user->name = $request->input('name');
         $user->username= $request->input('username'); 
         $user->email = $request->input('email');
@@ -54,6 +59,7 @@ trait UserTrait
             $user->password = Hash::make($request->input('new-password'));
         }
 
+        // Update/Create user image if received on request
         if ($request->hasFile('profile_image')) { 
             if ($user->image) {
                 $url = ImageTrait::updateImage($request, 'profile_image', $user->image->url, $id);

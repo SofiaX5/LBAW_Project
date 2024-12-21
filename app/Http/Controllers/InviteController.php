@@ -23,6 +23,7 @@ class InviteController extends Controller
 
     public function create(Request $request)
     {
+        // Validation
         $validated = $request->validate([
             'username' => 'required|string',
             'event_id' => 'required|integer|exists:event,id'
@@ -32,12 +33,15 @@ class InviteController extends Controller
         $invitee = User::where('username', $validated['username'])->first();
         $event = Event::findOrFail($validated['event_id']);
 
-        if (!$invitee) {
-            return response()->json(['status' => 'error', 'message' => 'No user matches the given username.']);
-        }
-
+        if (!$invitee) return response()->json(['status' => 'error', 'message' => 'No user matches the given username.']);
         if ($invitee->id === $inviter->id) {
             return response()->json(['status' => 'error', 'message' => 'You cannot invite yourself.']);
+        }
+
+        // Check if user is already in event
+        $isInviteeInEvent = $event->attendees()->where('attendee_id', $invitee->id)->exists();
+        if ($isInviteeInEvent) {
+            return response()->json(['status' => 'error', 'message' => 'This user is already part of the event.']);
         }
 
         // Check if an invite already exists
@@ -46,9 +50,7 @@ class InviteController extends Controller
             ->where('event_id', $event->id)
             ->exists();
 
-        if ($existingInvite) {
-            return response()->json(['status' => 'error', 'message' => 'This user has already been invited.']);
-        }
+        if ($existingInvite) return response()->json(['status' => 'error', 'message' => 'This user has already been invited.']);
 
         $invite = Invite::create([
             'inviter_id' => $inviter->id,
@@ -62,6 +64,7 @@ class InviteController extends Controller
 
     public function respond(Request $request)
     {
+        // Validation
         $validated = $request->validate([
             'invite_id' => 'required',
             'status' => 'required|in:Accepted,Declined',
@@ -75,6 +78,7 @@ class InviteController extends Controller
 
         $invite->update(['status' => $validated['status']]);
 
+        // If accepted add attendee to event
         if ($validated['status'] === 'Accepted') {
             $event = Event::findOrFail($invite->event_id);
             $event->addAttendee($invite->invited_id);

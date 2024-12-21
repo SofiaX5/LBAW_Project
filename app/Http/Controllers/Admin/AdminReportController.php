@@ -13,7 +13,8 @@ class AdminReportController extends Controller
 {
     use AdminTrait;
 
-    public function index(){
+    public function index()
+    {
         $reports = Report::with(['reporter', 'event', 'admin'])
         ->orderBy('date_time', 'desc')
         ->paginate(10);
@@ -21,18 +22,17 @@ class AdminReportController extends Controller
         return view('pages.adminReports', compact('reports'));
     }
 
-    public function show(string $id){
+    public function show(string $id)
+    {
         $report = Report::with(['reporter', 'event', 'admin'])->find($id);
-        if ($report) {
-            return view('pages.adminReport', compact('report'));        
-        }else {
-            return redirect()->route('admin.reports.index')->with('error', 'Report not found.');
-        }
-        
+
+        if ($report) return view('pages.adminReport', compact('report'));        
+        else return redirect()->route('admin.reports.index')->with('error', 'Report not found.');
     }
     
     // Here we resolve the report while deleting the event also
-    public function updateDelEvent(string $id){
+    public function updateDelEvent(string $id)
+    {
         $report = Report::find($id);
         if (!$report) return redirect()->route('admin.reports.index')->with('error', 'Report not found.');
 
@@ -48,7 +48,7 @@ class AdminReportController extends Controller
                              ->with('error', 'An error occurred while deleting the event.');
         }
 
-        return $this->solveReport($id);
+        return $this->solveReport($id); // Use of admin trait
     }
 
     // Here we resolve the report while deleting the user also
@@ -68,46 +68,46 @@ class AdminReportController extends Controller
                              ->with('error', 'An error occurred while deleting the user.');
         }
 
-        return $this->solveReport($id);        
+        return $this->solveReport($id); // Use of admin trait    
     }
 
+    // Here we resolve the report while blocking user account
     public function updateBlockUser(string $id){
         $report = Report::find($id);
         if (!$report) return redirect()->route('admin.reports.index')->with('error', 'Report not found.');      
 
-        $user = $report->reported;
-        $this->blockUser($user);
-
-        return $this->solveReport($id);
+        $this->blockUser($report->reported); // Use of admin trait
+        return $this->solveReport($id); // Use of admin trait
     }
 
-    public function updateUnblockUser(string $id){
+    // Here we resolve the report while unblocking user account
+    public function updateUnblockUser(string $id)
+    {
         $report = Report::find($id);
         if (!$report) return redirect()->route('admin.reports.index')->with('error', 'Report not found.');      
 
-        $user = $report->reported;
-        $this->unblockUser($user);
-
-        return $this->solveReport($id);
+        $this->unblockUser($report->reported); // Use of admin trait
+        return $this->solveReport($id); // Use of admin trait
     }
 
-
+    // Here we resolve the report while seting user as verified host
     public function updateVerifyUser(string $id){
         $report = Report::find($id);
         if (!$report) return redirect()->back()->with('error', 'Report not found.');  
         
         $user = $report->reported;
-        if ($user->verified_host) return redirect()->back()
-                                        ->with('error', 'User already verified.');
+        if ($user->verified_host) return redirect()->back()->with('error', 'User already verified.');
         
         $user->verified_host = true;
         $user->save();
 
-        return $this->solveReport($id);
+        return $this->solveReport($id); // Use of admin trait
     }
 
-    public function updateSolveReport(string $id){
-        return $this->solveReport($id);
+    // Here we just resolve the report without second actions
+    public function updateSolveReport(string $id)
+    {
+        return $this->solveReport($id); // Use of admin trait
     }
 
 }

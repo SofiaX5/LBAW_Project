@@ -19,11 +19,9 @@ class EventController extends Controller
     
     public function index()
     {
-        if (\Auth::guard('admin')->check()) {
-            $user_check = \Auth::guard('admin')->getUser();
-        } else {
-            $user_check = Auth::user();
-        }       
+        if (\Auth::guard('admin')->check()) $user_check = \Auth::guard('admin')->getUser();
+        else $user_check = Auth::user();   
+
         if ($user_check) {
             if ($user_check->cannot('index',  Event::class)) {
                 return redirect()->route('unauthorized');
@@ -48,46 +46,36 @@ class EventController extends Controller
     }
 
 
-    public function create(){
-        if (\Auth::guard('admin')->check()) {
-            $user_check = \Auth::guard('admin')->getUser();
-        } else {
-            $user_check = Auth::user();
-        } 
+    public function create()
+    {
+        if (\Auth::guard('admin')->check()) $user_check = \Auth::guard('admin')->getUser();
+        else $user_check = Auth::user();
 
         if ($user_check) {
-            if ($user_check->cannot('create',  Event::class)) {
-                return redirect()->route('unauthorized');
-            }
-        } else {
-            return redirect()->route('unauthorized');
-        }
+            if ($user_check->cannot('create',  Event::class)) return redirect()->route('unauthorized');
+        } else return redirect()->route('unauthorized');
 
         $tags = Tag::all();
         return view('pages.create_event', compact('tags'));
     }
 
-    public function store(Request $request){
-        if (\Auth::guard('admin')->check()) {
-            $user_check = \Auth::guard('admin')->getUser();
-        } else {
-            $user_check = Auth::user();
-        } 
+    public function store(Request $request)
+    {
+        if (\Auth::guard('admin')->check()) $user_check = \Auth::guard('admin')->getUser();
+        else $user_check = Auth::user();
 
         if ($user_check) {
-            if ($user_check->cannot('create',  Event::class)) {
-                return redirect()->route('unauthorized');
-            }
-        } else {
-            return redirect()->route('unauthorized');
-        }
+            if ($user_check->cannot('create',  Event::class)) return redirect()->route('unauthorized');
+        } else return redirect()->route('unauthorized');
 
+        // Validation
         $request->validate([
             'name' => 'required|string|max:250',
             'description' => 'required|string|max:500',
             'date_time' => [
                 'required',
                 'date',
+                // To confirm that the event is at least 24 hours from now 
                 function ($attribute, $value, $fail) {
                     $eventDateTime = new \DateTime($value);
                     $now = new \DateTime();
@@ -106,7 +94,7 @@ class EventController extends Controller
         ]);
 
         $userId = $request->user()->id;
-        
+        // Create event
         $event = Event::create([
             'name' => $request->name,
             'host_id' => $userId,
@@ -118,6 +106,7 @@ class EventController extends Controller
             'ticket_price' => $request->price?: 0,
         ]);
 
+        // Add diferent types of files to event image
         $allowed_extentions = ['jpeg', 'png', 'jpg', 'gif'];
         if ($request->hasFile('event_image')) { 
             $files = $request->file('event_image');
@@ -132,11 +121,6 @@ class EventController extends Controller
             else return redirect()->back()->with('error', 'Bad file extention. Allowed file extentions are: jpeg, png, jpg, gif.');
         }
 
-        // if ($request->hasFile('event_image')) { 
-        //     $url = ImageTrait::createImage($request, 'event_image');
-        //     $event->images()->create(['url' => $url]);
-        // }
-
         // Get tags of the event
         $event->tags()->sync($request->input('tags', []));
         return redirect()->route('events.show', ['id' => $event->id]);
@@ -147,32 +131,27 @@ class EventController extends Controller
         return $this->ShowEvent($id); // Use of event trait
     }
 
-    public function edit(int $id){
+    public function edit(int $id)
+    {
         $event = Event::find($id);
         if (!$event) return redirect()->route('events.show', ['id' => $event->id])->with('error', 'Event not found.');
 
-        return $this->EditEvent($id);
+        return $this->EditEvent($id); // Use of event trait
     }
 
-    public function update(Request $request, int $id){
+    public function update(Request $request, int $id)
+    {
         $event = Event::find($id);
         if (!$event) return redirect()->route('events.show', ['id' => $event->id])->with('error', 'Event not found.');
 
-        if (\Auth::guard('admin')->check()) {
-            $user_check = \Auth::guard('admin')->getUser();
-        } else {
-            $user_check = Auth::user();
-        } 
+        if (\Auth::guard('admin')->check()) $user_check = \Auth::guard('admin')->getUser();
+        else $user_check = Auth::user();
 
         if ($user_check) {
-            if ($user_check->cannot('update', $event)) {
-                return redirect()->route('unauthorized');
-            }
-        } else {
-            return redirect()->route('unauthorized');
-        }
+            if ($user_check->cannot('update', $event)) return redirect()->route('unauthorized');
+        }else return redirect()->route('unauthorized');
 
-        return $this->UpdateEvent($request, $id);
+        return $this->UpdateEvent($request, $id); // Use of event trait
     }
 
     public function destroy(int $id)
@@ -180,39 +159,19 @@ class EventController extends Controller
         $event = Event::find($id);
         if (!$event) return redirect()->route('users.events', ['id' => Auth::user()->id])->with('error', 'Event not found.');
         
-        if (\Auth::guard('admin')->check()) {
-            $user_check = \Auth::guard('admin')->getUser();
-        } else {
-            $user_check = Auth::user();
-        } 
+        if (\Auth::guard('admin')->check())$user_check = \Auth::guard('admin')->getUser();
+        else $user_check = Auth::user(); 
 
         if ($user_check) {
-            if ($user_check->cannot('delete', $event)) {
-                return redirect()->route('unauthorized');
-            }
-        } else {
-            return redirect()->route('unauthorized');
-        }
+            if ($user_check->cannot('delete', $event)) return redirect()->route('unauthorized');
+        } else return redirect()->route('unauthorized');
 
         $now = new \DateTime();
         $nowPlus24Hours = $now->add(new \DateInterval('PT24H'));
     
         if ($event->date_time > $nowPlus24Hours) { // Delete if event is not in the next 24 hours
-            if (\Auth::guard('admin')->check()) {
-                $user_check = \Auth::guard('admin')->getUser();
-            } else {
-                $user_check = Auth::user();
-            } 
-    
-            if ($user_check) {
-                if ($user_check->cannot('delete',  $event)) {
-                    return redirect()->route('unauthorized');
-                }
-            } else {
-                return redirect()->route('unauthorized');
-            }
-
             try {
+                // Remove envent from attendees calendar
                 foreach ($event->attendees as $attendee) {
                     $calendar = new \App\Providers\GoogleCalendarServiceProvider($attendee->id);
                     $calendar->removeEvent($event);
@@ -231,7 +190,8 @@ class EventController extends Controller
     }
 
     // For host
-    public function showAttendees($id) {
+    public function showAttendees($id) 
+    {
         $event = Event::find($id);
         if (!$event) return redirect()->route('users.events', ['id' => Auth::user()->id])->with('error', 'Event not found.');
         
@@ -250,7 +210,8 @@ class EventController extends Controller
     }
 
     // For other attendees
-    public function showAttendeesList($id) {
+    public function showAttendeesList($id) 
+    {
         $event = Event::find($id);
         if (!$event) return redirect()->route('users.events', ['id' => Auth::user()->id])->with('error', 'Event not found.');
 
@@ -263,23 +224,17 @@ class EventController extends Controller
         ]);
     }
 
-    public function removeAttendee($id, $attendee_id) {
+    public function removeAttendee($id, $attendee_id) 
+    {
         $event = Event::find($id);
         if (!$event) return redirect()->route('users.events', ['id' => Auth::user()->id])->with('error', 'Event not found.');
 
-        if (\Auth::guard('admin')->check()) {
-            $user_check = \Auth::guard('admin')->getUser();
-        } else {
-            $user_check = Auth::user();
-        } 
+        if (\Auth::guard('admin')->check()) $user_check = \Auth::guard('admin')->getUser();
+        else $user_check = Auth::user();
 
         if ($user_check) {
-            if ($user_check->cannot('changeAttendance',  $event)) {
-                return redirect()->route('unauthorized');
-            }
-        } else {
-            return redirect()->route('unauthorized');
-        }
+            if ($user_check->cannot('changeAttendance',  $event)) return redirect()->route('unauthorized');    
+        } else return redirect()->route('unauthorized');
 
         if (!empty($event->capacity)) {
             $ticket = Ticket::where('buyer_id', $attendee_id)
@@ -292,22 +247,23 @@ class EventController extends Controller
             $ticket->update(['status' => 'Refunded']);
         }
 
+        // Remove event from attendee calendar
         $calendar = new \App\Providers\GoogleCalendarServiceProvider($attendee_id);
         $google = $calendar->removeEvent($event);
         
         $event->removeAttendee($attendee_id);
-
         return redirect()->route('events.manage_attendees', ['id' => $event->id]);
     }
 
 
-    public function search(Request $request){
-
+    public function search(Request $request)
+    {
         $request->validate([
             'query' => 'nullable|string|max:255',
         ]);
 
         $query = $request->input('query');
+        // Filter options
         $tagsChecked = $request->input('tags', []);
         $private = $request->input('private', null);  
         $timing = $request->input('timing', null);
@@ -320,8 +276,7 @@ class EventController extends Controller
         $tags = Tag::all();
 
         // Select all public events
-        $eventsQuery = Event::select('id', 'name', 'description', 'location', 'date_time', 'private')
-            ->withCount('attendees');
+        $eventsQuery = Event::select('id', 'name', 'description', 'location', 'date_time', 'private')->withCount('attendees');
         
         if ($query) { // If we have a query, FTS
             $modifiedQuery = implode(' | ', array_map(function ($term) {
@@ -345,30 +300,25 @@ class EventController extends Controller
             $eventsQuery->where('private', true);
         }
 
+        // Timing
         if ($timing === 'coming') {
             $eventsQuery->where('date_time', '>=', now());
         } elseif ($timing === 'past') {
             $eventsQuery->where('date_time', '<', now());
         }
         
+        // Capacity
         if ($capacity === 'unlimited') {
             $eventsQuery->whereNull('capacity');
         } elseif ($capacity === 'limited') {
             $eventsQuery->whereNotNull('capacity');
         }
+        
+        if ($day) $eventsQuery->whereDay('date_time', $day);
+        if ($month) $eventsQuery->whereMonth('date_time', $month);
+        if ($year)$eventsQuery->whereYear('date_time', $year);
 
-        if ($day) {
-            $eventsQuery->whereDay('date_time', $day);
-        }
-
-        if ($month) {
-            $eventsQuery->whereMonth('date_time', $month);
-        }
-    
-        if ($year) {
-            $eventsQuery->whereYear('date_time', $year);
-        }
-
+        // Sorting by
         if ($sort === 'date') {
             $eventsQuery->orderBy('date_time', in_array($sort_order, ['asc', 'desc']) ? $sort_order : 'asc');
         } elseif ($sort === 'attendees') {
@@ -379,41 +329,29 @@ class EventController extends Controller
             $eventsQuery->orderBy('location', in_array($sort_order, ['asc', 'desc']) ? $sort_order : 'desc');
         }
 
-        $events = $eventsQuery->paginate(6)->appends([
-            'query' => $query,
-            'tags' => $tagsChecked,
-            'timing' => $timing,
-            'capacity' => $capacity,
-            'month' => $month,
-            'year' => $year,
-            'day' => $day,
-            'private' => $private,
-            'sort' => $sort,
-            'sort_order' => $sort_order,
-        ]);
-        
         $events = $eventsQuery->paginate(6)->appends($request->all());
         if ($request->ajax()) {
             return view('partials.eventResults', ['events' => $events])->render();
         }
-    // Resposta normal
-    return view('pages.search_results', compact(
-        'events', 
-        'query', 
-        'private', 
-        'tags', 
-        'tagsChecked', 
-        'timing', 
-        'capacity',
-        'month',
-        'year',
-        'day',
-        'sort',
-        'sort_order',
-    ));       
+
+        return view('pages.search_results', compact(
+            'events', 
+            'query', 
+            'private', 
+            'tags', 
+            'tagsChecked', 
+            'timing', 
+            'capacity',
+            'month',
+            'year',
+            'day',
+            'sort',
+            'sort_order',
+        ));       
     }
 
-    public function report(Request $request, $id){
+    public function report(Request $request, $id)
+    {
         /*if (\Auth::guard('admin')->check()) {
             $user_check = \Auth::guard('admin')->getUser();
         } else {
@@ -428,6 +366,7 @@ class EventController extends Controller
             return redirect()->route('unauthorized');
         }*/
 
+        // Validation
         $validatedData = $request->validate([
             'message' => 'required|string|max:1000',
         ]);
@@ -450,27 +389,20 @@ class EventController extends Controller
             "error" => "This event does not exist.",
         ]);
 
-        if (\Auth::guard('admin')->check()) {
-            $user_check = \Auth::guard('admin')->getUser();
-        } else {
-            $user_check = Auth::user();
-        } 
+        if (\Auth::guard('admin')->check()) $user_check = \Auth::guard('admin')->getUser();
+        else $user_check = Auth::user();
 
-        if ($user_check) {
+        if ($user_check){
             if ($user_check->cannot('changeAttendance',  $event)) {
                 return redirect()->route('unauthorized');
             }
-        } else {
-            return redirect()->route('unauthorized');
-        }
+        }else return redirect()->route('unauthorized');
         
         $attendee = $event->attendees()->where('attendee_id', '=', (int)$user_id)->first() == NULL;
         $joined = false;
 
         // If it is attending then remove
-        if (!$attendee) {
-            $event->removeAttendee($user_id);
-        } 
+        if (!$attendee) $event->removeAttendee($user_id);
         else { // If it is not attending then add to event
             if ($event->private) {
                 return response()->json([
@@ -492,13 +424,14 @@ class EventController extends Controller
         }
 
         $event->save();
-
         $google = "";
 
         if ($joined) {
+            // Add event to google calendar
             $calendar = new \App\Providers\GoogleCalendarServiceProvider($user_id);
             $google = $calendar->addEvent($event);
         } else {
+            // Remove event to google calendar
             $calendar = new \App\Providers\GoogleCalendarServiceProvider($user_id);
             $google = $calendar->removeEvent($event);
         }
@@ -512,9 +445,8 @@ class EventController extends Controller
     public function showBuyTicket($id, $user_id)
     {
         $event = Event::find($id);
-        if (!$event) {
-            return redirect()->back()->with('error', 'Event not found.');
-        }
+        if (!$event) return redirect()->back()->with('error', 'Event not found.');
+ 
         $ticket = Ticket::checkIfTicketExists($user_id, $id);
         return view('pages.buy_ticket', compact('event', 'user_id', 'ticket'));
     }

@@ -31,8 +31,7 @@ class UserController extends Controller
         $user = User::find($id);
         $this->authorize('update', $user);
         $this->UpdateUserAccount($request, $id);
-        return redirect()->route('users.show', ['id' => $id])
-                ->with('success', 'Profile updated successfully!');
+        return redirect()->route('users.show', ['id' => $id])->with('success', 'Profile updated successfully!');
     }
 
     public function destroy(int $id)
@@ -40,7 +39,6 @@ class UserController extends Controller
         $user = User::find($id);
         $this->authorize('delete', $user);
         
-        $user = User::find($id);
         try {
             $user->delete();
             return redirect()->route('login.form')
@@ -74,10 +72,12 @@ class UserController extends Controller
     }
 
     public function report(Request $request, $id){
-
+        // Validation
         $validatedData = $request->validate([
             'message' => 'required|string',
         ]);
+
+        // Create report
         Report::create([
             'reporter_id' => auth()->id(),
             'reported_id' => $id,
@@ -89,16 +89,22 @@ class UserController extends Controller
         return redirect()->back()->with('success', 'Report submitted successfully!');
     }
 
-    public function reportVerified(Request $request){
+    // Create report to ask to be verified host
+    public function reportVerified(Request $request)
+    {
+        // If user has a closed event with at least 1000 attendees   
         if (!Auth::user()->hasEventWithMoreThan1000Attendees()){
             return redirect()->back()->with('error', 'Need 1000 attendees yet');
         }
 
+        // Validation
         $validatedData = $request->validate([
             'message' => 'required|string',
         ]);
+        
+        // Create report
         Report::create([
-            'reported_id' => auth()->id(),
+            'reported_id' => Auth::user()->id,
             'message' => $validatedData['message'],
             'type' => 'Verified Host',
             'status' => 'Pending',
@@ -115,7 +121,7 @@ class UserController extends Controller
         ]);
         
         Report::create([
-            'reported_id' => auth()->id(),
+            'reported_id' => Auth::user()->id,
             'message' => $validated['message'],
             'type' => 'Appeal Unblock',
             'status' => 'Pending',
@@ -128,5 +134,4 @@ class UserController extends Controller
         return view('pages.blocked');
     }
 
-    
 }

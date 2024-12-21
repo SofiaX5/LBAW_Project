@@ -11,7 +11,8 @@ use Illuminate\Support\Facades\Auth;
 
 trait EventTrait
 {
-    public function ShowEvent(int $id){
+    public function ShowEvent(int $id)
+    {
         $event = Event::find($id);
         if ($event) {
             return view('pages.single_event', ['event' => $event, 'error' => false]);
@@ -21,23 +22,26 @@ trait EventTrait
         }
     }
         
-    public function EditEvent(int $id){
+    public function EditEvent(int $id)
+    {
         $event = Event::find($id);
         if (!$event) return redirect()->back()->with('error', 'Event not found.');
-        
-
+    
         $tags = Tag::all();
         $selectedTags = $event->tags->pluck('id')->toArray();
         return view('pages.edit_event', compact('event', 'tags', 'selectedTags'));
     }
 
-    public function UpdateEvent(Request $request, int $id){
+    public function UpdateEvent(Request $request, int $id)
+    {
+        //Validation
         $request->validate([
             'name' => 'required|string|max:250',
             'description' => 'required|string|max:500',
             'date_time' => [
                 'required',
                 'date',
+                // To confirm that the event is at least 24 hours from now 
                 function ($attribute, $value, $fail) {
                     $eventDateTime = new \DateTime($value);
                     $now = new \DateTime();
@@ -56,7 +60,6 @@ trait EventTrait
         
         $event = Event::find($id);
         $privacy = $request->has('private');
-        
         $old_event = $event;
 
         if ($event->capacity && $request->capacity == 0) return redirect()->
@@ -68,7 +71,8 @@ trait EventTrait
         if (count($event->attendees) > $request->capacity) return redirect()->
             back()->with('error', 'Cannot reduce capacity bellow the number of attendees');
 
-        $event->update([
+        // Update event
+            $event->update([
             'name' => $request->input('name'),
             'description' => $request->input('description'),
             'date_time' => $request->input('date_time'),
@@ -78,11 +82,13 @@ trait EventTrait
             'ticket_price' => $request->price?: 0,
         ]);
 
+        // Update event in google calendar for attendees
         foreach ($event->attendees as $attendee) {
             $calendar = new \App\Providers\GoogleCalendarServiceProvider($attendee->id);
             $calendar->updateEvent($old_event, $event);
         }
 
+        // Delete selected images
         for ($i = 0; $i < count($event->images()->get()); $i++) {
             $checkbox = $request->input('carousel-delete-'.$i);
             if ($checkbox != null) {
@@ -90,6 +96,7 @@ trait EventTrait
             }
         }
 
+        // Add diferent types of files to event image
         $allowed_extentions = ['jpeg', 'png', 'jpg', 'gif'];
         if ($request->hasFile('event_image')) { 
             $files = $request->file('event_image');
