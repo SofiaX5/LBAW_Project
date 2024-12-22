@@ -61,6 +61,8 @@ function notification(id, data) {
         sendAjaxRequest('post', '../notification/event', {data: data});
     }
 }
+
+Pusher.logToConsole = true;
 const pusher = new Pusher(pusherAppKey, {
     cluster: pusherCluster,
     encrypted: true
@@ -78,5 +80,5 @@ channel.bind('notification-event', function(data) {
     });
     setTimeout(function() {
         notification.classList.remove('show');
-    }, 6000); 
+    }, 12000); 
 });

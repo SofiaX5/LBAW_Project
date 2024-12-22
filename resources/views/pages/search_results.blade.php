@@ -7,6 +7,7 @@
 
 @section('content')
 <section class="d-flex gap-3">
+<input id="backbuttonstate" type="text" value="0" style="display:none;" />
     <div class="container-content w-25 p-5">
         <form method="GET" id="filter-form" action="{{ route('events.search') }}">
         <div class="d-flex justify-content-between align-items-center">

@@ -8,14 +8,12 @@ document.addEventListener('DOMContentLoaded', function() {
     toggleSortOrder(sortValue !== '');
 });
 
+
 function refresh() {
     const form = document.getElementById('filter-form');
     const formData = new FormData(form);
-
-    // Convert form data to query parameters
     const queryParams = new URLSearchParams(formData);
 
-    // Fetch data using the updated query string
     fetch(`${form.action}?${queryParams.toString()}`, {
         method: 'GET',
         headers: {
@@ -41,14 +39,12 @@ document.getElementById('apply-filters').addEventListener('click', refresh);
 form.addEventListener('input', refresh);
 form.addEventListener('change', refresh);
 
-window.addEventListener('pageshow', () => {
-    refresh();
+window.addEventListener('popstate', (event) => {
+    console.log('Voltou para trás ou avançou no histórico');
 });
 
 document.addEventListener('DOMContentLoaded', () => {
-    //refresh();
     const tags = document.querySelectorAll('.tag');
-
     tags.forEach(tag => {
         const checkbox = tag.querySelector('input[type="checkbox"]');
         
