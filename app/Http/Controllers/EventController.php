@@ -293,7 +293,6 @@ class EventController extends Controller
 
         // Select all public events
         $eventsQuery = Event::select('id', 'name', 'description', 'location', 'date_time', 'private')->withCount('attendees');
-        
         if ($query) { // If we have a query, FTS
             $modifiedQuery = implode(' | ', array_map(function ($term) {
                 return $term . ':*';

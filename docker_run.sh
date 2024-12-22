@@ -6,6 +6,7 @@ env >> /var/www/.env
 php artisan clear-compiled
 php artisan config:clear
 
+php artisan storage:link
 
 # Cria o cronjob com o caminho dinâmico
 echo "* * * * * cd /var/www && php artisan schedule:run >> /dev/null 2>&1" >> cronfile

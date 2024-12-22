@@ -73,7 +73,7 @@ trait EventTrait
         if (!$event->capacity && $request->capacity > 0) return redirect()->
             back()->with('error', 'Cannot limit event capacity because you are not selling tickets');
 
-        if (count($event->attendees) > $request->capacity) return redirect()->
+        if ($event->capacity && count($event->attendees) > $request->capacity) return redirect()->
             back()->with('error', 'Cannot reduce capacity bellow the number of attendees');
 
         // Update event
