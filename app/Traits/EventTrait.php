@@ -4,6 +4,7 @@ namespace App\Traits;
 
 use App\Models\Event;
 use App\Models\Tag;
+use App\Models\Invite;
 use App\Models\Request;
 use Illuminate\Http\Request as HttpRequest;
 use Illuminate\Support\Facades\Hash;
@@ -20,7 +21,11 @@ trait EventTrait
             if (!Auth::guard('admin')->check() && Auth::check() && Request::isAccepted(Auth::user()->id, $event->id)){
                 $hasRequest = true;
             }
-            return view('pages.single_event', ['event' => $event, 'error' => false, 'hasRequest' => $hasRequest]);
+            $isInvited = false;
+            if (!Auth::guard('admin')->check() && Auth::check() && Invite::isInvited(Auth::user()->id, $event->id)){
+                $isInvited = true;
+            }
+            return view('pages.single_event', ['event' => $event, 'error' => false, 'hasRequest' => $hasRequest, 'isInvited' => $isInvited]);
         }
         else {
             return redirect()->back()->with('error', 'Event not found.');

@@ -65,6 +65,7 @@
         <p id="is-private">{{ $event->private ? 'true' : 'false' }}</p>
         <p id="is-old">{{ $is_old ? 'true' : 'false' }}</p>
         <p id="is-unlimited">{{ !$event->capacity ? 'true' : 'false' }}</p>
+        <p id="is-free">{{ $event->ticket_price == 0 ? 'true' : 'false' }}</p>
         <p id="login-route">{{ route('login.form') }}</p>
         <p id="invite-send-route">{{ route('invites.send') }}</p>
         <p id="request-send-route">{{ route('requests.send') }}</p>
@@ -72,7 +73,7 @@
         <p id="new-comment-route">{{ route('comments.store') }}</p>
         
     </div>
-    @if ($is_admin || !$event->private || $is_attendee || $is_host || ($hasRequest))
+    @if ($is_admin || !$event->private || $is_attendee || $is_host || ($hasRequest) || ($isInvited))
         <div id="event-container" class="d-flex flex-md-row flex-sm-column flex-column justify-content-around gap-6">
             <div id="event-left" class="d-flex flex-column gap-6">
                 @if (count($event->images()->get()) == 0)

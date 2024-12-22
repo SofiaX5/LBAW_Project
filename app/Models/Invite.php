@@ -36,4 +36,12 @@ class Invite extends Model
     {
         return $this->belongsTo(Event::class);
     }
+
+    public static function isInvited($user_id, $event_id)
+    {
+        return self::where('invited_id', $user_id)
+            ->where('event_id', $event_id)
+            ->where('status', 'Accepted')
+            ->exists();
+    }
 }

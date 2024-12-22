@@ -6,6 +6,7 @@ const is_host = document.querySelector('#is-host').textContent == "true";
 const is_private = document.querySelector('#is-private').textContent == "true";
 const is_old = document.querySelector('#is-old').textContent == "true";
 const is_unlimited = document.querySelector('#is-unlimited').textContent == "true";
+const is_free = document.querySelector('#is-free').textContent == "true";
 const login_route = document.querySelector('#login-route').textContent;
 const invite_send_route = document.querySelector('#invite-send-route').textContent;
 const request_send_route = document.querySelector('#request-send-route').textContent;
@@ -169,7 +170,7 @@ window.onload = function() {
                 <button id="sendInviteButton" class="button" class="mt-3"> Invite </button>
             </div>
         </div>`;
-    if ((is_logged_in && !is_admin) && ((is_attendee && !is_private) || is_host) && !is_old && is_unlimited) { 
+    if ((is_logged_in && !is_admin) && ((is_attendee && !is_private) || is_host) && !is_old) { 
         inviteSection.innerHTML = buf; 
     }
 

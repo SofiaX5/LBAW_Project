@@ -55,11 +55,6 @@ class InviteController extends Controller
             return response()->json(['status' => 'error', 'message' => 'Event has already passed.']);
         }
 
-        // Check if event is filled to capacity
-        if ($event->capacity) { // && $event->attendees()->count() >= $event->capacity) {
-            return response()->json(['status' => 'error', 'message' => 'You cannot invite users to events with limited capacity.']);
-        }
-
         // Check invitee
         if (!$invitee) return response()->json(['status' => 'error', 'message' => 'No user matches the given username.']);
         if ($invitee->id === $inviter->id) {
@@ -120,11 +115,6 @@ class InviteController extends Controller
             return response()->json(['status' => 'error', 'message' => "Unauthorized to accept invite."]);
         }
 
-        // Check if event is filled to capacity
-        if ($validated['status'] == 'Accepted' && $event->capacity) { // && $event->attendees()->count() >= $event->capacity) {
-            return response()->json(['status' => 'error', 'message' => 'Error: You cannot be invited to events with limited capacity.']);
-        }
-
         if ($invite->invited_id !== $request->user()->id) {
             return response()->json(['status' => 'error', 'message' => 'Unauthorized'], 403);
         }
@@ -134,7 +124,9 @@ class InviteController extends Controller
         // If accepted add attendee to event
         if ($validated['status'] === 'Accepted') {
             if ($event->hasPassed()) return response()->json(['status' => 'success', 'message' => 'Event has already passed']);
-            $event->addAttendee($invite->invited_id);
+            if (!$event->capacity) {
+                $event->addAttendee($invite->invited_id);
+            }
         }
 
         return response()->json(['status' => 'success', 'message' => 'Response recorded successfully!']);
