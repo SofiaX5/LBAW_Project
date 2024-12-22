@@ -350,12 +350,22 @@
                                             ? round(($option->answers_count / $totalVotes) * 100)
                                             : 0;
                                     @endphp
-                                    <div option-id="{{ $option->id }}" class="d-flex align-items-center mb-2">
-                                        <span class="me-2">{{ $option->name }}</span>
-                                            <div class="progress flex-grow-1" style="height: 20px;">
-                                                <div class="progress-bar poll-bar" role="progressbar" style="width: {{ $percentage }}%;" aria-valuenow="{{ $percentage }}" aria-valuemin="0" aria-valuemax="100"> {{ $percentage }}% </div>
+                                    <div option-id="{{ $option->id }}" class="poll-option-answers d-flex align-items-center mb-2">
+                                        <div class="d-flex align-items-center w-100">
+                                            <div class="option-name-container me-2" style="flex: 0 0 30%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                                                <span class="fs-4">{{ $option->name }}</span>
                                             </div>
-                                        <span class="total ms-2">{{ $option->answers_count }} votes</span>
+                                            <div class="progress-container flex-grow-1 mx-2" style="flex: 1;">
+                                                <div class="progress" style="height: 25px;">
+                                                    <div class="progress-bar poll-bar fs-5" role="progressbar" style="width: {{ $percentage }}%;" aria-valuenow="{{ $percentage }}" aria-valuemin="0" aria-valuemax="100">
+                                                        {{ $percentage }}%
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="votes-container ms-2" style="flex: 0 0 auto;">
+                                                <span class="total fs-5">{{ $option->answers_count }} votes</span>
+                                            </div>
+                                        </div>
                                     </div>
                                 @endforeach
                             </div>
@@ -365,11 +375,12 @@
                                 </div>
                                 @foreach ($poll->options as $option)
                                     <div>
-                                        <button class="poll-option-button" id="option-{{ $option->id }}" value="{{ $option->id }}">
+                                        <button class="poll-option-button me-2 fs-4" id="option-{{ $option->id }}" value="{{ $option->id }}">
                                             {{ $option->name }}
                                         </button>
                                     </div>
                                 @endforeach
+                                <br>
                             </div>
                         @empty
                         @endforelse
