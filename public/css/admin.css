@@ -40,6 +40,23 @@
     background-color: #79c36a;
 }
 
+.tag-type {
+    color: #000000;
+    border-radius: 8px;
+}
+#report-Event {
+    background-color: #dcc6ef;
+}
+#report-User {
+    background-color: #b2d8e3;
+}
+#report-verified{
+    background-color: #c0c5ed; 
+}
+#report-appeal{
+    background-color: #bfd6f7;
+}
+
 #solved, #solved strong {
     color: #ffffff;
     background-color: #79c36a;
@@ -77,4 +94,23 @@
 }
 #report-dt {
     width: 25%;
+}
+
+#admin-report {
+    width: 50%;
+} 
+@media (max-width: 860px) {
+    #admin-report {
+        width: 85%;
+    } 
+}
+
+
+.report-button {
+    background-color: #de4b7c;
+    border-color: #de4b7c;
+}
+.report-button:hover {
+    background-color: #cf477d;
+    border-color: #cf477d;
 }

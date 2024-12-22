@@ -376,7 +376,7 @@
                     </div>
                 </div>
                 @else
-                    <p class="fs-4">No polls created for this event yet.</p>
+                    <p class="fs-4 mt-2">No polls created for this event yet.</p>
                 @endif 
 
                 @if ($is_host)

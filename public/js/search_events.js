@@ -36,39 +36,6 @@ function refresh() {
         });
 }
 
-/*
-function refresh(page = 1) {
-    const form = document.getElementById('filter-form');
-    const formData = new FormData(form);
-    const queryParams = new URLSearchParams(formData);
-
-    // Adicione o número da página aos parâmetros
-    queryParams.set('page', page);
-
-    fetch(`${form.action}?${queryParams.toString()}`, {
-        method: 'GET',
-        headers: {
-            'X-Requested-With': 'XMLHttpRequest',
-        },
-    })
-        .then(response => {
-            if (!response.ok) {
-                throw new Error('Network response was not ok ' + response.statusText);
-            }
-            return response.text();
-        })
-        .then(html => {
-            document.getElementById('search-results').innerHTML = html;
-
-            const newUrl = `${form.action}?${queryParams.toString()}`;
-            history.pushState(null, '', newUrl);
-        })
-        .catch(error => {
-            console.error('There was a problem with the fetch operation:', error);
-        });
-}
-*/
-
 const form = document.getElementById('filter-form');
 document.getElementById('apply-filters').addEventListener('click', refresh);
 form.addEventListener('input', refresh);
@@ -76,6 +43,7 @@ form.addEventListener('change', refresh);
 
 
 document.addEventListener('DOMContentLoaded', () => {
+    refresh();
     const tags = document.querySelectorAll('.tag');
 
     tags.forEach(tag => {
@@ -93,3 +61,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 });
 
+window.addEventListener('pageshow', () => {
+    refresh();
+});
