@@ -37,12 +37,25 @@ window.onload = function () {
         }
     }
 
-    function showMessage(message) {
+    // Make this message temporary
+    function showMessage(message, success) {
         const messageContainer = document.createElement('div');
-        messageContainer.className = 'alert alert-success'; 
+        messageContainer.className = 'alert';
+        if (success) {
+            messageContainer.classList.add('alert-success');
+        }
+        else {
+            messageContainer.classList.add('alert-danger');
+        }
         messageContainer.textContent = message;
         document.body.appendChild(messageContainer);
+
+        // Remove the message after 3 seconds
+        setTimeout(() => {
+            messageContainer.remove();
+        }, 3000);
     }
+
     // Accept or reject invite
     async function handleInvite(inviteId, status) {
         try {
@@ -67,9 +80,9 @@ window.onload = function () {
                 if (inviteElement) {
                     inviteElement.remove(); // Remove invite from the list
                 }
-                showMessage(responseData.message);
+                showMessage(responseData.message, true);
             } else {
-                console.error(responseData.message);
+                showMessage(responseData.message, false);
             }
         } catch (error) {
             console.error('Failed to update invite.', error);

@@ -473,7 +473,7 @@
                 <h2 class="display-5"> This is a private event. </h2>
                 <br><br>
                 @if ($event->hasPassed())
-                    <button id="" class="button" class="mt-3"> Event has already passed </button>
+                    <h3 class="display-6"> This event has already passed. </h3>
                 @else
                     <button id="sendRequestButton" class="button" class="mt-3"> Request to Join </button>
                 @endif
