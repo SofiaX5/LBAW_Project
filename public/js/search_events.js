@@ -41,6 +41,9 @@ document.getElementById('apply-filters').addEventListener('click', refresh);
 form.addEventListener('input', refresh);
 form.addEventListener('change', refresh);
 
+window.addEventListener('pageshow', () => {
+    refresh();
+});
 
 document.addEventListener('DOMContentLoaded', () => {
     //refresh();

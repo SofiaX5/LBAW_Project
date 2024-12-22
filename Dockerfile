@@ -11,7 +11,7 @@ COPY --chown=www-data . /var/www/
 COPY ./etc/php/php.ini /usr/local/etc/php/conf.d/php.ini
 COPY ./etc/nginx/default.conf /etc/nginx/sites-enabled/default
 COPY .env.production /var/www/.env
-COPY docker_run.sh /docker_run.sh~
+COPY docker_run.sh /docker_run.sh
 
 # Install cron
 RUN apt-get update && apt-get install -y cron
