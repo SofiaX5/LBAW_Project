@@ -320,7 +320,7 @@
         @endif
 
         <div id="second-container" class="d-flex gap-6">
-            <div id="poll-container" class="container-content flex-column p-5 gap-6 w-50" style="display: {{(Auth::guard('admin')->check() || $is_attendee || $event->host_id == $user_id) ? 'block' : 'none'}}">
+            <div id="poll-container" class="container-content flex-column p-5 gap-6" style="display: {{(Auth::guard('admin')->check() || $is_attendee || $event->host_id == $user_id) ? 'block' : 'none'}}">
                 <h3 class="fs-1 fw-bold"> Polls </h3>
                 @if ($event->polls->count() != 0)
                 <div class="events-container">
@@ -376,7 +376,7 @@
                     </div>
                 </div>
                 @else
-                    <p class="fs-4">No polls created for this event yet.</p>
+                    <p class="fs-4 mt-2">No polls created for this event yet.</p>
                 @endif 
 
                 @if ($is_host)
@@ -418,7 +418,7 @@
                 @endif
             </div>
 
-            <div id="comments-container" class="container-content flex-column p-5 gap-6 w-50" style="display: {{$comments}}">
+            <div id="comments-container" class="container-content flex-column p-5 gap-6" style="display: {{$comments}}">
                 <div class="d-flex align-items-center gap-6">
                     <h3 class="fs-1 fw-bold">Comments</h3>
                     <p id="comment-number" class="fs-3 medium mt-1"> {{ $event->comments()->count(); }}</p>

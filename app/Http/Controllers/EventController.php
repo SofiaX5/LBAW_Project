@@ -36,6 +36,7 @@ class EventController extends Controller
                                 ->get();
 
         $trendingEvents = Event::withCount('attendees')
+                                ->where('date_time', '>=', now())
                                 ->where('private', false)
                                 ->orderBy('attendees_count', 'desc')
                                 ->get();

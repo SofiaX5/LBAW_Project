@@ -11989,19 +11989,29 @@ VALUES
 ('/event_images/ZRMq9XFYLTWOPJN.jpg', 18),
 ('/event_images/JXPYZRMNqTLFW9O.jpg', 68),
 ('/event_images/OLzNXTqJYWRF9PM.jpg', 60),
-('/event_images/MRYXPZNqLTJFW9O.jpg', 28);
-/*
-('/event_images/ZPM9FWXRYTLONqJ.jpg', ),
-('/event_images/NTWRXPZ9YLFqJOOM.jpg', ),
-('/event_images/ZWLMYTRq9PXFONJ.jpg', ),
-('/event_images/OMZRYF9LXPTWJqN.jpg', ),
-('/event_images/YZNTR9FMLXPqOWJ.jpg', ),
-('/event_images/RML9FYXZTPOWNqJ.jpg', ),
-('/event_images/TJRYXPZN9FLOMWq.jpg', ),
-('/event_images/XWMLZRYF9TqPNOJ.jpg', ),
-('/event_images/LMNTJYP9XZWORFq.jpg', ),
-('/event_images/RFZWLMY9XPTNqJO.jpg', );
-*/
+('/event_images/MRYXPZNqLTJFW9O.jpg', 28),
+('/event_images/ZPM9FWXRYTLONqJ.jpg', 66),
+('/event_images/NTWRXPZ9YLFqJOOM.jpg', 15),
+('/event_images/ZWLMYTRq9PXFONJ.jpg', 55),
+('/event_images/OMZRYF9LXPTWJqN.jpg', 59),
+('/event_images/YZNTR9FMLXPqOWJ.jpg', 36),
+('/event_images/RML9FYXZTPOWNqJ.jpg', 83),
+('/event_images/TJRYXPZN9FLOMWq.jpg', 51),
+('/event_images/XWMLZRYF9TqPNOJ.jpg', 98),
+('/event_images/LMNTJYP9XZWORFq.jpg', 90),
+('/event_images/RFZWLMY9XPTNqJO.jpg', 39),
+('/event_images/JASASAU23B2NDSQWU2.jpg', 100),
+('/event_images/PAOKSJFUsbhBDHABDD.jpg', 63),
+('/event_images/okaKJS8DBHDS6sasa2.jpg', 31),
+('/event_images/IANashau8ahsuwqweb.jpg', 53),
+('/event_images/iiASASIWASDI72GHQh.jpg', 34),
+('/event_images/dgyf7YGHSYEGGESDSaG.jpg', 79),
+('/event_images/OSKAiISJNDSJU72EHDBA.jpg', 26),
+('/event_images/YHCHUS8jhaudaasijo8e.jpg', 87),
+('/event_images/masbjuiSU8WHJADSD8EW.jpg', 78),
+('/event_images/klasiJK732ehwbj8qsah.jpg', 84),
+('/event_images/mBGYW7EYWHasuhjw893e.jpg', 67),
+('/event_images/padkda3dai8w9euahdsj.jpg', 75);
 
 INSERT INTO image (url, user_id) 
 VALUES 

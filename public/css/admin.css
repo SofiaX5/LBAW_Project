@@ -1,11 +1,3 @@
-
-.custom-tag {
-    display: inline-block;
-    width: auto;
-    padding:2px 5px;
-    border-radius: 10px;
-}
-
 /* Navbar */
 #admin {
     font-size: 3rem;
@@ -31,6 +23,12 @@
 }
 
 /* Report */
+.custom-tag {
+    display: inline-block;
+    width: auto;
+    padding:2px 5px;
+    border-radius: 10px;
+}
 #report-Pending {
     color: #ffffff;
     background-color: rgb(223, 68, 68);
@@ -39,24 +37,26 @@
     color: #ffffff;
     background-color: #79c36a;
 }
-
 #solved, #solved strong {
     color: #ffffff;
     background-color: #79c36a;
 }
 
-/* Tags */
-#tag-new {
-    background-color: #FBFBFB;
-    border: 1px solid #ccc;
-    border-radius: 10px;
-    padding: 1rem;
-    max-height: 230px;
+.tag-type {
+    color: #000000;
+    border-radius: 8px;
 }
-@media (max-width: 770px) {
-    #tag-table, #tag-new  {
-        width: 100%;
-    }
+#report-Event {
+    background-color: #dcc6ef;
+}
+#report-User {
+    background-color: #b2d8e3;
+}
+#report-verified{
+    background-color: #c0c5ed; 
+}
+#report-appeal{
+    background-color: #bfd6f7;
 }
 
 .dropdown-report {
@@ -77,4 +77,37 @@
 }
 #report-dt {
     width: 25%;
+}
+
+#admin-report {
+    width: 50%;
+} 
+@media (max-width: 860px) {
+    #admin-report {
+        width: 85%;
+    } 
+}
+
+.report-button {
+    background-color: #de4b7c;
+    border-color: #de4b7c;
+}
+.report-button:hover {
+    background-color: #cf477d;
+    border-color: #cf477d;
+}
+
+
+/* Tags */
+#tag-new {
+    background-color: #FBFBFB;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    padding: 1rem;
+    max-height: 230px;
+}
+@media (max-width: 770px) {
+    #tag-table, #tag-new  {
+        width: 100%;
+    }
 }

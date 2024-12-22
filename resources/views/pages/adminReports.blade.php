@@ -28,6 +28,7 @@
                                     <option value="event" {{ request('type') == 'event' ? 'selected' : '' }}>Event</option>
                                     <option value="user" {{ request('type') == 'user' ? 'selected' : '' }}>User</option>
                                     <option value="verified_host" {{ request('type') == 'verified_host' ? 'selected' : '' }}>Verified Host</option>
+                                    <option value="appeal_unblock" {{ request('type') == 'appeal_unblock' ? 'selected' : '' }}>Appeal Unblock</option>
                                 </select>
                             </div>
                         </th>
@@ -60,7 +61,17 @@
                     @foreach ($reports as $report)
                         <tr>
                             <td class="fs-4 p-3">{{ $report->id }}</td>
-                            <td class="fs-4 p-3">{{ $report->type }}</td>
+                            <td class="fs-4 p-3"> 
+                                @if ($report->type == 'Verified Host')
+                                <p id="report-verified" class="custom-tag tag-type"> {{ $report->type }} </p>
+                                @else
+                                    @if ($report->type == 'Appeal Unblock')
+                                        <p id="report-appeal" class="custom-tag tag-type"> {{ $report->type }} </p>
+                                    @else
+                                        <p id="report-{{ $report->type }}" class="custom-tag tag-type"> {{ $report->type }} </p>
+                                    @endif
+                                @endif
+                            </td>
                             <td class="fs-4 p-3"> <p id="report-{{ $report->status }}" class="custom-tag"> {{ $report->status }} </p> </td>
                             @if ($report->reporter)
                             <td class="fs-4 p-3">{{ $report->reporter ? $report->reporter->name : 'Unknown' }}</td>
