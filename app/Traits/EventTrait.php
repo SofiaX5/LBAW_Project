@@ -93,12 +93,9 @@ trait EventTrait
             $calendar->updateEvent($old_event, $event);
         }
 
-        // Delete selected images
-        for ($i = 0; $i < count($event->images()->get()); $i++) {
-            $checkbox = $request->input('carousel-delete-'.$i);
-            if ($checkbox != null) {
-                ImageTrait::destroyImage($checkbox);
-            }
+        $imagesToDelete = $request->input('carousel-delete', []);
+        foreach ($imagesToDelete as $imageUrl) {
+            ImageTrait::destroyImage($imageUrl);
         }
 
         // Add diferent types of files to event image

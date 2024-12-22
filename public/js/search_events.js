@@ -36,8 +36,6 @@ function refresh() {
         });
 }
 
-
-
 const form = document.getElementById('filter-form');
 document.getElementById('apply-filters').addEventListener('click', refresh);
 form.addEventListener('input', refresh);
@@ -48,6 +46,7 @@ window.addEventListener('pageshow', () => {
 });
 
 document.addEventListener('DOMContentLoaded', () => {
+    //refresh();
     const tags = document.querySelectorAll('.tag');
 
     tags.forEach(tag => {
@@ -64,4 +63,3 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 });
-

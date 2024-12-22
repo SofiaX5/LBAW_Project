@@ -68,8 +68,8 @@ input[type="text"]:focus, input[type="email"]:focus, input[type="password"]:focu
 }
 
 .delete-button {
-  background-color: #d91d1d;
-  border-color: #d91d1d;
+  background-color: #d63b3b;
+  border-color: #d63b3b;
 }
 .delete-button:hover {
   background-color: #c91414;

@@ -25,9 +25,8 @@ class NotificationController extends Controller
     public function checkAndCreate()
     {
         $now = now();
-        //$nextHour = now()->addHour();
-        $nextHour = now()->addDay(); //-> For testing
-        $oneMinute = $nextHour->copy()->addMinute(5);
+        $nextHour = now()->addHour();
+        $oneMinute = $nextHour->copy()->addMinute();
 
         $events = Event::where('date_time', '>', $nextHour)
                     ->where('date_time', '<=', $oneMinute)

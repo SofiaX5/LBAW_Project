@@ -24,6 +24,8 @@ class AdminReportController extends Controller
                 $query->where('type', 'User');
             } else if ($request->type == 'verified_host') {
                 $query->where('type', 'Verified Host');
+            } else if ($request->type == 'appeal_unblock') {
+                $query->where('type', 'Appeal Unblock');
             }
         }
 

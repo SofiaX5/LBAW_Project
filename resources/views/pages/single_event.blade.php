@@ -320,7 +320,7 @@
         @endif
 
         <div id="second-container" class="d-flex gap-6">
-            <div id="poll-container" class="container-content flex-column p-5 gap-6 w-50" style="display: {{(Auth::guard('admin')->check() || $is_attendee || $event->host_id == $user_id) ? 'block' : 'none'}}">
+            <div id="poll-container" class="container-content flex-column p-5 gap-6" style="display: {{(Auth::guard('admin')->check() || $is_attendee || $event->host_id == $user_id) ? 'block' : 'none'}}">
                 <h3 class="fs-1 fw-bold"> Polls </h3>
                 @if ($event->polls->count() != 0)
                 <div class="events-container">
@@ -350,12 +350,22 @@
                                             ? round(($option->answers_count / $totalVotes) * 100)
                                             : 0;
                                     @endphp
-                                    <div option-id="{{ $option->id }}" class="d-flex align-items-center mb-2">
-                                        <span class="me-2">{{ $option->name }}</span>
-                                            <div class="progress flex-grow-1" style="height: 20px;">
-                                                <div class="progress-bar poll-bar" role="progressbar" style="width: {{ $percentage }}%;" aria-valuenow="{{ $percentage }}" aria-valuemin="0" aria-valuemax="100"> {{ $percentage }}% </div>
+                                    <div option-id="{{ $option->id }}" class="poll-option-answers d-flex align-items-center mb-2">
+                                        <div class="d-flex align-items-center w-100">
+                                            <div class="option-name-container me-2" style="flex: 0 0 30%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                                                <span class="fs-4">{{ $option->name }}</span>
                                             </div>
-                                        <span class="total ms-2">{{ $option->answers_count }} votes</span>
+                                            <div class="progress-container flex-grow-1 mx-2" style="flex: 1;">
+                                                <div class="progress" style="height: 25px;">
+                                                    <div class="progress-bar poll-bar fs-5" role="progressbar" style="width: {{ $percentage }}%;" aria-valuenow="{{ $percentage }}" aria-valuemin="0" aria-valuemax="100">
+                                                        {{ $percentage }}%
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="votes-container ms-2" style="flex: 0 0 auto;">
+                                                <span class="total fs-5">{{ $option->answers_count }} votes</span>
+                                            </div>
+                                        </div>
                                     </div>
                                 @endforeach
                             </div>
@@ -365,18 +375,19 @@
                                 </div>
                                 @foreach ($poll->options as $option)
                                     <div>
-                                        <button class="poll-option-button" id="option-{{ $option->id }}" value="{{ $option->id }}">
+                                        <button class="poll-option-button me-2 fs-4" id="option-{{ $option->id }}" value="{{ $option->id }}">
                                             {{ $option->name }}
                                         </button>
                                     </div>
                                 @endforeach
+                                <br>
                             </div>
                         @empty
                         @endforelse
                     </div>
                 </div>
                 @else
-                    <p class="fs-4">No polls created for this event yet.</p>
+                    <p class="fs-4 mt-2">No polls created for this event yet.</p>
                 @endif 
 
                 @if ($is_host)
@@ -418,7 +429,7 @@
                 @endif
             </div>
 
-            <div id="comments-container" class="container-content flex-column p-5 gap-6 w-50" style="display: {{$comments}}">
+            <div id="comments-container" class="container-content flex-column p-5 gap-6" style="display: {{$comments}}">
                 <div class="d-flex align-items-center gap-6">
                     <h3 class="fs-1 fw-bold">Comments</h3>
                     <p id="comment-number" class="fs-3 medium mt-1"> {{ $event->comments()->count(); }}</p>
@@ -473,7 +484,7 @@
                 <h2 class="display-5"> This is a private event. </h2>
                 <br><br>
                 @if ($event->hasPassed())
-                    <button id="" class="button" class="mt-3"> Event has already passed </button>
+                    <h3 class="display-6"> This event has already passed. </h3>
                 @else
                     <button id="sendRequestButton" class="button" class="mt-3"> Request to Join </button>
                 @endif

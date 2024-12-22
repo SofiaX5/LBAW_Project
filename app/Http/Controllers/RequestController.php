@@ -13,6 +13,13 @@ class RequestController extends Controller
     public function getPending($event_id)
     {
         $event = Event::findOrFail($event_id);
+
+        $user = request()->user();
+
+        if ($event->host_id !== $user->id) {
+            return response()->json(['status' => 'error', 'message' => 'Unauthorized'], 403);
+        }
+
         $requests = Request::join('event', 'request.event_id', '=', 'event.id')
         ->join('users', 'request.requester_id', '=', 'users.id')
         ->where('event.id', $event_id)
@@ -36,6 +43,9 @@ class RequestController extends Controller
 
         $requester = $request->user();
         $event = Event::findOrFail($validated['event_id']);
+
+        // You can't send a request to a public event
+        if (!$event->private) return response()->json(['status' => 'error', 'message' => 'Unauthorized']);
 
         // Check if the user is already attending the event / is the host
         $isAttending = $event->attendees()->where('attendee_id', $requester->id)->exists();
