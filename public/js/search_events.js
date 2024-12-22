@@ -43,7 +43,7 @@ form.addEventListener('change', refresh);
 
 
 document.addEventListener('DOMContentLoaded', () => {
-    refresh();
+    //refresh();
     const tags = document.querySelectorAll('.tag');
 
     tags.forEach(tag => {
@@ -59,8 +59,4 @@ document.addEventListener('DOMContentLoaded', () => {
             refresh();
         });
     });
-});
-
-window.addEventListener('pageshow', () => {
-    refresh();
 });

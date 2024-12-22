@@ -2,21 +2,18 @@
     display: flex;
     align-items: center;
     max-width: fit-content;
-
-    form {
-        margin: 0;
-    }
-
-    h4 {
-        margin: 0;
-    }
+}
+.comment-info form{
+    margin: 0;
+}
+.comment-info h4 {
+    margin: 0;
 }
 
 .comment-content, .update-comment {
     font-size: large;
     width: 90%;
 }
-
 .update-comment {
     display: none;
 }
@@ -26,12 +23,10 @@
     width: 98%;
     position: relative;
 }
-
 #comment {
     font-size: large;
     height: 50%;
 }
-
 #comments {
     height: 50vh;
     overflow: auto;
@@ -43,13 +38,11 @@
     height: 30px;
     width: 30px;
 }
-
 .comment-info-container {
     position: relative;
     margin: 0px;
     width: 100%;
 }
-
 .edit {
     position: absolute;
     right: 45px;

@@ -70,6 +70,17 @@
 #second-container {
     margin-top: 3rem;
 }
+#poll-container, #comments-container {
+    width: 50%;
+}
+@media (max-width: 800px) {
+    #second-container {
+        flex-direction: column;
+    }
+    #poll-container, #comments-container {
+        width: 100%;
+    }
+}
 
 #comment,
 .new-comment-content {
