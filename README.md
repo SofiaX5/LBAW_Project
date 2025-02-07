@@ -29,6 +29,14 @@ Administration URL: http://localhost:8001/login (the same login form is used for
 | basic account | jonhy    | 1234 |
 | verified host   | Da Vinci    | 1234 |
 
+## Screenshots
+
+![Home Page](https://github.com/user-attachments/assets/8869ac5f-efb4-461a-909c-4b92c433ef8c)
+![Login](https://github.com/user-attachments/assets/72857406-83a1-42da-88d2-0c9b713afd87)
+![Profile](https://github.com/user-attachments/assets/556ab3d3-7b6a-4561-a392-a8af93fc3c90)
+![Event Details](https://github.com/user-attachments/assets/fee3a837-a73b-4763-8b1d-4e768fd4b5bc)
+![Event Polls and Comments](https://github.com/user-attachments/assets/8421ebae-0350-49c8-b5f3-50c8b568443a)
+
 
 ## Team members - Lbaw24024
 - Alexandre Costa, up202207499@up.pt
