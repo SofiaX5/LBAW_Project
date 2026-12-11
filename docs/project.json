@@ -1,0 +1,46 @@
+{
+  "title": "GatherGo",
+  "tagline": "Event-management web app with polls, comments, tickets, real-time notifications and an admin back office.",
+  "year": 2024,
+  "context": "University course (FEUP – LBAW, Laboratório de Bases de Dados e Aplicações Web)",
+  "team": [
+    { "name": "Alexandre Costa", "role": "Back end & database" },
+    { "name": "Sofia Gonçalves", "role": "Developer" },
+    { "name": "Max Ribeiro", "role": "Developer" },
+    { "name": "Mateus Lima", "role": "Developer" }
+  ],
+  "myRole": "Back end and database: admin back office (users, tags, reports, block/unblock and appeals), Google sign-in, tickets for limited events, AJAX search and filters, the 10k-user population script, roulette integration and controller refactoring.",
+  "tags": ["web", "fullstack", "php", "laravel", "postgresql", "university"],
+  "tech": ["PHP 8.3", "Laravel 10", "PostgreSQL 16", "PL/pgSQL", "Blade", "JavaScript", "AJAX", "Pusher", "Google OAuth", "Docker", "nginx"],
+  "highlights": [
+    "Business rules enforced in PostgreSQL with PL/pgSQL triggers (capacity, ticket limits, single vote, poll answer swapping)",
+    "Weighted full-text search (tsvector + GIN index, ts_rank) with AJAX filters and sorting",
+    "Seed dataset of ~10,900 users and ~92,000 attendances to test search and pagination at scale",
+    "Real-time notifications with Pusher plus a scheduled one-hour event reminder job",
+    "Full admin back office: user blocking with appeals, reports, tags and event moderation",
+    "Google OAuth sign-in and email password recovery"
+  ],
+  "media": {
+    "hero": "media/hero.gif",
+    "thumbnail": "media/thumbnail.png",
+    "screenshots": [
+      "media/screenshots/01-home-roulette.png",
+      "media/screenshots/02-search-filters.png",
+      "media/screenshots/03-event-details.png",
+      "media/screenshots/04-polls-comments.png",
+      "media/screenshots/05-notifications.png",
+      "media/screenshots/06-create-event.png",
+      "media/screenshots/07-profile-calendar.png",
+      "media/screenshots/08-admin-users.png",
+      "media/screenshots/09-admin-reports.png",
+      "media/screenshots/10-login.png"
+    ],
+    "clips": ["media/clips/walkthrough.mp4"]
+  },
+  "links": {
+    "repo": "https://github.com/SofiaX5/LBAW_Project",
+    "video": "",
+    "demo": "",
+    "report": "reports/PA_Product.pdf"
+  }
+}
